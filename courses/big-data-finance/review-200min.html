@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>大数据金融 · 课程课件（66 页）</title>
-<meta name="description" content="大数据金融课程课件（辅修专题）：导论、数据与股票取数清洗、特征降维、关联规则、分类与评分卡、神经网络与文本分析、多组实证/教学案例与综合实战。单文件离线网页，含内联 SVG 动画、互动对比与讲稿抽屉。">
+<meta name="description" content="大数据金融课程串讲课件：导论与合规、数据与股票取数清洗、特征降维、关联规则、分类与评分卡、神经网络与文本分析、多组实证与教学案例及综合实战。单文件网页，含内联 SVG 动画、互动对比与延伸阅读抽屉。">
 <style>
 :root{--scale:1}
 *{box-sizing:border-box;}
@@ -371,6 +371,13 @@ sub,sup{font-size:13px}
 /* 第 16 页：MCP 与 Tushare MCP */
 .slide[data-no="16"] .cline{font-size:17px;line-height:1.48}
 .slide[data-no="16"] .card h4,.slide[data-no="16"] .fcard h4{font-size:19px}
+.slide[data-no="12"] .tbl th,.slide[data-no="12"] .tbl td{font-size:16px;padding:6px 10px}
+.slide[data-no="12"] .cline{font-size:16px;line-height:1.4}
+.slide[data-no="12"] .card,.slide[data-no="12"] .fcard{padding:12px 16px}
+.slide[data-no="23"] .tbl th,.slide[data-no="23"] .tbl td{font-size:17px;padding:6px 10px}
+.slide[data-no="53"] .col{gap:12px}
+.slide[data-no="64"] .tbl th,.slide[data-no="64"] .tbl td{font-size:13.5px;padding:6px 8px;line-height:1.3}
+code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:2px;}
 </style>
 </head>
 <body>
@@ -387,9 +394,9 @@ sub,sup{font-size:13px}
   <div class="nav-item" data-sec="5">06 规则与分类</div>
   <div class="nav-item" data-sec="6">07 神经与文本</div>
   <div class="nav-item" data-sec="7">08 综合实战</div>
-  <div class="nav-count" id="nav-cur">01 / 62</div>
+  <div class="nav-count" id="nav-cur">01 / 66</div>
 </div>
-<div id="hint">键盘 ← → 翻页 / N 开关讲稿 / F 全屏</div>
+<div id="hint">键盘 ← → 翻页 / N 开关延伸阅读 / F 全屏</div>
 
 <!-- ============ 01 开场总览（页 1–3） ============ -->
 
@@ -397,7 +404,7 @@ sub,sup{font-size:13px}
 <section class="slide" data-no="1" data-title="课程概览">
   <div class="cover-layout">
     <div class="cover-left">
-      <div class="cover-badge">辅修集中培训</div>
+      <div class="cover-badge">本科课程 · 知识串讲</div>
       <h1 class="cover-title">大数据金融：<br>方法、案例与实战</h1>
       <div class="cover-sub">从数据清洗、特征降维到算法决策与业务应用案例</div>
       <div class="cover-line"></div>
@@ -409,12 +416,12 @@ sub,sup{font-size:13px}
       <div class="cover-stat">
         <div class="data-num">9,835</div>
         <div class="cline">笔真实购物篮交易；169 个商品类别，出现 43,367 次</div>
-        <div class="sub">来源：02_Agent关联分析实操/数据/groceries.csv</div>
+        <div class="sub">来源：arules Groceries 真实收银数据集</div>
       </div>
       <div class="cover-stat">
         <div class="data-num">464</div>
-        <div class="cline">家 A 股医药生物公司；2025 年报营收、ROE、同比与 <span style="white-space:nowrap;">2026-04-30</span> 收盘 PB</div>
-        <div class="sub">来源：03_分类算法/数据/取数_医药生物2025.py</div>
+        <div class="cline">家 A 股医药生物公司；2025 年报营业收入、ROE、营收同比增长率与 <span style="white-space:nowrap;">2026-04-30</span> 收盘 PB</div>
+        <div class="sub">来源：申万 2021 一级行业医药生物公开年报与行情数据</div>
       </div>
       <div class="cover-stat">
         <div class="data-num">1,200</div>
@@ -424,7 +431,7 @@ sub,sup{font-size:13px}
     </div>
   </div>
   <div class="pageno">1</div>
-  <div class="notes-data" hidden>开场说明课程节奏与三大真实/模拟数据集规模，建立业务问题到数据到算法的全局预期。</div>
+  <div class="notes-data" hidden>本课件按「数据实务与降维 → 核心算法与金融案例 → 信贷文本增量综合实战」推进，串联三大真实或模拟数据集，建立从业务问题到数据清洗再到模型决策的完整链条。</div>
 </section>
 
 <!-- 第 2 页：四象限场景 -->
@@ -434,7 +441,7 @@ sub,sup{font-size:13px}
     <h2 class="slide-title">大数据金融定义与四大核心应用场景</h2>
   </div>
   <div class="content">
-    <div class="core-definition">大数据金融 = 传统金融数据 + 另类数据</div>
+    <div class="core-definition">大数据金融 = 多源传统数据与另类数据 + 数据挖掘与机器学习方法 → 服务定价、风控、投研与营销决策</div>
     <div class="quad-wrap">
       <div class="q-card"><div class="q-num">风险定价</div><div class="q-title">信贷风控</div>
         <div class="q-body"><div class="q-line">违约概率（PD）预测与信用评分卡升级</div><div class="q-line">重点权衡漏判违约与误拒好客户的非对称代价</div></div></div>
@@ -443,11 +450,11 @@ sub,sup{font-size:13px}
       <div class="q-card"><div class="q-num" style="color:var(--ink);">客户经营</div><div class="q-title">精准营销</div>
         <div class="q-body"><div class="q-line">从客户持有产品与购物篮挖掘关联规则</div><div class="q-line">支持存款、保险、理财产品交叉推荐</div></div></div>
       <div class="q-card"><div class="q-num" style="color:var(--red);">实时拦截</div><div class="q-title">智能反欺诈</div>
-        <div class="q-body"><div class="q-line">毫秒级识别异地登录、凌晨大额、新设备异常</div><div class="q-line">规则引擎 + 树模型集成（GBDT）抓非线性风险，设备指纹与关系图谱揪团伙</div></div></div>
+        <div class="q-body"><div class="q-line">毫秒级识别异地登录、凌晨大额、新设备异常</div><div class="q-line">规则引擎 + 树模型集成（GBDT）捕捉非线性风险特征，结合设备指纹与关系图谱识别团伙欺诈</div></div></div>
     </div>
   </div>
   <div class="pageno">2</div>
-  <div class="notes-data" hidden>导论部分讲清另类数据如何补充传统财务与行情，并落到四大金融场景；本页先做全景预览，细节在 P4–P6 展开。反欺诈一栏写 GBDT 而非朴素贝叶斯：离散特征下 NB 的对数后验比是各特征对数似然比的线性加和，属于线性分类器，只作教学基线。</div>
+  <div class="notes-data" hidden>大数据金融强调以多源另类数据补充传统财务报表与行情数据，并服务于信贷、投研、营销与反欺诈四类场景（细节见第 4–6 页）。反欺诈一栏采用 GBDT 而非朴素贝叶斯：在离散特征下，朴素贝叶斯的对数后验比是各特征对数似然比的线性加和，本质为线性分类器，难以捕捉特征交互。</div>
 </section>
 
 <!-- 第 3 页：三阶段路线 -->
@@ -457,35 +464,35 @@ sub,sup{font-size:13px}
   <div class="content">
     <div class="stairs-wrap">
       <div class="stair-col">
-        <div class="stair-head">阶段一：把数据备妥</div>
+        <div class="stair-head">阶段一：数据获取与特征工程</div>
         <div class="stair-body">
-          <div class="stair-line"><b>02. 导论与场景</b><span class="sub">另类数据补什么、合规边界在哪，先看四大场景</span></div>
-          <div class="stair-line"><b>03. 数据与工程</b><span class="sub">缩放、WOE 编码，防泄露是贯穿全程的红线</span></div>
-          <div class="stair-line"><b>04. 股票数据实务</b><span class="sub">接口取数、四步清洗，再做复权与中性化</span></div>
-          <div class="stair-line"><b>05. 特征降维</b><span class="sub">用 PCA 把 464 家医药公司压成两根主轴</span></div>
+          <div class="stair-line"><b>02. 导论与场景</b><span class="sub">另类数据的信息增量、合规边界与四大应用场景</span></div>
+          <div class="stair-line"><b>03. 数据与工程</b><span class="sub">量纲缩放、类别与 WOE 编码，防数据泄露基本原则</span></div>
+          <div class="stair-line"><b>04. 股票数据实务</b><span class="sub">接口取数、四步清洗，公告期对齐、复权与中性化</span></div>
+          <div class="stair-line"><b>05. 特征降维</b><span class="sub">用 PCA 把 464 家医药生物公司压缩成两个主成分</span></div>
         </div>
       </div>
       <div class="stair-col">
-        <div class="stair-head">阶段二：让算法说话</div>
+        <div class="stair-head">阶段二：核心算法与金融应用</div>
         <div class="stair-body">
-          <div class="stair-line"><b>06a. 关联规则</b><span class="sub">三个指标加 Apriori 剪枝，银行与超市两组数据对照</span></div>
-          <div class="stair-line"><b>06b. 分类与评分卡</b><span class="sub">kNN、贝叶斯、LR 评分卡，再到树剪枝与代价阈值</span></div>
-          <div class="stair-line"><b>07a. 神经网络</b><span class="sub">从神经元到反向传播，用 SHAP 把拒贷理由说清楚</span></div>
-          <div class="stair-line"><b>07b. 文本分析</b><span class="sub">TF-IDF 起步，看清词典法在美股 10-K 上的陷阱</span></div>
+          <div class="stair-line"><b>06a. 关联规则</b><span class="sub">三项指标与 Apriori 剪枝，银行与超市两组数据对照</span></div>
+          <div class="stair-line"><b>06b. 分类与评分卡</b><span class="sub">kNN、朴素贝叶斯、逻辑回归评分卡、树剪枝与代价阈值</span></div>
+          <div class="stair-line"><b>07a. 神经网络</b><span class="sub">神经元、激活与反向传播，用 SHAP 归因解释拒贷原因</span></div>
+          <div class="stair-line"><b>07b. 文本分析</b><span class="sub">TF-IDF 起步，剖析通用词典在美股 10-K 财报中的误判</span></div>
         </div>
       </div>
       <div class="stair-col">
-        <div class="stair-head">阶段三：用实战交卷</div>
+        <div class="stair-head">阶段三：综合实战与要点总结</div>
         <div class="stair-body">
-          <div class="stair-line"><b>08a. 实战设计</b><span class="sub">1,200 条信贷样本，防泄露切分搭五层流水线</span></div>
-          <div class="stair-line"><b>08b. 实测与结论</b><span class="sub">20% 代价阈值下，借款文本让坏账损失降了多少</span></div>
-          <div class="stair-line"><b>08c. 复盘与回收</b><span class="sub">5 份离线交互材料自愿体验，8 张卡片收束全课</span></div>
+          <div class="stair-line"><b>08a. 实战设计</b><span class="sub">1,200 条信贷样本，防泄露切分搭建五层分析流水线</span></div>
+          <div class="stair-line"><b>08b. 实测与结论</b><span class="sub">20% 代价阈值下，借款文本指标带来的违约损失降幅</span></div>
+          <div class="stair-line"><b>08c. 交互练习与总结</b><span class="sub">5 份在线交互材料与全课核心要点清单</span></div>
         </div>
       </div>
     </div>
   </div>
   <div class="pageno">3</div>
-  <div class="notes-data" hidden>面向辅修集中培训，整门课分三步走：先把数据备妥——数据实务与 PCA（医药生物案例）；再让算法说话——规则、分类、神经网络与文本各配业务应用案例；最后用实战交卷——信贷文本增量综合实战。全程重业务直觉、不布置课后作业。</div>
+  <div class="notes-data" hidden>学习路线分三阶段展开：第一阶段夯实数据获取、防泄露、股票清洗与 PCA 降维；第二阶段依次掌握关联规则、分类与评分卡、神经网络及文本分析；第三阶段以消费信贷违约与借款文本增量实战收束全课。</div>
 </section>
 
 <!-- ============ 02 导论与场景（页 4–6） ============ -->
@@ -509,7 +516,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">另类数据的核心价值在于时效提前与信息维度补充，用于辅助而非替代传统财务与行情数据。</span></div>
   <div class="pageno">4</div>
-  <div class="notes-data" hidden>定义：大数据金融 = 用多源、高频、非结构化数据补充传统财报与行情，改进定价、风控与客户决策。强调另类数据是补充而非替代。</div>
+  <div class="notes-data" hidden>大数据金融并非抛弃传统财务与行情，而是以高频、多维、非结构化的另类数据作为信息补充，在财报披露滞后或传统指标同质化时捕捉边际变化。</div>
 </section>
 
 <!-- 第 5 页：三类另类数据来源 -->
@@ -525,16 +532,16 @@ sub,sup{font-size:13px}
       <div class="card" style="border-top-color:var(--amber);"><h4>② 商业过程数据</h4>
         <div class="cline"><b>常见形式：</b>刷卡流水、第三方支付、供应链与物流单据</div>
         <div class="cline sub"><b>领先机制：</b>比季度财报更早反映企业真实经营冷暖</div>
-        <div class="case-callout" style="border-left-color:var(--amber);"><b>公开案例：</b>浑水匿名做空报告用 1.1 万小时门店录像与 2.6 万张小票推算瑞幸单店虚增至少 69%（后自曝虚构约 22 亿元）。</div></div>
+        <div class="case-callout" style="border-left-color:var(--amber);"><b>公开案例：</b>浑水匿名做空报告用 1.1 万小时门店录像与 2.6 万张小票，推算瑞幸 2019 年第三季度单店日均销量虚增至少 69%（后自曝虚构交易额约 22 亿元）。</div></div>
       <div class="card" style="border-top-color:var(--red);"><h4>③ 传感器与空间数据</h4>
         <div class="cline"><b>常见形式：</b>卫星光学 / 热红外影像、App 定位、GPS 轨迹</div>
         <div class="cline sub"><b>领先机制：</b>高频监测厂区开工率、库存与商圈客流</div>
-        <div class="case-callout" style="border-left-color:var(--red);"><b>公开案例：</b>Thasos 用约千个 App 围栏测出特斯拉夜班活跃度升约 30%，提前预示产能爬坡；监管亦用北斗核查獐子岛捕捞轨迹。</div></div>
+        <div class="case-callout" style="border-left-color:var(--red);"><b>公开案例：</b>Thasos 利用约千个 App 的定位数据与地理围栏测得特斯拉工厂夜班活跃度升约 30%，提前预示产能爬坡；中国证监会曾借助北斗定位数据核查獐子岛采捕船航行轨迹。</div></div>
     </div>
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">三类数据领先财报反映经营边际变化；使用前须核查《中华人民共和国个人信息保护法》（简称《个保法》）、《征信业务管理办法》《数据安全法》的合规边界。</span></div>
   <div class="pageno">5</div>
-  <div class="notes-data" hidden>三类另类数据：个人行为、商业过程、传感器空间。案例口径：浑水发布的是收到的匿名 89 页报告（1.1 万小时录像、2.6 万张小票）；Thasos 用的是 App 定位数据不是运营商信令，测的是夜班活动、产量是推断。合规边界：《个保法》即《中华人民共和国个人信息保护法》（2021 年 11 月 1 日施行），28/29 条（敏感信息单独同意）、第 24 条（自动化决策：对个人权益有重大影响的决定，个人有权要求说明，并有权拒绝仅由自动化决策作出决定——黑箱须配人工复核的法律依据）、征信业务管理办法（信用信息持牌、断直连）、数据安全法（分类分级）。</div>
+  <div class="notes-data" hidden>三类另类数据各有领先机制：浑水发布的匿名 89 页报告基于 1.1 万小时门店录像与 2.6 万张小票；Thasos 使用的是手机 App 定位与地理围栏（而非运营商信令），直接测量的是夜班人员活动，进而推断产能变化。合规边界对应三部法规：《中华人民共和国个人信息保护法》（2021 年 11 月 1 日施行）第 28/29 条（敏感个人信息须单独同意）与第 24 条（对个人权益有重大影响的自动化决策，个人有权要求说明并拒绝仅由自动化决策作出决定——这是黑箱模型须配人工复核的法律依据）、《征信业务管理办法》（信用信息持牌经营、断直连）及《数据安全法》（数据分类分级保护）。</div>
 </section>
 
 <!-- 第 6 页：工作链 -->
@@ -564,7 +571,7 @@ sub,sup{font-size:13px}
     </div>
   </div>
   <div class="pageno">6</div>
-  <div class="notes-data" hidden>强调业务问题驱动，不为算法而算法。课程主线：数据实务打底 → 四类算法与案例 → 信贷增量综合实战。</div>
+  <div class="notes-data" hidden>建模始终由业务问题驱动，而非为算法而算法：先明确决策目标与误判代价，再决定取数口径、特征加工与模型选型，并将决策结果反馈至下一轮迭代。</div>
 </section>
 
 <!-- ============ 03 数据与工程（页 7–14） ============ -->
@@ -577,7 +584,7 @@ sub,sup{font-size:13px}
     <div class="grid4" style="flex:1;">
       <div class="card"><div class="card-accent"></div><h4>高维度</h4>
         <div class="cline">财务指标、宏观变量与文本词表动辄上百维</div>
-        <div class="cline sub">样本量相对有限 → 第 05 部分用降维处理</div></div>
+        <div class="cline sub">样本量相对有限 → 第 05 章用降维处理</div></div>
       <div class="card"><div class="card-accent" style="background:var(--orange);"></div><h4>高噪声</h4>
         <div class="cline">受突发消息与情绪冲击，信噪比远低于工业数据</div>
         <div class="cline sub">→ 需缩尾、平滑与稳健统计</div></div>
@@ -591,7 +598,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">金融数据的核心难点在于高维、高噪、不平衡与标签滞后，后续每一步预处理均对应其中一项约束。</span></div>
   <div class="pageno">7</div>
-  <div class="notes-data" hidden>四大难点分别对应后续处理：高维→降维，高噪→缩尾，不平衡→非对称代价与召回率，滞后→观察窗口设计。</div>
+  <div class="notes-data" hidden>金融数据工程的每一步都对应一项实际约束：高维度对应降维或特征筛选，高噪声对应缩尾与稳健统计，样本不平衡对应精确率/召回率权衡与非对称代价阈值，标签滞后则要求合理设定观察点与表现期窗口。</div>
 </section>
 
 <!-- 第 8 页：量纲与两个标准化公式 -->
@@ -620,7 +627,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">建模前先统一量纲：Min-Max 映射到 [0,1]、Z-Score 标准化为均值 0 标准差 1；缩放参数仅由训练集估计，避免大数值特征主导。</span></div>
   <div class="pageno">8</div>
-  <div class="notes-data" hidden>两个公式都极简但天天用。强调 Z-Score 保留正负方向，PCA 前必须标准化。</div>
+  <div class="notes-data" hidden>Min-Max 与 Z-Score 是最常用的量纲统一方法：Z-Score 保留正负方向与相对偏离度，是 PCA、kNN 与神经网络的标准前置步骤；若数据存在极端长尾值，宜先缩尾或改用稳健缩放（RobustScaler）。</div>
 </section>
 
 <!-- 第 9 页：例题 1 标准化手算 -->
@@ -642,7 +649,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">防数据泄露（Data Leakage）：μ、σ、min、max 只能来自训练集，再原样套用到验证集与测试集。</span></div>
   <div class="pageno">9</div>
-  <div class="notes-data" hidden>让学生先独立计算再点开答案。新客 25 千元映射 +0.5 是关键：测试集沿用训练集参数，正是防泄露的实操落点。</div>
+  <div class="notes-data" hidden>手算关键在于测试集新客（25 千元）映射到 +0.5 时，必须沿用训练集的 μ=20、σ=10，而不能把测试集混入重新计算统计量——这正是防数据泄露在代码层面的核心要求。</div>
 </section>
 
 <!-- 第 10 页：类别编码 -->
@@ -672,35 +679,35 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">类别无天然顺序时用 One-Hot 编码，存在明确大小顺序时才做有序映射。</span></div>
   <div class="pageno">10</div>
-  <div class="notes-data" hidden>一句话判断法：类别有天然顺序→有序编码；没有→One-Hot。无序类别编号成数字是最常见的隐性错误。</div>
+  <div class="notes-data" hidden>类别编码的基本判断原则：取值之间存在天然大小顺序时用有序编码（Ordinal），无序类别用 One-Hot。将无序的省份或行业代码直接编成 1、2、3 输入线性或距离模型，是实务中常见的隐性错误。</div>
 </section>
-<!-- 第 11 页：四种编码各举一例 -->
-<section class="slide" data-no="11" data-title="四种编码各举一例">
+<!-- 第 11 页：类别编码选型与避坑对照 -->
+<section class="slide" data-no="11" data-title="类别编码选型对照">
   <div class="tag">03 · 数据与工程</div>
-  <div class="title-row"><h2 class="slide-title">四种编码各举一例：从类别到数字</h2></div>
+  <div class="title-row"><h2 class="slide-title">类别编码选型与注意事项对照</h2></div>
   <div class="content vcent">
     <div class="row">
       <div class="col">
-        <div class="fcard"><h4>One-Hot（无序类别）</h4>
-          <div class="fline">职业＝个体 → (0, 1, 0, 0)</div>
-          <div class="fsmall">职员/个体/自由/退休 4 类拆成 4 列 0/1，不引入虚假大小关系。</div></div>
+        <div class="fcard"><h4>One-Hot（无序低基数）</h4>
+          <div class="fline" style="font-size:17px;">例：职业＝个体 → (0, 1, 0, 0)</div>
+          <div class="fsmall">不引入虚假大小关系；带截距的线性/逻辑回归只留 k−1 列防共线，树模型可保留 k 列。</div></div>
         <div class="card"><h4>Ordinal（有序类别）</h4>
-          <div class="fline">评级 B（A&gt;B&gt;C） → 2</div>
-          <div class="fsmall">有天然顺序才映射 3/2/1；顺序本身有业务含义。</div></div>
+          <div class="fline" style="font-size:17px;">例：信用评级 B（A &gt; B &gt; C）→ 2</div>
+          <div class="fsmall">仅用于存在明确等级顺序的变量；线性与距离类模型假定等距，树模型仅利用顺序。</div></div>
       </div>
       <div class="col">
-        <div class="fcard"><h4>归并（高基数）</h4>
-          <div class="fline">稀有邮编（出现&lt;1%） → 「其他」</div>
-          <div class="fsmall">上百取值先把出现很少的合并成一类，控制 One-Hot 列数。</div></div>
-        <div class="card"><h4>频次（高基数）</h4>
-          <div class="fline">商户号 M007：30/1000 → 0.03</div>
-          <div class="fsmall">用出现频率代替类别，一列即可，避免 One-Hot 列爆炸。</div></div>
+        <div class="fcard"><h4>归并与频次编码（高基数）</h4>
+          <div class="fline" style="font-size:17px;">例：稀有邮编归「其他」；商户号 M007 → 0.03</div>
+          <div class="fsmall">有效控制维度；但频次编码存在不同类别因出现次数相同而发生「数值碰撞」的风险。</div></div>
+        <div class="card"><h4>目标编码 Target Encoding（有监督）</h4>
+          <div class="fline" style="font-size:17px;">例：用类别内平滑违约率代替原类别</div>
+          <div class="fsmall">若在全训练集直接计算会造成标签泄露，须采用 K 折折外计算（如 <code>TargetEncoder</code>）。</div></div>
       </div>
     </div>
   </div>
-  <div class="keybar"><span class="key-label">要点</span><span class="key-text">编码将类别映射为可计算数值：无序类别 One-Hot、有序类别序数映射、高基数归并或频次编码。</span></div>
+  <div class="keybar"><span class="key-label">要点</span><span class="key-text">依变量是否有序、基数高低与下游模型选编码；用到标签的编码必须在训练集或折外计算。</span></div>
   <div class="pageno">11</div>
-  <div class="notes-data" hidden>用「个体 / 评级 B / 稀有邮编 / 商户号」四个具体值贯穿四种编码，对比 0/1 向量与单值，建立直觉。WOE/目标编码留到第 12 页讲。</div>
+  <div class="notes-data" hidden>同一份类别特征在不同模型下的编码需求不同：带截距的线性/逻辑回归需注意 One-Hot 的虚拟变量陷阱（保留 k−1 列）；高基数类别用频次编码虽简单，但可能发生碰撞；目标编码（Target Encoding）用到标签信息，必须采用 K 折折外计算以防泄露。</div>
 </section>
 
 
@@ -713,7 +720,7 @@ sub,sup{font-size:13px}
       <div class="col">
         <div class="fcard"><h4>证据权重 WOE（把类别压成「风险单调尺」）</h4>
           <div class="fline"><span class="fb">WOE<sub>i</sub> = ln( (G<sub>i</sub>/G) ÷ (B<sub>i</sub>/B) )</span></div>
-          <div class="fsmall">G<sub>i</sub>、B<sub>i</sub> 为第 i 箱的好、坏客户数，G、B 为训练集总好、坏客户数。好人占比高于坏人占比时 WOE &gt; 0（更安全），反之 &lt; 0。</div></div>
+          <div class="fsmall">G<sub>i</sub>、B<sub>i</sub> 为第 i 箱的好、坏客户数，G、B 为训练集总好、坏客户数。好客户占比高于坏客户占比时 WOE &gt; 0（更安全），反之 &lt; 0。</div></div>
         <div class="fcard"><h4>信息值 IV（快速筛变量）</h4>
           <div class="fline"><span class="fb">IV = Σ (G<sub>i</sub>/G − B<sub>i</sub>/B) × WOE<sub>i</sub></span></div>
           <div class="fsmall">经验线：&lt; 0.02 无预测力；0.02–0.1 弱；0.1–0.3 中等；&gt; 0.3 强（超过 0.5 先查标签泄露）。</div></div>
@@ -729,14 +736,14 @@ sub,sup{font-size:13px}
           </tbody>
         </table>
         <div class="card"><h4>WOE 使用要点</h4>
-          <div class="cline">① 缺失值单独成箱，无需删除样本；② 将无序类别转为单调数值，直接衔接 06 部分信用评分卡。</div>
+          <div class="cline">① 缺失值单独成箱，无需删除样本；② 将无序类别转为单调数值，直接衔接第 06 章信用评分卡。</div>
           <div class="cline">③ WOE 与目标编码都用到标签（好坏客户/违约率），须只在训练集或折外计算，防止泄露。</div></div>
       </div>
     </div>
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">WOE 按好坏客户占比之比的对数编码，兼顾缺失值处理与评分卡线性加分结构。</span></div>
   <div class="pageno">12</div>
-  <div class="notes-data" hidden>面向辅修同学只讲清 WOE 正负直觉（好人比例高为正、坏人比例高为负）和 IV 经验门槛（0.02/0.1/0.3）；它与第 06 部分朴素贝叶斯的对数似然比同源，后面会直接接上逻辑回归评分卡。</div>
+  <div class="notes-data" hidden>阅读 WOE 时记住正负直觉即可：好客户占比高于坏客户占比时 WOE 为正（相对安全），反之为负（风险较高）；IV 经验门槛为 0.02（弱）、0.1（中等）、0.3（强），若超过 0.5 需排查是否存在标签泄露。WOE 与第 06 章朴素贝叶斯的对数似然比同源，是信用评分卡的基础输入。</div>
 </section>
 <!-- 第 13 页：WOE 手算示例 -->
 <section class="slide" data-no="13" data-title="WOE 手算示例">
@@ -750,7 +757,7 @@ sub,sup{font-size:13px}
           <div class="fline">① 好占比 500/900≈0.556，坏占比 30/100=0.30</div>
           <div class="fline">② 相除 0.556÷0.30≈1.852</div>
           <div class="fline">③ WOE=ln(1.852)≈+0.616</div>
-          <div class="fsmall">好占比高于坏占比 → WOE 为正 → 该箱更安全。</div></div>
+          <div class="fsmall">好客户占比高于坏客户占比 → WOE 为正 → 该箱相对更安全。</div></div>
         <div class="card"><h4>正负与大小怎么读</h4>
           <div class="cline">WOE&gt;0 更安全、&lt;0 更风险；|WOE| 越大，与总体区分越强。</div></div>
       </div>
@@ -770,7 +777,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">WOE 三步：计算好坏占比→相除→取对数；为正表示相对安全、为负表示相对风险，本例 IV=0.280。</span></div>
   <div class="pageno">13</div>
-  <div class="notes-data" hidden>用手算职员一箱建立「占比之比再取对数」的直觉，再对照个体/自由职业负值；最后接 IV 筛变量。</div>
+  <div class="notes-data" hidden>以「职员」一箱的三步手算建立直觉：先算好占比 500/900 与坏占比 30/100，再相除取自然对数得 +0.616；对照个体与自由职业的负值，即可理解各箱对违约风险的相对指示方向。</div>
 </section>
 
 
@@ -780,7 +787,7 @@ sub,sup{font-size:13px}
   <div class="title-row"><h2 class="slide-title">数据泄露防范：参数仅由训练集估计</h2></div>
   <div class="content">
     <div class="viz-box">
-      <div class="viz-head"><span class="viz-title">训练 / 验证 / 测试的正确用法</span><span class="viz-badge">第 08 部分综合实战切分：700 / 300 / 200</span></div>
+      <div class="viz-head"><span class="viz-title">训练 / 验证 / 测试的正确用法</span><span class="viz-badge">第 08 章综合实战切分：700 / 300 / 200</span></div>
       <div class="viz-fig">
         <svg viewBox="0 0 1100 390" style="width:96%;height:96%;" aria-label="数据集划分与泄露路径示意">
           <defs>
@@ -800,12 +807,12 @@ sub,sup{font-size:13px}
           <text x="715" y="350" font-size="16" font-weight="700" fill="#BD3E2F" text-anchor="middle">禁止用全样本（含 test）先算均值标准差：这就是泄露</text>
         </svg>
       </div>
-      <div class="viz-cap"><span class="viz-caption-text">缩放参数、PCA 载荷、特征筛选名单——全部只在 train 上估计，val / test 只做转换</span></div>
+      <div class="viz-cap"><span class="viz-caption-text">缩放参数、PCA 载荷与特征筛选名单均仅在训练集（train）估计；若含申请日期，应按时间切分（时间外验证 OOT）</span></div>
     </div>
   </div>
-  <div class="keybar"><span class="key-label">要点</span><span class="key-text">test 集仅在最终验收时使用一次；凡借助 test 信息调参或筛选，验收结果即失去代表性。</span></div>
+  <div class="keybar"><span class="key-label">要点</span><span class="key-text">测试集（test）仅在最终验收时使用一次；凡借助测试集信息调参或筛选，验收结果即失去代表性。</span></div>
   <div class="pageno">14</div>
-  <div class="notes-data" hidden>讲透泄露的两种常见形态：预处理前未切分、特征筛选看全样本。与第 08 部分综合实战的 700/300/200 切分对应。</div>
+  <div class="notes-data" hidden>数据泄露最常见的两种情形是「切分前对全样本做标准化或填充」和「看全样本结果做特征筛选」。对于带申请日期的信贷数据，应按时间先后切分（时间外验证 OOT），避免未来宏观环境信息提前进入训练集。</div>
 </section>
 
 <!-- ============ 04 股票数据实务（页 15–24） ============ -->
@@ -830,20 +837,21 @@ sub,sup{font-size:13px}
           <div class="cline">④ 缓存落盘：原始结果存 data_cache/，清洗建模只读本地，可复现。</div></div>
       </div>
       <div class="col">
-        <div class="fcard"><h4>仓库实操参考：取数_医药生物2025.py</h4>
+        <div class="fcard"><h4>课程数据案例：医药生物 2025 年报与估值样本</h4>
           <div class="fline" style="font-size:15px;line-height:1.6;">
             样本池：申万 2021 一级行业「医药生物」<b>464 家</b><br>
-            财务字段：2025 年报营业收入、ROE、营收同比<br>
+            财务字段：2025 年报营业收入、ROE、营收同比增长率<br>
             行情字段：2026-04-30 收盘 PB<br>
-            标签：PB 是否高于样本中位数（供 06 部分 kNN 演示）</div></div>
-        <div class="card"><h4>下游用途与课程主线</h4>
-          <div class="cline">原始财报与行情落盘后还不能直接建模：接下来先确立清洗四步总流程，随后逐一校准公告日、复权价、极端值与行业均值；本份 464 家 CSV 将贯穿第 05–06 部分。</div></div>
+            标签：PB 是否高于样本中位数（供第 06 章 kNN 演示）</div></div>
+        <div class="card"><h4>下游用途与开源替代</h4>
+          <div class="cline">原始财报与行情落盘后须依次校准公告日、复权价、极值与行业差异，该样本将贯穿第 05–06 章。</div>
+          <div class="cline"><b>开源替代：</b><code>AkShare</code> 开源免费、无需注册与 Token，同样可获取 A 股行情与财务数据，但仍须遵守限频与本地缓存规范（接口参数差异见第 21 页）。</div></div>
       </div>
     </div>
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">本课程统一用 Tushare Pro（tushare.pro）取数：Token 不落库、按口径取、限频分批、缓存可复现。</span></div>
   <div class="pageno">15</div>
-  <div class="notes-data" hidden>第 04 部分开篇先解决「数据从哪来」。用仓库真实脚本 取数_医药生物2025.py 作样板：464 家医药生物、2025 年报三字段 + 2026-04-30 收盘 PB。拿到财报与行情两套原始数据后，下一页补充 MCP 让 Agent 直接取数的新入口，再给出完整的清洗四步法。</div>
+  <div class="notes-data" hidden>第 04 章先解决「数据从哪里来」：以申万医药生物 464 家公司为例（2025 年报三字段 + 2026-04-30 收盘 PB），演示如何通过 Tushare Pro（或开源免注册的 AkShare）限频取数并落盘缓存，为后续清洗与第 05–06 章建模提供统一数据源。</div>
 </section>
 
 <!-- 第 16 页：MCP 与 Tushare MCP 取数 -->
@@ -857,8 +865,8 @@ sub,sup{font-size:13px}
 <div class="cline"><b>Model Context Protocol（模型上下文协议）</b>：Anthropic 于 2024 年底推出的开放标准，把数据源与工具以统一的「工具清单」挂到 AI 应用上，可类比 AI 应用的通用数据插座。</div>
 <div class="cline"><b>分工：</b>你用的 AI 工具（Host / Client）↔ MCP Server（这里是 Tushare 的远程服务）。你用自然语言提需求，Agent 自动选择并调用工具，返回结构化数据。</div>
 <div class="cline"><b>与 pro_api 的关系：</b>背后是同一套 Tushare 数据。上一页是人写 Python 调接口，本页是 Agent 用对话调接口——取数入口不同，字段与业务口径不变。</div></div>
-<div class="card"><h4>课程红线不变</h4>
-<div class="cline">Token 只写在本地 MCP 配置里，不进脚本与仓库；限频、分批、缓存落盘照旧。</div>
+<div class="card"><h4>数据规范不变</h4>
+<div class="cline">Token 仅保存在本地 MCP 配置中，不写入脚本与代码库；限频、分批与缓存落盘照旧。</div>
 <div class="cline">公告期、等比复权、缩尾与中性化仍由清洗四步法把关：<b>MCP 只改变取数入口，不改变数据口径</b>；额度与字段权限仍按 Tushare 积分等级。</div></div>
 </div>
 <div class="col">
@@ -867,14 +875,14 @@ sub,sup{font-size:13px}
 <div class="cline">② <b>接入</b>：在 Cursor、Claude Code、OpenClaw 等工具里 Add MCP，粘贴保存并打开开关，出现 tushareMCP 节点即成功；远程 URL 接入，<b>无需本地部署服务</b>。</div>
 <div class="cline">③ <b>对话取数</b>：如「取申万医药生物 2025 年报营收与 ROE，存成 CSV 到 data_cache/」，Agent 调用 tushareMCP 返回并落盘。</div>
 <div class="fline" style="font-size:14px;line-height:1.55;font-family:ui-monospace,Menlo,monospace;">"mcpServers": {"tushareMcp": {<br/>&nbsp;&nbsp;"url": "https://api.tushare.pro/mcp/token=你的token"}}</div></div>
-<div class="card"><h4>课堂演示建议</h4>
-<div class="cline">现场让 Agent 取 2026-04-30 医药生物收盘 PB 并与 P15 脚本结果对数；<b>配置截图前先遮住 token</b>，返回结果要核对字段、日期与样本量。</div></div>
+<div class="card"><h4>实操核验步骤</h4>
+<div class="cline">可尝试让 AI 工具通过 MCP 抓取 2026-04-30 医药生物收盘 PB，并与第 15 页接口脚本取数结果逐项核对；分享配置或截图前须隐去 token，返回结果须检查字段、日期与样本量。</div></div>
 </div>
 </div>
 </div>
-<div class="keybar"><span class="key-label">要点</span><span class="key-text">MCP 让 Agent 用自然语言调 Tushare 取数；入口从脚本换成对话，Token 保密、限频缓存与清洗口径一条都不能省。</span></div>
+<div class="keybar"><span class="key-label">要点</span><span class="key-text">MCP 让 Agent 用自然语言调 Tushare 取数；入口从脚本换成对话，Token 保密、限频缓存与清洗口径均不可省略。</span></div>
 <div class="pageno">16</div>
-<div class="notes-data" hidden="">MCP = Model Context Protocol，Anthropic 2024 年底发布的开放协议；Tushare 官方配置指南 tushare.pro/document/1?doc_id=463，个人中心 MCP Server 复制 key，AI 工具 Add MCP 粘贴即可，OpenClaw 也可直接写 mcpServers 配置。强调远程 URL 形式无需本地装服务，token 在 URL 里所以配置不要外发。与上一页 pro_api 是同一数据源两种入口，演示时用同一字段对数；讲完立刻接清洗四步法，说明口径审核一点不省。</div>
+<div class="notes-data" hidden="">MCP（Model Context Protocol）是 Anthropic 于 2024 年底推出的开放协议。Tushare 官方文档（doc_id=463）提供了远程 MCP Server 地址，只需在 AI 工具的 MCP 配置中填入个人 token 即可通过自然语言调取数据，无需本地部署服务。但 token 直接拼在 URL 中，切勿上传或截图外传；且无论通过脚本还是 MCP 取数，后续清洗口径审查都不可省略。</div>
 </section>
 
 <!-- 第 17 页：清洗四步法（总纲地图） -->
@@ -888,12 +896,12 @@ sub,sup{font-size:13px}
         <div class="cline sub">防幸存者偏差：历史样本池须含已退市股；困境/违约研究则应保留 ST</div></div>
       <div class="card"><div class="card-n">2</div><h4>时序与价格校准</h4>
         <div class="cline">按公告日把低频财报对齐到日度行情，并对股价做等比复权</div>
-        <div class="cline sub">详见 P18（报告/公告日）与 P19–P21（除权复权）</div></div>
+        <div class="cline sub">详见第 18 页（报告/公告日）与第 19–21 页（除权复权）</div></div>
       <div class="card"><div class="card-n">3</div><h4>极端值缩尾</h4>
         <div class="cline">Winsorize：超出分位数或 MAD 上下界的极端值拉回边界</div>
-        <div class="cline sub">拉回而非删除以保住样本量（见 P22 例题 3）</div></div>
-      <div class="card"><div class="card-n">4</div><h4>中性化：移平行业/市值差异</h4>
-        <div class="cline">先减行业均值 x<sub>i</sub> − x̄<sub>所属行业</sub> 移平行业水平，再对行业+市值截面回归取残差：</div>
+        <div class="cline sub">拉回而非删除以保住样本量（见第 22 页例题 3）</div></div>
+      <div class="card"><div class="card-n">4</div><h4>中性化：剥离行业与市值影响</h4>
+        <div class="cline">仅做行业中性化时减行业均值 x<sub>i</sub> − x̄<sub>行业</sub>；同时剥离行业与市值则做截面回归取残差：</div>
         <div class="cline sub">f<sub>i</sub> = Σβ<sub>j</sub>D<sub>ij</sub> + β<sub>mv</sub>ln(MV<sub>i</sub>) + ε<sub>i</sub>（ε̂<sub>i</sub> 即纯净因子）</div></div>
     </div>
     <div class="row" style="flex:0 0 auto;margin-top:16px;">
@@ -901,9 +909,9 @@ sub,sup{font-size:13px}
         <div class="fline" style="font-size:15px;">先过滤无效样本与校准时间/价格基准，再处理截面分布；不同行业估值中枢差异天然存在（银行 PB 普遍低于医药），剥离行业效应后才能比出个体真实优劣。注意中性化≠去量纲：去量纲（标准化，第 8 页）统一单位，中性化统一行业/市值水平。</div></div>
     </div>
   </div>
-  <div class="keybar"><span class="key-label">要点</span><span class="key-text">清洗总路线：样本过滤 → 日期对齐与价格复权（P18–P21 展开） → 缩尾 → 中性化（P22 演练）。</span></div>
+  <div class="keybar"><span class="key-label">要点</span><span class="key-text">清洗总路线：样本过滤 → 日期对齐与价格复权（第 18–21 页展开） → 缩尾 → 中性化（第 22 页演练）。</span></div>
   <div class="pageno">17</div>
-  <div class="notes-data" hidden>先把第 04 部分的全局路线图摆出来：拿到 P15 的原始数据后，按过滤 → 时序与价格校准 → 缩尾 → 中性化四步处理。后四页分别深入第 2 步的两个口径陷阱（公告期与复权）及第 3–4 步的手算练习。</div>
+  <div class="notes-data" hidden>股票清洗四步法确立了完整流程：先过滤无效或特定样本，再校准财务公告时间与行情复权价格，接着处理截面极端值，最后做行业与市值中性化。第 18–22 页依次展开第 2 步的两个常见陷阱与第 3–4 步手算演练。</div>
 </section>
 
 <!-- 第 18 页：报告期 vs 公告期（第 2 步专题一：财报时间对齐） -->
@@ -937,7 +945,7 @@ sub,sup{font-size:13px}
           <div class="cline">报表覆盖的会计截止日，如 2025 年报 = 2025-12-31。</div></div>
         <div class="card"><h4>公告期（Announcement Date）</h4>
           <div class="cline">实际对外披露日，2025 年报通常在 2026-01 至 2026-04-30 之间陆续发布。</div></div>
-        <div class="fcard"><h4>回测铁律：防未来函数</h4>
+        <div class="fcard"><h4>回测基本原则：防范未来函数</h4>
           <div class="fline" style="font-size:15px;">2026-03-01 做选股模拟时，不得使用 2026-04-20 才发布的年报数据——否则收益曲线会被「偷看答案」抬高。</div></div>
         <div class="card"><h4>另外两个隐蔽前视来源</h4>
           <div class="cline">① 业绩预告更早：符合条件者须在次年 1 月 31 日前披露，比年报早 3 个月。</div>
@@ -947,7 +955,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">财务回测按实际公告日（ann_date）而非报告期对齐，避免引入未来函数。</span></div>
   <div class="pageno">18</div>
-  <div class="notes-data" hidden>承接 P17 清洗第 2 步「时序校准」：先解决财务数据何时可用（Look-ahead Bias），即市场直到公告日才知道去年的年报数字。</div>
+  <div class="notes-data" hidden>时序校准的核心是防范前视偏差（Look-ahead Bias）：财报按实际公告日（ann_date）而非报告期末（end_date）对齐；同时注意业绩预告（次年 1 月 31 日前）和历史财报更正也会带来前视偏差，严谨回测应使用 point-in-time 数据库。</div>
 </section>
 
 <!-- 第 19 页：除权与复权概念 -->
@@ -976,7 +984,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">除权产生价格断点，前/后复权消除断点恢复可比性；计算方法见第 20 页。</span></div>
   <div class="pageno">19</div>
-  <div class="notes-data" hidden>先建立「假缺口」直觉：10 送 10 价格减半不是下跌；再区分前/后复权基准，为下一页公式铺垫。</div>
+  <div class="notes-data" hidden>建立「价格假缺口」的直观认识：10 送 10 后股价从 20 元变为 10 元，总市值未变、股东并未亏损，只是股本翻倍导致的除权参考价下调。前复权以最新价为基准，后复权以上市初价为基准。</div>
 </section>
 
 <!-- 第 20 页：复权公式（第 2 步专题二：行情价格校准） -->
@@ -1014,7 +1022,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">计算收益率须使用复权价；等比复权下前复权与后复权单期收益相等，差别在于基准锚点与历史价位稳定性。</span></div>
   <div class="pageno">20</div>
-  <div class="notes-data" hidden>承接 P18 财务日期校准，继续解决行情价格的可比性问题；公式只要求看懂不推导，引出下一页 10 送 5 手算还原。</div>
+  <div class="notes-data" hidden>实务中须使用等比复权（乘以复权因子）而非部分软件默认的加减法复权，否则长期收益率会失真甚至出现负价格。此外，前复权历史价位会随未来分红整体下调，若策略信号依赖绝对价格水平（如股价小于 5 元），应使用后复权价。</div>
 </section>
 
 <!-- 第 21 页：例题 2 复权交互 -->
@@ -1060,14 +1068,14 @@ sub,sup{font-size:13px}
           <div class="fline" style="font-size:15px;">② 除权比例：1/1.5 = 2/3，历史价 90 × 2/3 = <span class="fb">60 元</span></div>
           <div class="fline" style="font-size:15px;">③ 前复权：(66−60)/60 = <span class="fb" style="color:var(--green);">+10.00%</span></div></div>
         <div class="card"><h4>延伸判断</h4>
-          <div class="cline">若把未复权序列喂给动量策略或收益率统计，除权日会被误判为「闪崩」，策略信号全错。</div>
+          <div class="cline">若把未复权序列输入动量策略或收益率统计，除权日会被误判为异常暴跌，策略信号将出现系统性偏差。</div>
           <div class="cline">接口口径不同：Tushare pro_bar 用 adj='qfq'，AkShare stock_zh_a_hist 用 adjust='qfq'。</div></div>
       </div>
     </div>
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">除权日价格下调源于股本送转与分红调整，并非市场下跌；计算收益率前须先复权。</span></div>
   <div class="pageno">21</div>
-  <div class="notes-data" hidden>点按钮对比两种算法。强调 −26.67% 是口径错误不是市场下跌；复权后 +10.00% 才是真实收益。</div>
+  <div class="notes-data" hidden>通过交互切换对比未复权与前复权曲线，可以直观看到：未复权算出的 −26.67% 并非真实市场下跌，而是股本送转导致的口径错误；按除权因子还原后，+10.00% 才是投资者实际的持有期收益。</div>
 </section>
 
 <!-- 第 22 页：例题 3 缩尾中性化（第 3–4 步收束） -->
@@ -1082,14 +1090,14 @@ sub,sup{font-size:13px}
       <div class="ex-a" id="ex3">
         <div class="ex-step"><b>① 固定截断口径：</b>缩尾前均值 14%；−40 ↦ 0、80 ↦ 30 后序列 [0, 8, 10, 12, 30]，均值 <b>12%</b>，第 4 家得分 12 − 12 = <b>0</b>。</div>
         <div class="ex-step"><b>② MAD 口径：</b>中位数 10，绝对偏差 [50, 2, 0, 2, 70] → MAD = 2；边界 10 ± 8.9 = <b>[1.1, 18.9]</b>，缩尾后 [1.1, 8, 10, 12, 18.9]，均值 <b>10%</b>。</div>
-        <div class="ex-step"><b>③ 对比：</b>MAD 口径下第 4 家得分 12 − 10 = <b>+2</b>；「亏损」极值被保留在负区间，排序结论也随之变化。</div>
+        <div class="ex-step"><b>③ 对比：</b>MAD 口径下行业均值降至 10%，第 4 家中性化得分由 0 升至 <b>+2</b>（相对行业由「持平」变为「高于均值」）；同时 −40% 同样被截断至 +1.1%，可见极小样本下 MAD 也会抹平亏损信号。</div>
         <div class="ex-step" style="color:var(--red);"><b>注意：</b>缩尾口径属于模型设定的一部分，须写进报告；样本只有 5 个时 MAD 极不稳定，实务应在全市场横截面上计算。</div>
       </div>
     </div>
   </div>
-  <div class="keybar"><span class="key-label">要点</span><span class="key-text">缩尾保留样本量，中性化剔除行业差异；完成本步后，即可把纯净指标送入第 05 部分做降维与建模。</span></div>
+  <div class="keybar"><span class="key-label">要点</span><span class="key-text">缩尾保留样本量，中性化剔除行业差异；完成本步后，即可把纯净指标送入第 05 章做降维与建模。</span></div>
   <div class="pageno">22</div>
-  <div class="notes-data" hidden>演练 P17 清洗第 3–4 步：对比缩尾前后均值 14%→12% 与 MAD 下的 10%，直接衔接第 05 部分医药生物 464 家真实清洗 + PCA。</div>
+  <div class="notes-data" hidden>通过例题 3 对比固定截断 [0%, 30%] 与 MAD 口径（3×1.4826×MAD）：两种口径得到的行业均值分别为 12% 与 10%，第 4 家公司的中性化得分也由 0 变为 +2%。缩尾口径属于模型假设的一部分，应在分析报告中明确写明；且样本量极小时 MAD 不稳定，实务应在全市场截面计算。</div>
 </section>
 
 <!-- ============ 05 特征降维（页 25–33） ============ -->
@@ -1127,7 +1135,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">过滤先定研究口径，缺失按机制选删除/填充/成箱；填充统计量只从训练集算。</span></div>
   <div class="pageno">23</div>
-  <div class="notes-data" hidden>用 6 条假想样本演示过滤与缺失决策；强调口径先定、填充统计量训练集-only。</div>
+  <div class="notes-data" hidden>以 6 条样本演示清洗决策：先明确研究口径是否保留 ST 或已退市股（防范幸存者偏差，困境或违约预测研究通常须保留 ST 样本），再剔除停牌日与新股异常期，最后根据缺失机制选择删除、训练集统计量填充或 WOE 单独成箱。</div>
 </section>
 
 <!-- 第 24 页：实务示例 送转+派息综合复权 -->
@@ -1147,7 +1155,7 @@ sub,sup{font-size:13px}
       </div>
       <div class="col">
         <table class="tbl">
-          <thead><tr><th>口径</th><th>除权前那条</th><th>除权后那条</th></tr></thead>
+          <thead><tr><th>口径</th><th>除权前一日</th><th>除权日（除权后）</th></tr></thead>
           <tbody>
             <tr><td>未复权</td><td>30</td><td class="hl">21.21（假跳空）</td></tr>
             <tr><td>前复权</td><td>21.21</td><td class="gd">21.21（连续）</td></tr>
@@ -1161,7 +1169,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">综合参考价=(前收盘−每股派息)/(1+每股送转)；前复权乘参考价/前收盘，后复权乘其倒数。</span></div>
   <div class="pageno">24</div>
-  <div class="notes-data" hidden>在例题 2（10 送 5）基础上加派息，演示综合除权公式与前/后复权因子，强调忽略派息会残留缺口。</div>
+  <div class="notes-data" hidden>在单纯送股（10 送 5）的基础上叠加现金分红（10 送 4 派 3），演示综合除权参考价公式与前/后复权因子计算；若忽略每股派息而仅除以送转比例，复权曲线仍会残留价格缺口并污染收益率。</div>
 </section>
 
 <!-- 第 25 页：维度灾难 -->
@@ -1204,7 +1212,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">高维稀疏与指标多重共线性是特征降维的两个主要动因。</span></div>
   <div class="pageno">25</div>
-  <div class="notes-data" hidden>用 2 维 vs 高维散点直觉图讲「距离失效」；共线性用 ROE/ROA、短均线对举例。</div>
+  <div class="notes-data" hidden>维度灾难的核心直觉是：随着维度升高，有限样本在空间中迅速稀疏，任意两点距离趋同，依赖近邻距离的算法（如 kNN）随之失效；同时金融财务指标普遍存在多重共线性，需要通过降维提取独立信息。</div>
 </section>
 
 <!-- 第 26 页：特征选择 vs 提取 -->
@@ -1226,7 +1234,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">需要逐项归因解释时优先特征选择；重在消除共线性与压缩维度时适用特征提取。</span></div>
   <div class="pageno">26</div>
-  <div class="notes-data" hidden>选择保留原名可解释，提取压缩信息但含义变抽象；金融落地里可解释性往往决定用哪条路线。下一页把选择与提取放回特征工程的大框架：选择只是特征工程收尾的一步，提取属于构造新特征。</div>
+  <div class="notes-data" hidden>特征选择保留原始指标名称、可解释性强，适合需要逐项说明拒绝原因的信贷审批；特征提取通过线性组合压缩信息并消除共线性，但合成变量含义变抽象。第 27 页进一步厘清它们与特征工程的包含关系。</div>
 </section>
 
 <!-- 第 27 页：特征工程、特征选择与特征提取的关系 -->
@@ -1247,7 +1255,7 @@ sub,sup{font-size:13px}
         <div class="card"><div class="card-accent"></div><h4>特征选择：其中的一步</h4>
           <div class="cline">只在<b>已有特征</b>里挑子集，<b>不创造新信息</b>：20 个候选因子留下 5 个，ROE 仍叫 ROE。</div>
           <div class="cline">对照<b>特征提取</b>：PCA / LDA 把多个指标合成新变量，属于「构造新特征」，同样在特征工程之内。</div>
-          <div class="cline">所以二者不是并列竞争关系：<b>特征工程是大圈，特征选择是里面的小圈</b>；选择与提取才是同一层的两条降维路线。</div></div>
+          <div class="cline">所以二者不是并列竞争关系：<b>特征工程是完整流程，特征选择是其中的一个环节</b>；选择与提取才是同一层的两条降维路线。</div></div>
         <div class="card"><h4>顺序不能反</h4>
           <div class="cline">先清洗、构造、编码出候选特征 → 再做选择或提取 → 最后进模型。原始字段没处理好，再精细的选择也救不回来。</div></div>
       </div>
@@ -1256,7 +1264,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">特征工程问「特征从哪来、怎么变好」；特征选择只问「已有的里留哪几个」——先有好特征，再谈选择与提取。</span></div>
   <div class="pageno">27</div>
-  <div class="notes-data" hidden="">回应常见混淆：上一页的选择 vs 提取是同一层两条路线，本页把它们放回特征工程的大框架。让学生用负债率举例：两个原始字段相除是构造（工程），把它从候选池留下是选择，把它和 ROE 合成主成分是提取。强调 03 章缩放编码、04 章复权清洗中性化都是特征工程，选择与提取只是收尾两步。</div>
+  <div class="notes-data" hidden="">针对「特征工程与特征选择」的常见混淆：构造衍生指标、量纲缩放、类别编码、复权清洗与中性化均属于特征工程；特征选择仅在已有候选特征中筛选子集，特征提取则将多列合成为新特征，二者同为特征工程的收尾环节。</div>
 </section>
 
 <!-- 第 28 页：PCA 公式 -->
@@ -1278,14 +1286,14 @@ sub,sup{font-size:13px}
           <div class="cline">把一团斜向拉伸的散点，投影到「最散得开」的那条新轴上；在这条轴上信息保留最多。</div></div>
         <div class="card"><h4>金融用途</h4>
           <div class="cline">把一组高度相关的盈利 / 规模 / 成长指标合成一个综合因子；或把几十维信贷特征压到个位数维度再入模型。</div></div>
-        <div class="card"><h4>掌握要求</h4>
-          <div class="cline">只需会读特征值、贡献率、载荷方向；矩阵特征值推导留待线性代数课。</div></div>
+        <div class="card"><h4>特征向量与载荷区分</h4>
+          <div class="cline">软件输出的单位特征向量 p<sub>k</sub>（如 <code>sklearn</code> 的 <code>components_</code>）决定投影方向；严格统计学意义上的主成分载荷（主成分与原变量的相关系数）为 p<sub>kj</sub>√λ<sub>k</sub>。特征向量符号可整体翻转，解读前须统一方向。</div></div>
       </div>
     </div>
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">特征值 λ 衡量主成分保留的方差信息量，实证通常保留累计贡献率达 80%–85% 的前 m 个成分。</span></div>
   <div class="pageno">28</div>
-  <div class="notes-data" hidden>商科口径：会读 λ、ω、η 三个量，知道 80% 经验线，不推导特征值。</div>
+  <div class="notes-data" hidden>金融建模中对 PCA 的核心要求是正确解读特征值（保留的方差信息量）、方差贡献率与累计贡献率（常用 80%–85% 经验阈值），并注意区分软件输出的单位特征向量与统计学定义的主成分载荷（p_kj·√λ_k）。</div>
 </section>
 
 <!-- 第 29 页：例题 4 PCA -->
@@ -1295,7 +1303,7 @@ sub,sup{font-size:13px}
   <div class="content">
     <div class="ex-box" style="flex:1;display:flex;flex-direction:column;">
       <div class="ex-title">题干</div>
-      <div class="ex-q">对标准化 ROE（X<sub>1</sub>）与标准化 ROA（X<sub>2</sub>）做 PCA，相关矩阵 R = [[1, 0.8],[0.8, 1]]，第一主成分载荷 p<sub>1</sub> = (0.707, 0.707)<sup>T</sup>。<br>求：（1）两个主成分的特征值与方差贡献率；（2）某公司 (X<sub>1</sub>, X<sub>2</sub>) = (2, 1) 的第一主成分得分 Y<sub>1</sub>。</div>
+      <div class="ex-q">对标准化 ROE（X<sub>1</sub>）与标准化 ROA（X<sub>2</sub>）做 PCA，相关矩阵 R = [[1, 0.8],[0.8, 1]]，第一主成分特征向量（单位权重）p<sub>1</sub> = (0.707, 0.707)<sup>T</sup>。<br>求：（1）两个主成分的特征值与方差贡献率；（2）某公司 (X<sub>1</sub>, X<sub>2</sub>) = (2, 1) 的第一主成分得分 Y<sub>1</sub>。</div>
       <button type="button" class="btn ghost" id="btn-ex4" style="margin-top:14px;width:fit-content;">显示解答</button>
       <div class="ex-a" id="ex4">
         <div class="ex-step"><b>① 特征方程：</b>(1−λ)² − 0.8² = 0 → λ<sub>1</sub> = <b>1.8</b>，λ<sub>2</sub> = <b>0.2</b>（合计 2 = 原变量总方差）。</div>
@@ -1306,7 +1314,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">高度相关的两个指标（r=0.8）中，第一主成分即可保留 90% 的总方差。</span></div>
   <div class="pageno">29</div>
-  <div class="notes-data" hidden>相关系数 0.8 时 λ 分成 1.8/0.2，PC1 占 90%；得分 2.121 说明该公司盈利维度位于样本高端。</div>
+  <div class="notes-data" hidden>当 ROE 与 ROA 的相关系数为 0.8 时，相关矩阵特征值分解为 1.8 与 0.2，第一主成分即可保留 90% 的总方差；例题中公司得分 2.121 相当于 2.121 / √1.8 ≈ 1.58 个标准差，说明其综合盈利水平处于样本较高分位。</div>
 </section>
 
 <!-- 第 30 页：PCA 投影动画 -->
@@ -1336,9 +1344,9 @@ sub,sup{font-size:13px}
                 <line x1="241" y1="240" x2="255" y2="255" stroke="#0758A8" stroke-width="1.5" stroke-dasharray="3 3"/>
                 <line x1="292" y1="232" x2="285" y2="225" stroke="#0758A8" stroke-width="1.5" stroke-dasharray="3 3"/>
                 <line x1="302" y1="183" x2="315" y2="195" stroke="#0758A8" stroke-width="1.5" stroke-dasharray="3 3"/>
-                <line x1="364" y1="155" x2="349" y2="141" stroke="#0758A8" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <line x1="364" y1="155" x2="360" y2="150" stroke="#0758A8" stroke-width="1.5" stroke-dasharray="3 3"/>
                 <line x1="374" y1="126" x2="379" y2="131" stroke="#0758A8" stroke-width="1.5" stroke-dasharray="3 3"/>
-                <circle cx="201" cy="309" r="7" fill="#0758A8"/><circle cx="231" cy="279" r="7" fill="#0758A8"/><circle cx="255" cy="255" r="7" fill="#0758A8"/><circle cx="285" cy="225" r="7" fill="#0758A8"/><circle cx="315" cy="195" r="7" fill="#0758A8"/><circle cx="349" cy="141" r="7" fill="#0758A8"/><circle cx="379" cy="131" r="7" fill="#0758A8"/>
+                <circle cx="201" cy="309" r="7" fill="#0758A8"/><circle cx="231" cy="279" r="7" fill="#0758A8"/><circle cx="255" cy="255" r="7" fill="#0758A8"/><circle cx="285" cy="225" r="7" fill="#0758A8"/><circle cx="315" cy="195" r="7" fill="#0758A8"/><circle cx="360" cy="150" r="7" fill="#0758A8"/><circle cx="379" cy="131" r="7" fill="#0758A8"/>
               </g>
               <g transform="translate(455, 240)">
                 <rect x="0" y="-14" width="130" height="14" rx="3" fill="#0758A8"/>
@@ -1363,7 +1371,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">PCA 建模前须做 Z-Score 标准化，避免大数值量纲垄断主成分方向。</span></div>
   <div class="pageno">30</div>
-  <div class="notes-data" hidden>点按钮播放投影动画：蓝色投影点是散点在 PC1 上的垂足。相关矩阵特征向量恒为 (1,1)/√2，故 PC1 是 45° 线。得分 2.121 ÷ √1.8 ≈ 1.58 个标准差；「载荷」严格说是主成分与原变量的相关系数 0.707×√1.8 = 0.949（sklearn components_ 给的是特征向量，符号可翻转，解读前先统一方向）。选几个成分还可用 Kaiser 准则（λ&gt;1）与碎石图拐点，不一致时以验证集表现为准。</div>
+  <div class="notes-data" hidden>点击播放按钮可观察散点向第一主成分轴（PC1）的垂直投影。两个标准化变量正相关时，相关矩阵的特征向量恒为 (1,1)/√2（即 45° 方向），与相关系数 r 的大小无关；r 只决定 PC1 能解释多少方差。除累计贡献率 80%–85% 外，还常参考 Kaiser 准则（保留 λ > 1 的成分）和碎石图拐点，出现分歧时以验证集下游任务表现为准。</div>
 </section>
 
 <!-- 新增案例一（1/2）：医药生物 464 家清洗前后的极端值对比 -->
@@ -1373,7 +1381,7 @@ sub,sup{font-size:13px}
   <div class="content">
     <div class="row">
       <div class="col">
-        <div class="card"><div class="card-accent" style="background:var(--red);"></div><h4>直接扔进 PCA 会发生什么？</h4>
+        <div class="card"><div class="card-accent" style="background:var(--red);"></div><h4>未清洗直接输入 PCA 会发生什么？</h4>
           <div class="cline"><b>营收</b>：中位数 12.79 亿元，但上海医药达 <b>2,835.80 亿元</b>、最小仅 0.09 亿元 → 严重右偏，须取自然对数 <b>ln(营收)</b>。</div>
           <div class="cline"><b>ROE</b>：中位数 4.40%，但神州细胞低至 <b>−419.70%</b>。</div>
           <div class="cline"><b>营收同比</b>：中位数 0.74%，但海创药业因低基数达 <b>+5,480.11%</b> → 不缩尾时，标准差高达 257.39%，单个极端值会把全行业挤成一条线。</div></div>
@@ -1382,9 +1390,9 @@ sub,sup{font-size:13px}
       </div>
       <div class="col">
         <table class="tbl">
-          <thead><tr><th>指标（464 家）</th><th>清洗前均值 / 标准差</th><th>MAD 边界（k=3）</th><th>缩尾后均值 / 标准差</th></tr></thead>
+          <thead><tr><th>指标（464 家）</th><th>清洗前均值 / 标准差</th><th>MAD 边界（3×1.4826×MAD）</th><th>缩尾后均值 / 标准差</th></tr></thead>
           <tbody>
-            <tr><td class="gd">ln(营收)</td><td>2.72 / 1.40</td><td>[−1.27, 6.37]</td><td>2.71 / 1.36</td></tr>
+            <tr><td class="gd">ln(营收/亿元)</td><td>2.72 / 1.40</td><td>[−1.27, 6.37]</td><td>2.71 / 1.36</td></tr>
             <tr><td class="gd">ROE（%）</td><td>0.76 / <span class="hl">26.35</span></td><td>[−15.79, 24.60]</td><td>3.49 / <span class="gd">9.40</span></td></tr>
             <tr><td class="gd">营收同比（%）</td><td>16.64 / <span class="hl">257.39</span></td><td>[−44.56, 46.05]</td><td>1.61 / <span class="gd">18.65</span></td></tr>
           </tbody>
@@ -1396,7 +1404,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">实际数据先检视分布再做 PCA：未作对数变换与缩尾处理，主成分会被少数极端公司主导。</span></div>
   <div class="pageno">31</div>
-  <div class="notes-data" hidden>直接复用课程数据集 医药生物2025_knn样本.csv（464 家）。重点带学生看海创药业 +5480.11% 和神州细胞 -419.70% 如何把标准差拉爆，再对比 MAD 缩尾后的收敛效果。</div>
+  <div class="notes-data" hidden>使用 464 家医药生物公司真实年报数据验证清洗的必要性：海创药业因低基数出现 +5,480.11% 营收同比、神州细胞出现 −419.70% ROE，未处理前标准差分别高达 257.39% 与 26.35%；经过对数变换与 MAD 缩尾后，数据分布恢复稳健。</div>
 </section>
 
 <!-- 新增案例一（2/2）：三变量 PCA 合成 -->
@@ -1411,7 +1419,7 @@ sub,sup{font-size:13px}
           <div class="fline" style="font-size:15px;margin-top:6px;">特征值：λ<sub>1</sub> = <b>1.45</b>（48.3%）、λ<sub>2</sub> = <b>1.04</b>（34.6%）、λ<sub>3</sub> = 0.51（17.1%）</div>
           <div class="fsmall">前两个主成分累计解释 <b>82.9%</b> 方差（超过 80% 线），且恰好满足 Kaiser 准则（λ &gt; 1）。</div></div>
         <div class="card"><h4>从数字回到投资直觉</h4>
-          <div class="cline">三维财务指标无损主信息压成两根正交坐标轴，消除了共线性，可以直接作为估值或选股模型输入。</div></div>
+          <div class="cline">在保留 82.9% 总方差的前提下，将三维财务指标压缩为两个正交主成分，消除了共线性，可以直接作为估值或选股模型输入。</div></div>
       </div>
       <div class="col">
         <table class="tbl">
@@ -1421,14 +1429,14 @@ sub,sup{font-size:13px}
             <tr><td class="gd">PC2（34.6%）</td><td><b>−0.550</b></td><td>+0.034</td><td><b>+0.835</b></td><td class="gd"><b>高成长小盘 vs 成熟大盘轴</b><br><span class="sub">高增速对较小营收体量</span></td></tr>
           </tbody>
         </table>
-        <div class="card"><h4>载荷矩阵解读规则</h4>
+        <div class="card"><h4>特征向量权重解读规则</h4>
           <div class="cline">关注每行绝对值较大权重及正负号：PC1 各项同为正，代表整体规模与盈利实力；PC2 中 ln(营收) 为负、增速为正，区分高成长中小盘与稳健大盘。</div></div>
       </div>
     </div>
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">结合特征向量权重的符号与大小，可将统计主成分对应到清晰的财务因子含义。</span></div>
   <div class="pageno">32</div>
-  <div class="notes-data" hidden>按总样本相关矩阵特征值为 1.449/1.037/0.513（sklearn PCA 样本协方差 ddof=1 为 1.452/1.040/0.514），解释比例完全一致为 48.3%、34.6%、17.1%，前二主成分累计 82.9%。讲课时重点教学生「看符号起名字」。</div>
+  <div class="notes-data" hidden>按总样本相关矩阵计算的特征值为 1.449、1.037、0.513（sklearn PCA 按样本协方差 ddof=1 计算约为 1.452、1.040、0.514），方差解释比例均为 48.3%、34.6%、17.1%，前两主成分累计解释 82.9% 且满足 λ > 1。解读主成分时，重点依据特征向量各项权重的绝对值大小与正负号进行业务命名。</div>
 </section>
 
 <!-- ============ 06 规则与分类（页 34–50） ============ -->
@@ -1450,7 +1458,7 @@ sub,sup{font-size:13px}
       <div class="col">
         <div class="fcard"><h4>直觉小例：违约 vs 正常</h4>
           <div class="cline">二维（收入、负债率）上，PCA 选方差最大方向（可能混类）；LDA 选把两类中心拉开、类内收紧的方向。</div>
-          <div class="fsmall">投影后一维即可喂给分类器，衔接 06 部分。</div></div>
+          <div class="fsmall">投影后一维即可输入分类器，衔接第 06 章。</div></div>
         <div class="card"><h4>PCA vs LDA</h4>
           <div class="cline">PCA 无监督·最大方差·去相关·≤p 维；LDA 有监督·最大可分·≤C−1 维·分类前降维。</div></div>
       </div>
@@ -1458,7 +1466,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">LDA 用标签最大化类间/类内散度比，降到 ≤C−1 维；PCA 无监督最大方差，二者目的不同。</span></div>
   <div class="pageno">33</div>
-  <div class="notes-data" hidden>对比 PCA 无监督最大方差，LDA 有监督最大可分；两类闭式解 w∝S_W^{-1}(μ1−μ2)；维数上限 C−1；接 06 分类。</div>
+  <div class="notes-data" hidden>与无监督、追求最大投影方差的 PCA 不同，LDA 是有监督降维方法，利用类别标签最大化类间散度与类内散度之比（两类问题闭式解 w ∝ S_W⁻¹(μ₁−μ₂)），最多降到 C−1 维，适合直接衔接第 06 章的分类建模。</div>
 </section>
 
 <!-- 第 34 页：关联三指标 -->
@@ -1479,7 +1487,7 @@ sub,sup{font-size:13px}
           <div class="fsmall">提升度 &gt; 1 才有增量；本例茶叶并没有带动咖啡。</div></div>
       </div>
       <div class="col">
-        <div class="card"><h4>对照：银行真实案例方向</h4>
+        <div class="card"><h4>对照：银行业务教学算例</h4>
           <div class="cline">存款客户中 <b>75%</b> 持有保险，而全体客户仅 <b>2/3（≈66.7%）</b>。</div>
           <div class="cline">提升度 = 75% ÷ 66.7% ≈ <b>1.125 &gt; 1</b> → 存款 → 保险是真正有增量的搭配。</div></div>
         <div class="card"><h4>概念对齐</h4>
@@ -1490,7 +1498,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">高置信度可能源于后件商品本身普及；判断规则是否带来增量，须以提升度大于 1 为准。</span></div>
   <div class="pageno">34</div>
-  <div class="notes-data" hidden>茶叶咖啡反例是提升度的教学核心：90% 置信度却是无效规则。存款→保险 lift≈1.125 是有效正向例子。</div>
+  <div class="notes-data" hidden>「茶叶与咖啡」反例揭示了关联规则中最关键的辨析：90% 的高置信度并不代表关联有效，因为全店原本就有 90% 的顾客购买咖啡（提升度 Lift = 1.0）。只有当 Lift > 1 时，前件才真正带来了后件购买概率的增量。</div>
 </section>
 
 <!-- 第 35 页：Apriori 剪枝 -->
@@ -1507,9 +1515,9 @@ sub,sup{font-size:13px}
               <thead><tr><th style="width:15%">层</th><th>候选与计数</th><th style="width:24%">结果</th></tr></thead>
               <tbody>
                 <tr><td class="gd">层 1</td><td>{1}:4　{2}:3　{3}:3　{4}:2　{5}:2　<span class="hl">{6}:1</span></td><td>{6} 被剪枝</td></tr>
-                <tr><td class="gd">层 2</td><td>5 个频繁单项互搭出 10 个候选；数完只有 {1,2}、{1,3}、{1,4}、{1,5} 各 2 次</td><td>留下 4 个频繁对</td></tr>
-                <tr><td class="gd">层 3 连接</td><td>4 个频繁对互搭出 6 个候选：{1,2,3}、{1,2,4}、{1,2,5}、{1,3,4}、{1,3,5}、{1,4,5}</td><td>候选生成</td></tr>
-                <tr><td class="gd">层 3 剪枝</td><td>每个候选都含一个不频繁二项子集（{2,3}、{3,4}、{4,5} 等）</td><td class="gd">6 个全剪，<b>不扫数据库</b>，算法结束</td></tr>
+                <tr><td class="gd">层 2</td><td>5 个频繁单项连接生成 10 个候选；计数后只有 {1,2}、{1,3}、{1,4}、{1,5} 各 2 次</td><td>留下 4 个频繁对</td></tr>
+                <tr><td class="gd">层 3 连接</td><td>4 个频繁对连接生成 6 个候选：{1,2,3}、{1,2,4}、{1,2,5}、{1,3,4}、{1,3,5}、{1,4,5}</td><td>候选生成</td></tr>
+                <tr><td class="gd">层 3 剪枝</td><td>每个候选都含一个不频繁二项子集（{2,3}、{3,4}、{4,5} 等）</td><td class="gd">6 个全剪，<b>无需扫描数据库</b>，算法结束</td></tr>
               </tbody>
             </table>
           </div>
@@ -1519,20 +1527,20 @@ sub,sup{font-size:13px}
       <div class="split-right">
         <div class="fcard"><h4>先验性质（Apriori Property）</h4>
           <div class="fline" style="font-size:15px;">买齐大组合的人，一定也买齐了其中的小组合。</div>
-          <div class="fline" style="font-size:15px;color:var(--red);">被剪的是「由两个频繁集连接生成、但含非频繁子集」的候选——含非频繁子集的候选不会被连接生成。</div></div>
+          <div class="fline" style="font-size:15px;color:var(--red);">连接阶段仅用上一层频繁 (k−1) 项集两两组合；剪枝阶段删除的是「由两个频繁集连接得到、但包含其他非频繁 (k−1) 子集」的候选（如 {1,2} 与 {1,3} 连接出 {1,2,3}，因 {2,3} 不频繁而被剪去）。</div></div>
         <div class="card"><h4>每层做四件事</h4>
-          <div class="cline"><b>连接：</b>只用上一层<b>频繁</b>项集互搭生成候选</div>
+          <div class="cline"><b>连接：</b>只用上一层<b>频繁</b>项集两两组合生成候选</div>
           <div class="cline"><b>剪枝：</b>候选的某个 k−1 子集不在频繁列表 → 直接删</div>
           <div class="cline"><b>计数：</b>幸存候选才打开订单数频次</div>
           <div class="cline"><b>过滤：</b>达到支持度阈值的进入下一层</div></div>
         <div class="card"><h4>顺带演示：频繁 ≠ 正相关</h4>
-          <div class="cline">{2}→{1} 置信度 2/3，但 {1} 占全部订单 4/5 → lift = 0.667 ÷ 0.8 = <b>0.83 &lt; 1</b>；{4}→{1} 置信度 100%，lift = <b>1.25</b>。置信度高也可能只是搭便车。</div></div>
+          <div class="cline">{2}→{1} 置信度 2/3，但 {1} 占全部订单 4/5 → lift = 0.667 ÷ 0.8 = <b>0.83 &lt; 1</b>；{4}→{1} 置信度 100%，lift = <b>1.25</b>。置信度高也可能只是受后件高基准占比抬升。</div></div>
       </div>
     </div>
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">剪枝在候选生成后、频次计数前执行，直接免除对无效候选集的数据库扫描。</span></div>
   <div class="pageno">35</div>
-  <div class="notes-data" hidden>5 笔订单例（机制正确版）：层 1 出局 {6}；层 2 留下 {1,2}{1,3}{1,4}{1,5}；层 3 连接出 6 个候选，每个都含一个不频繁二项子集，全部剪掉、不扫数据库，算法结束。同一份数据演示「频繁 ≠ 正相关」：{2}→{1} lift 0.83，{4}→{1} lift 1.25。</div>
+  <div class="notes-data" hidden>5 笔订单样例完整呈现了 Apriori 的运行机制：第 1 层剪去 {6}；第 2 层从 5 个频繁单项连接出 10 个候选并保留 4 个频繁对；第 3 层由 4 个频繁对连接出 6 个三项候选，在剪枝阶段全部因含非频繁二项子集而被淘汰，无需再次扫描数据库即可结束算法。同一组数据也演示了 {2}→{1} 置信度虽达 2/3 但 Lift=0.83 < 1 的情形。</div>
 </section>
 
 <!-- 第 36 页：两个筛选分开 + 银行案例 -->
@@ -1550,21 +1558,21 @@ sub,sup{font-size:13px}
           </tbody>
         </table>
         <div class="card"><h4>银行案例效果</h4>
-          <div class="cline">对银行客户持有产品数据，10 个候选规则经<b>支持度过滤 + 置信度 / 提升度筛选</b>后压到 <b>3 条</b>可用规则，客户经理才有得看。</div></div>
+          <div class="cline">对银行客户持有产品数据，10 个候选规则经<b>支持度过滤 + 置信度 / 提升度筛选</b>后压到 <b>3 条</b>可用规则，便于客户经理研判与应用。</div></div>
       </div>
       <div class="col">
-        <div class="card"><h4>输出给业务的三件套</h4>
+        <div class="card"><h4>业务交付的三项要素</h4>
           <div class="cline">① 规则本体：「持有存款 → 同时持有保险」</div>
           <div class="cline">② 三指标：支持度、置信度、提升度</div>
           <div class="cline">③ 边界提示：共现 ≠ 因果；提升度 &lt; 1 是负相关（此消彼长）</div></div>
         <div class="card"><h4>工程边界</h4>
-          <div class="cline">项数上百时逐层组合仍然沉重；需要更快速度才上 FP-Growth——本课只知其名，不展开条件树递归。</div></div>
+          <div class="cline">项数上百时逐层组合仍然沉重；大规模高频交易场景通常改用 FP-Growth（进阶条件树递归示例见课程页「关联规则与 Apriori」）。</div></div>
       </div>
     </div>
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">候选剪枝控制是否扫描数据库，规则筛选决定哪些强关联规则可以上线应用。</span></div>
   <div class="pageno">36</div>
-  <div class="notes-data" hidden>两道闸分开讲；FP-Growth 只点名位置不展开，符合本课裁剪。</div>
+  <div class="notes-data" hidden>候选剪枝发生在连接之后、计数之前，目标是减少数据库扫描次数；规则筛选发生在生成频繁项集之后，用于挑选有业务价值的强规则。两者所处阶段与控制目标不同，实际应用中常配合使用。</div>
 </section>
 
 <!-- 第 37 页：Groceries 衔接 -->
@@ -1584,14 +1592,14 @@ sub,sup{font-size:13px}
       <div class="col">
         <div class="card"><h4>补充度量</h4>
           <div class="cline"><b>Leverage</b> = P(A∩B)−P(A)P(B) 衡量绝对增量，防冷门偶发虚高；<b>Conviction</b> 有方向性（分母为 1−置信度）。</div></div>
-        <div class="card"><h4>真实高频坑：whole milk 现象</h4>
+        <div class="card"><h4>高频商品偏差：whole milk 现象</h4>
           <div class="cline">Groceries 中 whole milk 出现在 <b>25.6%</b>（2,513/9,835）的购物篮里——凡后件是它的规则置信度天然偏高，需分别按置信度与 lift 排序对照。</div></div>
       </div>
     </div>
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">读取无表头交易数据时须先核对文件格式，分析阶段应将热门品按置信度与提升度分别排序。</span></div>
   <div class="pageno">37</div>
-  <div class="notes-data" hidden>过渡到 Agent 实操模块与下一页真实规则结果；提醒无表头格式与 whole milk 高频抬高置信度的现象。</div>
+  <div class="notes-data" hidden>进入真实购物篮数据前需注意两点：一是交易流水 CSV 通常无表头且每行长度不等，切勿误删第一行；二是极高频商品（如 Groceries 中占比达 25.6% 的 whole milk）会系统性抬高以其为后件的规则置信度，因此务必结合提升度、Leverage 与 Conviction 综合排序。</div>
 </section>
 
 <!-- 新增应用案例（关联规则）：银行持品交叉销售与 Groceries 规则对照 -->
@@ -1623,14 +1631,14 @@ sub,sup{font-size:13px}
           </tbody>
         </table>
         <div class="card"><h4>实操推荐排序原则</h4>
-          <div class="cline">Groceries 筛出 125 条候选规则后，若只按置信度排，「全脂奶」因基准普及率达 25.6% 而霸榜；改按提升度排序，「根茎蔬菜」等真实互补组合才排到前列。</div>
-          <div class="cline sub">来源：银行客户持有产品_模拟数据.csv、groceries.csv 与关联规则.csv</div></div>
+          <div class="cline">Groceries 筛出 125 条候选规则后，若只按置信度排，「全脂奶」因基准普及率达 25.6% 而占据排序前列；改按提升度排序，「根茎蔬菜」等真实互补组合才排到前列。</div>
+          <div class="cline sub">来源：银行客户持品模拟数据（200 户）与 Groceries 真实收银数据（9,835 笔）</div></div>
       </div>
     </div>
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">关联规则用于业务推荐时，先以支持度保证覆盖规模，再按提升度区分协同增量与替代陷阱。</span></div>
   <div class="pageno">38</div>
-  <div class="notes-data" hidden>应用案例页：全部数字来自仓库两份课程数据实测。银行持品 200 户中，重疾险 56 户内有 33 户持房贷（58.9% vs 全体 31.5%，Lift=1.871）；定存 82 户中仅 22 户持货基（26.8% vs 全体 45.0%，Lift=0.596）。Groceries 由 02_Agent关联分析实操/交付/关联分析.py 挖出 125 条规则，直观对比「按置信度排」与「按 Lift 排」的区别。</div>
+  <div class="notes-data" hidden>本页数字均来自课程配套数据实测：在 200 户银行客户模拟数据中，重疾险 56 户内有 33 户同时持有房贷（58.9% vs 全体 31.5%，Lift = 1.871）；定存 82 户中仅 22 户持有货基（26.8% vs 全体 45.0%，Lift = 0.596）。Groceries 实测挖掘出的 125 条规则直观验证了「按置信度排」与「按提升度排」的差异。</div>
 </section>
 
 <!-- 第 39 页：分类框架与四模型速览 -->
@@ -1645,7 +1653,7 @@ sub,sup{font-size:13px}
         <tr><td class="gd">核心直觉</td><td>与哪些训练样本最近？</td><td>先验×似然比较</td><td>WOE 加权求和</td><td>按哪条规则逐层切分？</td></tr>
         <tr><td class="gd">金融类比</td><td>可比公司估值</td><td>风险信号独立叠加</td><td>银行标准评分卡</td><td>审批表逐级问条件</td></tr>
         <tr><td class="gd">输出形式</td><td>邻居多数投票</td><td>后验概率（需校准）</td><td>校准赔率 → 信用分</td><td>叶节点违约占比</td></tr>
-        <tr><td class="gd">最常见的坑</td><td class="hl">不做标准化</td><td class="hl">重复计入相关证据</td><td class="hl">线性边界、依赖分箱</td><td class="hl">树太深导致过拟合</td></tr>
+        <tr><td class="gd">常见误区</td><td class="hl">不做标准化</td><td class="hl">重复计入相关证据</td><td class="hl">线性边界、依赖分箱</td><td class="hl">树太深导致过拟合</td></tr>
       </tbody>
     </table>
     <div class="row" style="flex:0 0 auto;margin-top:14px;">
@@ -1655,7 +1663,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">四种监督学习模型各有侧重：近邻投票、概率似然比、线性评分加权与规则条件切分。</span></div>
   <div class="pageno">39</div>
-  <div class="notes-data" hidden>总览表先立住三种直觉；后面逐算法展开时都回到这张表对照。</div>
+  <div class="notes-data" hidden>总览表用于建立四种分类模型的横向对照框架：kNN 看近邻投票，朴素贝叶斯看条件独立下的似然比叠加，逻辑回归评分卡对证据赋权并映射信用分，决策树则形成可审计的条件切分规则。</div>
 </section>
 
 <!-- 第 40 页：kNN 原理 -->
@@ -1674,7 +1682,7 @@ sub,sup{font-size:13px}
       </div>
       <div class="col">
         <div class="card"><h4>为什么 kNN 最怕不标准化</h4>
-          <div class="cline">距离由数值跨度大的维度主导：收入 20,000 与负债率 0.4 直接算距离，负债率的影响几乎被淹没，须先做第 03 部分的标准化处理。</div></div>
+          <div class="cline">距离由数值跨度大的维度主导：收入 20,000 与负债率 0.4 直接算距离，负债率的影响几乎被淹没，须先做第 03 章的标准化处理。</div></div>
         <div class="card"><h4>预测流程</h4>
           <div class="cline">保存训练样本 → 计算新样本到所有老样本的距离 → 取最近 k 个邻居 → 多数投票定类别。</div></div>
       </div>
@@ -1682,7 +1690,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">kNN 没有显式训练过程，预测阶段才计算样本距离；特征量纲未统一或距离度量误用会直接扭曲近邻选择。</span></div>
   <div class="pageno">40</div>
-  <div class="notes-data" hidden>kNN 是懒学习：不建模只存样本。标准化是 kNN 的第一坑，回扣例题 1。</div>
+  <div class="notes-data" hidden>kNN 属于惰性学习（Lazy Learning），训练阶段只存储样本，预测时才计算待测样本与训练样本的距离。因此特征量纲未统一或距离度量选择不当，会直接扭曲近邻搜索结果。</div>
 </section>
 
 <!-- 第 41 页：kNN 医药生物案例 -->
@@ -1721,14 +1729,14 @@ sub,sup{font-size:13px}
           <div class="cline">② 换度量：原始数值 / 标准化 / 排名分位</div>
           <div class="cline">③ 换特征组合，看留一法（LOO）准确率曲线</div></div>
         <div class="card"><h4>实测结论</h4>
-          <div class="cline">真实数据验证第 03 部分结论：k=15 时原始尺度 LOO 准确率 67.7%，排名分位尺度提升至 70.0%（k=11 时最高 71.3%）；量纲不统一会扭曲近邻距离。</div>
-          <div class="cline sub">页面：03_分类算法/交付/kNN医药生物估值图解.html</div></div>
+          <div class="cline">真实数据验证第 03 章结论：k=15 时原始尺度 LOO 准确率 67.7%，排名分位尺度提升至 70.0%（k=11 时最高 71.3%）；量纲不统一会扭曲近邻距离。</div>
+          <div class="cline sub">在线交互：<a href="./classification/kNN医药生物估值图解.html" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;">kNN 医药生物估值图解 ↗</a></div></div>
       </div>
     </div>
   </div>
-  <div class="keybar"><span class="key-label">要点</span><span class="key-text">第 04 部分采集的 464 家医药公司数据在此直接用于 kNN 估值对照，体现取数清洗与建模分析的衔接。</span></div>
+  <div class="keybar"><span class="key-label">要点</span><span class="key-text">第 04 章采集的 464 家医药公司数据在此直接用于 kNN 估值对照，体现取数清洗与建模分析的衔接。</span></div>
   <div class="pageno">41</div>
-  <div class="notes-data" hidden>衔接前面取数成果：同一份 464 家样本变成 kNN 估值演示；可以和学生讲「距离类模型不统一尺子就会抓瞎」，并演示切三种尺子看 LOO 曲线。理论基础是 PB-ROE：稳定增长下 P/B=(ROE−g)/(r−g)，ROE 高于资本成本时 PB 本就应大于 1——标签是「高 PB/低 PB」而非「高估/低估」，真正的高估是实际 PB 减去模型预测 PB 的残差。营收是右偏规模变量，入模前应取对数；标签按中位数切分为 50/50，LOO 准确率要与 50% 随机基线比较。</div>
+  <div class="notes-data" hidden>kNN 估值案例的金融理论基础是 PB-ROE 框架：在稳定增长假设下 P/B = (ROE − g)/(r − g)，当 ROE 高于资本成本时 PB 本就应大于 1。因此样本按中位数切分的标签本质上是「高 PB / 低 PB」，而非严格意义上的「高估 / 低估」（真正的高估应看实际 PB 与基本面预测 PB 的残差）。营收右偏进入距离模型前宜取对数；因中位数切分为 50/50，留一法（LOO）准确率应与 50% 随机基线比较。</div>
 </section>
 
 <!-- 第 42 页：朴素贝叶斯公式 -->
@@ -1762,7 +1770,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">单条证据的区分能力取决于似然比，即该特征在欺诈样本与正常样本中出现概率的比值。</span></div>
   <div class="pageno">42</div>
-  <div class="notes-data" hidden>似然比概念是 NB 的灵魂：凌晨 14 倍、异地 6 倍、新设备 5 倍，凌晨最强。</div>
+  <div class="notes-data" hidden>似然比（特征在正负两类中出现概率之比）衡量了单条证据的区分力度：本例中「凌晨 0–5 点」的似然比高达 14 倍，「异地消费」为 6 倍，「新设备首次支付」为 5 倍。</div>
 </section>
 
 <!-- 第 43 页：NB 证据叠加动画 -->
@@ -1783,9 +1791,9 @@ sub,sup{font-size:13px}
                 <div class="nb-track"><div class="nb-fill" data-w="5.7"></div></div><span class="nb-val">5.7%</span></div>
               <div class="nb-row" data-step="2"><span class="nb-tag">+ 凌晨 0–5 点</span>
                 <div class="nb-track"><div class="nb-fill" data-w="45.9"></div></div><span class="nb-val">45.9%</span></div>
-              <div class="nb-row" data-step="3"><span class="nb-tag">+ 新设备首付</span>
+              <div class="nb-row" data-step="3"><span class="nb-tag">+ 新设备首次支付</span>
                 <div class="nb-track"><div class="nb-fill" data-w="80.9"></div></div><span class="nb-val">80.9%</span></div>
-              <div style="font-size:14px;color:var(--muted);line-height:1.5;margin-top:6px;" id="nb-note">点击按钮逐条叠加证据，观察后验概率如何把「百分之一」翻成「八成」。</div>
+              <div style="font-size:14px;color:var(--muted);line-height:1.5;margin-top:6px;" id="nb-note">点击按钮逐条叠加证据，观察后验概率如何从 1% 逐步升至 80.9%。</div>
             </div>
           </div>
           <div class="viz-cap"><span class="viz-caption-text">每一步把上一步后验当新先验再更新：1% → 5.7% → 45.9% → 80.9%（条宽按真实比例，最窄条加保底宽度以便可见）</span></div>
@@ -1802,7 +1810,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">当欺诈基础先验仅为 1% 时，单一信号难以逆转后验判断，通常需多条独立证据共同推高风险。</span></div>
   <div class="pageno">43</div>
-  <div class="notes-data" hidden>按三次按钮分别出现 5.7%、45.9%、80.9%。异地单条只到 5.7% 是基础比率谬误的最佳教学点。</div>
+  <div class="notes-data" hidden>分步交互展示了贝叶斯概率更新的过程：当欺诈先验仅为 1% 时，单独一条异地消费证据仅将后验概率推升至 5.7%，凭直觉仅因异地就判定高危欺诈即犯了「基础比率谬误」。随着多条证据叠加，后验逐步升至 45.9% 与 80.9%。</div>
 </section>
 
 <!-- 第 44 页：独立性陷阱 -->
@@ -1817,7 +1825,7 @@ sub,sup{font-size:13px}
           <div class="fline" style="font-size:15px;">相同证据重复计入后，概率从 5.7% 被放大到 <span class="fb" style="color:var(--red);">26.7%</span></div>
           <div class="fsmall">条件独立假设无法识别两条证据背后的同一风险源。</div></div>
         <div class="card"><h4>概率输出须校准</h4>
-          <div class="cline">scikit-learn 文档评价 NB 为「decent classifier, bad estimator」：用于风险排序有效，绝对概率 `predict_proba` 不宜直接采信。</div></div>
+          <div class="cline">scikit-learn 文档评价 NB 为「decent classifier, bad estimator」：用于风险排序有效，绝对概率 <code>predict_proba</code> 不宜直接采信。常用校准方法为验证集上的 Platt 缩放（小样本较稳妥）或保序回归；若训练时做过 1:1 重采样或设 <code>class_weight='balanced'</code>，须先校正回真实先验再套用业务阈值。</div></div>
       </div>
       <div class="col">
         <div class="card"><h4>边界 2：零概率与拉普拉斯平滑</h4>
@@ -1832,7 +1840,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">朴素贝叶斯适合作为风险排序基线，但其输出概率受独立性假设影响偏极化，不宜未经校准直接作为绝对违约率。</span></div>
   <div class="pageno">44</div>
-  <div class="notes-data" hidden>26.7% 的重复计算例子让学生直观理解「朴素」代价；99% 准确率陷阱衔接逻辑回归评分卡与非对称代价。</div>
+  <div class="notes-data" hidden>通过将同一异地风险的似然比连乘两次导致概率从 5.7% 跃升至 26.7% 的例子，说明朴素贝叶斯独立性假设在共线特征上的重复计入缺陷；此外，不平衡数据下全判正常即可得 99% 准确率，因此不可仅凭准确率评估模型，且其输出概率在套用代价阈值前须先做校准（或先验校正）。</div>
 </section>
 
 <!-- 第 45 页：逻辑回归与信用评分卡 -->
@@ -1846,8 +1854,8 @@ sub,sup{font-size:13px}
           <div class="fline"><span class="fb">ln(P(好)/P(坏)) = β<sub>0</sub> + Σ β<sub>j</sub>·WOE<sub>j</sub></span></div>
           <div class="fsmall">朴素贝叶斯默认所有证据权重 β<sub>j</sub>=1；逻辑回归学出各自权重 β<sub>j</sub>，自动给相关重复的证据「打折」。</div></div>
         <div class="fcard"><h4>把概率翻译成信用分</h4>
-          <div class="fline"><span class="fb">Score = A + B·ln(odds)</span>，　B = PDO / ln 2</div>
-          <div class="fsmall">设定「好坏比 50:1 为 600 分，赔率翻倍加 PDO=20 分」→ B = 28.85，A = 487.1。</div></div>
+          <div class="fline"><span class="fb">Score = A + B·ln(odds)</span>，　odds = P(好)/P(坏)</div>
+          <div class="fsmall">B = PDO / ln 2，A = Score<sub>0</sub> − B·ln(odds<sub>0</sub>)。设「好坏比 50:1 为 600 分，赔率翻倍加 PDO=20 分」→ B = 28.85，A = 487.1。</div></div>
       </div>
       <div class="col">
         <div class="card"><div class="card-accent"></div><h4>信用分映射算例</h4>
@@ -1860,7 +1868,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">WOE 编码、逻辑回归权重修正与线性分数映射共同构成了银行标准信用评分卡。</span></div>
   <div class="pageno">45</div>
-  <div class="notes-data" hidden>承接第 12 页 WOE 与上一页 NB 对数线性形式：只需指出逻辑回归就是给每条 WOE 证据学了一个权重 β_j，就能把相关证据打折，再映射成 572 这样的信用分。</div>
+  <div class="notes-data" hidden>逻辑回归评分卡直接承接第 12 页的 WOE 编码与第 44 页朴素贝叶斯的对数线性形式：朴素贝叶斯隐含所有特征权重为 1，而逻辑回归通过拟合各箱的系数 β_j 自动对相关重复证据打折，再通过 Score = A + B·ln(odds) 线性映射为直观的信用分数。</div>
 </section>
 
 <!-- 第 46 页：决策树 -->
@@ -1881,16 +1889,16 @@ sub,sup{font-size:13px}
       <div class="col">
         <div class="card"><h4>两种剪枝</h4>
           <div class="cline"><b>预剪枝：</b>限制最大深度、叶节点最小样本数，在生长阶段提前终止。</div>
-          <div class="cline"><b>后剪枝：</b>先充分生长，再按验证集损失与复杂度权重（如 `ccp_alpha`）自底向上合并冗余分支。</div></div>
-        <div class="card"><h4>算法演进与工程实现</h4>
-          <div class="cline"><b>ID3 (1986)：</b>信息增益，只处理离散特征，无剪枝（易偏爱高基数特征如客户编号）。</div>
-          <div class="cline"><b>C4.5 (1993) → CART (1984)：</b>前者引入信息增益率罚高基数；sklearn 采用优化版 <b>CART</b>（基尼系数、二叉切分、ccp_alpha 剪枝）。</div></div>
+          <div class="cline"><b>后剪枝：</b>先充分生长，再按验证集损失与复杂度权重（如 <code>ccp_alpha</code>）自底向上合并冗余分支。</div></div>
+        <div class="card"><h4>算法演进与集成树桥梁</h4>
+          <div class="cline"><b>ID3 (1986) → C4.5 (1993) → CART (1984)：</b>ID3 偏向取值较多的特征；C4.5 引入信息增益率惩罚多取值特征；<code>sklearn</code> 采用优化版 <b>CART</b>（基尼系数、二叉切分、<code>ccp_alpha</code> 剪枝）。</div>
+          <div class="cline"><b>单树到集成树：</b>随机森林并行训练多棵树投票降方差；GBDT（XGBoost / LightGBM）串行拟合残差降偏差，且支持单调性约束，是表格风控主力模型。</div></div>
       </div>
     </div>
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">决策树的核心在于两步控制：以纯度提升决定如何分裂，以预剪枝或后剪枝控制模型复杂度。</span></div>
   <div class="pageno">46</div>
-  <div class="notes-data" hidden>0.985→0.727、增益 0.258 是 14 借款人真实算例；过拟合用 2000 人深度扫描带过。讲课时可比喻「14人长出6叶就像叶子为噪声开专座」。</div>
+  <div class="notes-data" hidden>14 位借款人样例中熵由 0.985 降至 0.727（信息增益 0.258），直观展示了树模型的贪心分裂机制；过深生长会让叶节点去记忆个别噪声样本，因此需要预剪枝或后剪枝控制复杂度，并进一步通过随机森林与 GBDT 集成提升样本外表现。</div>
 </section>
 
 <!-- 新增应用案例（决策树）：信贷审批树剪枝对比与规则落地 -->
@@ -1910,7 +1918,7 @@ sub,sup{font-size:13px}
           </tbody>
         </table>
         <div class="card"><h4>实测对照发现</h4>
-          <div class="cline">不限深度树记忆了 39 条局部噪声，测试回落至 70.0%；经 `ccp_alpha=0.02` 剪枝压到 5 片叶子后，验证集准确率反升 13 个百分点至 83.0%，稳定性也优于随机森林。</div>
+          <div class="cline">不限深度树记忆了 39 条局部噪声，测试回落至 70.0%；经 <code>ccp_alpha=0.02</code> 剪枝压到 5 片叶子后，验证集准确率反升 13 个百分点至 83.0%，稳定性也优于随机森林。</div>
           <div class="cline sub">数据：消费信贷审批_模拟样本.csv（同批数据 kNN 标准化后 val 亦为 83.0%）</div></div>
       </div>
       <div class="col">
@@ -1925,9 +1933,9 @@ sub,sup{font-size:13px}
       </div>
     </div>
   </div>
-  <div class="keybar"><span class="key-label">要点</span><span class="key-text">适度剪枝在剔除噪声分支、提高样本外泛化能力的同时，还能沉淀出直接可审的少数风控规则。</span></div>
+  <div class="keybar"><span class="key-label">要点</span><span class="key-text">适度剪枝在剔除噪声分支、提高样本外泛化能力的同时，还能提炼出少量可直接审查的风控规则。</span></div>
   <div class="pageno">47</div>
-  <div class="notes-data" hidden>全部指标由 消费信贷审批_模拟样本.csv 经 scikit-learn 实测生成（5 个叶节点合计 103+16+20+20+41=200 名训练客户，共 70 名违约即 35%）。可引导思考：此处叶子按 50% 多数票判放/拒，若切换下一页的 20% 代价阈值，11.7% 与 10.0% 的叶节点仍稳居安全区，高危分支全部拦截。</div>
+  <div class="notes-data" hidden>全部指标来自消费信贷审批模拟数据实测（训练集 200 人，违约 70 人即 35%）。可以看到经过 ccp_alpha=0.02 后剪枝，树从 39 叶精简至 5 叶，不仅验证集准确率从 70.0% 升至 83.0%，还提炼出 5 条清晰规则——若按第 48–49 页的 20% 代价阈值，11.7% 与 10.0% 的两条安全规则仍会放行，其余三条高危分支全部触发拦截。</div>
 </section>
 
 <!-- 第 48 页：非对称代价 + 三算法对比 -->
@@ -1937,12 +1945,12 @@ sub,sup{font-size:13px}
   <div class="content">
     <div class="row">
       <div class="col">
-        <div class="fcard"><h4>误判代价矩阵（示例设定）</h4>
-          <div class="fline" style="font-size:15px;">坏客户判成好客户（漏放违约）：代价 <span class="fb" style="color:var(--red);">5</span></div>
-          <div class="fline" style="font-size:15px;">好客户判成坏客户（误拒）：代价 <span class="fb">1</span></div>
-          <div class="fline" style="font-size:15px;">拒贷条件：5×P(坏) &gt; 1×P(好) → P(坏) &gt; <span class="fb">1/6 ≈ 16.7%</span></div></div>
+        <div class="fcard"><h4>误判代价矩阵与最优阈值公式</h4>
+          <div class="fline" style="font-size:15px;">令漏放违约代价为 C<sub>FN</sub>、误拒正常客户代价为 C<sub>FP</sub>，最小期望损失阈值：</div>
+          <div class="fline" style="font-size:15px;"><span class="fb">p* = C<sub>FP</sub> / (C<sub>FP</sub> + C<sub>FN</sub>)</span></div>
+          <div class="fline" style="font-size:15px;"><b>5:1 代价</b> → p* = <span class="fb" style="color:var(--red);">1/6 ≈ 16.7%</span>；<b>4:1 代价</b> → p* = <span class="fb">1/5 = 20.0%</span>（第 49 页）</div></div>
         <div class="card"><h4>业务含义</h4>
-          <div class="cline">漏放一个违约的损失远大于误拒一个优质客户——所以审批阈值应远低于 50%，而不是各打五十大板。</div></div>
+          <div class="cline">漏放一个违约的损失远大于误拒一个优质客户——所以审批阈值应远低于 50%，而非对两类错误赋予同等权重。</div></div>
       </div>
       <div class="col">
         <table class="tbl">
@@ -1960,7 +1968,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">模型输出的违约概率需结合业务误判代价矩阵，才能确定合理的风险拦截阈值。</span></div>
   <div class="pageno">48</div>
-  <div class="notes-data" hidden>5:1 代价推出 16.7% 阈值，一般公式 p*=C_FP/(C_FP+C_FN)，例如 4:1 代价对应 20% 阈值。</div>
+  <div class="notes-data" hidden>最小化期望误判损失的一般阈值公式为 p* = C_FP / (C_FP + C_FN)：当漏放与误拒代价比为 5:1 时，阈值为 1/6 ≈ 16.7%；当贷前审批代价比为 4:1 时，阈值即为 1/5 = 20.0%，直接衔接第 49 页实战案例。</div>
 </section>
 
 <!-- 第 49 页：案例 A：模型与阈值对照 -->
@@ -2014,7 +2022,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">在不改变底层模型的前提下，依据误判代价比（4:1）将决策阈值从 50% 调至 20%，即可显著减少违约损失。</span></div>
   <div class="pageno">49</div>
-  <div class="notes-data" hidden>数据全部来自仓库 消费信贷审批_模拟样本.csv（train 200 / val 100）。点顶部按钮可以现场把 C290/C292/C294 从默认 50% 线切换到 20% 代价线：学生能亲眼看到 C292 和 C294 在 GNB、LR 上从「放」翻转为「拒」，右表 100 人总损失从 53→37、74→46、85→56。</div>
+  <div class="notes-data" hidden>基于消费信贷审批模拟数据（训练集 200 条 / 验证集 100 条）实测：切换阈值按钮可以直观对比默认 50% 阈值与 4:1 代价 20% 阈值的差异——C292 与 C294 在逻辑回归和高斯朴素贝叶斯上由放行转为拦截，100 人验证集总损失大幅下降，同时也可观察到正常客户 C290 因阈值收紧而出现的误拒权衡。</div>
 </section>
 
 <!-- 第 50 页：分类评估指标 -->
@@ -2032,9 +2040,9 @@ sub,sup{font-size:13px}
           </tbody>
         </table>
         <div class="fcard"><h4>三个比率</h4>
-          <div class="fline" style="font-size:14.5px;">召回 Recall = TP/(TP+FN)：抓住多少坏人</div>
-          <div class="fline" style="font-size:14.5px;">精确 Precision = TP/(TP+FP)：抓的人里多少真坏</div>
-          <div class="fline" style="font-size:14.5px;">误报 FPR = FP/(FP+TN)：冤枉多少好人</div></div>
+          <div class="fline" style="font-size:14.5px;">召回 Recall = TP/(TP+FN)：识别出多少实际违约客户</div>
+          <div class="fline" style="font-size:14.5px;">精确 Precision = TP/(TP+FP)：预测违约中有多少确为违约</div>
+          <div class="fline" style="font-size:14.5px;">误报 FPR = FP/(FP+TN)：误拒多少正常客户</div></div>
       </div>
       <div class="col">
         <div class="fcard"><h4>信贷报告常用指标</h4>
@@ -2043,13 +2051,13 @@ sub,sup{font-size:13px}
           <div class="fsmall">正样本极少（如欺诈率 1%）时，PR 曲线比 ROC 更能看出差距。</div></div>
         <div class="fcard"><h4>上线后：PSI 监控客群漂移</h4>
           <div class="fline" style="font-size:14.5px;">PSI = Σ (A<sub>i</sub> − E<sub>i</sub>) · ln(A<sub>i</sub>/E<sub>i</sub>)</div>
-          <div class="fsmall">&lt; 0.1 稳定；0.1–0.25 需要关注；&gt; 0.25 应考虑重建模型。</div></div>
+          <div class="fsmall">A<sub>i</sub> 为新样本各分数段占比，E<sub>i</sub> 为建模基准占比；&lt; 0.1 稳定，0.1–0.25 需关注，&gt; 0.25 应考虑重建模型。</div></div>
       </div>
     </div>
   </div>
-  <div class="keybar"><span class="key-label">要点</span><span class="key-text">样本极度不平衡时准确率会失真；信贷评估通常监控 AUC、KS、Gini 及上线后的 PSI 漂移指标。</span></div>
+  <div class="keybar"><span class="key-label">要点</span><span class="key-text">不平衡场景须监控 AUC、KS、Gini 与 PSI；此外真实信贷仅可见已放款客户表现，存在拒绝推断偏差。</span></div>
   <div class="pageno">50</div>
-  <div class="notes-data" hidden>评估页：混淆矩阵定 TP/FN/FP/TN；Recall 管抓坏、Precision 管抓准；AUC 的业务解释是「随机一好一坏，模型排对序的概率」，Gini=2AUC−1、KS 为信贷报告常用指标；欺诈率 1% 时 PR 曲线比 ROC 敏感；PSI&lt;0.1 稳定、&gt;0.25 重建。</div>
+  <div class="notes-data" hidden>评估指标小节汇总了风控常用工具：混淆矩阵界定 TP/FN/FP/TN；AUC 的业务含义是「随机抽取一名坏客户与一名好客户，模型给坏客户打出更高风险分的概率」，Gini = 2·AUC − 1 与 KS 为国内信贷报告标配；极低违约率下 PR 曲线比 ROC 更敏感；模型上线后用 PSI 监控分布漂移，同时应留意真实信贷中的拒绝推断偏差。</div>
 </section>
 
 <!-- ============ 07 神经与文本（页 51–61） ============ -->
@@ -2093,7 +2101,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">单个神经元仅完成线性加权与非线性激活两步运算，神经网络的拟合能力来自多层堆叠与参数优化。</span></div>
   <div class="pageno">51</div>
-  <div class="notes-data" hidden>归一化输入 0.75/0.50/0.33 呼应第 8 页标准化；强调「简单节点 × 多层 × 调权重」的能力来源。</div>
+  <div class="notes-data" hidden>单个神经元仅执行线性加权求和与非线性激活两步运算；输入先做归一化以对齐量纲，而多层网络的拟合能力来自层间组合与反向传播对权重参数的联合优化。</div>
 </section>
 
 <!-- 第 52 页：激活函数 -->
@@ -2121,11 +2129,12 @@ sub,sup{font-size:13px}
                 <text x="6" y="225" font-size="17" fill="#536166">0</text><text x="1" y="125" font-size="17" fill="#536166">0.5</text><text x="6" y="35" font-size="17" fill="#536166">1</text>
                 <text x="130" y="264" text-anchor="middle" font-size="17" font-weight="700" fill="#0758A8">Sigmoid：平滑压缩</text>
               </g>
+              <defs><marker id="arrrelu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#BD3E2F"/></marker></defs>
               <g transform="translate(325,15)">
                 <line x1="20" y1="220" x2="240" y2="220" stroke="#121A1E" stroke-width="2"/><line x1="130" y1="20" x2="130" y2="220" stroke="#121A1E" stroke-width="2"/>
-                <line x1="35" y1="120" x2="240" y2="120" stroke="#C9D0CC"/><line x1="35" y1="30" x2="240" y2="30" stroke="#C9D0CC"/>
-                <path d="M 25 220 L 130 220 L 235 30" fill="none" stroke="#BD3E2F" stroke-width="4"/>
-                <text x="6" y="225" font-size="17" fill="#536166">0</text><text x="1" y="125" font-size="17" fill="#536166">0.5</text><text x="6" y="35" font-size="17" fill="#536166">1</text>
+                <path d="M 25 220 L 130 220 L 232 35" fill="none" stroke="#BD3E2F" stroke-width="4" marker-end="url(#arrrelu)"/>
+                <text x="6" y="225" font-size="17" fill="#536166">0</text>
+                <text x="140" y="36" font-size="14" font-weight="700" fill="#BD3E2F">y = x (x &gt; 0，无上界)</text>
                 <text x="130" y="264" text-anchor="middle" font-size="17" font-weight="700" fill="#BD3E2F">ReLU：负的归零</text>
               </g>
             </svg>
@@ -2136,7 +2145,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">激活函数为网络引入非线性拟合能力；ReLU 缓解了梯度消失，使深层网络能够有效收敛。</span></div>
   <div class="pageno">52</div>
-  <div class="notes-data" hidden>直线对曲线的直觉：没有激活函数，层数再多也是一条直线。</div>
+  <div class="notes-data" hidden>若隐藏层不加非线性激活函数，无论堆叠多少层矩阵乘法，整体仍等价于单层线性变换，无法刻画非线性决策边界。</div>
 </section>
 
 <!-- 第 53 页：ReLU 详解 -->
@@ -2189,7 +2198,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">ReLU 以正区导数恒为 1 缓解梯度消失，以单侧置零换取稀疏与低计算成本；负区零梯度带来 Dead ReLU，可由 Leaky ReLU / PReLU 缓解。上百层网络仍需残差连接（ResNet, 2015）、BatchNorm 与 He 初始化配合。</span></div>
   <div class="pageno">53</div>
-  <div class="notes-data" hidden>强调三点：分段线性带来的导数恒定、稀疏激活的计算收益、Dead ReLU 的成因与对策；输出层仍按任务选 Sigmoid / Softmax / 线性，隐藏层默认 ReLU。</div>
+  <div class="notes-data" hidden>本页对比了激活函数的导数特性：Sigmoid 导数上界仅 0.25，多层连乘极易触发梯度消失；ReLU 正区导数恒为 1、计算简单且激活稀疏，但也可能出现神经元长期落入负区不再更新的 Dead ReLU 问题（可用 Leaky ReLU 等变体缓解）。上百层深网则还需残差连接（ResNet）、BatchNorm 与 He 初始化配合。</div>
 </section>
 
 <!-- 第 54 页：损失与反向传播 -->
@@ -2199,16 +2208,16 @@ sub,sup{font-size:13px}
   <div class="content">
     <div class="row">
       <div class="col">
-        <div class="fcard"><h4>损失：猜得离答案有多远</h4>
-          <div class="fline" style="font-size:15px;">答案 y=1，预测 ŷ=0.9 → 损失 (0.9−1)² = <span class="fb">0.01</span></div>
-          <div class="fline" style="font-size:15px;">答案 y=1，预测 ŷ=0.1 → 损失 (0.1−1)² = <span class="fb" style="color:var(--red);">0.81</span></div>
-          <div class="fsmall">全部训练样本的平均损失，就是训练要压下去的目标。注：违约/欺诈这类二分类的标准损失是交叉熵，平方误差仅用于建立直觉——Sigmoid 配平方误差时，模型错得越自信梯度反而越小。</div></div>
+        <div class="fcard"><h4>损失函数：用交叉熵衡量预测偏差</h4>
+          <div class="fline" style="font-size:15px;">L<sub>CE</sub> = −[y·ln(ŷ) + (1−y)·ln(1−ŷ)]</div>
+          <div class="fline" style="font-size:15px;">答案 y=1：ŷ=0.9 → L<sub>CE</sub> ≈ <span class="fb">0.105</span>；ŷ=0.1 → L<sub>CE</sub> ≈ <span class="fb" style="color:var(--red);">2.303</span>（约 22 倍）</div>
+          <div class="fsmall">二分类标准损失为交叉熵；若将 Sigmoid 输出配平方误差，模型预测错得越自信时梯度反而趋近于零。</div></div>
         <div class="fcard"><h4>权重更新</h4>
           <div class="fline"><span class="fb">w ← w − η·∂L/∂w</span></div>
           <div class="fsmall">∂L/∂w 是该权重把损失推高还是压低；η 是步长：太小走得慢，太大来回震荡。</div></div>
       </div>
       <div class="col">
-        <div class="card"><h4>两个方向的旅程</h4>
+        <div class="card"><h4>前向传播与反向传播</h4>
           <div class="cline"><b>前向传播（左→右）：</b>输入经一层层权重算出预测，与答案比出误差。</div>
           <div class="cline"><b>反向传播（右→左）：</b>把误差沿连接倒推，算出每个权重往哪调、调多少。</div></div>
         <div class="card"><h4>学习率直觉</h4>
@@ -2218,7 +2227,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">神经网络通过「前向计算损失、反向传播梯度、按学习率迭代更新权重」完成参数学习。</span></div>
   <div class="pageno">54</div>
-  <div class="notes-data" hidden>0.01 vs 0.81 的平方放大差是损失直觉；反向传播只讲「追责分工」，不展开链式求导。</div>
+  <div class="notes-data" hidden>二分类任务（违约识别、反欺诈）的标准损失函数是二元交叉熵（BCE）：对于真实标签 y=1，预测 0.9 与 0.1 的交叉熵损失相差约 22 倍；而 Sigmoid 搭配平方误差在错得最严重时梯度反而接近零。权重沿负梯度方向迭代更新，学习率过小收敛慢、过大则易震荡。</div>
 </section>
 
 <!-- 第 55 页：浪潮与局限 -->
@@ -2245,20 +2254,20 @@ sub,sup{font-size:13px}
             </svg>
           </div>
         </div>
-        <div class="card" style="margin-top:14px;"><h4>2012 三块拼图同时到位</h4>
-          <div class="cline">海量真实数据（互联网与智能手机）＋ GPU 并行矩阵算力几十倍提升 ＋ ReLU 让深层网络不再半路熄火。</div></div>
+        <div class="card" style="margin-top:14px;"><h4>2012 年深度学习突破的三大条件</h4>
+          <div class="cline">海量真实数据（互联网与智能手机）＋ GPU 并行矩阵算力大幅提升 ＋ ReLU 缓解深层网络的梯度消失问题。</div></div>
       </div>
       <div class="col">
         <div class="card"><h4>黑箱短板</h4>
           <div class="cline">成千上万个连接权重，单次判断难以浓缩成一句理由——监管审批与合规场景必须配人工复核。</div></div>
-        <div class="card"><h4>互动演示</h4>
-          <div class="cline">04_人工神经网络/神经网络_信用卡审批互动.html：调申请特征看输出，训练小网络看权重更新与损失下降。</div></div>
+        <div class="card"><h4>在线互动演示</h4>
+          <div class="cline"><a href="./neural-network/神经网络_信用卡审批互动.html" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;">打开神经网络信用卡审批互动 ↗</a>：调整申请特征观察输出，训练小型网络观察权重更新与损失下降。</div></div>
       </div>
     </div>
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">数据积累、GPU 并行算力与 ReLU 推动了第三次神经网络浪潮；可解释性不足仍是其在合规审批中的主要限制。</span></div>
   <div class="pageno">55</div>
-  <div class="notes-data" hidden>修正后的时间轴：1969 年《Perceptrons》引发连接主义低潮；第一次寒冬约 1974–80（1973 年 Lighthill 报告），1986 年反向传播 Nature 论文，第二次寒冬约 1987–93（专家系统与 Lisp 机崩溃）；2006 年 Hinton 逐层预训练是第三次浪潮起点，2012 年 AlexNet 15.3% vs 26.2% 爆发，2015 年 ResNet 残差连接推到 152 层。落点在「三块拼图」与「黑箱天花板」——黑箱可用 SHAP、单调性约束、代理模型补救，对应个保法第 24 条说明义务。</div>
+  <div class="notes-data" hidden>修正后的神经网络发展时间轴：1969 年《Perceptrons》指出单层感知机局限引发连接主义低潮；第一次寒冬约在 1974–1980 年；1986 年反向传播论文发表开启第二次浪潮；1987–1993 年为第二次寒冬；2006 年逐层预训练拉开第三次浪潮序幕，2012 年 AlexNet 凭借大数据、GPU 与 ReLU 实现突破，2015 年 ResNet 将网络推至 152 层。针对合规审批中的黑箱限制，可结合 SHAP、单调性约束或代理模型配合《个保法》第 24 条说明义务。</div>
 </section>
 
 <!-- 第 56 页：案例 B：SHAP 合规归因 -->
@@ -2299,7 +2308,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">SHAP 归因、单调性约束与人工复核相结合，可在发挥神经网络非线性能力的同时满足拒绝理由说明义务。</span></div>
   <div class="pageno">56</div>
-  <div class="notes-data" hidden>数据直接来自 消费信贷违约与文本_模拟样本.csv 验证集样本 L0773（MLP 16 隐藏单元模型实算，按 5 组特征计算精确 Shapley 值，加总严格等于 74.9%）。这一页把第 01 章《个保法》第 24 条说明义务和神经网络黑箱连成闭环。</div>
+  <div class="notes-data" hidden>案例基于消费信贷违约与文本模拟数据集验证集样本 L0773（16 隐藏单元 MLP 模型实测），按 5 组特征计算精确 Shapley 值，各因子贡献之和严格等于最终输出概率 74.9%，实现了复杂模型预测与《个保法》第 24 条拒贷原因说明的衔接。</div>
 </section>
 
 <!-- 第 57 页：文本分析流程 -->
@@ -2338,7 +2347,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">文本处理链依次为清洗去噪、分词向量化与指标提取；预处理阶段须完整保留否定词避免语义反转。</span></div>
   <div class="pageno">57</div>
-  <div class="notes-data" hidden>10→8 的清洗实例：1 条重复 + 1 条广告；强调否定词必须保留，引出下页词典误判。</div>
+  <div class="notes-data" hidden>以 10 条虚构股吧评论演示文本预处理链路：剔除 1 条重复与 1 条广告后剩 8 条有效文本；预处理阶段务必保留「不太」「没有」等否定词，避免语义极性在后续分析中被反转。</div>
 </section>
 
 <!-- 第 58 页：TF-IDF 算例 -->
@@ -2353,7 +2362,7 @@ sub,sup{font-size:13px}
           <div class="fline" style="font-size:15px;"><b>IDF</b> = log₁₀(总条数 ÷ 含该词的条数)（跨文档稀缺度）</div>
           <div class="fline" style="font-size:15px;"><b>TF-IDF = TF × IDF</b></div></div>
         <div class="card"><h4>核心直觉</h4>
-          <div class="cline">「公告」8 条里 3 条提到，辨识度打折；「新产品」只有 1 条独有，辨识度反而拉满。</div>
+          <div class="cline">「公告」8 条里 3 条提到，辨识度打折；「新产品」只有 1 条独有，区分度反而更高。</div>
           <div class="cline" style="color:var(--red);">提醒：低频词也可能是错别字——统计区分度 ≠ 业务重要性。</div></div>
       </div>
       <div class="split-right">
@@ -2367,14 +2376,15 @@ sub,sup{font-size:13px}
             <button type="button" class="btn ghost" data-tf="b" id="btn-tf-b">看「新产品」</button>
           </div>
         </div>
-        <div class="card"><h4>结论反直觉</h4>
-          <div class="cline">「新产品」TF 更低（0.143 &lt; 0.200），但 IDF 更高（0.903 &gt; 0.426）→ TF-IDF = <b>0.129 &gt; 0.085</b>，独家信息的区分度更高。</div></div>
+        <div class="card"><h4>结论与工具口径差异</h4>
+          <div class="cline">「新产品」TF 更低（0.143 &lt; 0.200），但 IDF 更高（0.903 &gt; 0.426）→ TF-IDF = <b>0.129 &gt; 0.085</b>，独家信息区分度更高。</div>
+          <div class="cline sub">工具口径：<code>sklearn TfidfVectorizer</code> 默认用 ln((1+n)/(1+df))+1 与 L2 归一化，中文须先分词并设 <code>token_pattern=None</code>。</div></div>
       </div>
     </div>
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">TF 衡量词条在单条文本内的频率，IDF 衡量跨文档稀缺程度，二者相乘突出文本的区分性词汇。</span></div>
   <div class="pageno">58</div>
-  <div class="notes-data" hidden>点两个按钮对比公告 0.085 与新产品 0.129：TF 低但 IDF 高，独家词胜出。提醒学生：sklearn TfidfVectorizer 口径不同——IDF = ln((1+n)/(1+df))+1，TF 用原始词频、行再做 L2 归一化；且默认 token_pattern 会丢掉单字词，中文必须先 jieba 分词再设 token_pattern=None，否则复算对不上。</div>
+  <div class="notes-data" hidden>交互切换可对比「公告」（0.085）与「新产品」（0.129）的 TF-IDF 值：后者单条词频更低但跨文档稀缺度极高，因此获得了更高的区分权重。使用 Python 复算时须注意：sklearn TfidfVectorizer 采用平滑对数公式 ln((1+n)/(1+df))+1 与行内 L2 归一化，且默认正则会跳过单字词，中文文本必须先经 jieba 分词并设置 token_pattern=None。</div>
 </section>
 
 <!-- 第 59 页：词典局限 -->
@@ -2392,7 +2402,7 @@ sub,sup{font-size:13px}
             <tr><td>第 08 条</td><td>混合 → 0</td><td class="hl">纠结偏消极</td><td>正负词相抵 ≠ 中性</td></tr>
           </tbody>
         </table>
-        <div class="fcard"><h4>得分为 0 绝不等于中性</h4>
+        <div class="fcard"><h4>得分为 0 不等于情绪中性</h4>
           <div class="fline" style="font-size:14.5px;">讽刺、纠结、平铺直叙三种完全不同的句子，词典得分可以全是 0——必须回看原文分清「没情绪词」还是「正负抵消」。</div></div>
       </div>
       <div class="col">
@@ -2401,13 +2411,13 @@ sub,sup{font-size:13px}
           <div class="cline">第 03、04 条共用「清楚、满意」→ 相似度 <b>0.471</b>，但一句在夸一句在批评。</div>
           <div class="cline sub">只数共同词 ≠ 意思相同；语义表示要找的是「换了说法的同一件事」。</div></div>
         <div class="card"><h4>补丁的边界</h4>
-          <div class="cline">可换金融专用词典（Loughran-McDonald；中文金融情感词典 9,228 词）与「否定词翻转 + 程度副词加权」规则，但针对几条样本打的补丁，换到真实评论区仍会被新反话打穿——「抽查原文」永远省不掉。</div></div>
+          <div class="cline">可换金融专用词典（Loughran-McDonald；中文金融情感词典 9,228 词）与「否定词翻转 + 程度副词加权」规则，但针对特定样例添加的规则补丁，在真实评论区仍难以覆盖新的反讽表达，抽查原文核验不可省略。突破词袋与词典局限，现代方法引入词向量（Word2Vec）与预训练语言模型（BERT / FinBERT），以捕捉上下文语义。</div></div>
       </div>
     </div>
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">词典计分存在否定、反讽与正负抵消三类盲区，关键样本须保留原文抽检机制。</span></div>
   <div class="pageno">59</div>
-  <div class="notes-data" hidden>04/05/08 三条误判分别对应否定、反讽、混合；0.577 vs 0.471 说明共同词不等于同义。</div>
+  <div class="notes-data" hidden>第 04、05、08 条评论分别代表了简单情感词典的三大盲区：漏看否定词、无法识别反讽、正负词相抵归零却非中性；第 06/07 条与第 03/04 条的相似度对比（0.577 vs 0.471）进一步说明仅靠共同词比例无法判别语义褒贬，需要引入词向量或预训练语言模型，并保持原文抽检。</div>
 </section>
 
 <!-- 第 60 页：案例二 1/2：美股 10-K 词典陷阱 -->
@@ -2441,7 +2451,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">财报与信贷文本应采用金融领域专用词典，避免日常通用词典将常规会计科目误计为风险信号。</span></div>
   <div class="pageno">60</div>
-  <div class="notes-data" hidden>Loughran & McDonald (2011, Journal of Finance) 对 50,115 份 10-K 的经典研究：通用 Harvard GI 词典标记的负面词频中 73.8% 在金融语境并不负面（如 tax, cost, capital, board, liability, depreciation）。</div>
+  <div class="notes-data" hidden>Loughran & McDonald（2011, Journal of Finance）对 50,115 份美国上市公司 10-K 年报的经典研究表明，通用 Harvard IV-4 情感词典标出的负面词出现次数中，高达 73.8% 在会计与财务语境下属于中性术语（如 liability、depreciation、tax、cost、capital、board），因此金融文本分析不能直接套用日常通用词典。</div>
 </section>
 
 <!-- 第 61 页：案例二 2/2：金融专用词典与大模型前视偏差 -->
@@ -2460,15 +2470,15 @@ sub,sup{font-size:13px}
       <div class="col">
         <div class="card"><div class="card-accent" style="background:var(--red);"></div><h4>前沿提醒：大模型情绪回测的前视偏差</h4>
           <div class="cline">直接让大语言模型对历史新闻打情绪分并回测，模型在预训练阶段可能已经见过后续企业违约或股价走势。</div>
-          <div class="cline"><b>Glasserman &amp; Lin (2023) 检验法：</b>隐去新闻标题中的<b>公司名（匿名化对照）</b>后重测，以剥离模型对特定公司事后记忆的干扰。</div></div>
+          <div class="cline"><b>Glasserman &amp; Lin (2023) 检验法：</b>隐去新闻标题中的<b>公司名（匿名化对照）</b>后重测，发现匿名标题的样本内收益反而更高，说明公司名引发的「分心效应」在特定设定下可能强于前视偏差，因此回测检验不可省略匿名化对照。</div></div>
         <div class="card"><h4>工程落地建议</h4>
-          <div class="cline">用大模型做历史回测时，须做<b>匿名化对照</b>或选用训练截止日早于样本期的模型，防范等价于第 04 部分未来函数的偏差。</div></div>
+          <div class="cline">用大模型做历史回测时，须做<b>匿名化对照</b>或选用训练截止日早于样本期的模型，防范等价于第 04 章未来函数的偏差。</div></div>
       </div>
     </div>
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">金融文本实操建议：采用领域专用词典、叠加前向否定词窗口过滤，并对大模型回测做匿名化防泄露验证。</span></div>
   <div class="pageno">61</div>
-  <div class="notes-data" hidden>介绍 LM 六表、中文金融情感词典（姜富伟、孟令超、唐国豪 2021，9228 词）、否定前缀过滤，以及 Glasserman & Lin (2023) 隐去公司名的前视偏差检验。</div>
+  <div class="notes-data" hidden>实务中可采用英文 LM 金融专用六维词典，或中文金融情感词典（姜富伟、孟令超、唐国豪，2021，共 9,228 词），并结合情感词前 2–3 词窗口的否定前缀规则。若使用大语言模型进行历史文本回测，还应参考 Glasserman & Lin（2023）的方法做公司名匿名化对照，以识别并防范模型预训练记忆导致的前视偏差与分心效应。</div>
 </section>
 
 <!-- ============ 08 综合实战（页 62–66） ============ -->
@@ -2483,8 +2493,8 @@ sub,sup{font-size:13px}
         <div class="card"><div class="card-accent" style="background:var(--deep);"></div><h4>业务问题</h4>
           <div class="cline">消费信贷场景：只用收入、负债、逾期等结构化字段够不够？加入借款人「用途描述」文本，违约识别能减少多少坏账损失？</div></div>
         <div class="card"><div class="card-accent"></div><h4>样本与防泄露切分</h4>
-          <div class="cline"><b>1,200</b> 条模拟信贷样本：train <b>700</b>（22.1%）/ val <b>300</b>（24.0%）/ test <b>200</b>（25.5%）</div>
-          <div class="cline sub">故意埋入 24 条异常收入（NaN/−1/999999）与 8 条空白或广告文本，全部仅用 train 中位数清洗</div></div>
+          <div class="cline"><b>1,200</b> 条模拟信贷样本：训练集 <b>700</b>（违约率 22.1%）/ 验证集 <b>300</b>（24.0%）/ 测试集 <b>200</b>（25.5%）</div>
+          <div class="cline sub">故意埋入 24 条异常收入（NaN/−1/999999）与 8 条空白或广告文本，全部仅用训练集（train）合法样本中位数清洗</div></div>
         <div class="card"><div class="card-accent" style="background:var(--orange);"></div><h4>贯穿全课知识点</h4>
           <div class="cline">清洗与防泄露 → 低维可解释文本指标 → 三类分类模型 + 神经网络 → 4:1 非对称代价阈值 20%</div></div>
       </div>
@@ -2492,7 +2502,7 @@ sub,sup{font-size:13px}
         <div class="fcard"><h4>两个对照实验（A vs B）</h4>
           <div class="fline" style="font-size:15px;"><b>A 组（纯结构化）：</b>收入、负债率、额度、工龄、逾期、查询、用途</div>
           <div class="fline" style="font-size:15px;"><b>B 组（结构化 + 文本）：</b>A 组 + 经否定前缀过滤的风险词数、保障词数、有效字数（3 个低维指标）</div>
-          <div class="fsmall">全部参数仅在 train 拟合，在 val 调优与定型，在 test 上只验收一次。</div></div>
+          <div class="fsmall">全部参数仅在训练集拟合，在验证集调优与定型，在测试集上只验收一次。</div></div>
         <div class="card"><h4>为何设计为「增量对照」</h4>
           <div class="cline">风控实务关注的不是文本模型单独的准确率，而是在已有结构化信贷字段之上，引入文本能否带来净坏账损失下降。</div></div>
       </div>
@@ -2500,7 +2510,7 @@ sub,sup{font-size:13px}
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">综合实战以「结构化基准 vs 文本增量」为主线，串联清洗、降维、多模型比较与代价阈值决策。</span></div>
   <div class="pageno">62</div>
-  <div class="notes-data" hidden>本实战作为课堂压轴演示，不布置成课后作业。重点讲清 1,200 条数据故意埋入脏数据与广告，必须按 train 统计量清洗，并说明为什么用 3 个可解释低维文本指标而不是直接塞上千维稀疏 TF-IDF。</div>
+  <div class="notes-data" hidden>综合实战模拟真实风控增量评估流程：在 1,200 条样本中刻意加入脏数据与广告文本，检验严格按训练集统计量清洗、将高维文本提炼为 3 个可解释低维指标（经否定过滤的风险词数、保障词数与有效字数），并在 20% 代价阈值下评估相对纯结构化基线的净损失降幅。</div>
 </section>
 
 <!-- 第 63 页：全流程架构 -->
@@ -2523,12 +2533,12 @@ sub,sup{font-size:13px}
           <g fill="none" stroke="#0758A8" stroke-width="2.5" marker-end="url(#arr7b)"><path d="M305 81 H410"/><path d="M705 81 H810"/><path d="M957 137 V177 H270 V213"/><path d="M520 293 H625"/></g>
         </svg>
       </div>
-      <div class="viz-cap"><span class="viz-caption-text">每一层都对应今天讲过的步骤：取数清洗 → 标准化 → 特征工程 → 分类/神经 → 业务代价决策</span></div>
+      <div class="viz-cap"><span class="viz-caption-text">每一层均对应前文各章介绍的方法步骤：取数清洗 → 标准化 → 特征工程 → 分类/神经 → 业务代价决策</span></div>
     </div>
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">预处理参数严格只在 train 拟合、文本经过否定词过滤，是整条流水线结果可复现的工程前提。</span></div>
   <div class="pageno">63</div>
-  <div class="notes-data" hidden>架构图把前面的模块连成一条线；特别强调文本进朴素贝叶斯和 kNN 时如果直接用上千维稀疏 TF-IDF 会发生维度灾难，转成 3 维可解释指标或 TruncatedSVD 才是正确做法。</div>
+  <div class="notes-data" hidden>五层流水线将全课核心方法串联起来：直接将上千维稀疏 TF-IDF 特征输入朴素贝叶斯或 kNN 容易引发维度灾难与噪声放大，因此先压缩为 3 个可解释文本指标（或采用 TruncatedSVD）再入模，同时严格锁定训练集拟合、验证集调优、测试集单次验收的边界。</div>
 </section>
 
 <!-- 第 64 页：真实增量对照实测结果 -->
@@ -2539,63 +2549,64 @@ sub,sup{font-size:13px}
     <div class="row">
       <div class="col" style="flex:1.25;">
         <table class="tbl">
-          <thead><tr><th>模型设定</th><th>val 召回 / 精确</th><th>val 总损失</th><th>test 召回 / 精确</th><th>test 总损失</th></tr></thead>
+          <thead><tr><th>模型设定</th><th>验证集 召回/精确</th><th>验证集 损失</th><th>测试集 召回/精确</th><th>测试集 损失</th></tr></thead>
           <tbody>
             <tr><td>决策树 (d=4) · <span style="white-space:nowrap;">纯结构化</span></td><td>38.9% / 47.5%</td><td>207</td><td>41.2% / 56.8%</td><td>136</td></tr>
             <tr style="background:var(--good-soft);"><td><b>决策树 (d=4) · + <span style="white-space:nowrap;">文本指标</span></b></td><td>72.2% / 81.2%</td><td class="gd"><b>92（↓56%）</b></td><td>74.5% / 77.6%</td><td class="gd"><b>63（↓54%）</b></td></tr>
             <tr><td>高斯朴素贝叶斯 · <span style="white-space:nowrap;">纯结构化</span></td><td>56.9% / 40.6%</td><td>184</td><td>78.4% / 53.3%</td><td>79</td></tr>
             <tr style="background:var(--good-soft);"><td><b>高斯朴素贝叶斯 · + <span style="white-space:nowrap;">文本指标</span></b></td><td>83.3% / 65.2%</td><td class="gd"><b>80（↓57%）</b></td><td>80.4% / 77.4%</td><td class="gd"><b>52（↓34%）</b></td></tr>
-            <tr><td>标准化 kNN · + <span style="white-space:nowrap;">文本指标</span></td><td>91.7% / 47.5%</td><td>97</td><td>88.2% / 53.6%</td><td>63</td></tr>
+            <tr><td>标准化 kNN (k=5) · <span style="white-space:nowrap;">纯结构化</span></td><td>77.8% / 29.5%</td><td>198</td><td>90.2% / 38.3%</td><td>94</td></tr>
+            <tr style="background:var(--good-soft);"><td><b>标准化 kNN (k=5) · + <span style="white-space:nowrap;">文本指标</span></b></td><td>91.7% / 47.5%</td><td class="gd"><b>97（↓51%）</b></td><td>88.2% / 53.6%</td><td class="gd"><b>63（↓33%）</b></td></tr>
             <tr><td>MLP 神经网络 · + <span style="white-space:nowrap;">文本指标</span></td><td>83.3% / 73.2%</td><td>70</td><td>82.4% / 71.2%</td><td><b>53</b></td></tr>
           </tbody>
         </table>
       </div>
       <div class="col" style="flex:0.85;">
         <div class="card"><div class="card-accent"></div><h4>三项实测结论</h4>
-          <div class="cline">① <b>文本增量显著：</b>三类基线模型加入 3 维文本指标后，test 总损失下降 <b>34%–54%</b>。</div>
-          <div class="cline">② <b>模型复杂未必最优：</b>MLP 在 val 最低（70），但 test 为 53，略逊于高斯贝叶斯（52），且可解释性更弱。</div>
-          <div class="cline">③ <b>否定过滤保留正常样本：</b>如 <b>L0990</b> 原文含「网贷、逾期、高息、借新还旧」4 个词典词，因前有「没有任何」「不涉及」，模型输出违约概率仅 <b>2.8%</b>。</div></div>
+          <div class="cline">① <b>文本增量显著：</b>决策树、高斯朴素贝叶斯与 kNN 三类基线模型加入 3 维文本指标后，测试集总损失下降 <b>33%–54%</b>。</div>
+          <div class="cline">② <b>复杂模型未必占优：</b>MLP 在验证集损失最低（70），但测试集（53）与高斯朴素贝叶斯（52）仅差 1 分，属 200 条小样本下的正常波动，且可解释性弱于基线模型。</div>
+          <div class="cline">③ <b>否定过滤避免误判：</b>如 <b>L0990</b> 原文含「网贷、逾期、高息、借新还旧」4 个风险词，因前有「没有任何」「不涉及」，模型输出违约概率仅 <b>2.8%</b>。</div></div>
       </div>
     </div>
   </div>
   <div class="keybar"><span class="key-label">要点</span><span class="key-text">高质量特征工程往往比复杂模型结构更决定效果上限：做好否定过滤后，基线模型同样可显著降低违约损失。</span></div>
   <div class="pageno">64</div>
-  <div class="notes-data" hidden>全部数字来自仓库 消费信贷违约与文本_模拟样本.csv 基准脚本实测。课堂讲评重点：1. 文本增量的真实幅度（34%–54%）；2. MLP 在 test 集不一定胜过简单基线，且失去直观规则；3. 用 L0990「名下没有任何网贷逾期记录，也不涉及高息借新还旧」回扣文本否定过滤的重要性。</div>
+  <div class="notes-data" hidden>全部实验数据由消费信贷违约与文本模拟数据集实测得出：1. 决策树、高斯朴素贝叶斯与 kNN 加入 3 维否定过滤文本指标后，测试集总损失均大幅下降（33%–54%）；2. 复杂模型 MLP 在 200 条测试集上并未显著优于简单基线（53 vs 52），且可解释性弱；3. 样本 L0990（原文含「没有任何网贷逾期记录，也不涉及高息借新还旧」）的 2.8% 低违约预测值，直接印证了否定词过滤的价值。</div>
 </section>
 
-<section class="slide" data-no="65" data-title="课后自愿复盘工具">
+<section class="slide" data-no="65" data-title="在线交互练习材料">
 <div class="tag">08 · 综合实战</div>
-<div class="title-row"><h2 class="slide-title">课后自愿体验：5 份离线交互材料（无作业要求）</h2><div class="slide-time">5 分钟</div></div>
+<div class="title-row"><h2 class="slide-title">延伸互动练习：5 份在线交互材料</h2><div class="slide-time">在线体验</div></div>
 <div class="content">
 <div class="grid2" style="flex:1;">
-<div class="card"><div class="card-accent"></div><h4>1. Groceries 购物篮 Agent 实操</h4>
-<div class="cline"><b>位置：</b>02_Agent关联分析实操/</div>
-<div class="cline sub">9,835 笔真实交易；对比按置信度与按提升度排序的差异，验证 whole milk 高频效应。</div></div>
+<div class="card"><div class="card-accent"></div><h4>1. Groceries 购物篮实操提示词</h4>
+<div class="cline"><a href="./apriori/classroom-prompt.html" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;">打开购物篮分析提示词与流程 ↗</a></div>
+<div class="cline sub">基于 9,835 笔真实交易；对比按置信度与按提升度排序的差异，验证 whole milk 高频效应。</div></div>
 <div class="card"><div class="card-accent" style="background:var(--orange);"></div><h4>2. kNN 医药生物估值图解</h4>
-<div class="cline"><b>位置：</b>03_分类算法/交付/kNN医药生物估值图解.html</div>
-<div class="cline sub">464 家 A 股医药公司；自由切换 k 值、原始/标准化/分位尺子，观察 LOO 准确率跃升。</div></div>
+<div class="cline"><a href="./classification/kNN医药生物估值图解.html" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;">打开 kNN 医药生物估值图解 ↗</a></div>
+<div class="cline sub">基于 464 家 A 股医药公司；自由切换 k 值与原始 / 标准化 / 排名分位尺度，观察 LOO 准确率变化。</div></div>
 <div class="card"><div class="card-accent" style="background:var(--deep);"></div><h4>3. 朴素贝叶斯与决策树推演</h4>
-<div class="cline"><b>位置：</b>03_分类算法/交付/朴素贝叶斯与决策树_推演.html</div>
+<div class="cline"><a href="./classification/朴素贝叶斯与决策树_推演.html" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;">打开贝叶斯与决策树分步推演 ↗</a></div>
 <div class="cline sub">14 位借款人与 2 位新申请人的 10 幕分步推演；直观比较先验 × 似然与信息增益切分。</div></div>
 <div class="card"><div class="card-accent"></div><h4>4. 神经网络与文本分析互动讲义</h4>
-<div class="cline"><b>位置：</b>04_人工神经网络/神经网络_信用卡审批互动.html &amp; 05_文本分析/文本分析_互动讲稿.html</div>
-<div class="cline sub">单文件双击离线可用；可手动调特征权重、看简单词典误判与原文核查。</div></div>
+<div class="cline"><a href="./neural-network/神经网络_信用卡审批互动.html" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;">神经网络信用卡审批互动 ↗</a> ｜ <a href="./text-analysis/interactive.html" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;">文本分析互动讲义 ↗</a></div>
+<div class="cline sub">可在线调整特征权重观察审批输出，并查看简单词典误判与原文核查对比。</div></div>
 </div>
-<div class="fcard" style="margin-top:12px;"><h4>集中串讲说明</h4>
-<div class="fline" style="font-size:15px;">本次辅修集中培训<b>不布置任何课后书面或编程作业</b>；上述文件均为单文件离线 HTML 或轻量提示词，感兴趣可直接双击体验。</div></div>
+<div class="fcard" style="margin-top:12px;"><h4>使用说明</h4>
+<div class="fline" style="font-size:15px;">上述交互页面均可直接在浏览器打开，适合在复习各章原理时动手调整参数、观察结果变化；课程作业要求与提交入口以课程主页「作业」栏目为准。</div></div>
 </div>
-<div class="keybar"><span class="key-label">要点</span><span class="key-text">课堂听懂方法框架，课后用离线小网页亲自点一点，直觉就会留下来。</span></div>
+<div class="keybar"><span class="key-label">要点</span><span class="key-text">通过在线交互页面调整参数、对照样例，有助于将各章方法框架转化为直观认识。</span></div>
 <div class="pageno">65</div>
-<div class="notes-data" hidden="">替代原作业页：明确告知辅修同学本次集中串讲不布置课后作业，把仓库现成的交互 HTML 作为自愿复盘工具交代清楚。</div>
+<div class="notes-data" hidden="">五份交互材料均已部署至课程网站，涵盖购物篮关联分析、kNN 医药估值尺度对比、朴素贝叶斯与决策树分步推演、神经网络权重调节以及文本词典误判对照，可随时打开动手验证课程结论。</div>
 </section>
 
-<section class="slide" data-no="66" data-title="全课回收">
+<section class="slide" data-no="66" data-title="全课要点总结">
 <div class="tag">08 · 综合实战</div>
-<div class="title-row"><h2 class="slide-title">200 分钟回收：一张清单带走</h2></div>
+<div class="title-row"><h2 class="slide-title">全课核心要点总结</h2></div>
 <div class="content">
 <div class="grid4" style="flex:1;">
-<div class="card"><div class="card-n">1</div><h4>另类数据与合规</h4><div class="cline">补的是时效与视角；自动化决策须可说明</div></div>
-<div class="card"><div class="card-n">2</div><h4>标准化与防泄露</h4><div class="cline">μ、σ 只从训练集学——防泄露第一红线</div></div>
+<div class="card"><div class="card-n">1</div><h4>另类数据与合规</h4><div class="cline">补充时效与视角；自动化决策须可说明</div></div>
+<div class="card"><div class="card-n">2</div><h4>标准化与防泄露</h4><div class="cline">μ、σ 等预处理参数仅由训练集估计（防数据泄露基本原则）</div></div>
 <div class="card"><div class="card-n">3</div><h4>复权与公告期</h4><div class="cline">先修价格再算收益；对齐用公告日</div></div>
 <div class="card"><div class="card-n">4</div><h4>清洗与 PCA</h4><div class="cline">先取对数和 MAD 缩尾，再做主成分合成</div></div>
 <div class="card"><div class="card-n">5</div><h4>提升度</h4><div class="cline">置信度高 ≠ 有增量；lift &gt; 1 才算数</div></div>
@@ -2604,9 +2615,9 @@ sub,sup{font-size:13px}
 <div class="card"><div class="card-n">8</div><h4>文本回原文</h4><div class="cline">领域词典 + 否定过滤；任何指标回原文核查</div></div>
 </div>
 </div>
-<div class="keybar"><span class="key-label">要点</span><span class="key-text">一句话收束：先把数据口径和业务代价定对，再让算法说话——人永远握着最后一道复核闸门。</span></div>
+<div class="keybar"><span class="key-label">要点</span><span class="key-text">核心原则：先确保数据口径与业务代价设定准确，再借助模型辅助判断，并始终保留人工复核机制。</span></div>
 <div class="pageno">66</div>
-<div class="notes-data" hidden="">8 张卡片对应全课 8 个核心结论，回收 200 分钟主线。</div>
+<div class="notes-data" hidden="">全课八条核心要点与全流程对应：第 1–4 条把关数据来源、防泄露、复权与降维清洗；第 5–8 条落实提升度判别、业务代价阈值、黑箱归因与文本原文复核。</div>
 </section>
 
 <!-- 底部控件 -->
@@ -2622,7 +2633,7 @@ sub,sup{font-size:13px}
 
 <!-- 讲稿抽屉 -->
 <aside id="notes">
-  <h3>讲稿提示</h3>
+  <h3>延伸阅读</h3>
   <div class="n-title" id="notes-title"></div>
   <div id="notes-body"></div>
 </aside>
@@ -2664,7 +2675,7 @@ sub,sup{font-size:13px}
   function syncNotes(){
     var s = slides[cur];
     var d = s.querySelector('.notes-data');
-    notesBody.textContent = d ? d.textContent : '（本页无讲解提示）';
+    notesBody.textContent = d ? d.textContent : '（本页无延伸说明）';
     notesTitle.textContent = '第 ' + s.getAttribute('data-no') + ' 页 · ' + s.getAttribute('data-title');
   }
   function go(i, quiet){
@@ -2763,7 +2774,7 @@ sub,sup{font-size:13px}
     e.stopPropagation();
     nbStep = nbStep >= 3 ? 0 : nbStep + 1;
     renderNb();
-    if (nbStep === 3) nbNote.textContent = '三条证据同时出现才翻转为欺诈：1% → 5.7% → 45.9% → 80.9%。';
+    if (nbStep === 3) nbNote.textContent = '三条证据叠加后，后验概率由 1% 升至 80.9%（若按第 48 页 16.7% 业务阈值，两条证据时已触发拦截）。';
     else if (nbStep === 0) nbNote.textContent = '先验只有 1%——点击按钮逐条叠加证据。';
     else nbNote.textContent = '继续点击叠加下一条证据。';
   });
@@ -2809,7 +2820,7 @@ sub,sup{font-size:13px}
       btnCaseA.textContent = caseAThr20 ? '切换：20% 代价阈值 → 50% 默认' : '切换：默认 50% 阈值 → 20% 代价阈值';
       if (caseANote) {
         caseANote.innerHTML = caseAThr20
-          ? '已切至 <b>20% 业务代价阈值</b>：GNB 与逻辑回归均正确拦截 C292、C294 两名违约客户，验证集总损失显著下降。'
+          ? '已切至 <b>20% 业务代价阈值</b>：GNB 与逻辑回归均拦截了 C292、C294 两名违约客户，验证集总损失明显下降；同时正常客户 C290 在 GNB 与 LR 下转为误拒，体现「以少量误拒换取大幅减少漏放」的代价权衡（注：此处 GNB 未经概率校准，直接套阈值会放大误拒）。'
           : '按默认 50% 阈值，贝叶斯与逻辑回归对 C292、C294 均予放行；切换至 4:1 误判代价对应的 <b>20% 阈值</b>后，三类模型验证集总损失均明显下降。';
       }
     });
