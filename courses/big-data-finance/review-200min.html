@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>大数据金融 · 课程课件（66 页）</title>
-<meta name="description" content="大数据金融课程串讲课件：导论与合规、数据与股票取数清洗、特征降维、关联规则、分类与评分卡、神经网络与文本分析、多组实证与教学案例及综合实战。单文件网页，含内联 SVG 动画、互动对比与延伸阅读抽屉。">
+<title>大数据金融 · 串讲课件（66 页·校对美化版）</title>
+<meta name="description" content="大数据金融课程串讲课件校对美化版：区分公开数据、模拟数据与教学算例，统一术语、图表标注和课堂投影版式，保留 66 页结构、离线呈现与互动操作。">
 <style>
 :root{--scale:1}
 *{box-sizing:border-box;}
@@ -393,8 +393,7 @@ sub,sup{font-size:13px}
 .p56-row{display:grid;grid-template-columns:182px 1fr 60px;gap:8px;align-items:center;padding:3px 7px;border-radius:2px}
 .p56-row.p56-base{background:var(--soft);border-left:3px solid var(--muted)}
 .p56-row.p56-total{background:var(--red-soft);border-left:3px solid var(--red)}
-.p56-lbl b{display:block;font-size:13.2px;color:var(--ink);line-height:1.18}
-.p56-lbl span{display:block;font-size:11.8px;color:var(--muted);line-height:1.18;margin-top:1px}
+.p56-lbl{font-size:15px;font-weight:700;color:var(--ink);line-height:1.35}
 .p56-track{height:13px;background:var(--soft);position:relative;border-radius:1px}
 .p56-row.p56-base .p56-track,.p56-row.p56-total .p56-track{background:#fff;border:1px solid var(--line)}
 .p56-zero{position:absolute;left:12%;top:-3px;bottom:-3px;border-left:1.5px solid var(--ink);z-index:2}
@@ -406,6 +405,98 @@ sub,sup{font-size:13px}
 .p56-bar.tot{left:0;background:var(--red)}
 .p56-val{font-family:var(--font-mono);font-size:13.5px;font-weight:800;text-align:right;white-space:nowrap}
 .p56-val.pos{color:var(--red)}.p56-val.neg{color:var(--good)}.p56-val.base{color:var(--ink)}
+/* 第 56 页：MLP 拒贷与《个保法》第 24 条说明 */
+.sim-badge{display:inline-block;font-size:12px;font-weight:600;color:var(--ink-2);background:var(--soft);border:1px solid var(--line);padding:2px 6px;margin-left:5px;vertical-align:middle;white-space:nowrap}
+.title-row .sim-badge{margin:0;flex-shrink:0}
+.slide[data-no="30"] .viz-fig svg{display:block;max-width:660px;max-height:100%;aspect-ratio:660 / 430}
+.slide[data-no="55"] .timeline text{font-size:16px}
+.slide[data-no="55"] .timeline .timeline-small{font-size:14px}
+/* 第 49 页：概率与加权损失分标尺 */
+.customer{border-bottom:1px solid var(--line)}
+.customer:last-child{border-bottom:0}
+.customer .who{padding-left:9px;border-left:3px solid var(--line)}
+/* 例题展开按钮不压住答案 */
+.ex-box{position:relative}
+.ex-box>.ex-title{padding-right:90px}
+.ex-box>.ex-a{padding-bottom:48px}
+.ex-box>button[id^="btn-ex"]{position:absolute;left:18px;bottom:16px;margin-top:0!important}
+/* 第 56 页：概率标尺与 SHAP 贡献标尺完全分开 */
+.slide[data-no="56"] .p56-banner{font-size:15.5px;line-height:1.55;margin-bottom:12px;padding:12px 14px}
+.slide[data-no="56"] .viz-badge{max-width:60%;white-space:normal;line-height:1.4;text-align:right;padding:4px 7px}
+.slide[data-no="56"] .viz-title{line-height:1.5}
+.p56-prob{padding:7px 10px 10px;border:1px solid var(--line);background:var(--paper);margin-bottom:10px}
+.p56-prob-head{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:14px;margin-bottom:8px}
+.p56-prob-track{position:relative;height:26px;background:var(--card);border:1px solid var(--line)}
+.p56-prob-start,.p56-prob-total{position:absolute;top:5px;bottom:5px}
+.p56-prob-start{left:0;width:23.5%;background:var(--good)}
+.p56-prob-total{left:23.5%;width:51.4%;border-left:2px solid var(--card);background:var(--red)}
+.p56-prob-thr{position:absolute;left:20%;top:-5px;bottom:-5px;border-left:2px dashed var(--amber)}
+.p56-prob-legend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:13px;color:var(--ink-2);margin-top:7px;line-height:1.5}
+.p56-swatch{display:inline-flex;align-items:center;gap:5px}
+.p56-swatch::before{content:"";width:14px;height:8px;background:var(--muted)}
+.p56-swatch.start::before{background:var(--good)}.p56-swatch.total::before{background:var(--red)}
+.p56-swatch.threshold::before{width:0;height:13px;border-left:2px dashed var(--amber)}
+.p56-contrib-title{font-size:14px;font-weight:700;margin:2px 0 7px;line-height:1.5}
+.p56-row.p56-base,.p56-row.p56-total{display:none}
+.p56-track{background:linear-gradient(to right,var(--paper) 0 42%,transparent 42% 58%,var(--paper) 58% 100%);border-bottom:1px solid var(--line);height:17px}
+.p56-zero{left:50%;top:-3px;bottom:-3px;border-left:1.5px solid var(--ink)}
+.p56-bar.pos{left:50%;background:var(--red)}
+.p56-bar.neg{background:var(--good)}
+.p56-val{font-size:14px!important}
+.slide[data-no="56"] .viz-cap{font-size:14px}
+.slide[data-no="56"] .viz-box{min-width:0}
+/* 收尾：提高小字号页的可读性，保持原有内容布局 */
+.slide[data-no="17"] .tbl td,.slide[data-no="35"] .tbl td{font-size:15px;line-height:1.55}
+.slide[data-no="26"] .tbl td,.slide[data-no="26"] .tbl th{font-size:20px;line-height:1.55;padding:12px 14px}
+.slide[data-no="47"] .tbl td{font-size:17px}
+.slide[data-no="53"] .tbl td,.slide[data-no="53"] .tbl th{font-size:17px;line-height:1.5}
+.slide[data-no="55"] .cline{font-size:17px;line-height:1.5}
+.slide[data-no="56"] .card h4,.slide[data-no="56"] .fcard h4{font-size:18px;line-height:1.45}
+.slide[data-no="56"] .cline,.slide[data-no="56"] .fsmall{font-size:15px;line-height:1.5}
+.slide[data-no="56"] .card,.slide[data-no="56"] .fcard{padding:12px 16px}
+.slide[data-no="56"] .p56-prob{flex-shrink:0;padding:5px 8px;margin-bottom:4px}
+.slide[data-no="56"] .p56-prob-legend{display:flex;flex-wrap:nowrap;gap:3px 9px;font-size:12px;margin-top:4px;white-space:nowrap}
+.slide[data-no="56"] .p56-prob-track{height:20px}
+.slide[data-no="56"] .p56-contrib-title{font-size:13px;line-height:1.4;margin:0 0 3px}
+.slide[data-no="56"] .p56-track{height:13px}
+.slide[data-no="56"] .viz-cap{font-size:13px;line-height:1.4}
+.slide[data-no="64"] .tbl th,.slide[data-no="64"] .tbl td{font-size:14px;line-height:1.5;padding:8px}
+.slide[data-no="64"] .card{padding:18px}
+.slide[data-no="64"] .cline{font-size:17px;line-height:1.55}
+.case-legend,.cost-detail{font-size:15px;line-height:1.55}
+.evidence-title{font-size:19px;line-height:1.5}
+.who span{font-size:15px;line-height:1.55}
+.bar-row{font-size:16px}
+.cost-row{font-size:16px}
+.case-note{font-size:16px;line-height:1.55}
+.nav-item:focus-visible,.btn:focus-visible,#ctrl button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.slide.active,.ex-a.open{animation:none}.nb-fill,#pca-projections{transition:none}}
+/* 课堂投影：画布按视口缩放，保留固定布局。 */
+#stage{flex:0 0 1280px}
+.nav-item{white-space:nowrap;min-width:0}
+.title-row{gap:16px}
+.slide-time{flex-shrink:0}
+.slide[data-no="47"] .tbl th,.slide[data-no="47"] .tbl td{font-size:16px;padding:8px;line-height:1.45}
+.slide[data-no="47"] .tbl th:first-child{width:35%}
+.slide[data-no="47"] .tbl th:last-child{width:23%}
+.slide[data-no="47"] .col{gap:12px}
+.slide[data-no="47"] .cline{font-size:17px;line-height:1.5}
+.slide[data-no="49"] .customer{padding:6px 0}
+.slide[data-no="49"] .title-row{align-items:center}
+.slide[data-no="49"] .cost-row{padding:6px 0}
+.slide[data-no="49"] .case-note{margin-top:8px}
+.slide[data-no="53"] .card,.slide[data-no="53"] .fcard{padding:13px 17px}
+.slide[data-no="53"] .key-text{line-height:1.45}
+.slide[data-no="56"] .col{gap:12px}
+.slide[data-no="56"] .card,.slide[data-no="56"] .fcard{justify-content:flex-start}
+.slide[data-no="56"] .viz-head{flex-shrink:0}
+.slide[data-no="56"] .p56-fig{min-height:0;flex:1;justify-content:center;padding:6px 10px}
+.slide[data-no="56"] .p56-chart{gap:4px}
+.slide[data-no="56"] .p56-row{grid-template-columns:160px minmax(0,1fr) 76px;gap:10px;padding:3px 0}
+.slide[data-no="56"] .p56-val{color:var(--ink)}
+.slide[data-no="56"] .p56-track{background:var(--soft);border:0}
+.slide[data-no="56"] .p56-axis{padding:0;font-size:12px;color:var(--muted)}
+.p56-axis>div{display:flex;justify-content:space-between}
 code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:2px;}
 </style>
 </head>
@@ -903,7 +994,7 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
 <div class="cline">① <b>取 key</b>：登录 tushare.pro → 个人中心 → MCP Server → 复制 MCP key / json。</div>
 <div class="cline">② <b>接入</b>：在 Cursor、Claude Code、OpenClaw 等工具里 Add MCP，粘贴保存并打开开关，出现 tushareMCP 节点即成功；远程 URL 接入，<b>无需本地部署服务</b>。</div>
 <div class="cline">③ <b>对话取数</b>：如「取申万医药生物 2025 年报营收与 ROE，存成 CSV 到 data_cache/」，Agent 调用 tushareMCP 返回并落盘。</div>
-<div class="fline" style="font-size:14px;line-height:1.55;font-family:ui-monospace,Menlo,monospace;">"mcpServers": {"tushareMcp": {<br/>&nbsp;&nbsp;"url": "https://api.tushare.pro/mcp/token=你的token"}}</div></div>
+<div class="cline">官方接入说明见 <a href="https://tushare.pro/document/2?doc_id=463" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;">Tushare 文档 doc_id=463 ↗</a>。远程地址可能含认证参数，仅粘贴到本地受信任的 MCP 配置页面，不在课件或群聊中展示。</div></div>
 <div class="card"><h4>实操核验步骤</h4>
 <div class="cline">可尝试让 AI 工具通过 MCP 抓取 2026-04-30 医药生物收盘 PB，并与第 15 页接口脚本取数结果逐项核对；分享配置或截图前须隐去 token，返回结果须检查字段、日期与样本量。</div></div>
 </div>
@@ -1178,7 +1269,7 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
           <div class="fline">① 每股送转 0.4、派息 0.3</div>
           <div class="fline">② 参考价 =(30−0.3)/(1+0.4)=21.21 元</div>
           <div class="fline">③ 前复权历史×0.707；后复权现价×1.414</div>
-          <div class="fsmall">除权前收盘 30 元；0.707=21.21/30，1.414=30/21.21。</div></div>
+          <div class="fsmall">除权前收盘 30 元。按未取整的精确价 297/14 元计算，参考价/前收盘 ≈ 0.707，前收盘/参考价 ≈ 1.414。两个显示值均独立四舍五入，不是互为精确倒数。</div></div>
         <div class="card"><h4>读法</h4>
           <div class="cline">除权日 30→21.21 是假缺口（−29.3%），复权后序列连续；送转+派息须用综合公式。</div></div>
       </div>
@@ -1209,37 +1300,37 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
     <div class="row">
       <div class="col">
         <div class="card"><div class="card-accent"></div><h4>维度灾难</h4>
-          <div class="cline">特征维度 p 过高时，样本在高维空间中极度稀疏：任意两点距离趋近、区分度消失。</div>
-          <div class="cline sub">直接后果：kNN 找不到「真正近」的邻居，模型看似拟合很好实则过拟合。</div></div>
+          <div class="cline">样本量固定时，维度升高会使空间更稀疏。在一些常见分布下，最近距离与最远距离的相对差异也会缩小。</div>
+          <div class="cline sub">后果是距离可能难以区分近邻，影响 kNN 的分类效果。</div></div>
         <div class="card"><div class="card-accent" style="background:var(--orange);"></div><h4>多重共线性</h4>
           <div class="cline">ROE 与 ROA、营收与总资产、5 日与 10 日均线——金融指标之间天然高度相关。</div>
           <div class="cline sub">重复信息放大参数估计方差，模型变得不稳定。</div></div>
       </div>
       <div class="col">
         <div class="viz-box">
-          <div class="viz-head"><span class="viz-title">直觉：维度越高，邻居越远</span></div>
+          <div class="viz-head"><span class="viz-title">二维投影的稀疏化示意</span><span class="viz-badge">机制示意</span></div>
           <div class="viz-fig">
             <svg viewBox="0 0 480 300" style="width:94%;height:94%;" aria-label="维度灾难直觉图">
               <g transform="translate(30,40)">
                 <rect x="0" y="0" width="190" height="190" fill="none" stroke="#0758A8" stroke-width="2"/>
                 <path d="M -4 8 L 0 0 L 4 8 M 182 186 L 190 190 L 182 194" fill="none" stroke="#0758A8" stroke-width="2"/>
-                <text x="95" y="-12" text-anchor="middle" font-size="16" font-weight="700" fill="#121A1E">2 维：点挤在一起</text>
+                <text x="95" y="-12" text-anchor="middle" font-size="16" font-weight="700" fill="#121A1E">2 维：8 个点较密集</text>
                 <circle cx="45" cy="60" r="6" fill="#BD3E2F"/><circle cx="80" cy="80" r="6" fill="#BD3E2F"/><circle cx="70" cy="120" r="6" fill="#BD3E2F"/><circle cx="120" cy="95" r="6" fill="#BD3E2F"/><circle cx="95" cy="145" r="6" fill="#BD3E2F"/><circle cx="140" cy="60" r="6" fill="#BD3E2F"/><circle cx="60" cy="150" r="6" fill="#BD3E2F"/><circle cx="150" cy="130" r="6" fill="#BD3E2F"/>
               </g>
               <g transform="translate(270,40)">
                 <rect x="0" y="0" width="190" height="190" fill="none" stroke="#BD3E2F" stroke-width="2"/>
                 <path d="M -4 8 L 0 0 L 4 8 M 182 186 L 190 190 L 182 194" fill="none" stroke="#BD3E2F" stroke-width="2"/>
-                <text x="95" y="-12" text-anchor="middle" font-size="16" font-weight="700" fill="#BD3E2F">高维：同样点数几乎全散</text>
+                <text x="95" y="-12" text-anchor="middle" font-size="16" font-weight="700" fill="#121A1E">高维的二维投影示意</text>
                 <circle cx="30" cy="30" r="6" fill="#0758A8"/><circle cx="160" cy="45" r="6" fill="#0758A8"/><circle cx="90" cy="170" r="6" fill="#0758A8"/><circle cx="55" cy="110" r="6" fill="#0758A8"/><circle cx="170" cy="150" r="6" fill="#0758A8"/><circle cx="120" cy="70" r="6" fill="#0758A8"/><circle cx="35" cy="165" r="6" fill="#0758A8"/><circle cx="150" cy="105" r="6" fill="#0758A8"/>
               </g>
-              <text x="240" y="270" text-anchor="middle" font-size="15" fill="#536166">同样 8 个点：高维中距离趋同，最近邻失效</text>
+              <text x="240" y="270" text-anchor="middle" font-size="15" fill="#536166">左右独立布点，仅示意高维稀疏；距离集中须在完整高维空间度量</text>
             </svg>
           </div>
         </div>
       </div>
     </div>
   </div>
-  <div class="keybar"><span class="key-label">要点</span><span class="key-text">高维稀疏与指标多重共线性是特征降维的两个主要动因。</span></div>
+  <div class="keybar"><span class="key-label">要点</span><span class="key-text">高维可能削弱近邻区分度。相关特征也可能增加线性模型的参数估计方差。</span></div>
   <div class="pageno">25</div>
   <div class="notes-data" hidden>维度灾难的核心直觉是：随着维度升高，有限样本在空间中迅速稀疏，任意两点距离趋同，依赖近邻距离的算法（如 kNN）随之失效；同时金融财务指标普遍存在多重共线性，需要通过降维提取独立信息。</div>
 </section>
@@ -1305,7 +1396,7 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
       <div class="col">
         <div class="fcard"><h4>主成分 = 原始特征的线性组合</h4>
           <div class="fline"><span class="fb">Y<sub>k</sub> = p<sub>k</sub><sup>T</sup> X = p<sub>k1</sub>X<sub>1</sub> + … + p<sub>kp</sub>X<sub>p</sub></span>，‖p<sub>k</sub>‖ = 1</div>
-          <div class="fsmall">第 1 轴取方差最大的投影方向；第 2 轴与第 1 轴正交且方差次大，依此类推。</div></div>
+          <div class="fsmall">X 为中心化后的特征向量。第 1 轴使投影方差最大，后续各轴在与前面各轴正交的方向中依次选择。</div></div>
         <div class="fcard"><h4>方差贡献率与累计贡献率</h4>
           <div class="fline"><span class="fb">ω<sub>k</sub> = λ<sub>k</sub> / Σλ<sub>i</sub></span>，　<span class="fb">η<sub>m</sub> = Σ<sub>k≤m</sub> λ<sub>k</sub> / Σ<sub>i</sub> λ<sub>i</sub></span></div>
           <div class="fsmall">实证常保留 η<sub>m</sub> ≥ 80%~85% 的前 m 个主成分；特征值 λ<sub>k</sub> 从协方差矩阵或相关矩阵求得。</div></div>
@@ -1316,7 +1407,7 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
         <div class="card"><h4>金融用途</h4>
           <div class="cline">把一组高度相关的盈利 / 规模 / 成长指标合成一个综合因子；或把几十维信贷特征压到个位数维度再入模型。</div></div>
         <div class="card"><h4>特征向量与载荷区分</h4>
-          <div class="cline">软件输出的单位特征向量 p<sub>k</sub>（如 <code>sklearn</code> 的 <code>components_</code>）决定投影方向；严格统计学意义上的主成分载荷（主成分与原变量的相关系数）为 p<sub>kj</sub>√λ<sub>k</sub>。特征向量符号可整体翻转，解读前须统一方向。</div></div>
+          <div class="cline">软件输出的单位特征向量 p<sub>k</sub>（如 <code>sklearn</code> 的 <code>components_</code>）决定投影方向；对标准化变量，主成分得分与原变量的相关系数为 p<sub>kj</sub>√λ<sub>k</sub>。特征向量符号可整体翻转，解读前须统一方向。</div></div>
       </div>
     </div>
   </div>
@@ -1354,7 +1445,7 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
     <div class="split-wrap">
       <div class="split-left">
         <div class="viz-box">
-          <div class="viz-head"><span class="viz-title">散点向方差最大轴投影</span>
+          <div class="viz-head"><span class="viz-title">PCA 投影示意</span><span class="viz-badge">教学算例</span>
             <button type="button" class="btn" id="btn-pca">播放投影动画</button></div>
           <div class="viz-fig">
             <svg viewBox="0 0 660 430" style="width:100%;height:100%;" aria-label="PCA 降维投影示意图">
@@ -1363,19 +1454,26 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
               <text x="315" y="389" font-size="18" fill="#536166">标准化 ROE (X1)</text>
               <text x="96" y="96" font-size="18" fill="#536166">标准化 ROA (X2)</text>
               <line x1="170" y1="340" x2="410" y2="100" stroke="#121A1E" stroke-width="3" stroke-dasharray="8 6"/>
-              <text x="90" y="45" font-size="18" font-weight="800" fill="#121A1E">第一主成分 PC1（λ1 = 1.8，45° 方向）</text>
+              <text x="90" y="45" font-size="18" font-weight="800" fill="#121A1E">PC1（λ1 = 1.8，等比例坐标下为 45°）</text>
               <g>
                 <circle cx="194" cy="302" r="7" fill="#BD3E2F"/><circle cx="243" cy="292" r="7" fill="#BD3E2F"/><circle cx="241" cy="240" r="7" fill="#BD3E2F"/><circle cx="292" cy="232" r="7" fill="#BD3E2F"/><circle cx="302" cy="183" r="7" fill="#BD3E2F"/><circle cx="364" cy="155" r="7" fill="#BD3E2F"/><circle cx="374" cy="126" r="7" fill="#BD3E2F"/>
               </g>
               <g id="pca-projections" opacity="0" style="transition:opacity .8s ease;">
-                <line x1="194" y1="302" x2="201" y2="309" stroke="#0758A8" stroke-width="1.5" stroke-dasharray="3 3"/>
-                <line x1="243" y1="292" x2="231" y2="279" stroke="#0758A8" stroke-width="1.5" stroke-dasharray="3 3"/>
-                <line x1="241" y1="240" x2="255" y2="255" stroke="#0758A8" stroke-width="1.5" stroke-dasharray="3 3"/>
-                <line x1="292" y1="232" x2="285" y2="225" stroke="#0758A8" stroke-width="1.5" stroke-dasharray="3 3"/>
-                <line x1="302" y1="183" x2="315" y2="195" stroke="#0758A8" stroke-width="1.5" stroke-dasharray="3 3"/>
-                <line x1="364" y1="155" x2="360" y2="150" stroke="#0758A8" stroke-width="1.5" stroke-dasharray="3 3"/>
-                <line x1="374" y1="126" x2="379" y2="131" stroke="#0758A8" stroke-width="1.5" stroke-dasharray="3 3"/>
-                <circle cx="201" cy="309" r="7" fill="#0758A8"/><circle cx="231" cy="279" r="7" fill="#0758A8"/><circle cx="255" cy="255" r="7" fill="#0758A8"/><circle cx="285" cy="225" r="7" fill="#0758A8"/><circle cx="315" cy="195" r="7" fill="#0758A8"/><circle cx="360" cy="150" r="7" fill="#0758A8"/><circle cx="379" cy="131" r="7" fill="#0758A8"/>
+                <line x1="194" y1="302" x2="201" y2="309" stroke="#0758A8" stroke-width="2.5" stroke-dasharray="5 3"/>
+                <line x1="243" y1="292" x2="230.5" y2="279.5" stroke="#0758A8" stroke-width="2.5" stroke-dasharray="5 3"/>
+                <line x1="241" y1="240" x2="255.5" y2="254.5" stroke="#0758A8" stroke-width="2.5" stroke-dasharray="5 3"/>
+                <line x1="292" y1="232" x2="285" y2="225" stroke="#0758A8" stroke-width="2.5" stroke-dasharray="5 3"/>
+                <line x1="302" y1="183" x2="314.5" y2="195.5" stroke="#0758A8" stroke-width="2.5" stroke-dasharray="5 3"/>
+                <line x1="364" y1="155" x2="359.5" y2="150.5" stroke="#0758A8" stroke-width="2.5" stroke-dasharray="5 3"/>
+                <line x1="374" y1="126" x2="379" y2="131" stroke="#0758A8" stroke-width="2.5" stroke-dasharray="5 3"/>
+                <path d="M 264 246 L 255 237 L 246 246" fill="none" stroke="#0758A8" stroke-width="2"/>
+                <rect x="197" y="305" width="8" height="8" fill="#0758A8"/>
+                <rect x="226.5" y="275.5" width="8" height="8" fill="#0758A8"/>
+                <rect x="251.5" y="250.5" width="8" height="8" fill="#0758A8"/>
+                <rect x="281" y="221" width="8" height="8" fill="#0758A8"/>
+                <rect x="310.5" y="191.5" width="8" height="8" fill="#0758A8"/>
+                <rect x="355.5" y="146.5" width="8" height="8" fill="#0758A8"/>
+                <rect x="375" y="127" width="8" height="8" fill="#0758A8"/>
               </g>
               <g transform="translate(455, 240)">
                 <rect x="0" y="-14" width="130" height="14" rx="3" fill="#0758A8"/>
@@ -1385,20 +1483,20 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
               </g>
             </svg>
           </div>
-          <div class="viz-cap"><span class="viz-caption-text">红色 = 原始特征点，蓝色 = PC1 投影点（方差最大方向）</span></div>
+          <div class="viz-cap"><span class="viz-caption-text">红色圆点为示意样本，蓝色方点为 PC1 上的正交投影。方差比例取自第 29 页的相关矩阵。</span></div>
         </div>
       </div>
       <div class="split-right">
-        <div class="fcard"><h4>实战注意 1：先标准化再 PCA</h4>
+        <div class="fcard"><h4>实战注意 1：按量纲选择标准化</h4>
           <div class="fline" style="font-size:14.5px;">不标准化时，「亿元级营业收入」的方差会垄断第一主成分，比率指标形同虚设。</div></div>
         <div class="fcard"><h4>实战注意 2：看建模目标选路线</h4>
           <div class="fline" style="font-size:14.5px;">预测违约率、合成因子 → PCA 消共线性很有效；监管要求逐项解释拒绝原因 → 回到特征选择。</div></div>
         <div class="card"><h4>几何性质说明</h4>
-          <div class="cline">两个标准化变量正相关时，PC1 恒为 45° 方向（特征向量 (1,1)/√2，与 r 大小无关）；r 只决定第一主成分吸收多少方差：r=0.8 时为 90%，r=0.3 时降至 65%。</div></div>
+          <div class="cline">对 <b>2×2 相关矩阵</b>，两个标准化变量正相关时，PC1 方向为 (1,1)/√2；等比例坐标下称 45°。r 只决定其解释的方差比例：r=0.8 时为 90%，r=0.3 时为 65%。此结论不适用于一般多维 PCA。</div></div>
       </div>
     </div>
   </div>
-  <div class="keybar"><span class="key-label">要点</span><span class="key-text">PCA 建模前须做 Z-Score 标准化，避免大数值量纲垄断主成分方向。</span></div>
+  <div class="keybar"><span class="key-label">要点</span><span class="key-text">量纲不同且希望等权衡量各变量时，可先用 Z-Score 标准化，再基于相关矩阵做 PCA。</span></div>
   <div class="pageno">30</div>
   <div class="notes-data" hidden>点击播放按钮可观察散点向第一主成分轴（PC1）的垂直投影。两个标准化变量正相关时，相关矩阵的特征向量恒为 (1,1)/√2（即 45° 方向），与相关系数 r 的大小无关；r 只决定 PC1 能解释多少方差。除累计贡献率 80%–85% 外，还常参考 Kaiser 准则（保留 λ > 1 的成分）和碎石图拐点，出现分歧时以验证集下游任务表现为准。</div>
 </section>
@@ -1427,7 +1525,7 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
           </tbody>
         </table>
         <div class="fcard"><h4>清洗前后标准差收敛对照</h4>
-          <div class="fline" style="font-size:15px;">营收同比标准差从 <b>257.39%</b> 降至 <b>18.65%</b>（缩小约 13 倍），多数公司的正常经营差异不再被少数极值掩盖。</div></div>
+          <div class="fline" style="font-size:15px;">营收同比标准差从 <b>257.39%</b> 降至 <b>18.65%</b>（前者约为后者的 13.8 倍，或缩小至约 1/14），多数公司的正常经营差异不再被少数极值掩盖。</div></div>
       </div>
     </div>
   </div>
@@ -1448,7 +1546,7 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
           <div class="fline" style="font-size:15px;margin-top:6px;">特征值：λ<sub>1</sub> = <b>1.45</b>（48.3%）、λ<sub>2</sub> = <b>1.04</b>（34.6%）、λ<sub>3</sub> = 0.51（17.1%）</div>
           <div class="fsmall">前两个主成分累计解释 <b>82.9%</b> 方差（超过 80% 线），且恰好满足 Kaiser 准则（λ &gt; 1）。</div></div>
         <div class="card"><h4>从数字回到投资直觉</h4>
-          <div class="cline">在保留 82.9% 总方差的前提下，将三维财务指标压缩为两个正交主成分，消除了共线性，可以直接作为估值或选股模型输入。</div></div>
+          <div class="cline">在保留 82.9% 总方差的前提下，将三维财务指标压缩为两个正交主成分。其样本得分两两线性不相关，可减少后续线性或距离模型输入的共线性。</div></div>
       </div>
       <div class="col">
         <table class="tbl">
@@ -1513,19 +1611,19 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
           <div class="fsmall">比较人群从全店 1000 缩到买茶叶的 500。</div></div>
         <div class="fcard"><h4>③ 提升度：是否超越独立假设</h4>
           <div class="fline">全店本来就有 90% 买咖啡 → 90% ÷ 90% = <span class="fb" style="color:var(--red);">1.0</span></div>
-          <div class="fsmall">提升度 &gt; 1 才有增量；本例茶叶并没有带动咖啡。</div></div>
+          <div class="fsmall">提升度 &gt; 1 表示联合出现超过独立基准。本例为 1.0，未观察到茶叶购买者中咖啡购买概率超过全店基准；这不能推断因果。</div></div>
       </div>
       <div class="col">
         <div class="card"><h4>对照：银行业务教学算例</h4>
           <div class="cline">存款客户中 <b>75%</b> 持有保险，而全体客户仅 <b>2/3（≈66.7%）</b>。</div>
-          <div class="cline">提升度 = 75% ÷ 66.7% ≈ <b>1.125 &gt; 1</b> → 存款 → 保险是真正有增量的搭配。</div></div>
+          <div class="cline">提升度 = 75% ÷ 66.7% ≈ <b>1.125 &gt; 1</b> → 在本教学算例中，二者呈正向共现；仍须结合支持度与业务意义判断。</div></div>
         <div class="card"><h4>概念对齐</h4>
           <div class="cline">一笔小票 / 一位客户的全部产品 = <b>事务</b>；单个商品 / 产品 = <b>项</b>；「如果…那么…」= <b>规则</b>（前件 → 后件）。</div>
-          <div class="cline" style="color:var(--red);">规则只说常一起出现，不说明谁导致谁；提升度 &lt; 1 是此消彼长的负相关，不等于互斥。</div></div>
+          <div class="cline" style="color:var(--red);">规则只说常一起出现，不说明谁导致谁；提升度 &lt; 1 表示正向共现低于独立基准，因取值不对称，不宜直接称为「此消彼长」，也不代表互斥。</div></div>
       </div>
     </div>
   </div>
-  <div class="keybar"><span class="key-label">要点</span><span class="key-text">高置信度可能源于后件商品本身普及；判断规则是否带来增量，须以提升度大于 1 为准。</span></div>
+  <div class="keybar"><span class="key-label">要点</span><span class="key-text">高置信度可能来自后件的高基准占比；须结合支持度、提升度与业务复核判断规则价值。</span></div>
   <div class="pageno">34</div>
   <div class="notes-data" hidden>「茶叶与咖啡」反例揭示了关联规则中最关键的辨析：90% 的高置信度并不代表关联有效，因为全店原本就有 90% 的顾客购买咖啡（提升度 Lift = 1.0）。只有当 Lift > 1 时，前件才真正带来了后件购买概率的增量。</div>
 </section>
@@ -1582,12 +1680,12 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
         <table class="tbl">
           <thead><tr><th>闸口</th><th>何时发生</th><th>用什么阈值</th><th>管什么</th></tr></thead>
           <tbody>
-            <tr><td class="gd">候选剪枝</td><td>连接之后、计数之前</td><td>先验性质（含非频繁子集）</td><td>是否仍需扫描数据库</td></tr>
-            <tr><td class="gd">规则筛选</td><td>频繁集拆成规则之后</td><td>最小置信度 / 提升度</td><td>哪条规则值得留下使用</td></tr>
+            <tr><td class="gd">候选剪枝</td><td>连接之后、计数之前</td><td>先验性质（含非频繁子集）</td><td>是否计入剩余候选频次</td></tr>
+            <tr><td class="gd">规则筛选</td><td>频繁集拆成规则之后</td><td>最小置信度 / 提升度</td><td>哪些规则进入业务复核</td></tr>
           </tbody>
         </table>
         <div class="card"><h4>银行案例效果</h4>
-          <div class="cline">对银行客户持有产品数据，10 个候选规则经<b>支持度过滤 + 置信度 / 提升度筛选</b>后压到 <b>3 条</b>可用规则，便于客户经理研判与应用。</div></div>
+          <div class="cline">对银行客户持有产品数据，10 个候选规则经<b>支持度过滤 + 置信度 / 提升度筛选</b>后压到 <b>3 条</b>候选规则，供客户经理研判；使用前还须评估覆盖范围、稳定性与合规要求。</div></div>
       </div>
       <div class="col">
         <div class="card"><h4>业务交付的三项要素</h4>
@@ -1599,7 +1697,7 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
       </div>
     </div>
   </div>
-  <div class="keybar"><span class="key-label">要点</span><span class="key-text">候选剪枝控制是否扫描数据库，规则筛选决定哪些强关联规则可以上线应用。</span></div>
+  <div class="keybar"><span class="key-label">要点</span><span class="key-text">候选剪枝减少候选计数开销；规则筛选选出候选规则，仍须业务合规与效果复核。</span></div>
   <div class="pageno">36</div>
   <div class="notes-data" hidden>候选剪枝发生在连接之后、计数之前，目标是减少数据库扫描次数；规则筛选发生在生成频繁项集之后，用于挑选有业务价值的强规则。两者所处阶段与控制目标不同，实际应用中常配合使用。</div>
 </section>
@@ -1641,14 +1739,14 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
         <table class="tbl">
           <thead><tr><th>银行产品规则（200 户）</th><th>支持度</th><th>置信度 / 基准</th><th>提升度 Lift</th></tr></thead>
           <tbody>
-            <tr><td>重疾险 → 房贷</td><td>16.5%</td><td>58.9% / 31.5%</td><td class="gd"><b>1.87</b>（强绑定）</td></tr>
+            <tr><td>重疾险 → 房贷</td><td>16.5%</td><td>58.9% / 31.5%</td><td class="gd"><b>1.87</b>（正向共现）</td></tr>
             <tr><td>股票基金 → 货币基金</td><td>15.5%</td><td>67.4% / 45.0%</td><td class="gd"><b>1.50</b>（现金备用）</td></tr>
             <tr><td>银行理财 → 定期存款</td><td>23.5%</td><td>60.3% / 41.0%</td><td class="gd"><b>1.47</b>（稳健同配）</td></tr>
-            <tr><td>定期存款 → 货币基金</td><td>11.0%</td><td>26.8% / 45.0%</td><td class="hl"><b>0.60</b>（资金替代）</td></tr>
+            <tr><td>定期存款 → 货币基金</td><td>11.0%</td><td>26.8% / 45.0%</td><td class="hl"><b>0.60</b>（负向共现）</td></tr>
           </tbody>
         </table>
         <div class="card"><h4>银行业务配置含义</h4>
-          <div class="cline">房贷与重疾险、权益基金与货基具有显著协同增配特征（Lift &gt; 1.4），可纳入交叉销售线索；定期存款与货基之间呈替代竞争关系（Lift = 0.60 &lt; 1），向定存客户强推货基转化率低于随机推荐。</div></div>
+          <div class="cline">在本模拟样本中，前两组规则呈正向共现，可作为待复核的营销线索；定存与货基的联合出现低于独立基准。Lift 描述共现，不等于实际替代关系，也不能推出推荐转化率。</div></div>
       </div>
       <div class="col">
         <table class="tbl">
@@ -1660,12 +1758,12 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
           </tbody>
         </table>
         <div class="card"><h4>实操推荐排序原则</h4>
-          <div class="cline">Groceries 筛出 125 条候选规则后，若只按置信度排，「全脂奶」因基准普及率达 25.6% 而占据排序前列；改按提升度排序，「根茎蔬菜」等真实互补组合才排到前列。</div>
+          <div class="cline">Groceries 筛出 125 条候选规则后，若只按置信度排，「全脂奶」因基准普及率达 25.6% 而占据排序前列；改按提升度排序，「根茎蔬菜」等正向共现组合才排到前列；配套实验仍需检查支持度与实际转化。</div>
           <div class="cline sub">来源：银行客户持品模拟数据（200 户）与 Groceries 真实收银数据（9,835 笔）</div></div>
       </div>
     </div>
   </div>
-  <div class="keybar"><span class="key-label">要点</span><span class="key-text">关联规则用于业务推荐时，先以支持度保证覆盖规模，再按提升度区分协同增量与替代陷阱。</span></div>
+  <div class="keybar"><span class="key-label">要点</span><span class="key-text">关联规则用于业务推荐时，先检查支持度与提升度，再经业务复核和效果实验评估价值。</span></div>
   <div class="pageno">38</div>
   <div class="notes-data" hidden>本页数字均来自课程配套数据实测：在 200 户银行客户模拟数据中，重疾险 56 户内有 33 户同时持有房贷（58.9% vs 全体 31.5%，Lift = 1.871）；定存 82 户中仅 22 户持有货基（26.8% vs 全体 45.0%，Lift = 0.596）。Groceries 实测挖掘出的 125 条规则直观验证了「按置信度排」与「按提升度排」的差异。</div>
 </section>
@@ -1730,7 +1828,7 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
     <div class="split-wrap">
       <div class="split-left">
         <div class="viz-box">
-          <div class="viz-head"><span class="viz-title">464 家公司：用财务指标找邻居，投票估 PB</span><span class="viz-badge">真实数据</span></div>
+          <div class="viz-head"><span class="viz-title">近邻投票：二维机制示意</span><span class="viz-badge">机制示意</span></div>
           <div class="viz-fig">
             <svg viewBox="0 0 560 360" style="width:96%;height:96%;" aria-label="kNN 医药生物估值示意">
               <line x1="70" y1="290" x2="520" y2="290" stroke="#536166" stroke-width="1.5"/>
@@ -1749,7 +1847,7 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
               <text x="70" y="345" font-size="15" fill="#536166">蓝 = PB 低于中位数 / 红 = PB 高于中位数</text>
             </svg>
           </div>
-          <div class="viz-cap"><span class="viz-caption-text">数据：申万医药生物 464 家，2025 年报营收、ROE、营收同比 → PB 是否高于中位数</span></div>
+          <div class="viz-cap"><span class="viz-caption-text">图中点位仅为机制示意，并非 464 家公司的真实坐标。真实数据分析使用申万医药生物 464 家 2025 年报指标，标签为 PB 是否高于中位数。</span></div>
         </div>
       </div>
       <div class="split-right">
@@ -1759,7 +1857,7 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
           <div class="cline">③ 换特征组合，看留一法（LOO）准确率曲线</div></div>
         <div class="card"><h4>实测结论</h4>
           <div class="cline">真实数据验证第 03 章结论：k=15 时原始尺度 LOO 准确率 67.7%，排名分位尺度提升至 70.0%（k=11 时最高 71.3%）；量纲不统一会扭曲近邻距离。</div>
-          <div class="cline sub">在线交互：<a href="./classification/kNN医药生物估值图解.html" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;">kNN 医药生物估值图解 ↗</a></div></div>
+          <div class="cline sub">配套互动：<a href="./classification/kNN医药生物估值图解.html" data-local-href="./03_%E5%88%86%E7%B1%BB%E7%AE%97%E6%B3%95/%E4%BA%A4%E4%BB%98/kNN%E5%8C%BB%E8%8D%AF%E7%94%9F%E7%89%A9%E4%BC%B0%E5%80%BC%E5%9B%BE%E8%A7%A3.html" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;">kNN 医药生物估值图解 ↗</a></div></div>
       </div>
     </div>
   </div>
@@ -1881,7 +1979,7 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
       <div class="col">
         <div class="fcard"><h4>从 WOE 到逻辑回归（判别式修正）</h4>
           <div class="fline"><span class="fb">ln(P(好)/P(坏)) = β<sub>0</sub> + Σ β<sub>j</sub>·WOE<sub>j</sub></span></div>
-          <div class="fsmall">朴素贝叶斯默认所有证据权重 β<sub>j</sub>=1；逻辑回归学出各自权重 β<sub>j</sub>，自动给相关重复的证据「打折」。</div></div>
+          <div class="fsmall">朴素贝叶斯默认所有证据权重 β<sub>j</sub>=1；逻辑回归在数据支持下学习各分箱权重 β<sub>j</sub>；但相关变量的单个系数仍可能不稳定，不能视为自动解决了共线性。</div></div>
         <div class="fcard"><h4>把概率翻译成信用分</h4>
           <div class="fline"><span class="fb">Score = A + B·ln(odds)</span>，　odds = P(好)/P(坏)</div>
           <div class="fsmall">B = PDO / ln 2，A = Score<sub>0</sub> − B·ln(odds<sub>0</sub>)。设「好坏比 50:1 为 600 分，赔率翻倍加 PDO=20 分」→ B = 28.85，A = 487.1。</div></div>
@@ -1889,9 +1987,9 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
       <div class="col">
         <div class="card"><div class="card-accent"></div><h4>信用分映射算例</h4>
           <div class="cline">若某客户模型预测违约概率 P(坏) = <b>5%</b>，好坏赔率 odds = 0.95 ÷ 0.05 = <b>19</b>。</div>
-          <div class="cline">得分 = 487.1 + 28.85 × ln(19) ≈ <b>572 分</b>（低于 600 分基准线）。</div></div>
+          <div class="cline">得分 = 487.1 + 28.85 × ln(19) ≈ <b>572 分</b>。600 分是题目设定的赔率锚点，并不自动等于审批拒绝线。</div></div>
         <div class="card"><div class="card-accent" style="background:var(--orange);"></div><h4>合规审批场景为何广泛采用评分卡</h4>
-          <div class="cline">每个分箱对应固定加减分——拒贷时可直接定位具体扣分因子，天然满足《个保法》自动化决策说明义务。</div></div>
+          <div class="cline">每个分箱对应固定加减分，有助于生成拒贷说明；实际合规仍须评估公平性、透明度、人工复核与内部治理。</div></div>
       </div>
     </div>
   </div>
@@ -1920,7 +2018,7 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
           <div class="cline"><b>预剪枝：</b>限制最大深度、叶节点最小样本数，在生长阶段提前终止。</div>
           <div class="cline"><b>后剪枝：</b>先充分生长，再按验证集损失与复杂度权重（如 <code>ccp_alpha</code>）自底向上合并冗余分支。</div></div>
         <div class="card"><h4>算法演进与集成树桥梁</h4>
-          <div class="cline"><b>ID3 (1986) → C4.5 (1993) → CART (1984)：</b>ID3 偏向取值较多的特征；C4.5 引入信息增益率惩罚多取值特征；<code>sklearn</code> 采用优化版 <b>CART</b>（基尼系数、二叉切分、<code>ccp_alpha</code> 剪枝）。</div>
+          <div class="cline"><b>独立发展的经典算法：</b>CART（1984）、ID3（1986）、C4.5（1993）。ID3 偏向取值较多的特征，C4.5 用信息增益率修正这一偏好；<code>sklearn</code> 主要采用优化版 CART 训练流程，可基于基尼不纯度或熵进行二叉切分，并支持 <code>ccp_alpha</code> 后剪枝。</div>
           <div class="cline"><b>单树到集成树：</b>随机森林并行训练多棵树投票降方差；GBDT（XGBoost / LightGBM）串行拟合残差降偏差，且支持单调性约束，是表格风控主力模型。</div></div>
       </div>
     </div>
@@ -1933,7 +2031,7 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
 <!-- 新增应用案例（决策树）：信贷审批树剪枝对比与规则落地 -->
 <section class="slide" data-no="47" data-title="案例：信贷树剪枝与规则">
   <div class="tag">06 · 分类算法与评分卡</div>
-  <div class="title-row"><h2 class="slide-title">应用案例：信贷审批树剪枝对比与规则落地</h2><div class="slide-time">300 条信贷实测</div></div>
+  <div class="title-row"><h2 class="slide-title">应用案例：信贷审批树剪枝对比与规则落地</h2><div class="slide-time">300 条模拟信贷样本</div></div>
   <div class="content">
     <div class="row">
       <div class="col">
@@ -1942,12 +2040,12 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
           <tbody>
             <tr><td>CART 不限深度</td><td>深 11 / 39 叶</td><td>100.0%</td><td class="hl">70.0%（过拟合）</td></tr>
             <tr><td>预剪枝 max_depth=3</td><td>深 3 / 8 叶</td><td>84.0%</td><td>80.0%</td></tr>
-            <tr><td><b>后剪枝 ccp_alpha=0.02</b></td><td>深 3 / 5 叶</td><td>82.5%</td><td class="gd"><b>83.0%（+13.0%）</b></td></tr>
+            <tr><td><b>后剪枝 ccp_alpha=0.02</b></td><td>深 3 / 5 叶</td><td>82.5%</td><td class="gd"><b>83.0%（+13.0 个百分点）</b></td></tr>
             <tr><td>随机森林（200 棵树）</td><td>深 4 集成</td><td>92.0%</td><td>81.0%</td></tr>
           </tbody>
         </table>
         <div class="card"><h4>实测对照发现</h4>
-          <div class="cline">不限深度树记忆了 39 条局部噪声，测试回落至 70.0%；经 <code>ccp_alpha=0.02</code> 剪枝压到 5 片叶子后，验证集准确率反升 13 个百分点至 83.0%，稳定性也优于随机森林。</div>
+          <div class="cline">后剪枝将叶节点从 39 个减至 5 个，验证集准确率从 70.0% 升至 83.0%。本次随机森林的验证集准确率为 81.0%。</div>
           <div class="cline sub">数据：消费信贷审批_模拟样本.csv（同批数据 kNN 标准化后 val 亦为 83.0%）</div></div>
       </div>
       <div class="col">
@@ -1958,11 +2056,11 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
           <div class="fline" style="font-size:14.5px;">④ 负债率 &gt; 54.6%，无逾期且工龄 &gt; 8 年 → 通过（20 人，违约 <b>10.0%</b>）</div>
           <div class="fline" style="font-size:14.5px;">⑤ 负债率 &gt; 54.6% 且 逾期 ≥ 1 次 → 拒绝（41 人，违约 <b>78.0%</b>）</div></div>
         <div class="card"><h4>风控交互效应</h4>
-          <div class="cline">规则 ③④ 表明高负债并非一律拒贷：无逾期且工龄超过 8 年的客户违约率仅 10.0%，单树清晰刻画了变量交叉缓释效应。</div></div>
+          <div class="cline">在高负债率且无逾期的两个叶节点中，工龄不超过 8 年的一组违约率为 60%，另一组为 10%。</div></div>
       </div>
     </div>
   </div>
-  <div class="keybar"><span class="key-label">要点</span><span class="key-text">适度剪枝在剔除噪声分支、提高样本外泛化能力的同时，还能提炼出少量可直接审查的风控规则。</span></div>
+  <div class="keybar"><span class="key-label">要点</span><span class="key-text">本例中，后剪枝减少了树的叶节点，提高了验证集准确率，也简化了需要审查的规则。</span></div>
   <div class="pageno">47</div>
   <div class="notes-data" hidden>全部指标来自消费信贷审批模拟数据实测（训练集 200 人，违约 70 人即 35%）。可以看到经过 ccp_alpha=0.02 后剪枝，树从 39 叶精简至 5 叶，不仅验证集准确率从 70.0% 升至 83.0%，还提炼出 5 条清晰规则——若按第 48–49 页的 20% 代价阈值，11.7% 与 10.0% 的两条安全规则仍会放行，其余三条高危分支全部触发拦截。</div>
 </section>
@@ -1979,7 +2077,7 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
           <div class="fline" style="font-size:15px;"><span class="fb">p* = C<sub>FP</sub> / (C<sub>FP</sub> + C<sub>FN</sub>)</span></div>
           <div class="fline" style="font-size:15px;"><b>5:1 代价</b> → p* = <span class="fb" style="color:var(--red);">1/6 ≈ 16.7%</span>；<b>4:1 代价</b> → p* = <span class="fb">1/5 = 20.0%</span>（第 49 页）</div></div>
         <div class="card"><h4>业务含义</h4>
-          <div class="cline">漏放一个违约的损失远大于误拒一个优质客户——所以审批阈值应远低于 50%，而非对两类错误赋予同等权重。</div></div>
+          <div class="cline">在本例给定成本下，漏放违约的代价显著高于误拒正常客户，概率经校准后，最优期望损失阈值低于 50%。阈值须随业务成本和概率校准复核。</div></div>
       </div>
       <div class="col">
         <table class="tbl">
@@ -2003,13 +2101,13 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
 <!-- 第 49 页：案例 A：模型与阈值对照 -->
 <section class="slide" data-no="49" data-title="案例 A：模型与阈值对照">
   <div class="tag">06 · 分类算法与评分卡</div>
-  <div class="title-row"><h2 class="slide-title">应用案例：同一批借款人、三种模型与 4:1 代价阈值对照</h2>
+  <div class="title-row"><h2 class="slide-title">应用案例：三种信贷模型的阈值对照</h2>
     <button type="button" class="btn" id="btn-casea">切换：默认 50% 阈值 → 20% 代价阈值</button></div>
   <div class="content">
     <div class="evidence" id="casea-evidence">
       <div class="evidence-panel">
-        <div class="evidence-title">三名借款人：模型违约概率与放 / 拒</div>
-        <div class="case-legend">红色虚线 20% / 灰色实线 50%；加深为当前阈值</div>
+        <div class="evidence-title">三名借款人的预测与审批结果 <span class="sim-badge">模拟数据</span></div>
+        <div class="case-legend">违约概率 0–100% · 虚线 20%，实线 50% · 深线表示当前阈值</div>
         <div class="customer">
           <div class="who"><b>C290</b><span>收入 13,315｜负债 44%<br>逾期 1｜真实：正常 (0)</span></div>
           <div class="bars">
@@ -2036,20 +2134,20 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
         </div>
       </div>
       <div class="evidence-panel">
-        <div class="evidence-title">100 人验证集总损失（4:1 代价）</div>
-        <div class="case-legend">灰条 50% 默认阈值 / 红条 20% 代价阈值</div>
+        <div class="evidence-title">100 人验证集加权损失 <span class="sim-badge">4×漏放 + 1×误拒</span></div>
+        <div class="case-legend">每组左条对应 50% 阈值，右条对应 20% 阈值。损失标尺为 0–85。</div>
         <div class="cost-row"><b>决策树 d=3</b><div class="cost-track"><i style="width:62.4%"></i></div><b>53</b><div class="cost-track red"><i style="width:43.5%"></i></div><b>37</b></div>
         <div class="cost-detail">漏放 / 误拒：11 / 9 → 6 / 13</div>
         <div class="cost-row"><b>逻辑回归</b><div class="cost-track"><i style="width:87.1%"></i></div><b>74</b><div class="cost-track red"><i style="width:54.1%"></i></div><b>46</b></div>
         <div class="cost-detail">漏放 / 误拒：18 / 2 → 2 / 38</div>
         <div class="cost-row"><b>朴素贝叶斯</b><div class="cost-track"><i style="width:100%"></i></div><b>85</b><div class="cost-track red"><i style="width:65.9%"></i></div><b>56</b></div>
         <div class="cost-detail">漏放 / 误拒：21 / 1 → 7 / 28</div>
-        <div class="case-note" id="casea-note">按默认 50% 阈值，贝叶斯与逻辑回归对 C292、C294 均予放行；切换至 4:1 误判代价对应的 <b>20% 阈值</b>后，三类模型验证集总损失均明显下降。</div>
-        <div class="case-source"><b>C294 典型性：</b>未标准化 kNN 仅因月收入相差 15 元误判为正常；标准化后匹配高负债近邻，预测违约率升至 60%（拒）。数据：消费信贷审批_模拟样本.csv（train 200 / val 100）。</div>
+        <div class="case-note" id="casea-note">当前阈值为 <b>50%</b>。高斯朴素贝叶斯（GNB）与逻辑回归（LR）均放行了标签为违约的 C292 和 C294。</div>
+        <div class="case-source">来源为《消费信贷审批_模拟样本》，训练集 200 人，验证集 100 人。</div>
       </div>
     </div>
   </div>
-  <div class="keybar"><span class="key-label">要点</span><span class="key-text">在不改变底层模型的前提下，依据误判代价比（4:1）将决策阈值从 50% 调至 20%，即可显著减少违约损失。</span></div>
+  <div class="keybar"><span class="key-label">要点</span><span class="key-text">阈值从 50% 降至 20% 后，三个模型在此模拟验证集上的漏放减少、误拒增加，加权误判损失均下降。</span></div>
   <div class="pageno">49</div>
   <div class="notes-data" hidden>基于消费信贷审批模拟数据（训练集 200 条 / 验证集 100 条）实测：切换阈值按钮可以直观对比默认 50% 阈值与 4:1 代价 20% 阈值的差异——C292 与 C294 在逻辑回归和高斯朴素贝叶斯上由放行转为拦截，100 人验证集总损失大幅下降，同时也可观察到正常客户 C290 因阈值收紧而出现的误拒权衡。</div>
 </section>
@@ -2114,7 +2212,7 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
               <g fill="none" stroke="#0758A8" stroke-width="2">
                 <path d="M 170 64 L 260 125"/><path d="M 170 154 L 260 154"/><path d="M 170 244 L 260 185"/><path d="M 425 155 L 485 155"/>
               </g>
-              <text x="320" y="316" font-size="15" fill="#536166" text-anchor="middle">权重正推高、负拉低；收入加分、负债与逾期扣分</text>
+              <text x="320" y="316" font-size="15" fill="#536166" text-anchor="middle">对加权和 z，单项贡献为 w×x，符号由二者共同决定，不等于审批加减分</text>
             </svg>
           </div>
         </div>
@@ -2188,11 +2286,11 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
           <div class="cline">ReLU(x) = max(0, x)：输入为正时原样输出，输入为负时输出 0。</div>
           <div class="fline">导数：x &gt; 0 时恒为 1，x &lt; 0 时恒为 0；x = 0 处不可导，工程实现取 0。</div></div>
         <div class="card"><h4>为什么能缓解梯度消失</h4>
-          <table class="tbl"><tr><th>激活函数</th><th>导数上界</th><th>10 层连乘上界</th></tr>
+          <table class="tbl"><tr><th>激活函数</th><th>导数上界</th><th>10 层激活导数连乘</th></tr>
             <tr><td>Sigmoid</td><td>0.25</td><td>≈ 9.5×10<sup>−7</sup></td></tr>
             <tr><td>tanh</td><td>1.0</td><td>饱和区迅速趋近 0</td></tr>
             <tr><td class="gd">ReLU</td><td class="gd">1（正区）</td><td class="gd">1（不衰减）</td></tr></table>
-          <div class="fsmall">反向传播逐层连乘导数；ReLU 在激活路径上导数为 1，深层权重仍能获得有效梯度。</div></div>
+          <div class="fsmall">表中只比较激活函数导数。实际梯度还受各层权重影响。</div></div>
       </div>
       <div class="col">
         <div class="viz-box">
@@ -2219,13 +2317,13 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
           </div>
         </div>
         <div class="card"><h4>工程代价与常用变体</h4>
-          <div class="cline"><b>优势：</b>仅需一次比较，无指数运算；约半数神经元输出 0，激活稀疏、计算与存储开销低。</div>
+          <div class="cline"><b>优势：</b>仅需一次比较，无指数运算；在典型输入分布下可产生较多零激活，但比例并不固定；激活运算简单，稀疏计算收益取决于硬件和实现。</div>
           <div class="cline"><b>Dead ReLU：</b>负区梯度恒为 0，学习率过大使神经元长期落入负区后将不再更新。</div>
-          <div class="cline"><b>变体：</b>Leaky ReLU 负区取 0.01x；PReLU 负区斜率可学习；ELU / GELU 平滑可导，Transformer 常用。</div></div>
+          <div class="cline"><b>变体：</b>Leaky ReLU 负区取 0.01x；PReLU 负区斜率可学习；ELU 在负区采用指数形式。GELU 是平滑激活函数，常用于 Transformer 前馈网络。</div></div>
       </div>
     </div>
   </div>
-  <div class="keybar"><span class="key-label">要点</span><span class="key-text">ReLU 以正区导数恒为 1 缓解梯度消失，以单侧置零换取稀疏与低计算成本；负区零梯度带来 Dead ReLU，可由 Leaky ReLU / PReLU 缓解。上百层网络仍需残差连接（ResNet, 2015）、BatchNorm 与 He 初始化配合。</span></div>
+  <div class="keybar"><span class="key-label">要点</span><span class="key-text">ReLU 在正区的导数为 1，可缓解梯度消失。负区的零梯度可能导致神经元失活，可用 Leaky ReLU 或 PReLU 缓解。</span></div>
   <div class="pageno">53</div>
   <div class="notes-data" hidden>本页对比了激活函数的导数特性：Sigmoid 导数上界仅 0.25，多层连乘极易触发梯度消失；ReLU 正区导数恒为 1、计算简单且激活稀疏，但也可能出现神经元长期落入负区不再更新的 Dead ReLU 问题（可用 Leaky ReLU 等变体缓解）。上百层深网则还需残差连接（ResNet）、BatchNorm 与 He 初始化配合。</div>
 </section>
@@ -2269,8 +2367,8 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
         <div class="viz-box" style="min-height:0;">
           <div class="viz-head"><span class="viz-title">七十年起落：为什么 2012 年爆发</span></div>
           <div class="viz-fig">
-            <svg viewBox="0 0 720 300" style="width:96%;height:96%;" aria-label="神经网络三次浪潮时间线">
-              <line x1="35" y1="150" x2="685" y2="150" stroke="#536166" stroke-width="2"/>
+            <svg class="timeline" viewBox="0 0 760 320" style="width:100%;height:100%;" aria-label="神经网络三次浪潮时间线">
+              <line x1="42" y1="150" x2="710" y2="150" stroke="#536166" stroke-width="2"/>
               <g font-size="16" text-anchor="middle" fill="#121A1E">
                 <circle cx="60" cy="150" r="6" fill="#0758A8"/><line x1="60" y1="150" x2="60" y2="105" stroke="#0758A8"/><text x="60" y="55" font-weight="700">1943</text><text x="60" y="85">M-P 神经元</text>
                 <circle cx="160" cy="150" r="6" fill="#0758A8"/><line x1="160" y1="150" x2="160" y2="195" stroke="#0758A8"/><text x="160" y="220" font-weight="700">1958</text><text x="160" y="250">感知机</text>
@@ -2278,7 +2376,7 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
                 <circle cx="360" cy="150" r="6" fill="#BD3E2F"/><line x1="360" y1="150" x2="360" y2="195" stroke="#BD3E2F"/><text x="360" y="220" font-weight="700">1974–80</text><text x="360" y="250">第一次寒冬</text>
                 <circle cx="460" cy="150" r="6" fill="#0758A8"/><line x1="460" y1="150" x2="460" y2="105" stroke="#0758A8"/><text x="460" y="55" font-weight="700">1986</text><text x="460" y="85">反向传播普及</text>
                 <circle cx="560" cy="150" r="6" fill="#BD3E2F"/><line x1="560" y1="150" x2="560" y2="195" stroke="#BD3E2F"/><text x="560" y="220" font-weight="700">1987–93</text><text x="560" y="250">第二次寒冬</text>
-                <circle cx="660" cy="150" r="8" fill="#0758A8"/><line x1="660" y1="150" x2="660" y2="105" stroke="#0758A8"/><text x="660" y="55" font-weight="700">2012</text><text x="705" y="85" text-anchor="end">数据+GPU+ReLU</text>
+                <circle cx="660" cy="150" r="8" fill="#0758A8"/><line x1="660" y1="150" x2="660" y2="105" stroke="#0758A8"/><text x="660" y="55" font-weight="700">2012</text><text x="660" y="85" class="timeline-small"><tspan x="660">AlexNet 突破</tspan><tspan x="660" dy="22">数据 + GPU + ReLU</tspan></text>
               </g>
             </svg>
           </div>
@@ -2288,9 +2386,9 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
       </div>
       <div class="col">
         <div class="card"><h4>黑箱短板</h4>
-          <div class="cline">成千上万个连接权重，单次判断难以浓缩成一句理由——监管审批与合规场景必须配人工复核。</div></div>
+          <div class="cline">成千上万个连接权重使单次判断难以直接形成可读理由；合规审批需配套特征归因、文档留痕和人工复核等治理措施。</div></div>
         <div class="card"><h4>在线互动演示</h4>
-          <div class="cline"><a href="./neural-network/神经网络_信用卡审批互动.html" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;">打开神经网络信用卡审批互动 ↗</a>：调整申请特征观察输出，训练小型网络观察权重更新与损失下降。</div></div>
+          <div class="cline"><a href="./neural-network/神经网络_信用卡审批互动.html" data-local-href="./04_%E4%BA%BA%E5%B7%A5%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C_%E4%BF%A1%E7%94%A8%E5%8D%A1%E5%AE%A1%E6%89%B9%E4%BA%92%E5%8A%A8.html" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;">打开神经网络信用卡审批互动 ↗</a>：调整申请特征观察输出，训练小型网络观察权重更新与损失下降。</div></div>
       </div>
     </div>
   </div>
@@ -2302,67 +2400,66 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
 <!-- 第 56 页：案例 B：SHAP 合规归因 -->
 <section class="slide" data-no="56" data-title="MLP 拒贷与 SHAP 归因">
   <div class="tag">07 · 人工神经网络</div>
-  <div class="title-row"><h2 class="slide-title">应用案例：多层感知机（MLP）拒贷与《个保法》第 24 条说明</h2><div class="slide-time">黑箱归因 · SHAP</div></div>
+  <div class="title-row"><h2 class="slide-title">应用案例：MLP 拒贷与 SHAP 合规归因</h2><div class="slide-time">模拟数据 · 第 24 条</div></div>
   <div class="content">
-    <div class="p56-banner"><b>业务困境（客户 L0773）：</b>月入 17,841 元、负债率 <b>71.1%</b>、近 2 年逾期 <b>1 次</b>、近 6 月查询 2 次；借款说明：「上个月网贷逾期刚还清，目前手头流动资金<b>见底</b>，<b>急用钱</b>周转。」多层感知机（MLP）预测违约概率 <b>74.9%</b>（远超 20% 阈值）而拒贷，但隐层权重交织，模型无法直接说出原因。</div>
+    <div class="p56-banner"><b>模拟客户 L0773：</b>月收入 17,841 元，负债率 <b>71.1%</b>，近 2 年逾期 1 次；借款说明含「见底」「急用钱」。MLP 违约概率 <b>74.9%</b>，达到本案例 20% 的拦截阈值；SHAP 用于形成可读的拒贷理由。</div>
     <div class="row">
       <div class="col" style="flex:0.94;">
-        <div class="card"><div class="card-accent" style="background:var(--deep);"></div><h4>1. 法律约束：《个保法》第 24 条两项权利</h4>
-          <div class="cline">自动化决策作出对个人权益有重大影响的决定（如拒贷）时，须满足：</div>
-          <div class="cline"><b>① 要求说明权：</b>客户有权要求说明决策理由，不能仅回复「系统综合评分不足」。</div>
-          <div class="cline"><b>② 拒绝纯自动决策权：</b>客户有权拒绝仅由自动化决策作出决定，机构须提供<b>人工复核</b>通道。</div></div>
-        <div class="fcard"><h4>2. 解法与落地：SHAP 归因 → 合规拒贷说明</h4>
-          <div class="cline"><b>SHAP 直觉：</b>借鉴博弈论 Shapley 值，依次对比「加入或遮蔽某组特征」时预测概率的平均变化，将 <b>+51.4%</b>（74.9% − 23.5%）的风险增幅公平分摊到各特征组。</div>
-          <div class="fsmall"><b>发给客户的合规说明：</b>① 借款说明反映当前流动资金极度紧张；② 资产负债率偏高（71.1%）且近期有逾期记录。如有异议，可补充资产或收入证明转人工复审。</div></div>
+        <div class="card"><div class="card-accent" style="background:var(--deep);"></div><h4>1. 《个保法》第 24 条：透明、公平与两项权利</h4>
+          <div class="cline">对个人权益有重大影响的自动化决策，应提供说明与人工复核路径。</div>
+          <div class="cline"><b>① 要求说明权：</b>客户有权要求说明拒贷理由，不能仅回复「系统综合评分不足」。</div>
+          <div class="cline"><b>② 拒绝纯自动决策权：</b>客户有权拒绝仅由自动化决策作出决定，机构须提供人工复核通道。</div></div>
+        <div class="fcard"><h4>2. SHAP 归因与人工复核</h4>
+          <div class="cline">Shapley 值将 <b>+51.4 个概率百分点</b>的输出差分摊到 5 组特征，即 74.9% − 23.5%；它是局部归因，不证明因果。</div>
+          <div class="fsmall"><b>给客户的说明：</b>借款说明反映流动资金紧张；负债率偏高（71.1%）且近期有逾期。如有异议，可补充资料并申请人工复审。</div></div>
       </div>
       <div class="col" style="flex:1.06;">
         <div class="viz-box">
-          <div class="viz-head"><span class="viz-title">单笔预测 SHAP 贡献拆解</span><span class="viz-badge">基准 23.5% → 输出 74.9%</span></div>
-          <div class="viz-fig">
+          <div class="viz-head"><span class="viz-title">单笔预测 SHAP 贡献拆解</span><span class="viz-badge">模拟数据</span></div>
+          <div class="viz-fig p56-fig">
             <div class="p56-chart">
-              <div class="p56-row p56-base">
-                <div class="p56-lbl"><b>起点 · 全行平均基准</b><span>未看档案前的基准违约率</span></div>
-                <div class="p56-track"><span class="p56-thr" title="20% 代价阈值"></span><span class="p56-bar base" style="width:23.5%;"></span></div>
-                <div class="p56-val base">23.5%</div>
+              <div class="p56-prob" role="img" aria-label="概率从基准 23.5% 增加到输出 74.9%，本案例阈值为 20%">
+                <div class="p56-prob-head"><b>① 模型概率（0–100%）</b><span>输出 <b>74.9%</b></span></div>
+                <div class="p56-prob-track"><span class="p56-prob-start"></span><span class="p56-prob-total"></span><span class="p56-prob-thr" title="本案例代价阈值 20%"></span></div>
+                <div class="p56-prob-legend"><span class="p56-swatch start">基准 23.5%</span><span class="p56-swatch total">净贡献 +51.4 pp</span><span class="p56-swatch threshold">阈值 20% · 拦截</span></div>
+              </div>
+              <div class="p56-contrib-title">② 特征贡献（概率百分点）</div>
+              <div class="p56-row p56-axis" aria-hidden="true"><span></span><div><span>−40</span><span>0</span><span>+40</span></div><span></span></div>
+
+              <div class="p56-row">
+                <div class="p56-lbl">借款文本</div>
+                <div class="p56-track"><span class="p56-zero"></span><span class="p56-bar pos" style="width:49.125%;"></span></div>
+                <div class="p56-val pos">+39.3 pp</div>
               </div>
               <div class="p56-row">
-                <div class="p56-lbl"><b>① 借款文本风险特征</b><span>命中「见底」「急用钱」</span></div>
-                <div class="p56-track"><span class="p56-zero"></span><span class="p56-bar pos" style="width:78.6%;"></span></div>
-                <div class="p56-val pos">+39.3%</div>
+                <div class="p56-lbl">负债率与额度期限</div>
+                <div class="p56-track"><span class="p56-zero"></span><span class="p56-bar pos" style="width:12.25%;"></span></div>
+                <div class="p56-val pos">+9.8 pp</div>
               </div>
               <div class="p56-row">
-                <div class="p56-lbl"><b>② 负债率与额度期限</b><span>负债率 71.1% 明显偏高</span></div>
-                <div class="p56-track"><span class="p56-zero"></span><span class="p56-bar pos" style="width:19.6%;"></span></div>
-                <div class="p56-val pos">+9.8%</div>
+                <div class="p56-lbl">历史逾期与查询</div>
+                <div class="p56-track"><span class="p56-zero"></span><span class="p56-bar pos" style="width:8.5%;"></span></div>
+                <div class="p56-val pos">+6.8 pp</div>
               </div>
               <div class="p56-row">
-                <div class="p56-lbl"><b>③ 历史逾期与查询</b><span>近 2 年逾期 1 次</span></div>
-                <div class="p56-track"><span class="p56-zero"></span><span class="p56-bar pos" style="width:13.6%;"></span></div>
-                <div class="p56-val pos">+6.8%</div>
+                <div class="p56-lbl">借款用途（经营周转）</div>
+                <div class="p56-track"><span class="p56-zero"></span><span class="p56-bar neg" style="right:50%;width:1.625%;"></span></div>
+                <div class="p56-val neg">−1.3 pp</div>
               </div>
               <div class="p56-row">
-                <div class="p56-lbl"><b>④ 借款用途</b><span>经营周转（轻微缓解）</span></div>
-                <div class="p56-track"><span class="p56-zero"></span><span class="p56-bar neg" style="right:88%;width:2.6%;"></span></div>
-                <div class="p56-val neg">−1.3%</div>
+                <div class="p56-lbl">月收入与工龄</div>
+                <div class="p56-track"><span class="p56-zero"></span><span class="p56-bar neg" style="right:50%;width:4%;"></span></div>
+                <div class="p56-val neg">−3.2 pp</div>
               </div>
-              <div class="p56-row">
-                <div class="p56-lbl"><b>⑤ 月收入与工龄</b><span>月入 1.78 万（略降风险）</span></div>
-                <div class="p56-track"><span class="p56-zero"></span><span class="p56-bar neg" style="right:88%;width:6.4%;"></span></div>
-                <div class="p56-val neg">−3.2%</div>
-              </div>
-              <div class="p56-row p56-total">
-                <div class="p56-lbl"><b>终点 · MLP 输出概率</b><span>远超 20% 线 → 拒贷（实际违约）</span></div>
-                <div class="p56-track"><span class="p56-thr" title="20% 代价阈值"></span><span class="p56-bar tot" style="width:74.9%;"></span></div>
-                <div class="p56-val pos">74.9%</div>
-              </div>
+
             </div>
           </div>
-          <div class="viz-cap"><span class="viz-caption-text">红条推高风险，绿条缓释风险，橙虚线为 20% 阈值；精确加总 23.5% + 51.4% = 74.9%</span></div>
+          <div class="viz-cap"><span class="viz-caption-text">五项贡献合计 +51.4 个百分点，基准 23.5% 加上贡献后得到 74.9%。</span></div>
         </div>
       </div>
     </div>
   </div>
-  <div class="keybar"><span class="key-label">要点</span><span class="key-text">MLP 捕捉非线性风险，SHAP 将单笔黑箱输出拆解为可量化的特征贡献，再配合人工复核通道，共同满足《个保法》第 24 条要求。</span></div>
+  <div class="keybar"><span class="key-label">要点</span><span class="key-text">SHAP 有助于形成单笔预测说明；还须配合公平性评估、透明文档与人工复核等治理措施。</span></div>
   <div class="pageno">56</div>
   <div class="notes-data" hidden>① 数值来源：消费信贷违约与文本模拟数据集验证集样本 L0773（16 隐藏单元 MLP 按 5 组特征精确计算 Shapley 值，各因子贡献与基准之和严格等于 74.9%）。② 方法边界：SHAP 给出的是针对单笔预测的局部相关归因，不等同于因果关系。③ 合规转译：向客户说明拒贷理由时，应提炼主要正向风险因子并用客观业务语言表达，既满足说明义务，也避免暴露具体规则阈值引发对抗规避。</div>
 </section>
@@ -2485,7 +2582,7 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
       <div class="col">
         <div class="fcard"><h4>Loughran &amp; McDonald (2011) 经典发现</h4>
           <div class="fline" style="font-size:15px;">检验 <b>50,115</b> 份美国上市公司 10-K 年报：通用 Harvard IV-4 词典标出的负面词频中，有 <span class="fb" style="color:var(--red);">73.8%</span> 在金融语境里并不负面。</div>
-          <div class="fsmall">通用词典把中性会计科目判为负面词，导致情绪得分实际退化为会计科目词频统计。</div></div>
+          <div class="fsmall">通用词典会把中性会计科目计入负面词频，影响情绪指标。来源：Loughran, T. & McDonald, B. (2011). <i>When Is a Liability Not a Liability? Textual Analysis, Dictionaries, and 10-Ks.</i> The Journal of Finance, 66(1), 35–65. 样本期为 1994–2008 年。</div></div>
         <div class="card"><div class="card-accent" style="background:var(--orange);"></div><h4>通用词典为何失灵？</h4>
           <div class="cline">行业词频极高却无贬义：<b>depreciation</b>（折旧）、<b>liability</b>（负债）、<b>tax</b>（税）、<b>cost</b>（成本）、<b>capital</b>（资本）、<b>board</b>（董事会）。</div>
           <div class="cline">金融报表越规范、披露越详尽，通用词典算出的「负面分」反而越高。</div></div>
@@ -2501,7 +2598,7 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
           </tbody>
         </table>
         <div class="card"><h4>给我们的直接启示</h4>
-          <div class="cline">通用语义词典直接套用到财报、公告或信贷审核文本，会把正常的财务与合同词汇全部错判成风险信号。</div></div>
+          <div class="cline">通用语义词典直接套用到财报、公告或信贷审核文本，可能把部分中性的财务与合同用语计为风险信号。</div></div>
       </div>
     </div>
   </div>
@@ -2550,7 +2647,7 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
           <div class="cline">消费信贷场景：只用收入、负债、逾期等结构化字段够不够？加入借款人「用途描述」文本，违约识别能减少多少坏账损失？</div></div>
         <div class="card"><div class="card-accent"></div><h4>样本与防泄露切分</h4>
           <div class="cline"><b>1,200</b> 条模拟信贷样本：训练集 <b>700</b>（违约率 22.1%）/ 验证集 <b>300</b>（24.0%）/ 测试集 <b>200</b>（25.5%）</div>
-          <div class="cline sub">故意埋入 24 条异常收入（NaN/−1/999999）与 8 条空白或广告文本，全部仅用训练集（train）合法样本中位数清洗</div></div>
+          <div class="cline sub">故意埋入 24 条异常收入（NaN/−1/999999）与 8 条空白或广告文本，异常收入用训练集有效收入的中位数填补。空白与广告文本按文本清洗规则处理。</div></div>
         <div class="card"><div class="card-accent" style="background:var(--orange);"></div><h4>贯穿全课知识点</h4>
           <div class="cline">清洗与防泄露 → 低维可解释文本指标 → 三类分类模型 + 神经网络 → 4:1 非对称代价阈值 20%</div></div>
       </div>
@@ -2575,16 +2672,16 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
   <div class="title-row"><h2 class="slide-title">全流程串联：从原始信贷表到文本增量结论</h2></div>
   <div class="content">
     <div class="viz-box">
-      <div class="viz-head"><span class="viz-title">五层无泄露流水线</span><span class="viz-badge">实战架构</span></div>
+      <div class="viz-head"><span class="viz-title">五步建模流程</span><span class="viz-badge">实战架构</span></div>
       <div class="viz-fig">
         <svg viewBox="0 0 1120 400" style="width:97%;height:97%;" aria-label="信贷违约与文本增量分析架构图">
           <defs><marker id="arr7b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#0758A8"/></marker></defs>
           <g text-anchor="middle" fill="#121A1E" font-size="16">
             <rect x="20" y="25" width="285" height="112" fill="#E8F0F8" stroke="#0758A8"/><text x="162" y="56" font-size="18" font-weight="700">输入层</text><text x="162" y="84">结构化信贷字段</text><text x="162" y="112">+ 借款说明文本</text>
             <rect x="415" y="25" width="290" height="112" fill="#E9EDE8" stroke="#121A1E"/><text x="560" y="56" font-size="18" font-weight="700">预处理层</text><text x="560" y="84">中位数填补 + 缩放（仅 train）</text><text x="560" y="112">去广告 + 否定前缀过滤</text>
-            <rect x="815" y="25" width="285" height="112" fill="#F7E8E6" stroke="#BD3E2F"/><text x="957" y="56" font-size="18" font-weight="700">特征压缩</text><text x="957" y="84">结构化：筛选 / 缩放</text><text x="957" y="112">文本：3 维指标 / SVD</text>
+            <rect x="815" y="25" width="285" height="112" fill="#F7E8E6" stroke="#BD3E2F"/><text x="957" y="56" font-size="18" font-weight="700">特征压缩</text><text x="957" y="84">结构化：筛选 / 缩放</text><text x="957" y="112">文本：本例 3 个指标</text>
             <rect x="20" y="218" width="500" height="150" fill="#121A1E"/><text x="270" y="249" font-size="18" font-weight="700" fill="#fff">模型层（A 基准 vs B 对照）</text><text x="270" y="281" fill="#fff">决策树 / 贝叶斯 / kNN：可解释基准</text><text x="270" y="313" fill="#fff">MLP 神经网络 + SHAP：非线性对照 + 归因</text>
-            <rect x="630" y="218" width="470" height="150" fill="#E8F0F8" stroke="#0758A8"/><text x="865" y="249" font-size="18" font-weight="700">输出层：业务代价对照</text><text x="865" y="281">按 4×FN + 1×FP（阈值 20%）评估</text><text x="865" y="310">比较 B 相对 A 的坏账损失降幅</text><text x="865" y="339" font-size="15">test 只验收一次，不根据 test 反改模型</text>
+            <rect x="630" y="218" width="470" height="150" fill="#E8F0F8" stroke="#0758A8"/><text x="865" y="249" font-size="18" font-weight="700">输出层：业务代价对照</text><text x="865" y="281">按 4×FN + 1×FP（阈值 20%）评估</text><text x="865" y="310">比较 B 相对 A 的加权误判损失</text><text x="865" y="339" font-size="15">test 只验收一次，不根据 test 反改模型</text>
           </g>
           <g fill="none" stroke="#0758A8" stroke-width="2.5" marker-end="url(#arr7b)"><path d="M305 81 H410"/><path d="M705 81 H810"/><path d="M957 137 V177 H270 V213"/><path d="M520 293 H625"/></g>
         </svg>
@@ -2600,7 +2697,7 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
 <!-- 第 64 页：真实增量对照实测结果 -->
 <section class="slide" data-no="64" data-title="增量实测结果">
   <div class="tag">08 · 综合实战</div>
-  <div class="title-row"><h2 class="slide-title">综合实战实测：加入借款文本后的坏账损失降幅</h2><div class="slide-time">4×FN + 1×FP · 阈值 20%</div></div>
+  <div class="title-row"><h2 class="slide-title">综合实战：加入借款文本后的加权误判损失</h2><div class="slide-time">模拟数据 · 阈值 20%</div></div>
   <div class="content">
     <div class="row">
       <div class="col" style="flex:1.25;">
@@ -2619,39 +2716,39 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
       </div>
       <div class="col" style="flex:0.85;">
         <div class="card"><div class="card-accent"></div><h4>三项实测结论</h4>
-          <div class="cline">① <b>文本增量显著：</b>决策树、高斯朴素贝叶斯与 kNN 三类基线模型加入 3 维文本指标后，测试集总损失下降 <b>33%–54%</b>。</div>
-          <div class="cline">② <b>复杂模型未必占优：</b>MLP 在验证集损失最低（70），但测试集（53）与高斯朴素贝叶斯（52）仅差 1 分，属 200 条小样本下的正常波动，且可解释性弱于基线模型。</div>
-          <div class="cline">③ <b>否定过滤避免误判：</b>如 <b>L0990</b> 原文含「网贷、逾期、高息、借新还旧」4 个风险词，因前有「没有任何」「不涉及」，模型输出违约概率仅 <b>2.8%</b>。</div></div>
+          <div class="cline">① <b>模拟样本内文本增量：</b>决策树、高斯朴素贝叶斯与 kNN 三类基线模型加入 3 维文本指标后，本次测试集总损失下降 <b>33%–54%</b>；该结果为模拟样本描述，未作统计显著性检验。</div>
+          <div class="cline">② <b>复杂模型未必占优：</b>MLP 在验证集损失最低（70），但测试集（53）与高斯朴素贝叶斯（52）仅差 1 分，这组结果只描述 200 条模拟测试样本上的表现。</div>
+          <div class="cline">③ <b>单一样例展示过滤作用：</b>如 <b>L0990</b> 原文含「网贷、逾期、高息、借新还旧」4 个风险词，因前有「没有任何」「不涉及」，模型输出违约概率仅 <b>2.8%</b>。</div></div>
       </div>
     </div>
   </div>
-  <div class="keybar"><span class="key-label">要点</span><span class="key-text">高质量特征工程往往比复杂模型结构更决定效果上限：做好否定过滤后，基线模型同样可显著降低违约损失。</span></div>
+  <div class="keybar"><span class="key-label">要点</span><span class="key-text">在本模拟测试集上，加入文本指标后，三种基线模型的加权误判损失均下降。</span></div>
   <div class="pageno">64</div>
   <div class="notes-data" hidden>全部实验数据由消费信贷违约与文本模拟数据集实测得出：1. 决策树、高斯朴素贝叶斯与 kNN 加入 3 维否定过滤文本指标后，测试集总损失均大幅下降（33%–54%）；2. 复杂模型 MLP 在 200 条测试集上并未显著优于简单基线（53 vs 52），且可解释性弱；3. 样本 L0990（原文含「没有任何网贷逾期记录，也不涉及高息借新还旧」）的 2.8% 低违约预测值，直接印证了否定词过滤的价值。</div>
 </section>
 
 <section class="slide" data-no="65" data-title="在线交互练习材料">
 <div class="tag">08 · 综合实战</div>
-<div class="title-row"><h2 class="slide-title">延伸互动练习：5 份在线交互材料</h2><div class="slide-time">在线体验</div></div>
+<div class="title-row"><h2 class="slide-title">延伸练习：5 份配套材料</h2><div class="slide-time">课堂练习</div></div>
 <div class="content">
 <div class="grid2" style="flex:1;">
 <div class="card"><div class="card-accent"></div><h4>1. Groceries 购物篮实操提示词</h4>
-<div class="cline"><a href="./apriori/classroom-prompt.html" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;">打开购物篮分析提示词与流程 ↗</a></div>
+<div class="cline"><a href="./apriori/classroom-prompt.html" data-local-href="./02_Agent%E5%85%B3%E8%81%94%E5%88%86%E6%9E%90%E5%AE%9E%E6%93%8D/%E8%AF%BE%E5%A0%82%E6%BC%94%E7%A4%BA%E6%8F%90%E7%A4%BA%E8%AF%8D.md" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;">打开购物篮分析提示词与流程 ↗</a></div>
 <div class="cline sub">基于 9,835 笔真实交易；对比按置信度与按提升度排序的差异，验证 whole milk 高频效应。</div></div>
 <div class="card"><div class="card-accent" style="background:var(--orange);"></div><h4>2. kNN 医药生物估值图解</h4>
-<div class="cline"><a href="./classification/kNN医药生物估值图解.html" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;">打开 kNN 医药生物估值图解 ↗</a></div>
+<div class="cline"><a href="./classification/kNN医药生物估值图解.html" data-local-href="./03_%E5%88%86%E7%B1%BB%E7%AE%97%E6%B3%95/%E4%BA%A4%E4%BB%98/kNN%E5%8C%BB%E8%8D%AF%E7%94%9F%E7%89%A9%E4%BC%B0%E5%80%BC%E5%9B%BE%E8%A7%A3.html" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;">打开 kNN 医药生物估值图解 ↗</a></div>
 <div class="cline sub">基于 464 家 A 股医药公司；自由切换 k 值与原始 / 标准化 / 排名分位尺度，观察 LOO 准确率变化。</div></div>
 <div class="card"><div class="card-accent" style="background:var(--deep);"></div><h4>3. 朴素贝叶斯与决策树推演</h4>
-<div class="cline"><a href="./classification/朴素贝叶斯与决策树_推演.html" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;">打开贝叶斯与决策树分步推演 ↗</a></div>
+<div class="cline"><a href="./classification/朴素贝叶斯与决策树_推演.html" data-local-href="./03_%E5%88%86%E7%B1%BB%E7%AE%97%E6%B3%95/%E4%BA%A4%E4%BB%98/%E6%9C%B4%E7%B4%A0%E8%B4%9D%E5%8F%B6%E6%96%AF%E4%B8%8E%E5%86%B3%E7%AD%96%E6%A0%91_%E6%8E%A8%E6%BC%94.html" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;">打开贝叶斯与决策树分步推演 ↗</a></div>
 <div class="cline sub">14 位借款人与 2 位新申请人的 10 幕分步推演；直观比较先验 × 似然与信息增益切分。</div></div>
 <div class="card"><div class="card-accent"></div><h4>4. 神经网络与文本分析互动讲义</h4>
-<div class="cline"><a href="./neural-network/神经网络_信用卡审批互动.html" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;">神经网络信用卡审批互动 ↗</a> ｜ <a href="./text-analysis/interactive.html" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;">文本分析互动讲义 ↗</a></div>
-<div class="cline sub">可在线调整特征权重观察审批输出，并查看简单词典误判与原文核查对比。</div></div>
+<div class="cline"><a href="./neural-network/神经网络_信用卡审批互动.html" data-local-href="./04_%E4%BA%BA%E5%B7%A5%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C_%E4%BF%A1%E7%94%A8%E5%8D%A1%E5%AE%A1%E6%89%B9%E4%BA%92%E5%8A%A8.html" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;">神经网络信用卡审批互动 ↗</a> ｜ <a href="./text-analysis/interactive.html" data-local-href="./05_%E6%96%87%E6%9C%AC%E5%88%86%E6%9E%90/%E6%96%87%E6%9C%AC%E5%88%86%E6%9E%90_%E4%BA%92%E5%8A%A8%E8%AE%B2%E7%A8%BF.html" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;">文本分析互动讲义 ↗</a></div>
+<div class="cline sub">调整特征权重观察审批结果，并对照词典打分与原文核查结果。</div></div>
 </div>
 <div class="fcard" style="margin-top:12px;"><h4>使用说明</h4>
-<div class="fline" style="font-size:15px;">上述交互页面均可直接在浏览器打开，适合在复习各章原理时动手调整参数、观察结果变化；课程作业要求与提交入口以课程主页「作业」栏目为准。</div></div>
+<div class="fline" style="font-size:15px;">本地使用时，请保留课件和配套材料的目录关系。购物篮提示词为文本文件，其余四项可在浏览器中打开。</div></div>
 </div>
-<div class="keybar"><span class="key-label">要点</span><span class="key-text">通过在线交互页面调整参数、对照样例，有助于将各章方法框架转化为直观认识。</span></div>
+<div class="keybar"><span class="key-label">要点</span><span class="key-text">调整参数并对照样例，观察模型结果随输入变化的情况。</span></div>
 <div class="pageno">65</div>
 <div class="notes-data" hidden="">五份交互材料均已部署至课程网站，涵盖购物篮关联分析、kNN 医药估值尺度对比、朴素贝叶斯与决策树分步推演、神经网络权重调节以及文本词典误判对照，可随时打开动手验证课程结论。</div>
 </section>
@@ -2665,8 +2762,8 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
 <div class="card"><div class="card-n">2</div><h4>标准化与防泄露</h4><div class="cline">μ、σ 等预处理参数仅由训练集估计（防数据泄露基本原则）</div></div>
 <div class="card"><div class="card-n">3</div><h4>复权与公告期</h4><div class="cline">先修价格再算收益；对齐用公告日</div></div>
 <div class="card"><div class="card-n">4</div><h4>清洗与 PCA</h4><div class="cline">先取对数和 MAD 缩尾，再做主成分合成</div></div>
-<div class="card"><div class="card-n">5</div><h4>提升度</h4><div class="cline">置信度高 ≠ 有增量；lift &gt; 1 才算数</div></div>
-<div class="card"><div class="card-n">6</div><h4>评分卡与阈值</h4><div class="cline">阈值按业务代价定（20%），不按 50%</div></div>
+<div class="card"><div class="card-n">5</div><h4>提升度</h4><div class="cline">高置信度须对照基准；lift &gt; 1 表示正向共现，仍须结合支持度与业务复核</div></div>
+<div class="card"><div class="card-n">6</div><h4>评分卡与阈值</h4><div class="cline">本案例按 4:1 成本将阈值设为 20%；实际阈值须依成本与校准确定</div></div>
 <div class="card"><div class="card-n">7</div><h4>黑箱与 SHAP</h4><div class="cline">复杂模型要配特征归因与人工复核</div></div>
 <div class="card"><div class="card-n">8</div><h4>文本回原文</h4><div class="cline">领域词典 + 否定过滤；任何指标回原文核查</div></div>
 </div>
@@ -2876,11 +2973,12 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
       btnCaseA.textContent = caseAThr20 ? '切换：20% 代价阈值 → 50% 默认' : '切换：默认 50% 阈值 → 20% 代价阈值';
       if (caseANote) {
         caseANote.innerHTML = caseAThr20
-          ? '已切至 <b>20% 业务代价阈值</b>：GNB 与逻辑回归均拦截了 C292、C294 两名违约客户，验证集总损失明显下降；同时正常客户 C290 在 GNB 与 LR 下转为误拒，体现「以少量误拒换取大幅减少漏放」的代价权衡（注：此处 GNB 未经概率校准，直接套阈值会放大误拒）。'
-          : '按默认 50% 阈值，贝叶斯与逻辑回归对 C292、C294 均予放行；切换至 4:1 误判代价对应的 <b>20% 阈值</b>后，三类模型验证集总损失均明显下降。';
+          ? '当前阈值为 <b>20%</b>。GNB 与 LR 均拦截了 C292 和 C294，也误拒了正常样本 C290。'
+          : '当前阈值为 <b>50%</b>。高斯朴素贝叶斯（GNB）与逻辑回归（LR）均放行了标签为违约的 C292 和 C294。';
       }
     });
   }
+
 
   fit();
   var h0 = parseInt((location.hash || '').replace('#',''), 10);
