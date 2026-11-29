@@ -377,6 +377,35 @@ sub,sup{font-size:13px}
 .slide[data-no="23"] .tbl th,.slide[data-no="23"] .tbl td{font-size:17px;padding:6px 10px}
 .slide[data-no="53"] .col{gap:12px}
 .slide[data-no="64"] .tbl th,.slide[data-no="64"] .tbl td{font-size:13.5px;padding:6px 8px;line-height:1.3}
+/* 第 56 页：MLP 拒贷与《个保法》第 24 条说明 */
+.slide[data-no="56"] .p56-banner{background:var(--soft);border-left:4px solid var(--ink);padding:8px 14px;font-size:14.2px;line-height:1.4;margin-bottom:10px;flex-shrink:0}
+.slide[data-no="56"] .p56-banner b{color:var(--ink)}
+.slide[data-no="56"] .col{gap:10px}
+.slide[data-no="56"] .card,.slide[data-no="56"] .fcard{padding:12px 16px;justify-content:center}
+.slide[data-no="56"] .card h4,.slide[data-no="56"] .fcard h4{font-size:16.5px;margin-bottom:6px}
+.slide[data-no="56"] .cline,.slide[data-no="56"] .fline,.slide[data-no="56"] .fsmall{font-size:14.2px;line-height:1.44;margin-top:0}
+.slide[data-no="56"] .cline+.cline,.slide[data-no="56"] .fline+.fsmall,.slide[data-no="56"] .fsmall+.fsmall{margin-top:6px}
+.slide[data-no="56"] .viz-box{padding:10px 14px}
+.slide[data-no="56"] .viz-head{margin-bottom:6px}
+.slide[data-no="56"] .viz-fig{padding:6px 10px;display:flex;flex-direction:column;justify-content:center;align-items:stretch}
+.slide[data-no="56"] .viz-cap{padding-top:6px;font-size:13px}
+.p56-chart{display:flex;flex-direction:column;gap:3px;width:100%}
+.p56-row{display:grid;grid-template-columns:182px 1fr 60px;gap:8px;align-items:center;padding:3px 7px;border-radius:2px}
+.p56-row.p56-base{background:var(--soft);border-left:3px solid var(--muted)}
+.p56-row.p56-total{background:var(--red-soft);border-left:3px solid var(--red)}
+.p56-lbl b{display:block;font-size:13.2px;color:var(--ink);line-height:1.18}
+.p56-lbl span{display:block;font-size:11.8px;color:var(--muted);line-height:1.18;margin-top:1px}
+.p56-track{height:13px;background:var(--soft);position:relative;border-radius:1px}
+.p56-row.p56-base .p56-track,.p56-row.p56-total .p56-track{background:#fff;border:1px solid var(--line)}
+.p56-zero{position:absolute;left:12%;top:-3px;bottom:-3px;border-left:1.5px solid var(--ink);z-index:2}
+.p56-thr{position:absolute;left:20%;top:-3px;bottom:-3px;border-left:1.5px dashed var(--amber);z-index:2}
+.p56-bar{position:absolute;top:1.5px;bottom:1.5px;border-radius:1px}
+.p56-bar.pos{left:12%;background:var(--red)}
+.p56-bar.neg{background:var(--good)}
+.p56-bar.base{left:0;background:var(--muted)}
+.p56-bar.tot{left:0;background:var(--red)}
+.p56-val{font-family:var(--font-mono);font-size:13.5px;font-weight:800;text-align:right;white-space:nowrap}
+.p56-val.pos{color:var(--red)}.p56-val.neg{color:var(--good)}.p56-val.base{color:var(--ink)}
 code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:2px;}
 </style>
 </head>
@@ -2271,44 +2300,71 @@ code{font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:
 </section>
 
 <!-- 第 56 页：案例 B：SHAP 合规归因 -->
-<section class="slide" data-no="56" data-title="案例 B：SHAP 合规归因">
-  <div class="tag">07 · 人工神经网络与案例 B</div>
-  <div class="title-row"><h2 class="slide-title">应用案例：MLP 黑箱拒贷与《个保法》第 24 条解释</h2><div class="slide-time">SHAP 归因</div></div>
+<section class="slide" data-no="56" data-title="MLP 拒贷与 SHAP 归因">
+  <div class="tag">07 · 人工神经网络</div>
+  <div class="title-row"><h2 class="slide-title">应用案例：多层感知机（MLP）拒贷与《个保法》第 24 条说明</h2><div class="slide-time">黑箱归因 · SHAP</div></div>
   <div class="content">
+    <div class="p56-banner"><b>业务困境（客户 L0773）：</b>月入 17,841 元、负债率 <b>71.1%</b>、近 2 年逾期 <b>1 次</b>、近 6 月查询 2 次；借款说明：「上个月网贷逾期刚还清，目前手头流动资金<b>见底</b>，<b>急用钱</b>周转。」多层感知机（MLP）预测违约概率 <b>74.9%</b>（远超 20% 阈值）而拒贷，但隐层权重交织，模型无法直接说出原因。</div>
     <div class="row">
-      <div class="col">
-        <div class="card"><div class="card-accent" style="background:var(--deep);"></div><h4>客户 L0773（MLP 神经网络给出 74.9% 拒贷）</h4>
-          <div class="cline"><b>结构化档案：</b>月收入 17,841 元、负债率 <b>71.1%</b>、近 2 年逾期 <b>1 次</b>、近 6 月查询 2 次、经营周转。</div>
-          <div class="cline"><b>借款说明原文：</b>「上个月网贷逾期刚还清，目前手头流动资金<b>见底</b>，<b>急用钱</b>周转。」</div></div>
-        <div class="fcard"><h4>Shapley（SHAP）局部归因方法</h4>
-          <div class="fline" style="font-size:14.5px;">把最终概率 74.9% 与全行平均基准 23.5% 的差值（+51.4%），按博弈论公平分摊到每个特征组：</div>
-          <div class="fsmall">法律依据：《中华人民共和国个人信息保护法》（《个保法》）第 24 条——自动化决策作出对个人权益有重大影响的决定，个人有权要求说明，并有权拒绝仅由自动化决策作出决定。</div>
-<div class="fsmall"><b>发给客户的合规拒绝理由：</b>① 借款说明存在流动性极度紧张信号；② 当前资产负债率偏高（71.1%）且近期存在逾期记录。</div></div>
+      <div class="col" style="flex:0.94;">
+        <div class="card"><div class="card-accent" style="background:var(--deep);"></div><h4>1. 法律约束：《个保法》第 24 条两项权利</h4>
+          <div class="cline">自动化决策作出对个人权益有重大影响的决定（如拒贷）时，须满足：</div>
+          <div class="cline"><b>① 要求说明权：</b>客户有权要求说明决策理由，不能仅回复「系统综合评分不足」。</div>
+          <div class="cline"><b>② 拒绝纯自动决策权：</b>客户有权拒绝仅由自动化决策作出决定，机构须提供<b>人工复核</b>通道。</div></div>
+        <div class="fcard"><h4>2. 解法与落地：SHAP 归因 → 合规拒贷说明</h4>
+          <div class="cline"><b>SHAP 直觉：</b>借鉴博弈论 Shapley 值，依次对比「加入或遮蔽某组特征」时预测概率的平均变化，将 <b>+51.4%</b>（74.9% − 23.5%）的风险增幅公平分摊到各特征组。</div>
+          <div class="fsmall"><b>发给客户的合规说明：</b>① 借款说明反映当前流动资金极度紧张；② 资产负债率偏高（71.1%）且近期有逾期记录。如有异议，可补充资产或收入证明转人工复审。</div></div>
       </div>
-      <div class="col">
+      <div class="col" style="flex:1.06;">
         <div class="viz-box">
-          <div class="viz-head"><span class="viz-title">单笔预测 Shapley 归因拆解（精准加总）</span><span class="viz-badge">23.5% → 74.9%</span></div>
-          <div class="viz-fig" style="padding:12px 18px;">
-            <table class="tbl" style="font-size:13.5px;">
-              <thead><tr><th>影响因子</th><th>对违约概率贡献</th><th>方向含义</th></tr></thead>
-              <tbody>
-                <tr><td>全行训练集基准 E[p]</td><td><b>23.5%</b></td><td>未看客户信息前的基线</td></tr>
-                <tr><td>借款文本风险特征</td><td class="hl"><b>+39.3%</b></td><td>命中「见底」「急用钱」</td></tr>
-                <tr><td>负债率与额度期限</td><td class="hl"><b>+9.8%</b></td><td>负债率 71.1% 明显偏高</td></tr>
-                <tr><td>历史逾期与查询</td><td class="hl"><b>+6.8%</b></td><td>近 2 年逾期 1 次</td></tr>
-                <tr><td>借款用途</td><td class="gd">−1.3%</td><td>轻微缓解</td></tr>
-                <tr><td>月收入与工龄</td><td class="gd">−3.2%</td><td>月入 1.78 万略拉低风险</td></tr>
-                <tr><td class="gd">最终 MLP 输出概率</td><td class="hl"><b>74.9%</b></td><td>远超 20% 线 → 拒贷（真实违约=1）</td></tr>
-              </tbody>
-            </table>
+          <div class="viz-head"><span class="viz-title">单笔预测 SHAP 贡献拆解</span><span class="viz-badge">基准 23.5% → 输出 74.9%</span></div>
+          <div class="viz-fig">
+            <div class="p56-chart">
+              <div class="p56-row p56-base">
+                <div class="p56-lbl"><b>起点 · 全行平均基准</b><span>未看档案前的基准违约率</span></div>
+                <div class="p56-track"><span class="p56-thr" title="20% 代价阈值"></span><span class="p56-bar base" style="width:23.5%;"></span></div>
+                <div class="p56-val base">23.5%</div>
+              </div>
+              <div class="p56-row">
+                <div class="p56-lbl"><b>① 借款文本风险特征</b><span>命中「见底」「急用钱」</span></div>
+                <div class="p56-track"><span class="p56-zero"></span><span class="p56-bar pos" style="width:78.6%;"></span></div>
+                <div class="p56-val pos">+39.3%</div>
+              </div>
+              <div class="p56-row">
+                <div class="p56-lbl"><b>② 负债率与额度期限</b><span>负债率 71.1% 明显偏高</span></div>
+                <div class="p56-track"><span class="p56-zero"></span><span class="p56-bar pos" style="width:19.6%;"></span></div>
+                <div class="p56-val pos">+9.8%</div>
+              </div>
+              <div class="p56-row">
+                <div class="p56-lbl"><b>③ 历史逾期与查询</b><span>近 2 年逾期 1 次</span></div>
+                <div class="p56-track"><span class="p56-zero"></span><span class="p56-bar pos" style="width:13.6%;"></span></div>
+                <div class="p56-val pos">+6.8%</div>
+              </div>
+              <div class="p56-row">
+                <div class="p56-lbl"><b>④ 借款用途</b><span>经营周转（轻微缓解）</span></div>
+                <div class="p56-track"><span class="p56-zero"></span><span class="p56-bar neg" style="right:88%;width:2.6%;"></span></div>
+                <div class="p56-val neg">−1.3%</div>
+              </div>
+              <div class="p56-row">
+                <div class="p56-lbl"><b>⑤ 月收入与工龄</b><span>月入 1.78 万（略降风险）</span></div>
+                <div class="p56-track"><span class="p56-zero"></span><span class="p56-bar neg" style="right:88%;width:6.4%;"></span></div>
+                <div class="p56-val neg">−3.2%</div>
+              </div>
+              <div class="p56-row p56-total">
+                <div class="p56-lbl"><b>终点 · MLP 输出概率</b><span>远超 20% 线 → 拒贷（实际违约）</span></div>
+                <div class="p56-track"><span class="p56-thr" title="20% 代价阈值"></span><span class="p56-bar tot" style="width:74.9%;"></span></div>
+                <div class="p56-val pos">74.9%</div>
+              </div>
+            </div>
           </div>
+          <div class="viz-cap"><span class="viz-caption-text">红条推高风险，绿条缓释风险，橙虚线为 20% 阈值；精确加总 23.5% + 51.4% = 74.9%</span></div>
         </div>
       </div>
     </div>
   </div>
-  <div class="keybar"><span class="key-label">要点</span><span class="key-text">SHAP 归因、单调性约束与人工复核相结合，可在发挥神经网络非线性能力的同时满足拒绝理由说明义务。</span></div>
+  <div class="keybar"><span class="key-label">要点</span><span class="key-text">MLP 捕捉非线性风险，SHAP 将单笔黑箱输出拆解为可量化的特征贡献，再配合人工复核通道，共同满足《个保法》第 24 条要求。</span></div>
   <div class="pageno">56</div>
-  <div class="notes-data" hidden>案例基于消费信贷违约与文本模拟数据集验证集样本 L0773（16 隐藏单元 MLP 模型实测），按 5 组特征计算精确 Shapley 值，各因子贡献之和严格等于最终输出概率 74.9%，实现了复杂模型预测与《个保法》第 24 条拒贷原因说明的衔接。</div>
+  <div class="notes-data" hidden>① 数值来源：消费信贷违约与文本模拟数据集验证集样本 L0773（16 隐藏单元 MLP 按 5 组特征精确计算 Shapley 值，各因子贡献与基准之和严格等于 74.9%）。② 方法边界：SHAP 给出的是针对单笔预测的局部相关归因，不等同于因果关系。③ 合规转译：向客户说明拒贷理由时，应提炼主要正向风险因子并用客观业务语言表达，既满足说明义务，也避免暴露具体规则阈值引发对抗规避。</div>
 </section>
 
 <!-- 第 57 页：文本分析流程 -->
