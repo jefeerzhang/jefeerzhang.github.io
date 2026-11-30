@@ -278,8 +278,8 @@
 <p>另外，对于一部分决策者来说，<strong>备选项的名称可能影响他们的选择</strong>。例如，一些决策者对轻轨和快速公交服务的选择就有些明显的偏好差异，即使属性水平组合大致相同，部分决策者就是选择轻轨(Hensher et l,2014)。</p>
 <p><strong>备选项的名称（实际存在的）代表决策者以前体验的属性水平的效用</strong>，因此，对选择有重要影响，这通常会降低当前已观测的（实际或主观）属性水平的作用。</p>
 <div class="callout"><strong>说明</strong><p>在离散选择实验中到底要不要加标签，这取决于研究者所在的领域。<strong>一般来说，在健康经济学、农业、环境、预防医学、食品科学等领域习惯采用无标签实验</strong>，在交通选择等领域习惯用有标签选择。</p><p>一个比较比较好的判断方法就是，<strong>如果研究的备选项在现实中存在</strong>，且数量有限，较为固定，当采用无标签实验组合出来的备选项与现实较为不符时，<strong>一般采用有标签</strong>；</p><p>而如果是为了研发某种产品或者改进某种产品，则采用无标签实验更多。</p></div>
-<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685495597728-eacd39cf-d7ed-45d9-9a63-a6cde9572d6b.png" alt="无标签实验" loading="lazy"><figcaption>无标签实验</figcaption></figure>
-<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685495651811-f213d533-be0d-4e47-8426-e307db094322.png" alt="有标签实验" loading="lazy"><figcaption>有标签实验</figcaption></figure>
+<figure class="doc-figure"><img src="./assets/1685495597728-eacd39cf-d7ed-45d9-9a63-a6cde9572d6b.png" alt="无标签实验" loading="lazy"><figcaption>无标签实验</figcaption></figure>
+<figure class="doc-figure"><img src="./assets/1685495651811-f213d533-be0d-4e47-8426-e307db094322.png" alt="有标签实验" loading="lazy"><figcaption>有标签实验</figcaption></figure>
 <h3 id="确定属性和相应水平数量">确定属性和相应水平数量</h3>
 <h4 id="属性">属性</h4>
 <p>如何确定属性是没有相应的“金标准"的。但是多数研究认为，所选取的属性应当是经过深入调查过的，然后大致符合如下原则：</p>
@@ -390,22 +390,22 @@ export excel Ebook_Reader_dcedesign.xlsx
 </ul>
 <h3 id="格式转换">格式转换</h3>
 <p>在离散选择实验问卷调查中，我们经常会让每个受访者回答好几个情景问题，比如本次的电子书阅读器案例，就是需要每个受访者回答10个情景选择问题</p>
-<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685687387709-addcea34-f2fc-4b69-99c4-d29b7e658a85.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<figure class="doc-figure"><img src="./assets/1685687387709-addcea34-f2fc-4b69-99c4-d29b7e658a85.png" alt="" loading="lazy"><figcaption></figcaption></figure>
 <p>上图展示了第一个受访者，对两个问题的回答</p>
 <p>右边的数据是正确的数据格式</p>
-<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685687780488-068e5e69-a481-4756-aa6a-32dd448d8034.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<figure class="doc-figure"><img src="./assets/1685687780488-068e5e69-a481-4756-aa6a-32dd448d8034.png" alt="" loading="lazy"><figcaption></figcaption></figure>
 <h3 id="合并人口学特征">合并人口学特征</h3>
 <ul>
 <li>用于分组回归，比如将样本分成男性和女性两组分析，可以用于分析组群间的偏好差异；</li>
 <li>在潜类别logit模型中，用于分类；</li>
 <li>在随机参数logit模型中，可以用个人属性构建随机参数的函数，用来捕捉均值和方差异质性。</li>
 </ul>
-<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685688191610-d183859a-f924-45f2-ac58-f200aafe7296.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<figure class="doc-figure"><img src="./assets/1685688191610-d183859a-f924-45f2-ac58-f200aafe7296.png" alt="" loading="lazy"><figcaption></figcaption></figure>
 <p>上图红框部分就是受访者人口学特征</p>
 <h3 id="变量处理">变量处理</h3>
 <p>变量处理主要是<strong>将属性水平进行编码</strong>，<strong>以及生成退出选项none</strong>（如果离散选择实验设计中不涉及"什么都不选”，则不需要），前人许多文献说，效应编码 (effects coding)更好，因为可以计算出参考水平的效用参数 (Bech M, 2005;Eggers F,2021），但是实际上已经有多篇文献从理论上和实践上证明效应编码编码和虚拟编码(dummy coding)是等价的(e.g., Daly A et al, 2016)。其次，Daly A et al ( 2016)指出很多人在进行离散选择分析时，经常误用效应编码。鉴于虚拟编码更为大家熟知，且不容易出错，离散选择建模都是采用虚拟编码来进行。</p>
 <p>我们在进行离散选择实验分析时，<strong>可以将数值变量设定为连续变量（如price）</strong>，同时也可以将其生成虚拟变量。此处将主要将price当作连续变量来分析，<strong>但同时也会考虑其为虚拟变量的情况</strong>。因此，我们先将全部的属性生成相应的虚拟变量。见图3，一共有4个属性，分别有3，3，3，4个水平。在生成虚拟变量时，无论是方案属性（如图3中的属性）还是个人属性（年龄、性别等），均只能生成L-1个虚拟变量。将下图中的方案<strong>属性中的最后一个水平作为参考类别（基准组）</strong>。</p>
-<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685688544817-23559578-6a9e-4435-801f-f5230bbf91aa.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<figure class="doc-figure"><img src="./assets/1685688544817-23559578-6a9e-4435-801f-f5230bbf91aa.png" alt="" loading="lazy"><figcaption></figcaption></figure>
 <pre><code class="language-plain">gen storage4gb = (storage == 4)
 gen storage8gb = (storage == 8)
 
@@ -523,7 +523,7 @@ clogit selected storage4gb storage8gb screen_size6 screen_size7 color_silver col
   none  price  age_color_silver age_color_black age_screen_size6 age_screen_size7  ///
  age_4gb  age_8gb, group(grid) r nolog
 </code></pre>
-<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685771499344-d0e14276-2773-4e1e-8b8c-157f07bcab38.png" alt="属性与属性的交互" loading="lazy"><figcaption>属性与属性的交互</figcaption></figure>
+<figure class="doc-figure"><img src="./assets/1685771499344-d0e14276-2773-4e1e-8b8c-157f07bcab38.png" alt="属性与属性的交互" loading="lazy"><figcaption>属性与属性的交互</figcaption></figure>
 <p>在方案属性间的交互分析中，考虑尺寸大小与外观颜色间的交互效应，分别将各自的虚拟变量分别相乘，得到4个交互项()。可以看出，<strong>6英寸和黑色的交互项在5%的显著性水平上显著，符号为正，表示消费者喜欢屏幕尺寸为6ch的黑色电子书阅读器。</strong></p>
 <p>由利用数据中的年龄作为人口特征统计，演示年龄个体特征与属性的交互效应。</p>
 <figure class="doc-figure"><img src="https://jefeer-1301655582.cos.ap-chengdu.myqcloud.com/img/20230604201915.png" alt="个体特征年龄与属性的交互" loading="lazy"><figcaption>个体特征年龄与属性的交互</figcaption></figure>
@@ -568,7 +568,7 @@ dis &quot;情景2引起的概率变是：&quot;  p2-p0
 scalar p3 = exp(V3)/(exp(Vnone) + exp(V3))
 
 dis &quot;情景3引起的概率变是：&quot;  p3-p0</code></pre>
-<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685844667785-036ab9ed-8f64-42ca-a290-5467cbd1ce04.png" alt="结果" loading="lazy"><figcaption>结果</figcaption></figure>
+<figure class="doc-figure"><img src="./assets/1685844667785-036ab9ed-8f64-42ca-a290-5467cbd1ce04.png" alt="结果" loading="lazy"><figcaption>结果</figcaption></figure>
 <p>结果显示，在基准水平上，第一，如果单纯将价格从139降为79，则选择购买该阅读器的概率将会提高0.30。第二，如果将价格从139降为79，颜色从白色变为黑色,则购买慨率将会提高0.274。第三，将价格从139降为79，颜色从白色变为黑色， 屏幕由5英寸变为6英寸，则购买既率将会提高0.225。</p>
 <h2 id="基于随机参数logit模型的离散选择分析">基于随机参数logit模型的离散选择分析</h2>
 <h3 id="随机参数logiti模型介绍">随机参数Logiti模型介绍</h3>
@@ -616,21 +616,21 @@ nrep(200)  r
 <pre><code class="language-plain">*对系数进行解释
 findit probcalc
 probcalc n -1.15 0.76 atleast 0</code></pre>
-<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685846256277-876c0468-ae38-4cea-9633-03f65d4efc50.png" alt="累计密度函数" loading="lazy"><figcaption>累计密度函数</figcaption></figure>
+<figure class="doc-figure"><img src="./assets/1685846256277-876c0468-ae38-4cea-9633-03f65d4efc50.png" alt="累计密度函数" loading="lazy"><figcaption>累计密度函数</figcaption></figure>
 <p>color_black ～ N(-0.397,0.878^2) , 简单计算，可以得知，67.4%的人不会选择黑色</p>
-<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685848428212-0a539f82-f13c-491e-8e7a-0e1bea0329e7.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<figure class="doc-figure"><img src="./assets/1685848428212-0a539f82-f13c-491e-8e7a-0e1bea0329e7.png" alt="" loading="lazy"><figcaption></figcaption></figure>
 <p>如果假设随机变量系数相关，则使用下面的命令进行估计</p>
 <pre><code class="language-plain">mixlogit selected price none , group(grid) id(resp_id) ///
 rand(storage4gb storage8gb screen_size6 screen_size7 color_silver color_black) ///
 nrep(200)  r corr
 * 增加了 corr</code></pre>
-<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685849925140-ddeeda81-0458-4174-b5e0-fc825e95fb43.png" alt="随机变量相关的估计结果" loading="lazy"><figcaption>随机变量相关的估计结果</figcaption></figure>
+<figure class="doc-figure"><img src="./assets/1685849925140-ddeeda81-0458-4174-b5e0-fc825e95fb43.png" alt="随机变量相关的估计结果" loading="lazy"><figcaption>随机变量相关的估计结果</figcaption></figure>
 <p>当设定随机参数相关时，输出的结果为固定参数结果和一个下三角矩阵的元素结果。<strong>通过mixlcov,sd命令可以得到标准差，其余解释类似。</strong></p>
 <pre><code class="language-plain">mixlcov,sd
 * 获得随机参数相关的随机参数logit模型的标准差估计</code></pre>
-<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685850001261-1e2896e1-63c3-45e3-80ad-af2e7077ad0a.png" alt="随机参数相关的随机参数logit模型的标准差估计" loading="lazy"><figcaption>随机参数相关的随机参数logit模型的标准差估计</figcaption></figure>
+<figure class="doc-figure"><img src="./assets/1685850001261-1e2896e1-63c3-45e3-80ad-af2e7077ad0a.png" alt="随机参数相关的随机参数logit模型的标准差估计" loading="lazy"><figcaption>随机参数相关的随机参数logit模型的标准差估计</figcaption></figure>
 <p>在随机参数相关的假设下，color_black ～ N(-0.323,1.141^2) , 简单计算，可以得知，61.1%的人不会选择黑色。</p>
-<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685850256897-fe016cad-9681-466d-897d-2b93a2660efa.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<figure class="doc-figure"><img src="./assets/1685850256897-fe016cad-9681-466d-897d-2b93a2660efa.png" alt="" loading="lazy"><figcaption></figcaption></figure>
 <h3 id="随机参数-logit-模型的-wtp-计算">随机参数 logit 模型的 wtp 计算</h3>
 <pre><code class="language-plain">findit mixlogitwtp //安装配套计算 wtp 命令
 gen mprice = -1 * price //将价格转换负数， 该命令强制要求
@@ -692,21 +692,21 @@ matrix ic = nullmat(ic) \ `e(nclasses)&#x27;, `e(ll)&#x27;, `=colsof(b)&#x27;, `
 * 重新命名，以及输出相关的信息准则指标
 matrix colnames ic = &quot;Classes&quot; &quot;LLF&quot; &quot;Nparam&quot; &quot;AIC&quot; &quot;CAIC&quot; &quot;BIC&quot;
 matlist ic, name(columns)</code></pre>
-<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685887584779-898c6764-db2c-4f4e-ba3e-4493d6c8b7d9.png" alt="潜在结果2-8时，AIC和BIC结果" loading="lazy"><figcaption>潜在结果2-8时，AIC和BIC结果</figcaption></figure>
+<figure class="doc-figure"><img src="./assets/1685887584779-898c6764-db2c-4f4e-ba3e-4493d6c8b7d9.png" alt="潜在结果2-8时，AIC和BIC结果" loading="lazy"><figcaption>潜在结果2-8时，AIC和BIC结果</figcaption></figure>
 <p>第二步，利用前面得到的5，进行潜类别logit模型参数估计</p>
 <pre><code class="language-plain">lclogit selected   storage4gb storage8gb screen_size6 screen_size7 color_silver color_black price none, ///
   group(grid) id(resp_id) ncl(5) seed(1234)</code></pre>
-<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685887753125-0d3cf26b-ec8a-4e26-ad9f-d136b7aa0d21.png" alt="5类潜类别logit模型估计结果，个人属性不参与分类" loading="lazy"><figcaption>5类潜类别logit模型估计结果，个人属性不参与分类</figcaption></figure>
+<figure class="doc-figure"><img src="./assets/1685887753125-0d3cf26b-ec8a-4e26-ad9f-d136b7aa0d21.png" alt="5类潜类别logit模型估计结果，个人属性不参与分类" loading="lazy"><figcaption>5类潜类别logit模型估计结果，个人属性不参与分类</figcaption></figure>
 <p>第三步，考虑个人属性参与潜在类别分类，进行5类潜在类别估计</p>
 <pre><code class="language-plain">lclogit selected   storage4gb storage8gb screen_size6 screen_size7 color_silver color_black price none, ///
   group(grid) id(resp_id) ncl(5) seed(1234) membership(male age income) 
 * 加入membership() 放入个体特征</code></pre>
-<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685887971743-e9271a7e-877c-429c-bd2d-7a7f9f290243.png" alt="性别，年龄，收入个体特征参与潜变量分组" loading="lazy"><figcaption>性别，年龄，收入个体特征参与潜变量分组</figcaption></figure>
+<figure class="doc-figure"><img src="./assets/1685887971743-e9271a7e-877c-429c-bd2d-7a7f9f290243.png" alt="性别，年龄，收入个体特征参与潜变量分组" loading="lazy"><figcaption>性别，年龄，收入个体特征参与潜变量分组</figcaption></figure>
 <p>lclogit命令无法直接估计出参数的显著性、置信区间等，需要使用lclogitml再次进行估计，可以得到两个结果：</p>
 <figure class="doc-figure"><img src="https://jefeer-1301655582.cos.ap-chengdu.myqcloud.com/img/20230604222844.png" alt="" loading="lazy"><figcaption></figcaption></figure>
-<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685888965753-872b2337-ab0f-484d-a64f-c5921a6c817d.png" alt="" loading="lazy"><figcaption></figcaption></figure>
-<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685888990829-b26e47bd-0dab-4838-91ef-b2dc0d08c551.png" alt="" loading="lazy"><figcaption></figcaption></figure>
-<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685889009839-e6c02b79-13af-45d5-9cf2-463e4f63c1cf.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<figure class="doc-figure"><img src="./assets/1685888965753-872b2337-ab0f-484d-a64f-c5921a6c817d.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<figure class="doc-figure"><img src="./assets/1685888990829-b26e47bd-0dab-4838-91ef-b2dc0d08c551.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<figure class="doc-figure"><img src="./assets/1685889009839-e6c02b79-13af-45d5-9cf2-463e4f63c1cf.png" alt="" loading="lazy"><figcaption></figcaption></figure>
 <p><strong>第一类偏好6寸屏幕黑色</strong></p>
 <p><strong>第二类偏好5寸屏幕白色</strong></p>
 <p><strong>第三类偏好6寸屏幕不喜欢银色</strong></p>
@@ -736,8 +736,8 @@ gen b_price = [choice1]price*G1 + [choice2]price*G2 + [choice3]price*G3 ///
 + [choice4]price*G4 + [choice5]price*G5
 gen b_color_black = [choice1]color_black*G1 + [choice2]color_black*G2 + ///
 [choice3]color_black*G3 + [choice4]color_black*G4 + [choice5]color_black*G5</code></pre>
-<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685890719405-2e58fa87-1829-4eb9-8e6b-93fd00eb6fc4.png" alt="" loading="lazy"><figcaption></figcaption></figure>
-<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685890742098-fcd0d3bb-29b5-4a65-b9fd-f348f411b408.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<figure class="doc-figure"><img src="./assets/1685890719405-2e58fa87-1829-4eb9-8e6b-93fd00eb6fc4.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<figure class="doc-figure"><img src="./assets/1685890742098-fcd0d3bb-29b5-4a65-b9fd-f348f411b408.png" alt="" loading="lazy"><figcaption></figcaption></figure>
 <p>从两个图可以明显看出，通过lclogit模型估计出来的个体层面参数是<strong>完全随机的</strong>，<strong>无须遵循随机参数logit模型中的分布限制（如正态分布）</strong>，更加符合真实的偏好分布，上面两个图形都充分说明受访者的异质性，利用潜在模型可以更好的捕捉这种异质性。</p>
 <h3 id="wtp的计算">WTP的计算</h3>
 <p>WTP是一个相对值，直接解释该数值是没有意义的，只能通过属性间的切换去解释才有意义。WTP计算结果，以颜色属性为例进行说明。白色为参考类别（相当于相对WTP值为0元)，<strong>而黑色的WTP相对值在5个类别群体中的取值计算方式如下,可以看出每个潜类别下支付意愿存在较强异质性。</strong></p>
@@ -746,15 +746,15 @@ gen b_color_black = [choice1]color_black*G1 + [choice2]color_black*G2 + ///
       (wtp_black3:-[choice3]color_black/[choice3]price) ///
       (wtp_black4:-[choice4]color_black/[choice4]price) ///
       (wtp_black5:-[choice5]color_black/[choice5]price)</code></pre>
-<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685949424321-41428775-1267-49c1-a9b9-a843285250e6.png" alt="color_black在不同类别下的WP" loading="lazy"><figcaption>color_black在不同类别下的WP</figcaption></figure>
+<figure class="doc-figure"><img src="./assets/1685949424321-41428775-1267-49c1-a9b9-a843285250e6.png" alt="color_black在不同类别下的WP" loading="lazy"><figcaption>color_black在不同类别下的WP</figcaption></figure>
 <p>属性x第l个属性水平的平均WTP也可以通过加权的方式计算，从而得到一个属性水平的整体WTP,计算公式为：</p>
 <p>$ W T P_{x l}=\sum_{q=1}^Q w_q * W T P_{x l}^q $</p>
 <p>$ w_q $是类别的先验参数的概率：</p>
-<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685950740065-555578cc-e2d9-4986-889e-c2c4b3315951.png" alt="wq的取值" loading="lazy"><figcaption>wq的取值</figcaption></figure>
+<figure class="doc-figure"><img src="./assets/1685950740065-555578cc-e2d9-4986-889e-c2c4b3315951.png" alt="wq的取值" loading="lazy"><figcaption>wq的取值</figcaption></figure>
 <pre><code class="language-plain">nlcom wtp_black_average: ///
 -(([choice1]color_black/[choice1]price)*0.320+ ([choice2]color_black/[choice2]price)*0.225+ ([choice3]color_black/[choice3]price)*0.166+ ///
 ([choice4]color_black/[choice4]price)* 0.155+ ([choice5]color_black/[choice5]price)*0.134)</code></pre>
-<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685950790429-e599803d-4507-44be-9e35-7193fa0d06a7.png" alt="平均黑色产品的支付意愿" loading="lazy"><figcaption>平均黑色产品的支付意愿</figcaption></figure>
+<figure class="doc-figure"><img src="./assets/1685950790429-e599803d-4507-44be-9e35-7193fa0d06a7.png" alt="平均黑色产品的支付意愿" loading="lazy"><figcaption>平均黑色产品的支付意愿</figcaption></figure>
         </article>
         <nav class="doc-toc" aria-label="目录">
 <strong>目录</strong>
