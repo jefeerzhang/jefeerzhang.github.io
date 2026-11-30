@@ -6,6 +6,9 @@
   <title>离散选择实验分析流程 · 知识学习</title>
   <meta name="description" content="离散选择实验（DCM / CBC）从实验设计到条件 logit、混合 logit 与潜类别模型的 Stata 实操流程，附 Applied Choice Analysis 参考 PDF。">
   <script src="../../assets/theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option']});"></script>
   <link rel="stylesheet" href="../../assets/site.css?v=22">
   <style>
     .doc-hero {
@@ -380,7 +383,7 @@ export excel Ebook_Reader_dcedesign.xlsx
 <p>$ n \geq \frac{500c}{ta} $</p>
 <p>假设要生成一个离散选择设计，有4个属性，分别由2，2，3，4个水平数量，情景数量为10，备选项数量为3，则不考虑交互效应的样本量为：</p>
 <p>$ n \geq \frac{500\times 4}{10 \times 3} = 66.7 $</p>
-<p>如果考虑交互效应，c = 3 × 4 = 12，则 n ≥ (500 × 12) / (10 × 3) = 200 个样本。</p>
+<p>如果考虑交互效应，$ c = 3 \times 4 = 12 $，则 $ n \geq \frac{500 \times 12}{10 \times 3} = 200 $ 个样本。</p>
 <h2 id="离散选择实验分析数据预处理">离散选择实验分析数据预处理</h2>
 <p>将离散选择实验问卷调查数据收集回来后，主要涉及到三个方面的工作，</p>
 <ul>
@@ -438,7 +441,7 @@ gen none = (alt_id == 4) //结合前图alt_id这一列进行编码
 <p><strong>随方案而变的属性</strong>。</p>
 <div class="callout"><strong>说明</strong><p>条件logit模型有个重要的假设前提是无关选项独立性假设（independence of irrelevant alternatives Assumptions , IIA），即对于任何个体来说，任意两个选项的发生概率比与任意其他选项无关。条件logit模型只有当无关选择独立性这一假设满足时才是可行的（在实证检验中是必要的一步）。</p></div>
 <p>效用函数：</p>
-<p>$ T_{i j}=\mathrm{x}_i^{\prime} \beta_{\mathrm{j}}+\varepsilon_{i j}(i=1,2, \ldots, n) $</p>
+<p>$ T_{i j}=\mathbf{x}_i^{\prime} \boldsymbol{\beta}_j+\varepsilon_{i j}\ (i=1,2, \ldots, n) $</p>
 <p>$ T_{ij} $代表个体 i，选择方案 j 的效用</p>
 <p>$ x_i $代表方案属性的集合，如屏幕大小，颜色，价格，内存等</p>
 <p>$ \beta_j $选择第 j 个方案中方案属性待估参数向量</p>
@@ -446,7 +449,7 @@ gen none = (alt_id == 4) //结合前图alt_id这一列进行编码
 <p>$ T_{ij} > T_{im} (m \neq j) $时，选择方案 j，因此个体选择方案 j 的概率为</p>
 <p>$ P_i(j)=P\left(T_{i j}>T_{i m}\right),(m \neq j) $</p>
 <p>最终有：</p>
-<p>$ P_i(j)=\frac{\exp \left(\mathrm{x}_{\mathrm{i}}^{\prime} \beta_{\mathrm{j}}\right)}{\sum_{m=1}^J \exp \left(\mathrm{x}_{\mathrm{i}}^{\prime} \beta_{\mathrm{m}}\right)} $</p>
+<p>$ P_i(j)=\frac{\exp \left(\mathbf{x}_i^{\prime} \boldsymbol{\beta}_j\right)}{\sum_{m=1}^J \exp \left(\mathbf{x}_i^{\prime} \boldsymbol{\beta}_m\right)} $</p>
 <p>其中：</p>
 <p>J 为选择集，比如 option1，option2 ，“什么都不选”</p>
 <p>条件logit 使用最大似然法进行参数估计</p>
@@ -529,7 +532,7 @@ clogit selected storage4gb storage8gb screen_size6 screen_size7 color_silver col
 <figure class="doc-figure"><img src="https://jefeer-1301655582.cos.ap-chengdu.myqcloud.com/img/20230604201915.png" alt="个体特征年龄与属性的交互" loading="lazy"><figcaption>个体特征年龄与属性的交互</figcaption></figure>
 <p>在<strong>方案属性与个人属性间的交互分析中</strong>，我们考虑年龄与内存大小、屏幕尺寸和外观颜色构建交互项。结果显示，只有 age 和 color_black显著，说明随着年龄的增大，用户更倾向于不选择黑色阅读器。</p>
 <h3 id="支付意愿">支付意愿</h3>
-<p>$ WTP=-\beta_{xl} / \beta_{\text {price }} $</p>
+<p>$ \mathrm{WTP}=-\beta_{xl} / \beta_{\text{price}} $</p>
 <p>如果属性水平的系数为正，表示相比于参考水平而言，消费者更愿意支付一定金额换取此特征的产品；如果属性水平的系数为负值，表示相比于参考水平而言，如果此特征的产品更便宜一些，则愿意购买。</p>
 <p><strong>WTP是一个相对值，直接解释该数值是没有意义的</strong>，只能通过属性间的切换去解释才有意义。以颜色属性为例进行说明。<strong>白色为参考类别</strong>（相当于相对WTP值为0元)，而黑色的WTP相对值约为-8.6元，银色的WTP相对值约为-17元。</p>
 <ul>
@@ -576,7 +579,7 @@ dis &quot;情景3引起的概率变是：&quot;  p3-p0</code></pre>
 <p>$ P_{n i}=\int \frac{\exp \left(\mathbf{x}_{n i}^{\prime} \boldsymbol{\beta}\right)}{\sum_{j=1}^J \exp \left(\mathbf{x}_{n j}^{\prime} \boldsymbol{\beta}\right)} f(\boldsymbol{\beta} \mid \boldsymbol{\theta}) d \boldsymbol{\beta} $</p>
 <p>J是选择集，比如option1 ， option2或什么都不选，</p>
 <p>$ x_{ni} $是第n个受访者i个选项的相关属性。</p>
-<p>$ f(\boldsymbol{\beta} \mid \boldsymbol{\theta})是随机参数 \beta 的概率密度 $</p>
+<p>$ f(\boldsymbol{\beta} \mid \boldsymbol{\theta}) $ 是随机参数 $ \boldsymbol{\beta} $ 的概率密度</p>
 <p>$ \theta $是待估参数，均值，标准差</p>
 <p>当数据为面板时，一个受访者回答多个问题，多个情景时，概率密度变为</p>
 <p>$ S_n=\int \prod_{t=1}^T \prod_{j=1}^J\left[\frac{\exp \left(\mathbf{x}_{n j t}^{\prime} \boldsymbol{\beta}\right)}{\sum_{j=1}^J \exp \left(\mathbf{x}_{n j t}^{\prime} \boldsymbol{\beta}\right)}\right]^{y_{n j t}} f(\boldsymbol{\beta} \mid \boldsymbol{\theta}) d \boldsymbol{\beta} $</p>
@@ -611,13 +614,13 @@ nrep(200)  r
 <figure class="doc-figure"><img src="https://jefeer-1301655582.cos.ap-chengdu.myqcloud.com/img/20230604102055.png" alt="随机参数估计结果" loading="lazy"><figcaption>随机参数估计结果</figcaption></figure>
 <p>如上图所示，全部参数均显著，且内存大小、屏幕尺寸、颜色等共6个随机参数的均值和标准差也均显著。在用mixlogit命令估计出来的结果需要特别注意一点，<strong>公布的随机参数标准差的符号有的为正，有的为负数，需要忽略其负号，标准差都取绝对值即可</strong>。</p>
 <p>另外，随机参数都被默认<strong>设定为服从正态分布</strong>。</p>
-<p>$ 例如存储空间 4GB：storage4gb ～ N(-1.15 ,0.76^2) $</p>
+<p>例如存储空间 4GB：$ \text{storage4gb} \sim N(-1.15,\,(0.76)^{2}) $</p>
 <p>根据累计正态分布计算，6.51%的群体中storage4gb大于0，表示6.51%的人偏好4GB内存大小的电子书阅读器；而95.86%的群体不喜欢4GB内存大小的电子书阅读器。</p>
 <pre><code class="language-plain">*对系数进行解释
 findit probcalc
 probcalc n -1.15 0.76 atleast 0</code></pre>
 <figure class="doc-figure"><img src="./assets/1685846256277-876c0468-ae38-4cea-9633-03f65d4efc50.png" alt="累计密度函数" loading="lazy"><figcaption>累计密度函数</figcaption></figure>
-<p>color_black ～ N(-0.397,0.878^2) , 简单计算，可以得知，67.4%的人不会选择黑色</p>
+<p>$ \text{color\_black} \sim N(-0.397,\,0.878^{2}) $，简单计算可以得知，67.4% 的人不会选择黑色。</p>
 <figure class="doc-figure"><img src="./assets/1685848428212-0a539f82-f13c-491e-8e7a-0e1bea0329e7.png" alt="" loading="lazy"><figcaption></figcaption></figure>
 <p>如果假设随机变量系数相关，则使用下面的命令进行估计</p>
 <pre><code class="language-plain">mixlogit selected price none , group(grid) id(resp_id) ///
@@ -629,7 +632,7 @@ nrep(200)  r corr
 <pre><code class="language-plain">mixlcov,sd
 * 获得随机参数相关的随机参数logit模型的标准差估计</code></pre>
 <figure class="doc-figure"><img src="./assets/1685850001261-1e2896e1-63c3-45e3-80ad-af2e7077ad0a.png" alt="随机参数相关的随机参数logit模型的标准差估计" loading="lazy"><figcaption>随机参数相关的随机参数logit模型的标准差估计</figcaption></figure>
-<p>在随机参数相关的假设下，color_black ～ N(-0.323,1.141^2) , 简单计算，可以得知，61.1%的人不会选择黑色。</p>
+<p>在随机参数相关的假设下，$ \text{color\_black} \sim N(-0.323,\,1.141^{2}) $，简单计算可以得知，61.1% 的人不会选择黑色。</p>
 <figure class="doc-figure"><img src="./assets/1685850256897-fe016cad-9681-466d-897d-2b93a2660efa.png" alt="" loading="lazy"><figcaption></figcaption></figure>
 <h3 id="随机参数-logit-模型的-wtp-计算">随机参数 logit 模型的 wtp 计算</h3>
 <pre><code class="language-plain">findit mixlogitwtp //安装配套计算 wtp 命令
@@ -748,7 +751,7 @@ gen b_color_black = [choice1]color_black*G1 + [choice2]color_black*G2 + ///
       (wtp_black5:-[choice5]color_black/[choice5]price)</code></pre>
 <figure class="doc-figure"><img src="./assets/1685949424321-41428775-1267-49c1-a9b9-a843285250e6.png" alt="color_black在不同类别下的WP" loading="lazy"><figcaption>color_black在不同类别下的WP</figcaption></figure>
 <p>属性x第l个属性水平的平均WTP也可以通过加权的方式计算，从而得到一个属性水平的整体WTP,计算公式为：</p>
-<p>$ W T P_{x l}=\sum_{q=1}^Q w_q * W T P_{x l}^q $</p>
+<p>$ \mathrm{WTP}_{xl}=\sum_{q=1}^Q w_q \, \mathrm{WTP}_{xl}^{q} $</p>
 <p>$ w_q $是类别的先验参数的概率：</p>
 <figure class="doc-figure"><img src="./assets/1685950740065-555578cc-e2d9-4986-889e-c2c4b3315951.png" alt="wq的取值" loading="lazy"><figcaption>wq的取值</figcaption></figure>
 <pre><code class="language-plain">nlcom wtp_black_average: ///
