@@ -319,10 +319,10 @@
 * screensize:3
 * color:3
 * price:4
-* nalts: 4 如果不包含 optout
+* nalts: 3（不含 optout）；加上 optout 共 4 个备选
 * nsets: 10
 
-clear
+clear all
 * 定义水平，3,3,3,4
 matrix levmat = 3,3,3,4 
 * 生成全因子设计
@@ -340,12 +340,15 @@ mat list b //
 
 * 进行方案设计，并估计D-effic，默认将水平=1的设置为参考类别
 
-* asc(*)用来指定哪几个a1t设置成常数项，至多a1t-1,比如asc(1),asc(12)
-*  常见的为将optout设置为常数项
+* asc(*) 用来指定哪几个 alt 设为常数项（ASC），取值可到 nalt+1
+*  本例 nalt(3) 表示 3 个方案选项，加上 optout 共 4 个备选，故 asc(4) 把第 4 个备选设为常数项
+*  常见的为将 optout 设置为常数项
 dcreate i.x1 i.x2 i.x3 i.x4, nalt(3) nset(10) fixedalt(optout) asc(4) bmat(b) seed(1234)
 
 * 将10个情景转化为2组
-blockdes block,nblock(2)
+* 注意变量名不要叫 block：实测 blockdes block 会失败（rc=7，且 block 变量根本不会生成）
+* capture 是因为该命令能把数据正常分好组，但返回码会残留 7
+capture noisily blockdes blk,nblock(2)
 
 * 观察结果
 br
@@ -354,9 +357,11 @@ br
 * 上述命令在生成离散选择设计时虽然也会生成一个效率
 * 但是将price当作分类变量来的处理，我们一般在分析时候是将price当作连续变量来处理的
 * 故再用evaldes 对生成的设计进行效率评估
-* 但是因为alt=4时，多了一个为0的水平（因为有什么都不选），故直接用下面的代码不行，会多生成参数
-* evaldes i.x1 i.x2 i.x3 i.x4 i.x5 i.x6 optout, bmat(b)
-* 因此需要生成虚拟变量进行评估
+* 不能直接对因子变量调用 evaldes：i.x1、i.x2、i.x3 各展开 3 个效应，i.x4 展开 4 个，再加 optout，
+* 一共 14 个效应，而上面的 b 只有 10 个待估参数，Stata 会报
+*   There are 14 effects in the design and 10 coefficients in b
+* （原写法 evaldes i.x1 … i.x6 更早就报 variable x5 not found，x5、x6 在设计里并不存在）
+* 因此把 x4 保持为连续变量、其余生成虚拟变量，凑成 8 个参数来评估
 * 将8个待估参数全部假定为0
 matrix b = J(1,8,0)
 gen x1_2 = (x1==2)
@@ -367,11 +372,16 @@ gen x3_2 = (x3==2)
 gen x3_3 = (x3==3)
 gen optout = (alt==4)
 evaldes x1_2 x1_3 x2_2 x2_3 x3_2 x3_3 x4 optout, bmat(b)
-* 对属性进行命名
-rename x1 storage
-rename x2 screensize
-rename x3 color
-rename x4 price
+* 将编号还原为属性真实水平：dcreate 输出的是 1/2/3 的编号（optout 那一行属性全为 0），
+* 若拿这些编号直接按真实水平编码，gen storage4gb = (storage == 4) 之类会全部落空
+* （实测五个虚拟变量 mean 全为 0，clogit 不报错但会因共线性把它们全部丢掉）
+* 注意：下面的映射值要与图 3 的属性水平表一致，水平顺序不同时请相应调整
+recode x1 (1=4)(2=8)(3=16), gen(storage)
+recode x2 (1=5)(2=6)(3=7), gen(screensize)
+recode x4 (1=79)(2=99)(3=119), gen(price)
+label define colorlbl 1 "Silver" 2 "Black" 3 "White"
+label values x3 colorlbl
+decode x3, gen(color)   // 转成字符串，后面的 (color == "Silver") 才能用
 drop x*
 
 * 导出数据
