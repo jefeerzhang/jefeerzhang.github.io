@@ -194,6 +194,14 @@ sections:
         meta: 4 问导论 + 4 个实验 · 19 页 · 课堂互动
         shell: none
         status: live
+      - id: discrete-choice-experiment
+        path: /knowledge/discrete-choice-experiment/
+        title: 离散选择实验分析流程
+        summary: 从实验设计到条件 logit、混合 logit 与潜类别模型的 Stata 实操流程,附参考 PDF。
+        tag: 研究方法
+        meta: 流程笔记 · 参考 PDF · Stata
+        shell: knowledge-shell-index-only
+        status: live
 
   - id: tools
     path: /tools/

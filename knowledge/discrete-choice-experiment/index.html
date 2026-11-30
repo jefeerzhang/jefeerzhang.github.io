@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>离散选择实验分析流程 · 知识学习</title>
+  <meta name="description" content="离散选择实验（DCM / CBC）从实验设计到条件 logit、混合 logit 与潜类别模型的 Stata 实操流程，附 Applied Choice Analysis 参考 PDF。">
+  <script src="../../assets/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=22">
+  <style>
+    .doc-hero {
+      padding: 56px 0 36px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    .doc-hero .breadcrumb { margin-bottom: 18px; }
+    .doc-hero .eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 12px;
+    }
+    .doc-hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.2;
+      margin: 0 0 14px;
+      letter-spacing: -.01em;
+    }
+    .doc-hero .hero-summary {
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 0 22px;
+    }
+    .doc-hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+    .doc-hero-meta strong { color: var(--ink); font-weight: 600; margin-right: 4px; }
+    .doc-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .doc-actions a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .doc-actions a:hover { border-color: var(--accent); color: var(--accent); }
+    .doc-actions a.is-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .doc-actions a.is-primary:hover { filter: brightness(.95); color: #fff; }
+    .doc-section { padding: 36px 0 64px; }
+    .doc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 220px;
+      gap: 36px;
+      align-items: start;
+    }
+    .doc-body {
+      font-family: var(--serif);
+      font-size: 16.5px;
+      line-height: 1.85;
+      color: var(--text);
+      max-width: 780px;
+    }
+    .doc-body h2 {
+      font-family: var(--display);
+      font-size: 26px;
+      margin: 42px 0 14px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      color: var(--ink);
+    }
+    .doc-body h2:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+    .doc-body h3 {
+      font-family: var(--display);
+      font-size: 20px;
+      margin: 28px 0 10px;
+      color: var(--ink);
+    }
+    .doc-body h4 {
+      font-family: var(--sans);
+      font-size: 16px;
+      margin: 20px 0 8px;
+      color: var(--ink);
+    }
+    .doc-body p { margin: 0 0 14px; }
+    .doc-body ul, .doc-body ol {
+      padding-left: 1.35em;
+      margin: 0 0 14px;
+    }
+    .doc-body li { margin-bottom: 6px; }
+    .doc-body pre {
+      margin: 14px 0 18px;
+      padding: 16px 18px;
+      overflow-x: auto;
+      background: #1e1e2e;
+      color: #cdd6f4;
+      border: 0;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .doc-body pre code {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    .doc-body code {
+      font-family: var(--mono);
+      font-size: 0.9em;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--surface-soft);
+      color: var(--accent);
+      border: 1px solid var(--line);
+    }
+    .doc-body pre code { border: 0; }
+    .doc-figure {
+      margin: 18px 0 22px;
+      padding: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .doc-figure img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+    }
+    .doc-figure figcaption {
+      margin-top: 10px;
+      text-align: center;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .doc-toc {
+      position: sticky;
+      top: 24px;
+      padding: 16px 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      font-family: var(--sans);
+      font-size: 13px;
+    }
+    .doc-toc strong {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--ink);
+      font-size: 13px;
+      letter-spacing: .04em;
+    }
+    .doc-toc ol {
+      margin: 0;
+      padding-left: 1.1em;
+      color: var(--muted);
+    }
+    .doc-toc li { margin: 6px 0; }
+    .doc-toc a {
+      color: var(--muted);
+      text-decoration: none;
+      line-height: 1.45;
+    }
+    .doc-toc a:hover { color: var(--accent); }
+    @media (max-width: 960px) {
+      .doc-layout { grid-template-columns: 1fr; }
+      .doc-toc { position: static; }
+    }
+    :root[data-theme="dark"] .doc-body pre {
+      background: #151821;
+      color: #d5dceb;
+    }
+  </style>
+</head>
+<body class="dce-page">
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="主导航">
+      <div class="container nav-inner">
+        <a class="site-brand" href="../../">张剑 <span>/ Jian Zhang</span></a>
+        <div class="nav-links">
+          <a href="../../">首页</a>
+          <a href="../../cv/">个人简历</a>
+          <a href="../../courses/">课程中心</a>
+          <a href="../" aria-current="page">知识学习</a>
+          <a href="../../tools/">小工具</a>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换主题"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.9 4.9l1.4 1.4"/><path d="M17.7 17.7l1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.9 19.1l1.4-1.4"/><path d="M17.7 6.3l1.4-1.4"/></svg></button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="doc-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="../">知识学习</a><span class="sep">/</span><span class="current">离散选择实验</span></div>
+        <p class="eyebrow">Discrete Choice · Stata</p>
+        <h1>离散选择实验分析流程</h1>
+        <p class="hero-summary">从实验设计、样本量与数据预处理，到条件 logit、随机参数 logit 与潜类别模型的 Stata 实操流程。文中参考 PDF 已随页挂载。</p>
+        <div class="doc-hero-meta">
+          <span><strong>研究方法</strong>DCM / CBC / SP</span>
+          <span><strong>工具</strong>Stata</span>
+          <span><strong>材料</strong>流程笔记 + 参考 PDF</span>
+        </div>
+        <div class="doc-actions">
+          <a class="is-primary" href="./AppliedChoiceAnalysis.pdf" target="_blank" rel="noopener">打开 AppliedChoiceAnalysis.pdf</a>
+          <a href="../">返回知识学习</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <div class="container doc-layout">
+        <article class="doc-body">
+<h2 id="重要参考材料">重要参考材料</h2>
+<p><a href="./AppliedChoiceAnalysis.pdf" target="_blank" rel="noopener">AppliedChoiceAnalysis.pdf</a></p>
+<h2 id="什么是离散选择实验分析">什么是离散选择实验分析？</h2>
+<ul>
+<li>离散选择实验分析，也称为离散选择建模(Discrete Choice Modeling, DCM)，也可被称呼为基于选择的联合分析(Choice-based Conjoint analysis, CBC)。</li>
+<li>该方法要求受访者在一组可控的潜在产品或服务中<strong>表明/陈述自己的偏好</strong>，从而做出一系列权衡，用于衡量偏好（例如属性重要性）以及为产品和服务付费的意愿。</li>
+<li>该方法要求参与者在<strong>竞争环境</strong>中做出不同产品之间的权衡决策。然后，可以使用这些权衡决策来了解购买可能性如何受到各种产品属性的影响，如品牌、价格或技术属性（如电子阅读器的内存、尺寸、颜色等）。</li>
+</ul>
+<h3 id="离散选择实验分析主要应用领域">离散选择实验分析主要应用领域</h3>
+<ul>
+<li>新产品的创新与研发</li>
+<li>产品定价</li>
+<li>品牌塑造</li>
+<li>市场细分</li>
+<li>市场份额模拟</li>
+</ul>
+<p>离散选择实验本质上是一种<strong>SP(Stated Preference)实验</strong>，即是一种情景假设实验，而不是真实的调查。相反地，RP(Revealed Preference)实验，即是根据以往的真实情况进行选择（比如：您今天早上乘坐的交通工具是？）</p>
+<h2 id="在进行离散选择实验前-需明确以下个问题">在进行离散选择实验前，需明确以下个问题：</h2>
+<ul>
+<li>你的选择集有几个备选项(alternatives); 是否要包含退出选项？</li>
+<li>你是要做<strong>有标签还是无标签</strong>实验？</li>
+<li>你研究的属性是什么？ 有几个且各自的水平有几个？</li>
+<li>情景数量要设置多少（选择集数量）？</li>
+</ul>
+<h3 id="确定备选项">确定备选项</h3>
+<p>选择集的备选项是研究的对象，比如假如有三个潜在电子书阅读产品（电子书阅读产品1、电子书阅读产品2和电子书阅读产品3)，这就表示基于不同的电子书阅读产品属性水平中，要从3个电子书阅读产品中选择一个自己最喜欢的电子书阅读产品。</p>
+<p>在很多论文的离散选择实验中，会在上述备选项的基础上增加一个“什么都不选”"选项（退出选项）。增加退出选项，可以更加真实的模拟市场中的产品竞争情况。比如，有些消费者我就喜欢Kindle阅读器，而你提供的几个国产的阅读器产品没有符合我的要求产品。<strong>因此，在离散选择实验中，建议增加一个“什么都不选”选项，这样可以让问卷调查更加真实。在考虑“什么都不选”选项后，备选项的数量就需要加1</strong>。例如上述的电子书阅读器例子中，如果考虑”什么都不选”选项，则备选项的数量为4。</p>
+<h3 id="确定实验类型">确定实验类型</h3>
+<p><strong>在确定备选项后，需要明确本次离散选择实验是有标签实验(abeled experiments)还是无标签实验(unlabeled experiments)。</strong></p>
+<ul>
+<li>如果实验中使用的选项只有通用名，那么该实验称为无标签实验。</li>
+<li>使用有标签还是无标签实验，这是一个重要决策。使用无标签实验的一个好处是，它们不要求识别和使用选项集中的所有选项。</li>
+<li>事实上，图1中的"Option1”可用来描述一系列选项，例如Kindle、掌阅、索尼、汉王、三星等。也就是说，与阅读器相伴的属性水平足够广。</li>
+<li><strong>使用无标签实验还有一个好处，即可以避免各个选项不相关的假设(Hensher D A et al,2005)</strong></li>
+</ul>
+<p>事实上，某些研究问题要求使用加标签的实验。例如，如果我们希望估计特定选项参数，最好使用加标签的实验。（换言之，无标签实验一般不需要包含常数项）。</p>
+<p><strong>另外，出于现实考虑，研究者也使用加标签的实验</strong>。例如，当决策者选择交通方式时，他们面对是通用名选项（未加标签的选项)，让决策者在交通方式1和交通方式2中进行选择，这不是一个真实任务，因为某些属性组合下的交通方式现实中可能不存在。</p>
+<p>另外，对于一部分决策者来说，<strong>备选项的名称可能影响他们的选择</strong>。例如，一些决策者对轻轨和快速公交服务的选择就有些明显的偏好差异，即使属性水平组合大致相同，部分决策者就是选择轻轨(Hensher et l,2014)。</p>
+<p><strong>备选项的名称（实际存在的）代表决策者以前体验的属性水平的效用</strong>，因此，对选择有重要影响，这通常会降低当前已观测的（实际或主观）属性水平的作用。</p>
+<div class="callout"><strong>说明</strong><p>在离散选择实验中到底要不要加标签，这取决于研究者所在的领域。<strong>一般来说，在健康经济学、农业、环境、预防医学、食品科学等领域习惯采用无标签实验</strong>，在交通选择等领域习惯用有标签选择。</p><p>一个比较比较好的判断方法就是，<strong>如果研究的备选项在现实中存在</strong>，且数量有限，较为固定，当采用无标签实验组合出来的备选项与现实较为不符时，<strong>一般采用有标签</strong>；</p><p>而如果是为了研发某种产品或者改进某种产品，则采用无标签实验更多。</p></div>
+<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685495597728-eacd39cf-d7ed-45d9-9a63-a6cde9572d6b.png" alt="无标签实验" loading="lazy"><figcaption>无标签实验</figcaption></figure>
+<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685495651811-f213d533-be0d-4e47-8426-e307db094322.png" alt="有标签实验" loading="lazy"><figcaption>有标签实验</figcaption></figure>
+<h3 id="确定属性和相应水平数量">确定属性和相应水平数量</h3>
+<h4 id="属性">属性</h4>
+<p>如何确定属性是没有相应的“金标准"的。但是多数研究认为，所选取的属性应当是经过深入调查过的，然后大致符合如下原则：</p>
+<ul>
+<li>应该是对于受访者而言是<strong>重要的属性</strong>，即能够真正影响消费者的选择；</li>
+<li>确定的属性应当是具有<strong>非常强的辨识度和易于理解的</strong>，最好能够量化，不要太模糊；</li>
+<li>属性之间尽可能是<strong>相互独立的，但是与价格相关除外</strong>；</li>
+<li>属性的数量<strong>尽可能少</strong>，数量越多会导致选择设计的复杂度聚升。尽管无法从理论上证明具体的属性数量应当是多少，<strong>但是约定俗成的认为属性数量不应该超过7个(Eggers F et al,2021)或8个(Kjaer T,2005).</strong></li>
+</ul>
+<h4 id="水平">水平</h4>
+<p>每个属性有几个不同的取值就表明该属性有几个实验水平。举例说明，电子阅读器内存属性共有三个取值(4GB、8GB、 16GB),则内存属性有3个实验水平。</p>
+<p>前人的文献综述提到(Kjaer T,2005),<strong>一般而言水平数量为2-4个</strong>。研究表明，某个属性的水平数量越多，会导致该属性的显著性提升，会导致模型的估计偏差。</p>
+<p>因此，<strong>一个解决的方案就是，将全部属性的水平设置为尽可能相同</strong>。但是有一点需要注意的是，对于需要计算的NTP/WTA等研究而言，<strong>price或 cost属性需要设置更多的水平数量，建议最少4个，但不超过8个</strong>。</p>
+<div class="callout callout-success"><strong>要点</strong><p>在进行离散选择实验设计时，<strong>设置的属性数量尽量不超过8个</strong>。</p><p>其次，在考虑每个属性的水平数量时，尽可能将除price/cost外的属性水平设置为相同，属性水平数量设置为2-4个；<strong>而对于price.或cost属性，则将属性水平设置为4-8个</strong>。</p></div>
+<h3 id="确定每个受访需要回答的情景数量-每个人面对的选择集数量">确定每个受访需要回答的情景数量（每个人面对的选择集数量）</h3>
+<p>选择集的数量，也就是你要设置多少组情景选择，<strong>让受访者选择多少次。</strong></p>
+<p>有学者曾对采用离散选择实验的69篇健康领域文章做了一个综述(De Bekker-Grob EW, 2015<strong>),有20%的文章的每个受访者需要做8或以下次数的选择，而68%的文章采用9- 16个选择集</strong>。总结来看，一般每个人需要回答的情景次数基本上不会超过16次(88%),因为一次性面对很多情景做出选择时候会造成受访者答题疲劳(De Bekker- Grob EW et al,2015)</p>
+<p>[1] de Bekker-Grob, E. W., B. Donkers, M. F. Jonker, and E. A. Stolk. Sample Size Requirements for Discrete-Choice Experiments in Healthcare: A Practical Guide[J]. The Patient - Patient-Centered Outcomes Research, 2015, 8(5):373-384.</p>
+<p>[2] Eggers, F., H. Sattler, T. Teichert, and F. Völckner. Choice-Based Conjoint Analysis[A]. Homburg, C., M. Klarmann, and A. Vomberg. Handbook of Market Research[C]. Cham: Springer International Publishing, 2018: 1-39.</p>
+<h2 id="离散选择实验设计">离散选择实验设计</h2>
+<h3 id="离散选择实验设计要点">离散选择实验设计要点</h3>
+<p>实验设计是为了确定哪些<strong>属性水平的组合作为作为一个情景选择方案呈现给受访者</strong>(factorial design,析因设计/部分因子设计)，以及这些方案如何分配给选择集(choice design,选择设计)。根据Zwerina K(1996),一个好的离散实验设计需满足如下标准：</p>
+<div class="callout callout-warn"><strong>注意</strong><ul><li>平衡性：每个属性水平的呈现次数相等；</li></ul></div>
+<div class="callout callout-warn"><strong>注意</strong><ul><li>正交性：属性级别不相关（每一对属性水平出现次数相同）；</li></ul></div>
+<div class="callout callout-warn"><strong>注意</strong><ul><li>最小重叠：选择集中的备选方案差异最大；</li></ul></div>
+<div class="callout callout-warn"><strong>注意</strong><ul><li>效用平衡：选择集中的替代方案应该同样具有吸引力，因此不应该有占主导地位或占主导地位的替代方案。</li></ul></div>
+<p>平衡性和正交性指的是部分因子设计，而最小重叠和效用平衡与选择设计有关。部分因子是设计是针对于一个备选项而言，选择设计是针对全部备选项而言，相当于是对部分因子设计进行组合。</p>
+<p>衡量一个离散选择实验设计的好坏常用用D-efficiency来衡量，该指标越低越好。因此，这种设计也被称呼为效率设计。</p>
+<h3 id="确定相关的参数">确定相关的参数</h3>
+<p><strong>根据研究需求，现在确定研究对象是电子书阅读器，确定Storage、Scrren size、 Color、Prce共4个属性，分别具有3、3、3、4个水平数量。同时，该实验设计为无标签设计，共包含4个备选项(3+1个 no-choice:选项)。选择集的数量为10个</strong><strong>（每个受访者需要做十次选择)。</strong></p>
+<pre><code class="language-plain">/* findit dcreate */
+
+* storage:3
+* screensize:3
+* color:3
+* price:4
+* nalts: 4 如果不包含 optout
+* nsets: 10
+
+clear
+* 定义水平，3,3,3,4
+matrix levmat = 3,3,3,4 
+* 生成全因子设计
+genfact, levels(levmat)
+
+* 生成一个都不选选项，且属性水平都设定为0
+
+matrix optout = J(1,4,0)
+mat list optout
+
+* 将10个待估参数全部假设为0，为什么是 10，原因是 （3-1）*3 +（4-1）+1（optout） = 10 
+
+matrix b = J(1,10,0)
+mat list b //  
+
+* 进行方案设计，并估计D-effic，默认将水平=1的设置为参考类别
+
+* asc(*)用来指定哪几个a1t设置成常数项，至多a1t-1,比如asc(1),asc(12)
+*  常见的为将optout设置为常数项
+dcreate i.x1 i.x2 i.x3 i.x4, nalt(3) nset(10) fixedalt(optout) asc(4) bmat(b) seed(1234)
+
+* 将10个情景转化为2组
+blockdes block,nblock(2)
+
+* 观察结果
+br
+
+******** 效率评估
+* 上述命令在生成离散选择设计时虽然也会生成一个效率
+* 但是将price当作分类变量来的处理，我们一般在分析时候是将price当作连续变量来处理的
+* 故再用evaldes 对生成的设计进行效率评估
+* 但是因为alt=4时，多了一个为0的水平（因为有什么都不选），故直接用下面的代码不行，会多生成参数
+* evaldes i.x1 i.x2 i.x3 i.x4 i.x5 i.x6 optout, bmat(b)
+* 因此需要生成虚拟变量进行评估
+* 将8个待估参数全部假定为0
+matrix b = J(1,8,0)
+gen x1_2 = (x1==2)
+gen x1_3 = (x1==3)
+gen x2_2 = (x2==2)
+gen x2_3 = (x2==3)
+gen x3_2 = (x3==2)
+gen x3_3 = (x3==3)
+gen optout = (alt==4)
+evaldes x1_2 x1_3 x2_2 x2_3 x3_2 x3_3 x4 optout, bmat(b)
+* 对属性进行命名
+rename x1 storage
+rename x2 screensize
+rename x3 color
+rename x4 price
+drop x*
+
+* 导出数据
+export excel Ebook_Reader_dcedesign.xlsx
+</code></pre>
+<h2 id="离散选择实验样本量的确定">离散选择实验样本量的确定</h2>
+<h3 id="基于经验估算">基于经验估算</h3>
+<p>根据Orme B(1998)和)ohnson R(2003)提出的经验估算法，他们认为样本量(,受访者数量)取决于离散选择实验中的任务数量(t,情景数量，选择集数量)、备选项数量(a,不含no-choice)和水平数量(c，最大的水平数),则样本量可以根据下面的公式计算：</p>
+<p>$ n \geq \frac{500c}{ta} $</p>
+<p>假设要生成一个离散选择设计，有4个属性，分别由2，2，3，4个水平数量，情景数量为10，备选项数量为3，则不考虑交互效应的样本量为：</p>
+<p>$ n \geq \frac{500\times 4}{10 \times 3} = 66.7 $</p>
+<p>如果考虑交互效应 c  = 3 * 4  = 12， n = 201个样本</p>
+<h2 id="离散选择实验分析数据预处理">离散选择实验分析数据预处理</h2>
+<p>将离散选择实验问卷调查数据收集回来后，主要涉及到三个方面的工作，</p>
+<ul>
+<li>将按照长形格式录入</li>
+<li>合并人口特征数据（性别、年龄、收入等）</li>
+<li>变量处理（编码）</li>
+</ul>
+<h3 id="格式转换">格式转换</h3>
+<p>在离散选择实验问卷调查中，我们经常会让每个受访者回答好几个情景问题，比如本次的电子书阅读器案例，就是需要每个受访者回答10个情景选择问题</p>
+<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685687387709-addcea34-f2fc-4b69-99c4-d29b7e658a85.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>上图展示了第一个受访者，对两个问题的回答</p>
+<p>右边的数据是正确的数据格式</p>
+<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685687780488-068e5e69-a481-4756-aa6a-32dd448d8034.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<h3 id="合并人口学特征">合并人口学特征</h3>
+<ul>
+<li>用于分组回归，比如将样本分成男性和女性两组分析，可以用于分析组群间的偏好差异；</li>
+<li>在潜类别logit模型中，用于分类；</li>
+<li>在随机参数logit模型中，可以用个人属性构建随机参数的函数，用来捕捉均值和方差异质性。</li>
+</ul>
+<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685688191610-d183859a-f924-45f2-ac58-f200aafe7296.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>上图红框部分就是受访者人口学特征</p>
+<h3 id="变量处理">变量处理</h3>
+<p>变量处理主要是<strong>将属性水平进行编码</strong>，<strong>以及生成退出选项none</strong>（如果离散选择实验设计中不涉及"什么都不选”，则不需要），前人许多文献说，效应编码 (effects coding)更好，因为可以计算出参考水平的效用参数 (Bech M, 2005;Eggers F,2021），但是实际上已经有多篇文献从理论上和实践上证明效应编码编码和虚拟编码(dummy coding)是等价的(e.g., Daly A et al, 2016)。其次，Daly A et al ( 2016)指出很多人在进行离散选择分析时，经常误用效应编码。鉴于虚拟编码更为大家熟知，且不容易出错，离散选择建模都是采用虚拟编码来进行。</p>
+<p>我们在进行离散选择实验分析时，<strong>可以将数值变量设定为连续变量（如price）</strong>，同时也可以将其生成虚拟变量。此处将主要将price当作连续变量来分析，<strong>但同时也会考虑其为虚拟变量的情况</strong>。因此，我们先将全部的属性生成相应的虚拟变量。见图3，一共有4个属性，分别有3，3，3，4个水平。在生成虚拟变量时，无论是方案属性（如图3中的属性）还是个人属性（年龄、性别等），均只能生成L-1个虚拟变量。将下图中的方案<strong>属性中的最后一个水平作为参考类别（基准组）</strong>。</p>
+<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685688544817-23559578-6a9e-4435-801f-f5230bbf91aa.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<pre><code class="language-plain">gen storage4gb = (storage == 4)
+gen storage8gb = (storage == 8)
+
+gen screen_size6 = (screen_size == 6)
+gen screen_size7 = (screen_size == 7)
+
+gen color_silver = (color == &quot;Silver&quot;)
+gen color_black = (color == &quot;Black&quot;)
+
+gen price_79 = (price == 79)
+gen price_99 = (price == 99)
+gen price_119 = (price == 119)
+
+gen none = (alt_id == 4) //结合前图alt_id这一列进行编码
+* 上面一行相当于给optout 这个选项附加了 ASC</code></pre>
+<h2 id="基于条件logit模型的离散选择实验分析">基于条件logit模型的离散选择实验分析</h2>
+<h3 id="条件-logit模型">条件 logit模型</h3>
+<p>在离散选择实验中，多项式Logit模型(Multinomial Logit Model）是分析离散选择实验</p>
+<p>问卷数据的最基础模型。这里的多项式Logit模型是指更为广义的多元logit模型，在离散选择</p>
+<p>实验分析领域一般是指<strong>条件logit模型和混合logit模型</strong>（<strong>含方案属性和个人属性的logit模</strong></p>
+<p><strong>型</strong>）</p>
+<ul>
+<li><strong>条件Logit模型</strong>：是对<strong>多分类无序变量</strong>构建离散选择模型，解释变量<strong>只包括随方案而变的展</strong></li>
+</ul>
+<p><strong>性</strong>，比如当选择苹果、华为、小米、OPPO和三星5种手机时，每种品牌手机的价格、尺寸变</p>
+<p>量 。</p>
+<ul>
+<li><strong>混合Logit模型：</strong>是对多分类无序变量构建离散选择模型，<strong>解释变量既包含个人属性，也包括</strong></li>
+</ul>
+<p><strong>随方案而变的属性</strong>。</p>
+<div class="callout"><strong>说明</strong><p>条件logit模型有个重要的假设前提是无关选项独立性假设（independence of irrelevant alternatives Assumptions , IIA），即对于任何个体来说，任意两个选项的发生概率比与任意其他选项无关。条件logit模型只有当无关选择独立性这一假设满足时才是可行的（在实证检验中是必要的一步）。</p></div>
+<p>效用函数：</p>
+<p>$ T_{i j}=\mathrm{x}_i^{\prime} \beta_{\mathrm{j}}+\varepsilon_{i j}(i=1,2, \ldots, n) $</p>
+<p>$ T_{ij} $代表个体 i，选择方案 j 的效用</p>
+<p>$ x_i $代表方案属性的集合，如屏幕大小，颜色，价格，内存等</p>
+<p>$ \beta_j $选择第 j 个方案中方案属性待估参数向量</p>
+<p>$ \varepsilon_{ij} $代表误差项</p>
+<p>$ T_{ij} > T_{im} (m \neq j) $时，选择方案 j，因此个体选择方案 j 的概率为</p>
+<p>$ P_i(j)=P\left(T_{i j}>T_{i m}\right),(m \neq j) $</p>
+<p>最终有：</p>
+<p>$ P_i(j)=\frac{\exp \left(\mathrm{x}_{\mathrm{i}}^{\prime} \beta_{\mathrm{j}}\right)}{\sum_{m=1}^J \exp \left(\mathrm{x}_{\mathrm{i}}^{\prime} \beta_{\mathrm{m}}\right)} $</p>
+<p>其中：</p>
+<p>J 为选择集，比如 option1，option2 ，“什么都不选”</p>
+<p>条件logit 使用最大似然法进行参数估计</p>
+<h3 id="clogit语法">Clogit语法</h3>
+<pre><code class="language-plain">clogit depvar [indepvar], group(varname)</code></pre>
+<p>其中，depvar表示为0-1指示的因变量（受访者的选择）；group(…)<strong>里面的变量用来指定每个受访者每次选择的grid</strong>。indepvar，各类方案的属性水平。</p>
+<p><a href="https://www.yuque.com/attachments/yuque/0/2023/csv/333511/1685880701191-cc3caf13-7ef5-4be2-9640-0877c616b8c2.csv" target="_blank" rel="noopener">Ebook_Reader_combination.csv</a></p>
+<pre><code class="language-plain">cd  &quot;C:\Users\jefee\OneDrive\近期工作\CBC数据和代码&quot; // 放入路径
+import delimited  &quot;Ebook_Reader_combination.csv&quot;,clear
+
+* 下面代码的目的是生成grid,如果没有可以用下面代码生成
+* egen grid = group(resp_id set_id)
+* order grid
+
+drop storage_4gb storage_8gb  screensize_5inch screensize_6inch color_black color_white  price_79 price_99 price_119 none //删除重新进行编码
+
+gen storage4gb = (storage == 4)
+gen storage8gb = (storage == 8)
+
+gen screen_size6 = (screensize == 6)
+gen screen_size7 = (screensize == 7)
+
+gen color_silver = (color == &quot;Silver&quot;)
+gen color_black = (color == &quot;Black&quot;)
+
+gen price_79 = (price == 79)
+gen price_99 = (price == 99)
+gen price_119 = (price == 119)
+
+gen none = (alt_id == 4) //结合前图alt_id这一列进行编码
+* 设置 none 的目的相当于给 optout 设定了一个 ASC</code></pre>
+<div class="callout callout-danger"><strong>警告</strong><p><strong>ASC无论是在只含个人属性的二元logit模型（多项式logit模型也一样），还是在含方案属性的条件logit模型中，它的含义都是一致的。都可以理解为，当自变量的取值为0时（连续变量取值为0，分类变量取值为参考类别/水平），未考虑因素对选择概率的平均影响。</strong></p></div>
+<div class="callout"><strong>要点</strong><p><strong>但是，如果我们的备选项是有实际含义的（比如婴儿体重达标与否、退出选项，常见的高铁大巴等），则需要纳入ASC。</strong></p></div>
+<div class="callout"><strong>要点</strong><p><strong>如果我们的备选项是无意义的通用选项，且会随着不同的情景而变的（option1 、option2），则不需要ASC，或者只需要在optout 选项纳入一个 ASC</strong></p></div>
+<p>下面汇报将price视为离散变量和连续变量的结果</p>
+<pre><code class="language-plain">global cont storage4gb storage8gb screen_size6 screen_size7 color_silver color_black none
+clogit selected  $cont price none , group(grid) r nolog
+clogit selected  $cont     price_79 price_99  price_119  none , group(grid) r nolog</code></pre>
+<figure class="doc-figure"><img src="https://jefeer-1301655582.cos.ap-chengdu.myqcloud.com/img/20230603112523.png" alt="价格视为离散变量" loading="lazy"><figcaption>价格视为离散变量</figcaption></figure>
+<figure class="doc-figure"><img src="https://jefeer-1301655582.cos.ap-chengdu.myqcloud.com/img/20230603111925.png" alt="将价格视为连续变量" loading="lazy"><figcaption>将价格视为连续变量</figcaption></figure>
+<p><strong>计算支付意愿</strong></p>
+<pre><code class="language-plain">findit wtp
+wtp price $cont //计算 wtp</code></pre>
+<figure class="doc-figure"><img src="https://jefeer-1301655582.cos.ap-chengdu.myqcloud.com/img/20230604204358.png" alt="支付意愿的数据" loading="lazy"><figcaption>支付意愿的数据</figcaption></figure>
+<p>可以看出：全部方案属性水平都显著，<strong>并且可以发现内存大小为16GB、屏幕尺寸为6inch、外观为白色价格为79的产品组合最受消费者青睐</strong>。</p>
+<h3 id="交互分析">交互分析</h3>
+<p>交互分析包含两个方面。</p>
+<ul>
+<li>一是方案属性间的交互分析</li>
+<li>二是方案属性与个人属性间的交互分析。</li>
+<li>在无标签离散选择分析中，因为备选项是一个通用的指代，并无实际意义，故直接纳入个人属性并无实际意义。如果要分析个人属性，只能通过个人属性与方案属性生成交互项纳入模型进行分析。</li>
+<li><strong>而方案属性与方案属性或个人属性生成的交互项，格式上已经成为方案属性了。</strong></li>
+</ul>
+<pre><code class="language-plain">* 交互，属性与属性之间的交互: 假设考虑颜色和尺寸的交互
+gen color_silver_screen_size6  = color_silver*screen_size6 
+gen color_silver_screen_size7 = color_silver*screen_size7
+gen  color_black_screen_size6 =  color_black*screen_size6
+gen color_black_screen_size7  = color_black*screen_size7 
+
+clogit  selected  storage4gb storage8gb screen_size6 screen_size7 color_silver color_black ///
+  none  price  color_silver_screen_size6 color_silver_screen_size7  color_black_screen_size6    ///
+ color_black_screen_size7   , group(grid) r nolog
+
+
+* 交互2，个人特征与属性之间的交互： 年龄与颜色，尺寸，内存的交互
+gen age_color_silver = age * color_silver
+gen age_color_black = age * color_black
+gen age_screen_size6 = age *screen_size6
+gen age_screen_size7 = age * screen_size7
+gen age_4gb = age *storage4gb
+gen age_8gb = age* storage8gb
+
+clogit selected storage4gb storage8gb screen_size6 screen_size7 color_silver color_black ///
+  none  price  age_color_silver age_color_black age_screen_size6 age_screen_size7  ///
+ age_4gb  age_8gb, group(grid) r nolog
+</code></pre>
+<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685771499344-d0e14276-2773-4e1e-8b8c-157f07bcab38.png" alt="属性与属性的交互" loading="lazy"><figcaption>属性与属性的交互</figcaption></figure>
+<p>在方案属性间的交互分析中，考虑尺寸大小与外观颜色间的交互效应，分别将各自的虚拟变量分别相乘，得到4个交互项()。可以看出，<strong>6英寸和黑色的交互项在5%的显著性水平上显著，符号为正，表示消费者喜欢屏幕尺寸为6ch的黑色电子书阅读器。</strong></p>
+<p>由利用数据中的年龄作为人口特征统计，演示年龄个体特征与属性的交互效应。</p>
+<figure class="doc-figure"><img src="https://jefeer-1301655582.cos.ap-chengdu.myqcloud.com/img/20230604201915.png" alt="个体特征年龄与属性的交互" loading="lazy"><figcaption>个体特征年龄与属性的交互</figcaption></figure>
+<p>在<strong>方案属性与个人属性间的交互分析中</strong>，我们考虑年龄与内存大小、屏幕尺寸和外观颜色构建交互项。结果显示，只有 age 和 color_black显著，说明随着年龄的增大，用户更倾向于不选择黑色阅读器。</p>
+<h3 id="支付意愿">支付意愿</h3>
+<p>$ WTP=-\beta_{xl} / \beta_{\text {price }} $</p>
+<p>如果属性水平的系数为正，表示相比于参考水平而言，消费者更愿意支付一定金额换取此特征的产品；如果属性水平的系数为负值，表示相比于参考水平而言，如果此特征的产品更便宜一些，则愿意购买。</p>
+<p><strong>WTP是一个相对值，直接解释该数值是没有意义的</strong>，只能通过属性间的切换去解释才有意义。以颜色属性为例进行说明。<strong>白色为参考类别</strong>（相当于相对WTP值为0元)，而黑色的WTP相对值约为-8.6元，银色的WTP相对值约为-17元。</p>
+<ul>
+<li>现在有一款银色电子书阅读器（保持其他属性不变），如果其颜色变为银色，则消费者愿意少支付17元；</li>
+<li>同理，如果一款黑色阅读器改变其颜色为白色后，涨价8元，则消费者也愿意购买。</li>
+</ul>
+<pre><code class="language-plain">wtp price storage4gb storage8gb screen_size6 screen_size7 color_silver color_black</code></pre>
+<figure class="doc-figure"><img src="https://jefeer-1301655582.cos.ap-chengdu.myqcloud.com/img/20230603112051.png" alt="支付意愿" loading="lazy"><figcaption>支付意愿</figcaption></figure>
+<h3 id="情景模拟分析">情景模拟分析</h3>
+<ul>
+<li>情景1：将价格从139变为79</li>
+<li>情景2：将价格从139变为79，颜色从silver变为white</li>
+<li>情景3：将价格从139变为79，颜色从silver变为white,屏幕变为6寸</li>
+</ul>
+<pre><code class="language-plain"> *情景分析
+ * 情景1：将价格从139变为79
+clogit selected  storage4gb storage8gb screen_size6 screen_size7 color_silver color_black price none , group(grid)
+
+ scalar Vnone = _b[none]
+ scalar V0 = _b[price]*139 
+ scalar V1 = _b[price]*79 
+
+
+ scalar p0 = exp(V0) / (exp(Vnone)+exp(V0))
+ scalar p1 = exp(V1)/(exp(Vnone)+exp(V1))
+
+ dis &quot;情景1引起的概率变是：&quot;  p1-p0
+ * 情景2：将价格从139变为79，颜色从白色变黑色
+scalar V2 = _b[price]*79  + _b[color_black]
+scalar p2 = exp(V2)/(exp(Vnone) + exp(V2))
+
+dis &quot;情景2引起的概率变是：&quot;  p2-p0
+
+ * 情景3：将价格从139变为79，颜色从白色变黑色，尺寸从5英寸变成7英寸
+ scalar V3 = _b[price]*79 + _b[color_black] + _b[screen_size7]
+scalar p3 = exp(V3)/(exp(Vnone) + exp(V3))
+
+dis &quot;情景3引起的概率变是：&quot;  p3-p0</code></pre>
+<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685844667785-036ab9ed-8f64-42ca-a290-5467cbd1ce04.png" alt="结果" loading="lazy"><figcaption>结果</figcaption></figure>
+<p>结果显示，在基准水平上，第一，如果单纯将价格从139降为79，则选择购买该阅读器的概率将会提高0.30。第二，如果将价格从139降为79，颜色从白色变为黑色,则购买慨率将会提高0.274。第三，将价格从139降为79，颜色从白色变为黑色， 屏幕由5英寸变为6英寸，则购买既率将会提高0.225。</p>
+<h2 id="基于随机参数logit模型的离散选择分析">基于随机参数logit模型的离散选择分析</h2>
+<h3 id="随机参数logiti模型介绍">随机参数Logiti模型介绍</h3>
+<p>在离散选择实验中，条件logit模型是分析离散选择实验问卷数据的<strong>最基础模型。</strong>但是条件ogt模型有IIA假设以及无法分析<strong>个体间的异质性偏好</strong>（<strong>即对于所有人群的参数均相同</strong>）。因此，为了解决上述两个限制，就延伸出随机参数logit模型，其概率形式如下：</p>
+<p>$ P_{n i}=\int \frac{\exp \left(\mathbf{x}_{n i}^{\prime} \boldsymbol{\beta}\right)}{\sum_{j=1}^J \exp \left(\mathbf{x}_{n j}^{\prime} \boldsymbol{\beta}\right)} f(\boldsymbol{\beta} \mid \boldsymbol{\theta}) d \boldsymbol{\beta} $</p>
+<p>J是选择集，比如option1 ， option2或什么都不选，</p>
+<p>$ x_{ni} $是第n个受访者i个选项的相关属性。</p>
+<p>$ f(\boldsymbol{\beta} \mid \boldsymbol{\theta})是随机参数 \beta 的概率密度 $</p>
+<p>$ \theta $是待估参数，均值，标准差</p>
+<p>当数据为面板时，一个受访者回答多个问题，多个情景时，概率密度变为</p>
+<p>$ S_n=\int \prod_{t=1}^T \prod_{j=1}^J\left[\frac{\exp \left(\mathbf{x}_{n j t}^{\prime} \boldsymbol{\beta}\right)}{\sum_{j=1}^J \exp \left(\mathbf{x}_{n j t}^{\prime} \boldsymbol{\beta}\right)}\right]^{y_{n j t}} f(\boldsymbol{\beta} \mid \boldsymbol{\theta}) d \boldsymbol{\beta} $</p>
+<p>其中T是情景选择集合，比如每个受访者接受了10个问题（情景）</p>
+<p>$ y_{njt} $是因变量的指示变量，如果受访者n在第t个情景中选择了 j 备择选项则取值为 1，否则为 0。</p>
+<p>随机参数logit模型求解一般用最大似然法进行参数估计。</p>
+<p>$ S L L=\sum_{n=1}^N \ln \left\{\frac{1}{R} \sum_{r=1}^R \prod_{t=1}^T \prod_{j=1}^J\left[\frac{\exp \left(\mathbf{x}_{n j t}^{\prime} \boldsymbol{\beta}_n^{[r]}\right)}{\sum_{j=1}^J \exp \left(\mathbf{x}_{n j t}^{\prime} \boldsymbol{\beta}_n^{[r]}\right)}\right]^{y_{n j t}}\right\} $</p>
+<p>R 为抽样次数，一般正式论文中抽样次数大于 200 次，目前主流论文一般 1000 次，并使用Halton法进行抽样。</p>
+<h3 id="mixlogit语法">mixlogit语法</h3>
+<pre><code class="language-plain">ssc install mixlogit,replace</code></pre>
+<pre><code class="language-plain">mixlogit depvar indepvars, group(varname) rand (varlist)</code></pre>
+<ul>
+<li>depvar表示为0-1指示的因变量（受访者的选择)；</li>
+<li>indepvars 里面放<strong>固定参数</strong>变量</li>
+<li>group(.…）<strong>里面为每次选择的id</strong>---一般设定位 grid</li>
+<li>rand(.….）放需要设定为随机参数的变量</li>
+<li><strong>如果每个人涉及到多个情景选择时</strong>，则需要增加id(…..）。</li>
+<li>nrep（#）用来指定Halton抽样次数，一般论文要求<strong>大于200，建议 1000 次</strong></li>
+<li>corr告诉软件<strong>是否</strong>要设定随机参数为相关</li>
+</ul>
+<h3 id="随机参数logit模型的离散选择实证分析">随机参数logit模型的离散选择实证分析</h3>
+<pre><code class="language-plain">mixlogit selected price none , group(grid) id(resp_id) ///
+rand(storage4gb storage8gb screen_size6 screen_size7 color_silver color_black) ///
+nrep(200)  r
+
+* group 放入每次选择情景的 id
+* id 放入每个受访者的 id
+* rand 放入随机参数变量
+* nrep，一般 200
+* price 和 none 代表不变的固定参数 
+* r 是稳健标准误</code></pre>
+<figure class="doc-figure"><img src="https://jefeer-1301655582.cos.ap-chengdu.myqcloud.com/img/20230604102055.png" alt="随机参数估计结果" loading="lazy"><figcaption>随机参数估计结果</figcaption></figure>
+<p>如上图所示，全部参数均显著，且内存大小、屏幕尺寸、颜色等共6个随机参数的均值和标准差也均显著。在用mixlogit命令估计出来的结果需要特别注意一点，<strong>公布的随机参数标准差的符号有的为正，有的为负数，需要忽略其负号，标准差都取绝对值即可</strong>。</p>
+<p>另外，随机参数都被默认<strong>设定为服从正态分布</strong>。</p>
+<p>$ 例如存储空间 4GB：storage4gb ～ N(-1.15 ,0.76^2) $</p>
+<p>根据累计正态分布计算，6.51%的群体中storage4gb大于0，表示6.51%的人偏好4GB内存大小的电子书阅读器；而95.86%的群体不喜欢4GB内存大小的电子书阅读器。</p>
+<pre><code class="language-plain">*对系数进行解释
+findit probcalc
+probcalc n -1.15 0.76 atleast 0</code></pre>
+<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685846256277-876c0468-ae38-4cea-9633-03f65d4efc50.png" alt="累计密度函数" loading="lazy"><figcaption>累计密度函数</figcaption></figure>
+<p>color_black ～ N(-0.397,0.878^2) , 简单计算，可以得知，67.4%的人不会选择黑色</p>
+<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685848428212-0a539f82-f13c-491e-8e7a-0e1bea0329e7.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>如果假设随机变量系数相关，则使用下面的命令进行估计</p>
+<pre><code class="language-plain">mixlogit selected price none , group(grid) id(resp_id) ///
+rand(storage4gb storage8gb screen_size6 screen_size7 color_silver color_black) ///
+nrep(200)  r corr
+* 增加了 corr</code></pre>
+<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685849925140-ddeeda81-0458-4174-b5e0-fc825e95fb43.png" alt="随机变量相关的估计结果" loading="lazy"><figcaption>随机变量相关的估计结果</figcaption></figure>
+<p>当设定随机参数相关时，输出的结果为固定参数结果和一个下三角矩阵的元素结果。<strong>通过mixlcov,sd命令可以得到标准差，其余解释类似。</strong></p>
+<pre><code class="language-plain">mixlcov,sd
+* 获得随机参数相关的随机参数logit模型的标准差估计</code></pre>
+<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685850001261-1e2896e1-63c3-45e3-80ad-af2e7077ad0a.png" alt="随机参数相关的随机参数logit模型的标准差估计" loading="lazy"><figcaption>随机参数相关的随机参数logit模型的标准差估计</figcaption></figure>
+<p>在随机参数相关的假设下，color_black ～ N(-0.323,1.141^2) , 简单计算，可以得知，61.1%的人不会选择黑色。</p>
+<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685850256897-fe016cad-9681-466d-897d-2b93a2660efa.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<h3 id="随机参数-logit-模型的-wtp-计算">随机参数 logit 模型的 wtp 计算</h3>
+<pre><code class="language-plain">findit mixlogitwtp //安装配套计算 wtp 命令
+gen mprice = -1 * price //将价格转换负数， 该命令强制要求
+
+* price 选项中放入 mprice
+
+mixlogitwtp selected  none , price(mprice) group(grid) id(resp_id) ///
+rand(storage4gb storage8gb screen_size6 screen_size7 color_silver color_black) ///
+nrep(200)  </code></pre>
+<figure class="doc-figure"><img src="https://jefeer-1301655582.cos.ap-chengdu.myqcloud.com/img/20230604121531.png" alt="随机参数 logit 模型的 wtp 计算结果" loading="lazy"><figcaption>随机参数 logit 模型的 wtp 计算结果</figcaption></figure>
+<p>WTP计算结果，以颜色属性为例进行说明。<strong>白色为参考类别</strong>（相当于相对WTP值为0元），而黑色的WTP相对值约为<strong>负14元，标准差为 25.8</strong>，银色的WTP相对值约为<strong>负 20元，标准差为 21</strong>。现在有一款白色电子书阅读器（保持其他属性不变)，<strong>如果其颜色变为银色</strong>，则平均而言，消费者愿意<strong>少支付</strong>20元；同理，如果一款黑色阅读器改变其颜色为白色后，<strong>涨价4.5元</strong>，则消费者也愿意购买。</p>
+<h3 id="个人参数分析">个人参数分析</h3>
+<p>利用mixlbeta命令可将每个人在个体层面的参数估计出来，这样就真正识别出来个体异质性，即每个人都有一个独立的参数。</p>
+<pre><code class="language-plain">* 先估计
+mixlogit selected price none , group(grid) id(resp_id) ///
+rand(storage4gb storage8gb screen_size6 screen_size7 color_silver color_black) ///
+nrep(200)  r corr
+
+* 再估计个体参数，保存至 person.dta文件中
+mixlbeta  storage4gb storage8gb screen_size6 screen_size7 color_silver color_black ///
+ , saving(person.dta) replace 
+
+* 读取文件，绘制图形
+use person.dta,clear
+kdensity color_black</code></pre>
+<figure class="doc-figure"><img src="https://jefeer-1301655582.cos.ap-chengdu.myqcloud.com/img/20230604150239.png" alt="个体参数数据" loading="lazy"><figcaption>个体参数数据</figcaption></figure>
+<figure class="doc-figure"><img src="https://jefeer-1301655582.cos.ap-chengdu.myqcloud.com/img/20230604150028.png" alt="黑色这一属性的个体估计系数的核密度图" loading="lazy"><figcaption>黑色这一属性的个体估计系数的核密度图</figcaption></figure>
+<p>###</p>
+<h2 id="基于潜类别logit模型的离散选择实验分析">基于潜类别logit模型的离散选择实验分析</h2>
+<h3 id="潜类别模型介绍">潜类别模型介绍</h3>
+<p>在离散选择实验中，随机参数logit模型是非常受研究者欢迎的异质性离散选择分析模型，但是该模型有一个问题：<strong>需要在模型分析前指定随机参数的分布，即强制参数服从某种分布</strong>。</p>
+<p>实际上，个体的异质性是复杂的，并一定是真的符合某种分布，然后通过建立后的随机参数logit模型去检验。</p>
+<p>事实上，很多建模分析时候，可能也找不到均值和标准差同时满足显著性要求的随机参数。此时，另一个异质性模型一一潜类别logit模型应用而生。</p>
+<p><strong>潜类别logit模型在一定程度上放松了随机参数logit模型的假设，只是将人群进行若干划分，</strong><strong>从个体异质性放松至群体异质性</strong><strong>。</strong>该模型的表达形式为：</p>
+<p>$ S_n=\sum_{q=1}^Q H_{n q} \prod_{t=1}^T \prod_{j=1}^J\left[\frac{\exp \left(\mathbf{x}_{n j t}^{\prime} \boldsymbol{\beta}_q\right)}{\sum_{j=1}^J \exp \left(\mathbf{x}_{n j t}^{\prime} \boldsymbol{\beta}_q\right)}\right]^{y_{n j t}} $</p>
+<ul>
+<li>J 是选择集，如 option1 ， option2，“什么都不选”</li>
+<li>$ x_{njt} $为第 n 个受访者i 个选项的相关属性，t 是情景选择集，比如一共有 10 个情景选择集，T=10</li>
+<li>$ y_{njt} $是受访者选择的指示变量，<strong>如受访者 n 在第 t 个情景集下，选择了备选项j则其值取 1，</strong>否则取0</li>
+<li>Q为潜在类别的集合，q为第几个类别。$ H_{nq} $ 为先验类别概率，是一个标准的多项式logit模型，计算公式为：</li>
+</ul>
+<p>$ H_{n q}=\frac{\exp \left(\mathbf{z}_n^{\prime} \boldsymbol{\gamma}_q\right)}{\sum_{q=1}^Q \exp \left(\mathbf{z}_n^{\prime} \boldsymbol{\gamma}_q\right)} $</p>
+<p>求解潜类别logit模型一般采用EM算法。另外，Stata中的lclogit命令还提供一个相对于$ H_{nq} $（先验类别概率）的后验类别概率计算方法：</p>
+<p>$ G_{n q}=\frac{H_{n q} \prod_{t=1}^T \prod_{j=1}^J\left[\frac{\exp \left(\mathbf{x}_{n j t}^{\prime} \beta_q\right)}{\sum_{j=1}^J \exp \left(\mathbf{x}_{n j t}^{\prime} \beta_q\right)}\right]^{y_{n j t}}}{\sum_{q=1}^Q H_{n q} \prod_{t=1}^T \prod_{j=1}^J\left[\frac{\exp \left(\mathbf{x}_{n j t}^{\prime} \beta_q\right)}{\sum_{j=1}^J \exp \left(\mathbf{x}_{n j t}^{\prime} \beta_q\right)}\right]^{y_{n j t}}} $</p>
+<h3 id="lclogit语法">lclogit语法</h3>
+<pre><code class="language-plain">ssc install lclogit</code></pre>
+<pre><code class="language-plain">lclogit depvar [indepvar],group(grid) id(受访者 id) nclasses(#分组数量) ///
+membership(只随个体变化的变量)</code></pre>
+<h3 id="基于潜类别logit模型的离散选择实证分析">基于潜类别logit模型的离散选择实证分析</h3>
+<p>第一步，利用AIC，BIC准则判断潜变量个数</p>
+<pre><code class="language-plain">* 假设潜变量个数从2到8，进行循环存储相关指标进行判断
+forvalues c = 2/8 {
+quietly lclogit selected storage4gb storage8gb screen_size6 screen_size7 color_silver color_black price none , ///
+id(resp_id) gr(grid) ncl(`c&#x27;)
+matrix b = e(b)
+matrix ic = nullmat(ic) \ `e(nclasses)&#x27;, `e(ll)&#x27;, `=colsof(b)&#x27;, `e(aic)&#x27;, `e(caic)&#x27;, `e(bic)&#x27; 
+}
+
+* 重新命名，以及输出相关的信息准则指标
+matrix colnames ic = &quot;Classes&quot; &quot;LLF&quot; &quot;Nparam&quot; &quot;AIC&quot; &quot;CAIC&quot; &quot;BIC&quot;
+matlist ic, name(columns)</code></pre>
+<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685887584779-898c6764-db2c-4f4e-ba3e-4493d6c8b7d9.png" alt="潜在结果2-8时，AIC和BIC结果" loading="lazy"><figcaption>潜在结果2-8时，AIC和BIC结果</figcaption></figure>
+<p>第二步，利用前面得到的5，进行潜类别logit模型参数估计</p>
+<pre><code class="language-plain">lclogit selected   storage4gb storage8gb screen_size6 screen_size7 color_silver color_black price none, ///
+  group(grid) id(resp_id) ncl(5) seed(1234)</code></pre>
+<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685887753125-0d3cf26b-ec8a-4e26-ad9f-d136b7aa0d21.png" alt="5类潜类别logit模型估计结果，个人属性不参与分类" loading="lazy"><figcaption>5类潜类别logit模型估计结果，个人属性不参与分类</figcaption></figure>
+<p>第三步，考虑个人属性参与潜在类别分类，进行5类潜在类别估计</p>
+<pre><code class="language-plain">lclogit selected   storage4gb storage8gb screen_size6 screen_size7 color_silver color_black price none, ///
+  group(grid) id(resp_id) ncl(5) seed(1234) membership(male age income) 
+* 加入membership() 放入个体特征</code></pre>
+<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685887971743-e9271a7e-877c-429c-bd2d-7a7f9f290243.png" alt="性别，年龄，收入个体特征参与潜变量分组" loading="lazy"><figcaption>性别，年龄，收入个体特征参与潜变量分组</figcaption></figure>
+<p>lclogit命令无法直接估计出参数的显著性、置信区间等，需要使用lclogitml再次进行估计，可以得到两个结果：</p>
+<figure class="doc-figure"><img src="https://jefeer-1301655582.cos.ap-chengdu.myqcloud.com/img/20230604222844.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685888965753-872b2337-ab0f-484d-a64f-c5921a6c817d.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685888990829-b26e47bd-0dab-4838-91ef-b2dc0d08c551.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685889009839-e6c02b79-13af-45d5-9cf2-463e4f63c1cf.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p><strong>第一类偏好6寸屏幕黑色</strong></p>
+<p><strong>第二类偏好5寸屏幕白色</strong></p>
+<p><strong>第三类偏好6寸屏幕不喜欢银色</strong></p>
+<p><strong>第四类偏好7寸屏幕白色</strong></p>
+<p><strong>第五类偏好8G内存，6寸屏幕，黑色</strong></p>
+<h3 id="概率预测">概率预测</h3>
+<p>在Stata中运行完Iclogit,后，可以采用Iclogitpr进行概率预测。它可以预测四种概率</p>
+<figure class="doc-figure"><img src="https://jefeer-1301655582.cos.ap-chengdu.myqcloud.com/img/20230604225128.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<figure class="doc-figure"><img src="https://jefeer-1301655582.cos.ap-chengdu.myqcloud.com/img/20230604225235.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>在预测完概率后，可将个体层面的参数加权求出，然后绘制出个体层面的参数分布图。</p>
+<pre><code class="language-plain">lclogit selected   storage4gb storage8gb screen_size6 screen_size7 color_silver color_black price none, ///
+  group(grid) id(resp_id) ncl(5) seed(1234) membership(male age income) 
+* The probability of choosing an alternative in a choice situation
+lclogitpr Pr0, pr0
+sum Pr0*
+* The probability of choosing an alternative in a choice situation in class c
+lclogitpr PrC, pr
+sum PrC*
+* prior class membership probability
+lclogitpr H, up
+sum H*
+* posterior class membership probability
+lclogitpr G, cp
+sum G*
+********个体层面总参数估计（全部类别加权）
+gen b_price = [choice1]price*G1 + [choice2]price*G2 + [choice3]price*G3 /// 
++ [choice4]price*G4 + [choice5]price*G5
+gen b_color_black = [choice1]color_black*G1 + [choice2]color_black*G2 + ///
+[choice3]color_black*G3 + [choice4]color_black*G4 + [choice5]color_black*G5</code></pre>
+<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685890719405-2e58fa87-1829-4eb9-8e6b-93fd00eb6fc4.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685890742098-fcd0d3bb-29b5-4a65-b9fd-f348f411b408.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>从两个图可以明显看出，通过lclogit模型估计出来的个体层面参数是<strong>完全随机的</strong>，<strong>无须遵循随机参数logit模型中的分布限制（如正态分布）</strong>，更加符合真实的偏好分布，上面两个图形都充分说明受访者的异质性，利用潜在模型可以更好的捕捉这种异质性。</p>
+<h3 id="wtp的计算">WTP的计算</h3>
+<p>WTP是一个相对值，直接解释该数值是没有意义的，只能通过属性间的切换去解释才有意义。WTP计算结果，以颜色属性为例进行说明。白色为参考类别（相当于相对WTP值为0元)，<strong>而黑色的WTP相对值在5个类别群体中的取值计算方式如下,可以看出每个潜类别下支付意愿存在较强异质性。</strong></p>
+<pre><code class="language-plain">nlcom (wtp_black1:-[choice1]color_black/[choice1]price) ///
+      (wtp_black2:-[choice2]color_black/[choice2]price) ///
+      (wtp_black3:-[choice3]color_black/[choice3]price) ///
+      (wtp_black4:-[choice4]color_black/[choice4]price) ///
+      (wtp_black5:-[choice5]color_black/[choice5]price)</code></pre>
+<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685949424321-41428775-1267-49c1-a9b9-a843285250e6.png" alt="color_black在不同类别下的WP" loading="lazy"><figcaption>color_black在不同类别下的WP</figcaption></figure>
+<p>属性x第l个属性水平的平均WTP也可以通过加权的方式计算，从而得到一个属性水平的整体WTP,计算公式为：</p>
+<p>$ W T P_{x l}=\sum_{q=1}^Q w_q * W T P_{x l}^q $</p>
+<p>$ w_q $是类别的先验参数的概率：</p>
+<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685950740065-555578cc-e2d9-4986-889e-c2c4b3315951.png" alt="wq的取值" loading="lazy"><figcaption>wq的取值</figcaption></figure>
+<pre><code class="language-plain">nlcom wtp_black_average: ///
+-(([choice1]color_black/[choice1]price)*0.320+ ([choice2]color_black/[choice2]price)*0.225+ ([choice3]color_black/[choice3]price)*0.166+ ///
+([choice4]color_black/[choice4]price)* 0.155+ ([choice5]color_black/[choice5]price)*0.134)</code></pre>
+<figure class="doc-figure"><img src="https://cdn.nlark.com/yuque/0/2023/png/333511/1685950790429-e599803d-4507-44be-9e35-7193fa0d06a7.png" alt="平均黑色产品的支付意愿" loading="lazy"><figcaption>平均黑色产品的支付意愿</figcaption></figure>
+        </article>
+        <nav class="doc-toc" aria-label="目录">
+<strong>目录</strong>
+<ol><li><a href="#重要参考材料">重要参考材料</a></li><li><a href="#什么是离散选择实验分析">什么是离散选择实验分析？</a></li><li><a href="#在进行离散选择实验前-需明确以下个问题">在进行离散选择实验前，需明确以下个问题：</a></li><li><a href="#离散选择实验设计">离散选择实验设计</a></li><li><a href="#离散选择实验样本量的确定">离散选择实验样本量的确定</a></li><li><a href="#离散选择实验分析数据预处理">离散选择实验分析数据预处理</a></li><li><a href="#基于条件logit模型的离散选择实验分析">基于条件logit模型的离散选择实验分析</a></li><li><a href="#基于随机参数logit模型的离散选择分析">基于随机参数logit模型的离散选择分析</a></li><li><a href="#基于潜类别logit模型的离散选择实验分析">基于潜类别logit模型的离散选择实验分析</a></li></ol>
+</nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>由 GitHub Pages 托管</span>
+      <div class="footer-links">
+        <a href="https://github.com/jefeerzhang" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://orcid.org/0000-0002-8024-5483" target="_blank" rel="noopener">ORCID</a>
+      </div>
+    </div>
+  </footer>
+<script>
+  (function () {
+    var btn = document.getElementById("theme-toggle");
+    if (!btn || !window.Theme) return;
+    btn.addEventListener("click", function () { window.Theme.toggle(); });
+  })();
+</script>
+</body>
+</html>
