@@ -378,7 +378,7 @@ evaldes x1_2 x1_3 x2_2 x2_3 x3_2 x3_3 x4 optout, bmat(b)
 * 注意：下面的映射值要与图 3 的属性水平表一致，水平顺序不同时请相应调整
 recode x1 (1=4)(2=8)(3=16), gen(storage)
 recode x2 (1=5)(2=6)(3=7), gen(screensize)
-recode x4 (1=79)(2=99)(3=119), gen(price)
+recode x4 (1=79)(2=99)(3=119)(4=139), gen(price)
 label define colorlbl 1 "Silver" 2 "Black" 3 "White"
 label values x3 colorlbl
 decode x3, gen(color)   // 转成字符串，后面的 (color == "Silver") 才能用
@@ -466,7 +466,7 @@ gen none = (alt_id == 4) //结合前图alt_id这一列进行编码
 <h3 id="clogit语法">Clogit语法</h3>
 <pre><code class="language-plain">clogit depvar [indepvar], group(varname)</code></pre>
 <p>其中，depvar表示为0-1指示的因变量（受访者的选择）；group(…)<strong>里面的变量用来指定每个受访者每次选择的grid</strong>。indepvar，各类方案的属性水平。</p>
-<p><a href="https://www.yuque.com/attachments/yuque/0/2023/csv/333511/1685880701191-cc3caf13-7ef5-4be2-9640-0877c616b8c2.csv" target="_blank" rel="noopener">Ebook_Reader_combination.csv</a></p>
+<p><a href="./assets/Ebook_Reader_combination.csv" download>Ebook_Reader_combination.csv</a>（8,000 行 = 200 位受访者 × 10 个情景 × 4 个备选。属性取值：storage 4/8/16，screensize 5/6/7，color Silver/Black/White，price 79/99/119/139；optout 那一行的属性记为 0，所以下面的虚拟变量编码能正常命中）</p>
 <pre><code class="language-plain">cd  &quot;C:\Users\jefee\OneDrive\近期工作\CBC数据和代码&quot; // 放入路径
 import delimited  &quot;Ebook_Reader_combination.csv&quot;,clear
 
@@ -474,7 +474,7 @@ import delimited  &quot;Ebook_Reader_combination.csv&quot;,clear
 * egen grid = group(resp_id set_id)
 * order grid
 
-drop storage_4gb storage_8gb  screensize_5inch screensize_6inch color_black color_white  price_79 price_99 price_119 none //删除重新进行编码
+capture drop storage_4gb storage_8gb  screensize_5inch screensize_6inch color_black color_white  price_79 price_99 price_119 none //删除旧编码重新来；数据里没有这些列时 capture 会跳过
 
 gen storage4gb = (storage == 4)
 gen storage8gb = (storage == 8)
