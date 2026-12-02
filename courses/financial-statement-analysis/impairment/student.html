@@ -199,6 +199,10 @@
 </ol>
 </div>
 <p class="flow-note">如果流程图没有正常显示，按以下顺序理解：任务 0 封存押注 → 任务 1 第一轮预测（2025-10-31，阶段一）→ 锁定 → 任务 2 业绩预告修正（2026-01-31，阶段二）→ 锁定 → 任务 3 年报揭晓、误差归因与闻泰陷阱（2026-04-30，阶段三）→ 任务 4 第二轮回测（2026-06-30，阶段四）→ 锁定 → 半年报揭晓（阶段五）→ 计分与课后项目 E10。</p>
+<div class="submit-bar" role="region" aria-label="作业提交入口">
+<p><b>提交入口：</b>每完成一个阶段，先点下方按钮下载 TXT 记录，再到同一入口上传；上传时文件名保持默认，含组号与阶段名称。</p>
+<a class="upload-cta" href="https://send2me.cn/fAmv-n6r/Thyfs318Zeddhg" target="_blank" rel="noopener noreferrer">打开提交入口 ↗</a>
+</div>
 <hr/>
 <h2 id="section-3">三、分组与角色</h2>
 <p>全班分成 6–8 组，每组 3–4 人。<strong>一半小组主攻万科，一半小组主攻隆基绿能</strong>；比亚迪作为全班共同的对照小题（任务 1 末尾完成），闻泰科技作为全班共同的陷阱辨析题（任务 3 末尾完成）。</p>
@@ -1026,5 +1030,146 @@
     if (!btn || !window.Theme) return;
     btn.addEventListener('click', function () { window.Theme.toggle(); });
   })();
+</script>
+<script>
+/* 阶段工作表：网页内填写 → 导出 TXT 记录 → 同一提交入口上传 */
+(function () {
+  var UPLOAD_URL = 'https://send2me.cn/fAmv-n6r/Thyfs318Zeddhg';
+  var GROUP_KEY = 's7-group';
+  var SHEETS = [
+    { id: 's7-w1', stage: '阶段一', sheet: 'S7-W1', today: '2025-10-31' },
+    { id: 's7-w2', stage: '阶段二', sheet: 'S7-W2', today: '2026-01-31' },
+    { id: 's7-w3', stage: '阶段三', sheet: 'S7-W3', today: '2026-04-30' },
+    { id: 's7-w42026', stage: '阶段四', sheet: 'S7-W4', today: '2026-06-30' }
+  ];
+
+  function readGroup() { try { return localStorage.getItem(GROUP_KEY) || ''; } catch (e) { return ''; } }
+  function writeGroup(v) { try { localStorage.setItem(GROUP_KEY, v); } catch (e) {} }
+
+  function blockAfter(heading) {
+    var nodes = [];
+    var el = heading.nextElementSibling;
+    while (el && ['H2', 'H3', 'H4', 'HR'].indexOf(el.tagName) === -1) {
+      nodes.push(el);
+      el = el.nextElementSibling;
+    }
+    return nodes;
+  }
+
+  function plainText(node) {
+    var clone = node.cloneNode(true);
+    clone.querySelectorAll('mjx-assistive-mml').forEach(function (n) { n.remove(); });
+    return clone.textContent.replace(/\s+/g, ' ').trim();
+  }
+
+  function tableLines(table) {
+    var heads = [].map.call(table.querySelectorAll('thead th'), function (th) { return th.textContent.trim(); });
+    var out = [];
+    [].forEach.call(table.querySelectorAll('tbody tr'), function (tr) {
+      var cells = [].map.call(tr.children, function (td) { return td.textContent.trim(); });
+      out.push('【' + (cells[0] || '未命名行') + '】');
+      for (var i = 1; i < cells.length; i += 1) {
+        out.push('　' + (heads[i] || '列' + (i + 1)) + '：' + (cells[i] || '（未填）'));
+      }
+      out.push('');
+    });
+    return out;
+  }
+
+  function stamp() {
+    var d = new Date();
+    function p(n) { return String(n).padStart(2, '0'); }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+
+  var groupInputs = [];
+
+  SHEETS.forEach(function (cfg) {
+    var heading = document.getElementById(cfg.id);
+    if (!heading) return;
+    var nodes = blockAfter(heading);
+
+    nodes.forEach(function (node) {
+      node.querySelectorAll('tbody td').forEach(function (td) {
+        if (!td.textContent.trim()) {
+          td.setAttribute('contenteditable', 'true');
+          td.setAttribute('spellcheck', 'false');
+        }
+      });
+    });
+
+    var bar = document.createElement('div');
+    bar.className = 'sheet-submit';
+    bar.innerHTML =
+      '<label>组号<input type="text" inputmode="numeric" maxlength="4" aria-label="本组组号" placeholder="如 3"></label>' +
+      '<button type="button">下载' + cfg.stage + ' TXT 记录</button>' +
+      '<a class="upload-link" href="' + UPLOAD_URL + '" target="_blank" rel="noopener noreferrer">上传本阶段记录 ↗</a>' +
+      '<span class="status" role="status"></span>';
+
+    var hint = document.createElement('p');
+    hint.className = 'sheet-hint';
+    hint.textContent = '表格可直接在网页里填写，导出时自动带入 TXT；带下划线的补充项请在导出的 TXT 中补齐。文件名已含组号与阶段名称，上传时请勿改名。';
+
+    var last = nodes[nodes.length - 1] || heading;
+    last.after(bar);
+    bar.after(hint);
+
+    var input = bar.querySelector('input');
+    var button = bar.querySelector('button');
+    var status = bar.querySelector('.status');
+    input.value = readGroup();
+    groupInputs.push(input);
+
+    input.addEventListener('input', function () {
+      var v = input.value.replace(/[^0-9]/g, '');
+      input.value = v;
+      writeGroup(v);
+      groupInputs.forEach(function (other) { if (other !== input) { other.value = v; } });
+    });
+
+    button.addEventListener('click', function () {
+      var group = input.value.trim();
+      if (!group) {
+        status.textContent = '请先填写组号，再导出记录。';
+        status.setAttribute('data-error', '');
+        input.focus();
+        return;
+      }
+      status.removeAttribute('data-error');
+
+      var lines = [
+        '财务报表分析 · 专题七 资产减值准备',
+        cfg.stage + '（模拟今天：' + cfg.today + '）· 工作表 ' + cfg.sheet,
+        '组号：第 ' + group + ' 组',
+        '导出时间：' + stamp(),
+        '本文件由学习包页面导出，上传时请保持默认文件名。',
+        '',
+        heading.textContent.trim(),
+        ''
+      ];
+
+      nodes.forEach(function (node) {
+        var tables = node.querySelectorAll('table');
+        if (tables.length) {
+          tables.forEach(function (t) { lines = lines.concat(tableLines(t)); });
+        } else {
+          var text = plainText(node);
+          if (text) { lines.push(text, ''); }
+        }
+      });
+
+      var name = '专题七_第' + group + '组_' + cfg.stage + '_' + cfg.sheet + '.txt';
+      var url = URL.createObjectURL(new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/plain;charset=utf-8' }));
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      status.textContent = '已生成 ' + name + '，请到提交入口上传。';
+    });
+  });
+})();
 </script>
 </body></html>
