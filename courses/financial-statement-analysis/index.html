@@ -100,6 +100,15 @@
       border-color: var(--accent);
     }
 
+    .page-card.is-upcoming {
+      cursor: default;
+      border-style: dashed;
+    }
+
+    .page-card.is-upcoming:hover {
+      border-color: var(--line);
+    }
+
     .page-card .page-tag {
       align-self: flex-start;
       padding: 3px 9px;
@@ -111,6 +120,16 @@
       border-radius: 999px;
       background: var(--surface-soft);
       color: var(--accent);
+    }
+
+    .page-card.is-upcoming .page-tag {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .page-card.is-upcoming .page-meta {
+      color: var(--muted);
     }
 
     .page-card.supplement .page-tag {
@@ -298,7 +317,7 @@
               <span class="panel-kicker">Topics · 专题材料</span>
               <h2 id="panel-topics-title">课堂专题</h2>
             </div>
-            <p class="panel-note">学生学习包，按课堂任务顺序推进；案例 A 样本企业已匿名化，揭晓答案前禁用检索工具。专题二新增时间锁、封存排序与 AI 后见之明测试；专题三转入盈余持续性，从三表勾稽走到面板回归。第六次课转入集团报表，课件内嵌 SVG 动画演示折叠、抵销与分流的逻辑。</p>
+            <p class="panel-note">学生学习包，按课堂任务顺序推进；案例 A 样本企业已匿名化，揭晓答案前禁用检索工具。专题二新增时间锁、封存排序与 AI 后见之明测试；专题三转入盈余持续性，从三表勾稽走到面板回归。第六次课转入集团报表，课件内嵌 SVG 动画演示折叠、抵销与分流的逻辑；专题七转向资产减值准备，材料整理中。</p>
           </header>
 
           <div class="page-grid">
@@ -362,6 +381,15 @@
                 <span class="page-arrow" aria-hidden="true">→</span>
               </div>
             </a>
+
+            <div class="page-card is-upcoming">
+              <span class="page-tag">专题七 · Impairment</span>
+              <h3>资产减值准备</h3>
+              <p>减值迹象如何识别，可收回金额如何估计，计提之后利润与资产质量怎样被改写。讲义与课堂任务整理中。</p>
+              <div class="page-meta">
+                <span>筹备中 · 材料待上线</span>
+              </div>
+            </div>
 
           </div>
         </section>
