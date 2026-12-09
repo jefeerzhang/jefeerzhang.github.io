@@ -1,0 +1,50 @@
+/* Keep wide formulae and code inside the reading column on small screens. */
+.lesson-text .formula-block {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.4em 0;
+}
+
+.lesson-text .formula-block math {
+  width: max-content;
+  margin-inline: auto;
+}
+
+.lesson-text math[display="inline"] {
+  max-width: 100%;
+  overflow-x: auto;
+  vertical-align: baseline;
+}
+
+.lesson-text pre {
+  overflow-x: auto;
+  padding: 1em;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-soft);
+  font: 0.85em/1.65 var(--mono);
+}
+
+.lesson-text :not(pre) > code {
+  overflow-wrap: anywhere;
+  font-size: 0.88em;
+}
+
+.lesson-text .table-wrap {
+  max-width: 100%;
+}
+
+.lesson-text .table-wrap table {
+  min-width: 680px;
+}
+
+.lesson-text th,
+.lesson-text td {
+  max-width: 32em;
+}
+
+.lesson-text a[id],
+.lesson-text h2[id] {
+  scroll-margin-top: 5rem;
+}

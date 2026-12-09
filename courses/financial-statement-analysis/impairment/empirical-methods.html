@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实证口径说明｜财务报表分析</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css?v=22">
+<link rel="stylesheet" href="./impairment.css">
+<link rel="stylesheet" href="./materials.css">
+</head>
+<body class="home-page">
+<header class="site-header">
+  <nav class="site-nav" aria-label="主导航">
+    <div class="container nav-inner">
+      <a class="site-brand" href="../../../">张剑 <span>/ Jian Zhang</span></a>
+      <div class="nav-links">
+        <a href="../../../">首页</a>
+        <a href="../../../cv/">个人简历</a>
+        <a href="../../" aria-current="page">课程中心</a>
+        <a href="../../../knowledge/">知识学习</a>
+        <a href="../../../tools/">小工具</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换主题">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.9 4.9l1.4 1.4"/><path d="M17.7 17.7l1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.9 19.1l1.4-1.4"/><path d="M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>
+<main id="main-content">
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../">课程中心</a>
+      <span class="sep">/</span>
+      <a href="../../#panel-graduate">硕士课程</a>
+      <span class="sep">/</span>
+      <a href="../">财报分析</a>
+      <span class="sep">/</span>
+      <a href="./">专题七</a><span class="sep">/</span>
+      <a href="./materials.html">专题资料</a><span class="sep">/</span>
+      <span class="current">实证口径说明</span>
+    </nav>
+    <p class="eyebrow">Financial Statement Analysis · 专题七</p>
+    <h1>实证口径说明</h1>
+    <p class="hero-summary">申万电力设备行业 395 家沪深 A 股公司，2014–2025 年年报。全班按统一口径清洗数据、构造变量并核对三步基准结果。</p>
+  </div>
+</section>
+<div class="container reading">
+  <nav class="toc" aria-label="本页目录">
+    <strong>本页目录</strong>
+    <a href="#一样本总体与-csmar-数据源">一、样本总体与 CSMAR 数据源</a>
+    <a href="#二csmar-原始表清洗去重与符号校准基本规范必须">二、CSMAR 原始表清洗、去重与符号校准基本规范</a>
+    <a href="#三核心变量定义必须除规模对数外全部以百分点--表示">三、核心变量定义</a>
+    <a href="#四三步共同基准模型3-张主表12-个核心回归-1-张四格表次年-h1">四、三步共同基准模型</a>
+    <a href="#五数据核对基准清洗完成后跑回归前必做">五、数据核对基准</a>
+    <a href="#六稳健性检查清单每组至少完成-1-项">六、稳健性检查清单</a>
+    <a href="#七准则换版提示清洗与解释必读">七、准则换版提示</a>
+    <a href="#八g6-实证报告必须写明的事项">八、G6 实证报告必须写明的事项</a>
+  </nav>
+  <article class="article lesson-text">
+<blockquote>
+<p><strong>使用说明</strong></p>
+<ol type="1">
+<li>本文件规定专题七<strong>三步核心实证共同基准（看利润真伪、看现金流造血、看三类资产通道）<strong>的样本边界、CSMAR 原始表清洗规则、核心变量定义、回归方程与标杆核对数据。各组请将本文件与 CSMAR 随库附带的</strong>数据字典</strong>一并交给 Coding Agent 严格执行。</li>
+<li>为降低课堂阅读门槛，学生主线只需关注三步检验对应的通俗指标与 3 张核心结果表；完整的五通道可加总数学证明与全部衍生符号见进阶备查文档《实证模型重构推导说明》（课外参考资料）与《实证框架与符号详解》（课外参考资料）。</li>
+<li>三步共同基准用于全班各组横向比较，带有<strong>“必须”</strong>标记的数据清洗、固定分母与控制设定不得擅自改动；<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">h=2</annotation></semantics></math> 两年期检验、完整五通道严格加总瀑布、<code>BigBath</code> 交互回归与呼应第四次课的盈余持续性拆解等收归小组可选拓展，写入研究方案（<strong>G5</strong>）并在 <strong>G6</strong> 报告中单列。</li>
+<li>本目录不提供清洗后面板数据或现成跑批脚本，全部处理代码与核对日志由各组自主生成并随 <strong>G6</strong> 报告提交。</li>
+</ol>
+</blockquote>
+<hr />
+<blockquote>
+<p><strong>命名对照（2026-12-09 起）</strong>：瀑布因变量统一为语义下标 <code>Y_pbt</code> / <code>Y_noninv</code> / <code>Y_inv</code> / <code>Y_da</code> / <code>Y_clean</code>（数学记法 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mtext mathvariant="normal">pbt</mtext></msub><mo>≡</mo><msub><mi>Y</mi><mtext mathvariant="normal">noninv</mtext></msub><mo>+</mo><msub><mi>Y</mi><mtext mathvariant="normal">inv</mtext></msub><mo>+</mo><msub><mi>Y</mi><mtext mathvariant="normal">da</mtext></msub><mo>+</mo><msub><mi>Y</mi><mtext mathvariant="normal">clean</mtext></msub></mrow><annotation encoding="application/x-tex">Y_{\text{pbt}}\equiv Y_{\text{noninv}}+Y_{\text{inv}}+Y_{\text{da}}+Y_{\text{clean}}</annotation></semantics></math>）。教师端试跑脚本与 <code>05_…/output/</code> CSV 列名暂仍为遗留别名 <code>Y0_f*</code>–<code>Y4_f*</code>，阅读实测表时按 <code>Y0↔︎Y_pbt</code>、<code>Y1↔︎Y_noninv</code>、<code>Y2↔︎Y_inv</code>、<code>Y3↔︎Y_da</code>、<code>Y4↔︎Y_clean</code> 对照即可。</p>
+</blockquote>
+<h2 id="一样本总体与-csmar-数据源">一、样本总体与 CSMAR 数据源</h2>
+<ol type="1">
+<li><strong>行业范围（必须）</strong>：申万 2021 一级行业「电力设备」（<code>801730.SI</code>）全部沪深 A 股成员，共 <strong>395 家</strong>公司（在市 379 家 + 已退市 16 家；板块分布为主板 198 家、创业板 139 家、科创板 58 家；二级行业为电网设备 133、电池 100、光伏设备 69、其他电源设备Ⅱ 35、风电设备 32、电机Ⅱ 26）。完整清单见<a href="./electric-equipment-395.csv">电力设备_沪深A股395家_完整名单.csv</a>。
+<ul>
+<li><em>说明</em>：预先剔除 39 家北交所公司以匹配 CSMAR 沪深 A 股财务主库；保留 16 家已退市公司在其退市前仍上市报告年度的观测，<strong>不得整家删除退市公司</strong>，以免引入幸存者偏差。其中 3 家早在 2004–2008 年退市（<code>000660</code>、<code>600627</code>、<code>600786</code>），在 2014–2025 年无报表记录属正常现象。</li>
+</ul></li>
+<li><strong>数据源（必须）</strong>：教师下发的 CSMAR（国泰安）原始多表数据包（兼容 <code>.dta</code> 与 <code>.csv</code> 原始文件；具体取数规范见CSMAR取数清单与字段指引（配套取数资料））：
+<ul>
+<li><code>FS_Combas</code>：合并资产负债表</li>
+<li><code>FS_Comins</code>：合并利润表</li>
+<li><code>FS_Comscfd</code>、<code>FS_Comscfi</code>：合并现金流量表（直接法 + 间接法补充资料，含使用权资产折旧及营运资本变动三项）</li>
+<li><code>FN_*</code>：财务报表附注之资产减值准备明细表（如存货跌价明细 <code>FN_Fn014</code>、资产减值明细 <code>FN_Fn059</code>）</li>
+<li><code>TRD_Co</code> / <code>STK_LISTEDCOINFOANL</code>：公司基本情况（上市日期、退市日期、ST/*ST 状态）</li>
+</ul></li>
+<li><strong>时间区间</strong>：使用 <code>2014–2025</code> 年年报。其中 <strong>2014 年仅用于构造 2015 年的期初总资产 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">TA_{i,t-1}</annotation></semantics></math>、期初负债、期初营收及期初准备余额</strong>；共同基准聚焦<strong>次年表现（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h=1</annotation></semantics></math>）</strong>，基期 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>2015</mn><mo>,</mo><mn>2024</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">t \in [2015, 2024]</annotation></semantics></math>（预测 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2016</mn><mo>∼</mo><mn>2025</mn></mrow><annotation encoding="application/x-tex">2016\sim 2025</annotation></semantics></math> 年表现）；<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>2015</mn><mo>∼</mo><mn>2023</mn></mrow><annotation encoding="application/x-tex">t=2015\sim 2023</annotation></semantics></math> 预测 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">t+2</annotation></semantics></math> 作为可选拓展。</li>
+</ol>
+<hr />
+<h2 id="二csmar-原始表清洗去重与符号校准基本规范必须">二、CSMAR 原始表清洗、去重与符号校准基本规范（必须）</h2>
+<h3 id="21-主键统一与记录筛选">2.1 主键统一与记录筛选</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>清洗步骤</th>
+<th>操作规则</th>
+<th>说明与常见误差防范</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 股票代码格式化</td>
+<td>统一转为 <strong>6 位字符串</strong>（<code>zfill(6)</code> / <code>string %06.0f</code>）</td>
+<td>防止电子表格软件读入时将 <code>000400</code> 变为整数 <code>400</code></td>
+</tr>
+<tr>
+<td>2. 限定名单与年报</td>
+<td>仅保留<a href="./electric-equipment-395.csv">完整名单</a>内公司；<code>Accper</code> 仅保留以 <strong><code>-12-31</code></strong> 结尾的年度记录，提取 <code>year = int(Accper[:4])</code></td>
+<td>剔除一季报、中报、三季报行</td>
+</tr>
+<tr>
+<td>3. 合并报表筛选</td>
+<td><code>Typrep</code> 仅保留 <strong><code>"A"</code>（合并报表）</strong></td>
+<td>严禁合并报表（<code>A</code>）与母公司报表（<code>B</code>）混并</td>
+</tr>
+<tr>
+<td>4. 同公司同年度去重</td>
+<td>若同一 <code>stkcd + year</code> 在主表中出现多条记录，优先核查公布日期与更正标识字段，主口径统一保留<strong>首次公布／原始年报口径</strong>（或记录同一版本策略并在报告中声明），确保合并前每张主表以 <code>(stkcd, year)</code> 为唯一键（<code>1:1</code> merge）</td>
+<td>严禁携带重复主键做多对多合并，否则观测数会异常膨胀</td>
+</tr>
+<tr>
+<td>5. 上市前数据剔除</td>
+<td>关联 <code>list_date</code>，剔除 <code>Accper &lt; list_date</code>（即尚未上市年度的模拟或追溯申报报表）</td>
+<td>例如某公司 2021 年上市，其 2019–2020 年上市前招股书年报须予剔除</td>
+</tr>
+<tr>
+<td>6. 退市后数据核查</td>
+<td>退市当年及之后无正规年报者自然退出；不剔除退市前在市年份与 ST/*ST 观测</td>
+<td>不预筛 ST 公司，保留财务困境样本</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="22-利润表减值损失与现金流量表间接法正负号校准核心重点">2.2 利润表减值损失与现金流量表间接法正负号校准（核心重点）</h3>
+<p>在现行中国《企业会计准则》利润表格式下，“资产减值损失”“信用减值损失”通常以<strong>负数表示损失</strong>；但<strong>部分数据库导出版本或早期年份存在正数记损失的差异</strong>，且间接法中的加回项方向需结合字段说明与标杆公司勾稽确认。</p>
+<p><strong>必须执行以下三步符号核对与统一</strong>：</p>
+<ol type="1">
+<li><strong>利润表减值实证识别符号</strong>：在合入 2024 年三家标杆公司数据后，检查 <code>FS_Comins</code> 中 <code>B001212000</code>（资产减值损失）与信用减值损失的符号，并用营业利润勾稽关系验证： <span class="formula-block" tabindex="0" role="region" aria-label="公式"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">营业利润</mtext><mo>=</mo><mtext mathvariant="normal">营业收入</mtext><mo>−</mo><mtext mathvariant="normal">营业成本</mtext><mo>−</mo><mtext mathvariant="normal">税金及附加</mtext><mo>−</mo><mtext mathvariant="normal">三费及研发</mtext><mo>+</mo><mtext mathvariant="normal">其他/投资/公允价值/资产处置收益</mtext><mo>±</mo><mtext mathvariant="normal">信用与资产减值损失</mtext></mrow><annotation encoding="application/x-tex">\text{营业利润} = \text{营业收入} - \text{营业成本} - \text{税金及附加} - \text{三费及研发} + \text{其他/投资/公允价值/资产处置收益} \pm \text{信用与资产减值损失}</annotation></semantics></math></span> 结合标杆数值确认原表采用“负数为损失、正数为转回”抑或“正数为损失”。</li>
+<li><strong>统一转换为本课标准减值符号（必须）</strong>：
+<ul>
+<li>无论原表如何列示，清洗后<strong>全样本所有减值损失与减值计提变量一律统一为：净计提损失取正数（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">&gt;0</annotation></semantics></math>），净转回取负数（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">&lt;0</annotation></semantics></math>）</strong>。</li>
+<li><strong>CSMAR 跨年变号实测提示</strong>：<code>FS_Comins</code> 与附注 <code>FN_Fn059</code> 在 <strong><code>2018-12-31</code>（正数 = 损失）与 <code>2019-12-31</code>（负数 = 损失）之间发生口径切换</strong>。严禁跨年统一取反，必须按年度（或以 <code>2019</code> 年为分界并用标杆与营业利润勾稽实证校验后）分段校准为“损失 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">&gt;0</annotation></semantics></math>、转回 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">&lt;0</annotation></semantics></math>”。</li>
+<li>对利润表未披露或 CAS 22 施行前空白的 <code>信用减值损失</code>，加总总减值发生额 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi>M</mi><msubsup><mi>P</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow><mtext mathvariant="normal">total</mtext></msubsup></mrow><annotation encoding="application/x-tex">IMP^{\text{total}}_{i,\tau}</annotation></semantics></math> 时作 0 处理，但不得把两个字段同时缺失的行视为零。</li>
+</ul></li>
+<li><strong>间接法折旧与营运资本三项正负号校验（必须）</strong>：
+<ul>
+<li>在 <code>FS_Comscfi</code> 中核对间接法完整勾稽关系： <span class="formula-block" tabindex="0" role="region" aria-label="公式"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mtext mathvariant="normal">经营活动现金流量净额 </mtext><mspace width="0.333em"></mspace></mrow><mi>C</mi><mi>F</mi><mi>O</mi><mo>≈</mo><mtext mathvariant="normal">净利润</mtext><mo>+</mo><mtext mathvariant="normal">资产/信用减值加回</mtext><mo>+</mo><mi>D</mi><mi>&amp;</mi><mi>A</mi><mo>+</mo><mtext mathvariant="normal">其他调整</mtext><mo>+</mo><mtext mathvariant="normal">WCRel</mtext></mrow><annotation encoding="application/x-tex">\text{经营活动现金流量净额 } CFO \approx \text{净利润} + \text{资产/信用减值加回} + D\&amp;A + \text{其他调整} + \text{WCRel}</annotation></semantics></math></span> 其中 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>&amp;</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow></msub><mo>=</mo><mtext mathvariant="normal">固定资产折旧（含油气与生产性生物资产）</mtext><mo>+</mo><mtext mathvariant="normal">使用权资产折旧</mtext><mo>+</mo><mtext mathvariant="normal">无形资产摊销</mtext><mo>+</mo><mtext mathvariant="normal">长期待摊费用摊销</mtext></mrow><annotation encoding="application/x-tex">D\&amp;A_{i,\tau} = \text{固定资产折旧（含油气与生产性生物资产）} + \text{使用权资产折旧} + \text{无形资产摊销} + \text{长期待摊费用摊销}</annotation></semantics></math>（统一取正数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\ge 0</annotation></semantics></math>；CAS 21 施行前使用权资产折旧缺失作 0 处理）。</li>
+<li>用阳光电源、宁德时代、隆基绿能三家标杆 2023–2024 年报验证间接法<strong>营运资本三项</strong>（存货的减少、经营性应收项目的减少、经营性应付项目的增加）原表正负号，统一校准为<strong>“营运资本释放及现金流入贡献取正（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">&gt;0</annotation></semantics></math>），营运资本占用及现金流出取负（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">&lt;0</annotation></semantics></math>）”</strong>，使 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mtext mathvariant="normal">WCRel</mtext><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow></msub><annotation encoding="application/x-tex">\text{WCRel}_{i,\tau}</annotation></semantics></math> 与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>F</mi><msub><mi>O</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow></msub></mrow><annotation encoding="application/x-tex">CFO_{i,\tau}</annotation></semantics></math> 方向严格一致。</li>
+<li>间接法加回减值交叉提示：<code>阳光电源（300274）</code> 2023 年间接法将资产与信用减值合并记入 <code>prov_depr_assets</code>（<code>20.28</code> 亿元），2024 年始拆分为两行（<code>7.78</code> 亿元 + <code>10.02</code> 亿元）；清洗时需兼顾该列示差异。</li>
+</ul></li>
+</ol>
+<h3 id="23-fn_-财务报表附注长表聚合与防重复扣减准则必须">2.3 <code>FN_</code> 财务报表附注长表聚合与防重复扣减准则（必须）</h3>
+<p>CSMAR 附注明细通常为<strong>长表（同公司同年有多行，有时自带“合计”行）</strong>：</p>
+<ol type="1">
+<li><strong>先读数据字典</strong>：确认附注表的合并口径字段（<strong>注意：<code>FN_*</code> 附注表中合并报表标识通常为数字 <code>Typrep = 1</code>，而非主表的 <code>"A"</code></strong>）、项目分类列、期初／本期计提／本期转回／本期转销核销／期末余额对应列名及金额单位（明确“元”还是“万元”，主表通常为“元”，须统一换算为元后再合并）。</li>
+<li><strong>严禁汇总行与明细行同时求和</strong>：聚合前<strong>必须先过滤保留原子资产类别明细行（剔除合计／小计行）</strong>，再按 <code>(stkcd, year)</code> 分三类聚合，否则总额会翻倍。当前数据包 <code>FN_Fn014</code> 的随附字典与原始数据实际分列五项：<code>Fn01405</code> 为跌价准备本期增加，<code>Fn01406</code> 为跌价准备本期减少合计，<code>Fn01407</code> 为其中本期转回，<code>Fn01408</code> 为其中本期冲销，<code>Fn01409</code> 为其中其他减少。因此，<code>Fn01407</code> 不是“转回或转销”合列字段，不得按合列口径处理。原始表限定为年报、合并报表和“合计”项目后共有 3,270 个公司年度，其中 <code>300062</code>（2020 年）、<code>300129</code>（2015 年）和 <code>300153</code>（2015 年）三行的 <code>Fn01406</code> 无法由三个减少子项复现。程序应保留原值并报告差异，不得强制覆盖或静默填零。</li>
+<li><strong>按资产属性分为三类结构篮子</strong>：
+<ul>
+<li><strong>存货跌价准备（<code>inv</code>）</strong>：当前数据包按分列口径提取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>r</mi><mi>o</mi><msubsup><mi>v</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow><mtext mathvariant="normal">inv</mtext></msubsup><mo>=</mo><mtext mathvariant="normal">Fn01405</mtext></mrow><annotation encoding="application/x-tex">Prov^{\text{inv}}_{i,\tau}=\text{Fn01405}</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>e</mi><msubsup><mi>v</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow><mtext mathvariant="normal">inv</mtext></msubsup><mo>=</mo><mtext mathvariant="normal">Fn01407</mtext></mrow><annotation encoding="application/x-tex">Rev^{\text{inv}}_{i,\tau}=\text{Fn01407}</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><msubsup><mi>O</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow><mtext mathvariant="normal">inv</mtext></msubsup><mo>=</mo><mtext mathvariant="normal">Fn01408</mtext></mrow><annotation encoding="application/x-tex">WO^{\text{inv}}_{i,\tau}=\text{Fn01408}</annotation></semantics></math>，并将 <code>Fn01409</code> 作为其他减少单独记录。只有其他数据版本的字段字典明确把转回与转销合并披露时，才提取合列变量 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>e</mi><mi>v</mi><mi>W</mi><msubsup><mi>O</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow><mtext mathvariant="normal">inv</mtext></msubsup></mrow><annotation encoding="application/x-tex">RevWO^{\text{inv}}_{i,\tau}</annotation></semantics></math>。</li>
+<li><strong>信用／坏账减值准备（<code>cred</code>）</strong>：应收账款、应收票据、其他应收款、合同资产坏账准备（净损益影响 = 本期计提 − 本期转回；核销不进利润表，并优先与主表信用减值损失交叉核对）。</li>
+<li><strong>不可转回长期资产减值准备（<code>long</code>）</strong>：固定资产 ＋ 在建工程 ＋ 使用权资产 ＋ 无形资产 ＋ 长期股权投资 ＋ 商誉（以及工程物资、投资性房地产，如有）本期计提额。</li>
+</ul></li>
+<li><strong>防重复扣减准则（核心会计口径校验）</strong>：
+<ul>
+<li><strong>年报原文核验是前提</strong>：以上字段名称来自随库数据字典，并不保证每条记录都已正确拆分年报原文中的转回与转销。须抽查标杆及个案年报的原始列标题和数值；若年报合列、字段为空或分类不明，不得把空值直接当成零或推定 <code>Fn01407</code> 均为转回，应标记待核实并报告受影响样本。</li>
+<li><strong>当前数据包优先采用分列口径</strong>：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi>e</mi><mi>t</mi><mi>I</mi><mi>n</mi><msubsup><mi>v</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow><mtext mathvariant="normal">prov</mtext></msubsup><mo>≡</mo><mi>P</mi><mi>r</mi><mi>o</mi><msubsup><mi>v</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow><mtext mathvariant="normal">inv</mtext></msubsup><mo>−</mo><mi>R</mi><mi>e</mi><msubsup><mi>v</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow><mtext mathvariant="normal">inv</mtext></msubsup><mo>−</mo><mi>W</mi><msubsup><mi>O</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow><mtext mathvariant="normal">inv</mtext></msubsup></mrow><annotation encoding="application/x-tex">NetInv^{\text{prov}}_{i,\tau}\equiv Prov^{\text{inv}}_{i,\tau}-Rev^{\text{inv}}_{i,\tau}-WO^{\text{inv}}_{i,\tau}</annotation></semantics></math>，代码中对应 <code>Fn01405 - Fn01407 - Fn01408</code>。<code>Fn01406</code> 只用于核对 <code>Fn01407 + Fn01408 + Fn01409</code>，不得直接全部计入利润影响。</li>
+<li><strong>其他数据版本才使用合列口径</strong>：只有字段字典明确把存货跌价准备的“转回”与“转销”合并列示为一列 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>e</mi><mi>v</mi><mi>W</mi><msubsup><mi>O</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow><mtext mathvariant="normal">inv</mtext></msubsup></mrow><annotation encoding="application/x-tex">RevWO^{\text{inv}}_{i,\tau}</annotation></semantics></math> 时，才采用该变量。此时严禁既加回利润表总减值 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi>M</mi><msubsup><mi>P</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow><mtext mathvariant="normal">total</mtext></msubsup></mrow><annotation encoding="application/x-tex">IMP^{\text{total}}_{i,\tau}</annotation></semantics></math> 又减去整列 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>e</mi><mi>v</mi><mi>W</mi><msubsup><mi>O</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow><mtext mathvariant="normal">inv</mtext></msubsup></mrow><annotation encoding="application/x-tex">RevWO^{\text{inv}}_{i,\tau}</annotation></semantics></math>，否则已包含在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi>M</mi><msubsup><mi>P</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow><mtext mathvariant="normal">total</mtext></msubsup></mrow><annotation encoding="application/x-tex">IMP^{\text{total}}_{i,\tau}</annotation></semantics></math> 中的存货转回 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>R</mi><mi>e</mi><msubsup><mi>v</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow><mtext mathvariant="normal">inv</mtext></msubsup></mrow><annotation encoding="application/x-tex">-Rev^{\text{inv}}_{i,\tau}</annotation></semantics></math> 会被重复扣减两次。</li>
+<li>统一采用等价公式构造存货准备对利润表的全部净拉低额： <span class="formula-block" tabindex="0" role="region" aria-label="公式"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi>e</mi><mi>t</mi><mi>I</mi><mi>n</mi><msubsup><mi>v</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow><mtext mathvariant="normal">prov</mtext></msubsup><mo>≡</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mi>P</mi><mi>r</mi><mi>o</mi><msubsup><mi>v</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow><mtext mathvariant="normal">inv</mtext></msubsup><mo>−</mo><mi>R</mi><mi>e</mi><msubsup><mi>v</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow><mtext mathvariant="normal">inv</mtext></msubsup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>−</mo><mi>W</mi><msubsup><mi>O</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow><mtext mathvariant="normal">inv</mtext></msubsup><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">若附注分列转回与转销</mtext></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mi>P</mi><mi>r</mi><mi>o</mi><msubsup><mi>v</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow><mtext mathvariant="normal">inv</mtext></msubsup><mo>−</mo><mi>R</mi><mi>e</mi><mi>v</mi><mi>W</mi><msubsup><mi>O</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow><mtext mathvariant="normal">inv</mtext></msubsup><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">若附注合并“转回或转销”一列</mtext></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">NetInv^{\text{prov}}_{i,\tau} \equiv \begin{cases} \bigl(Prov^{\text{inv}}_{i,\tau} - Rev^{\text{inv}}_{i,\tau}\bigr) - WO^{\text{inv}}_{i,\tau}, &amp; \text{若附注分列转回与转销} \\ Prov^{\text{inv}}_{i,\tau} - RevWO^{\text{inv}}_{i,\tau}, &amp; \text{若附注合并“转回或转销”一列} \end{cases}</annotation></semantics></math></span> 同时令非存货类全部减值利润表净损失为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi>M</mi><msubsup><mi>P</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow><mtext mathvariant="normal">non-inv</mtext></msubsup><mo>≡</mo><mi>I</mi><mi>M</mi><msubsup><mi>P</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow><mtext mathvariant="normal">total</mtext></msubsup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mi>r</mi><mi>o</mi><msubsup><mi>v</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow><mtext mathvariant="normal">inv</mtext></msubsup><mo>−</mo><mi>R</mi><mi>e</mi><msubsup><mi>v</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow><mtext mathvariant="normal">inv</mtext></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">IMP^{\text{non-inv}}_{i,\tau} \equiv IMP^{\text{total}}_{i,\tau} - (Prov^{\text{inv}}_{i,\tau} - Rev^{\text{inv}}_{i,\tau})</annotation></semantics></math>（在合并列情形下，用 <code>信用减值净发生额 + FN_长期资产及非存货减值净计提</code> 构造）。两种情形数学上与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi>M</mi><msup><mi>P</mi><mtext mathvariant="normal">total</mtext></msup><mo>−</mo><mi>W</mi><msup><mi>O</mi><mtext mathvariant="normal">inv</mtext></msup></mrow><annotation encoding="application/x-tex">IMP^{\text{total}} - WO^{\text{inv}}</annotation></semantics></math> <strong>严格等价</strong>，绝不重复扣减。</li>
+</ul></li>
+<li><strong>覆盖率汇报</strong>：逐年汇报 <code>FN_</code> 附注可完整拆分三类的样本覆盖率，不得用 0 静默填补完全未披露的年份。</li>
+</ol>
+<h3 id="24-跨期变量构造规范必须">2.4 跨期变量构造规范（必须）</h3>
+<p>构造 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t-1</annotation></semantics></math> 期初分母与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t+1</annotation></semantics></math> 未来结果时，<strong>必须按 <code>(stkcd, year)</code> 键做精确年份匹配</strong>（如 <code>xtset</code> 下 <code>L.</code> / <code>F.</code>，或按 <code>year + 1</code> 左连接）。<strong>严禁使用 <code>df.shift(-1)</code> 或 Stata <code>[_n+1]</code> 按物理行移位</strong>，以免断年或退市样本跨年错配。</p>
+<hr />
+<h2 id="三核心变量定义必须除规模对数外全部以百分点--表示">三、核心变量定义（必须，除规模对数外全部以百分点 <code>%</code> 表示）</h2>
+<p>令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">TA_{i,t-1}</annotation></semantics></math> 为公司 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> 第 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t-1</annotation></semantics></math> 年末（首次披露）合并资产总计（<strong>固定基期分母</strong>），<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">TA_{i,t}</annotation></semantics></math> 为第 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> 年末合并资产总计。若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">TA_{i,t-1} \le 0</annotation></semantics></math> 或缺失，该观察值退出样本。</p>
+<h3 id="31-解释变量与分组变量">3.1 解释变量与分组变量</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>中文指标名</th>
+<th>代码名</th>
+<th>计算公式（损失 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">&gt;0</annotation></semantics></math>，转回 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">&lt;0</annotation></semantics></math>，统一乘 100 记作 <code>%</code>）</th>
+<th>口径与来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>当期总减值计提强度</strong></td>
+<td><code>IMP_flow</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>×</mo><mo stretchy="false" form="prefix">(</mo><msub><mtext mathvariant="normal">资产减值损失</mtext><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>+</mo><msub><mtext mathvariant="normal">信用减值损失</mtext><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>T</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">100 \times (\text{资产减值损失}_{i,t} + \text{信用减值损失}_{i,t}) / TA_{i,t-1}</annotation></semantics></math></td>
+<td>合并利润表主表（二者至少一项非空）</td>
+</tr>
+<tr>
+<td><strong>存货跌价计提强度</strong></td>
+<td><code>IMP_inv</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>×</mo><mi>P</mi><mi>r</mi><mi>o</mi><msubsup><mi>v</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow><mtext mathvariant="normal">inv</mtext></msubsup><mi>/</mi><mi>T</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">100 \times Prov^{\text{inv}}_{i,t} / TA_{i,t-1}</annotation></semantics></math></td>
+<td><code>FN_</code> 附注存货跌价明细</td>
+</tr>
+<tr>
+<td><strong>信用／坏账净计提强度</strong></td>
+<td><code>IMP_cred</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>×</mo><msub><mtext mathvariant="normal">信用及坏账净计提</mtext><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><mi>/</mi><mi>T</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">100 \times \text{信用及坏账净计提}_{i,t} / TA_{i,t-1}</annotation></semantics></math></td>
+<td>主表信用减值 + <code>FN_</code> 坏账明细</td>
+</tr>
+<tr>
+<td><strong>长期资产减值强度</strong></td>
+<td><code>IMP_long</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>×</mo><mi>P</mi><mi>r</mi><mi>o</mi><msubsup><mi>v</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow><mtext mathvariant="normal">long</mtext></msubsup><mi>/</mi><mi>T</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">100 \times Prov^{\text{long}}_{i,t} / TA_{i,t-1}</annotation></semantics></math></td>
+<td><code>FN_</code> 附注（固资+在建+使用权+无形+长投+商誉）</td>
+</tr>
+<tr>
+<td><strong>子行业内高减值标识</strong></td>
+<td><code>HighIMP</code></td>
+<td>若 <code>IMP_flow</code> 处于<strong>同申万二级行业 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> 当年非空观测前 20%</strong> 且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mn>2.0</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\ge 2.0\%</annotation></semantics></math> 取 1，否则取 0</td>
+<td>用于基准一四格对比（防光伏与电网混切）</td>
+</tr>
+<tr>
+<td><strong>减值前已亏损标识</strong></td>
+<td><code>PreLoss</code></td>
+<td>若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>B</mi><msub><mi>T</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>+</mo><mi>I</mi><mi>M</mi><msubsup><mi>P</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow><mtext mathvariant="normal">non-inv</mtext></msubsup><mo>+</mo><mi>N</mi><mi>e</mi><mi>t</mi><mi>I</mi><mi>n</mi><msubsup><mi>v</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow><mtext mathvariant="normal">prov</mtext></msubsup><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">PBT_{i,t} + IMP^{\text{non-inv}}_{i,t} + NetInv^{\text{prov}}_{i,t} &lt; 0</annotation></semantics></math> 取 1，否则取 0</td>
+<td>识别剥离减值与转销前已亏损企业</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>可选扩展解释变量</em>：<code>PROV_bal</code> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>100</mn><mo>×</mo><msub><mtext mathvariant="normal">期末各类减值准备余额合计</mtext><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><mi>/</mi><mi>T</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">= 100 \times \text{期末各类减值准备余额合计}_{i,t} / TA_{i,t}</annotation></semantics></math>；<code>BigBath = HighIMP &amp; PreLoss</code>。</p>
+<h3 id="32-三步实证核心被解释变量全部考察次年-t1除常规-roa-与折旧率外统一固定-ta_it-1-分母">3.2 三步实证核心被解释变量（全部考察次年 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t+1</annotation></semantics></math>，除常规 ROA 与折旧率外统一固定 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">TA_{i,t-1}</annotation></semantics></math> 分母）</h3>
+<p>首先构造剔除全部减值、转回、存货售出转销与折旧摊销效应的核心税前经营盈余： <span class="formula-block" tabindex="0" role="region" aria-label="公式"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>E</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow><mtext mathvariant="normal">clean</mtext></msubsup><mo>≡</mo><mi>P</mi><mi>B</mi><msub><mi>T</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow></msub><mo>+</mo><mi>I</mi><mi>M</mi><msubsup><mi>P</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow><mtext mathvariant="normal">non-inv</mtext></msubsup><mo>+</mo><mi>N</mi><mi>e</mi><mi>t</mi><mi>I</mi><mi>n</mi><msubsup><mi>v</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow><mtext mathvariant="normal">prov</mtext></msubsup><mo>+</mo><mi>D</mi><mi>&amp;</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow></msub></mrow><annotation encoding="application/x-tex">E^{\text{clean}}_{i,\tau} \equiv PBT_{i,\tau} + IMP^{\text{non-inv}}_{i,\tau} + NetInv^{\text{prov}}_{i,\tau} + D\&amp;A_{i,\tau}</annotation></semantics></math></span></p>
+<p>三步检验对应的 9 个被解释变量定义如下：</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>所属实证步骤</th>
+<th>中文指标名</th>
+<th>代码名</th>
+<th>精确公式（均 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>×</mi><mn>100</mn></mrow><annotation encoding="application/x-tex">\times 100</annotation></semantics></math>，单位 <code>%</code>）</th>
+<th>回答的核心问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>步骤一：利润真伪</strong></td>
+<td><strong>常规同比 ROA 变动</strong></td>
+<td><code>d_ROA_rep</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>×</mo><mo stretchy="false" form="prefix">(</mo><mi>N</mi><msub><mi>I</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mi>/</mi><mi>T</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>−</mo><mi>N</mi><msub><mi>I</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><mi>/</mi><mi>T</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">100 \times (NI_{i,t+1}/TA_{i,t} - NI_{i,t}/TA_{i,t-1})</annotation></semantics></math></td>
+<td>不固定分母下的表观盈利反弹幅度（对照锚）</td>
+</tr>
+<tr>
+<td><strong>步骤一：利润真伪</strong></td>
+<td><strong>固定分母次年税前利润率</strong></td>
+<td><code>Y_pbt</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>×</mo><mi>P</mi><mi>B</mi><msub><mi>T</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mi>/</mi><mi>T</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">100 \times PBT_{i,t+1} / TA_{i,t-1}</annotation></semantics></math></td>
+<td>锁定基期总资产后的次年总税前盈利水平</td>
+</tr>
+<tr>
+<td><strong>步骤一：利润真伪</strong></td>
+<td><strong>核心经营利润率</strong></td>
+<td><code>Y_clean</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>×</mo><msubsup><mi>E</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>+</mo><mn>1</mn></mrow><mtext mathvariant="normal">clean</mtext></msubsup><mi>/</mi><mi>T</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">100 \times E^{\text{clean}}_{i,t+1} / TA_{i,t-1}</annotation></semantics></math></td>
+<td>剥除减值、转销与折旧通道后的主业经营利润率</td>
+</tr>
+<tr>
+<td><strong>步骤二：现金流拆解</strong></td>
+<td><strong>总经营现金流率</strong></td>
+<td><code>CFO_fixed</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>×</mo><msub><mtext mathvariant="normal">经营活动现金流量净额</mtext><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mi>/</mi><mi>T</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">100 \times \text{经营活动现金流量净额}_{i,t+1} / TA_{i,t-1}</annotation></semantics></math></td>
+<td>次年总经营活动现金流净流入率</td>
+</tr>
+<tr>
+<td><strong>步骤二：现金流拆解</strong></td>
+<td><strong>持续经营造血现金流率</strong></td>
+<td><code>FFO_fixed</code></td>
+<td><code>CFO_fixed</code> − <code>WCRel</code></td>
+<td>剔除营运资本释放后的主业持续造血能力</td>
+</tr>
+<tr>
+<td><strong>步骤二：现金流拆解</strong></td>
+<td><strong>营运资本释放项</strong></td>
+<td><code>WCRel</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>×</mo><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">存货减少</mtext><mo>+</mo><mtext mathvariant="normal">应收减少</mtext><mo>+</mo><mtext mathvariant="normal">应付增加</mtext><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mi>/</mi><mi>T</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">100 \times (\text{存货减少} + \text{应收减少} + \text{应付增加})_{i,t+1} / TA_{i,t-1}</annotation></semantics></math></td>
+<td>去库存、收旧账或延后付款挤出的一次性资金释放</td>
+</tr>
+<tr>
+<td><strong>步骤三：分通道验证</strong></td>
+<td><strong>存货转回与转销利润释放</strong></td>
+<td><code>Y_inv</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>100</mn><mo>×</mo><mi>N</mi><mi>e</mi><mi>t</mi><mi>I</mi><mi>n</mi><msubsup><mi>v</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>+</mo><mn>1</mn></mrow><mtext mathvariant="normal">prov</mtext></msubsup><mi>/</mi><mi>T</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">-100 \times NetInv^{\text{prov}}_{i,t+1} / TA_{i,t-1}</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">&gt;0</annotation></semantics></math> 表示前期存货跌价在次年转回或售出压低营业成本</td>
+</tr>
+<tr>
+<td><strong>步骤三：分通道验证</strong></td>
+<td><strong>非存货减值/转回贡献</strong></td>
+<td><code>Y_noninv</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>100</mn><mo>×</mo><mi>I</mi><mi>M</mi><msubsup><mi>P</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>+</mo><mn>1</mn></mrow><mtext mathvariant="normal">non-inv</mtext></msubsup><mi>/</mi><mi>T</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">-100 \times IMP^{\text{non-inv}}_{i,t+1} / TA_{i,t-1}</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">&gt;0</annotation></semantics></math> 表示坏账回款转回；<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">&lt;0</annotation></semantics></math> 表示次年继续补提减值</td>
+</tr>
+<tr>
+<td><strong>步骤三：分通道验证</strong></td>
+<td><strong>有效折旧摊销率变动</strong></td>
+<td><code>d_DeprRate</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>×</mo><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mi>&amp;</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mi>/</mi><msub><mtext mathvariant="normal">期初原值</mtext><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>−</mo><mi>D</mi><mi>&amp;</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><mi>/</mi><msub><mtext mathvariant="normal">期初原值</mtext><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">100 \times (D\&amp;A_{i,t+1}/\text{期初原值}_{i,t} - D\&amp;A_{i,t}/\text{期初原值}_{i,t-1})</annotation></semantics></math></td>
+<td>检验长期资产减值是否真降低了单位原值的折旧负担</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>外桥补充变量（供进阶对照）</em>：分母缩小效应 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>D</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>+</mo><mn>1</mn></mrow><mtext mathvariant="normal">denom</mtext></msubsup><mo>=</mo><mn>100</mn><mo>×</mo><mo stretchy="false" form="prefix">(</mo><mi>N</mi><msub><mi>I</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mi>/</mi><mi>T</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>−</mo><mi>N</mi><msub><mi>I</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mi>/</mi><mi>T</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D^{\text{denom}}_{i,t+1} = 100 \times (NI_{i,t+1}/TA_{i,t} - NI_{i,t+1}/TA_{i,t-1})</annotation></semantics></math>；折旧负担负项 <code>Y_da</code> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>−</mi><mn>100</mn><mo>×</mo><mi>D</mi><mi>&amp;</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mi>/</mi><mi>T</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">= -100 \times D\&amp;A_{i,t+1}/TA_{i,t-1}</annotation></semantics></math>；营收扩张 <code>d_Sales</code> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>100</mn><mo>×</mo><mo stretchy="false" form="prefix">(</mo><msub><mtext mathvariant="normal">营收</mtext><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mtext mathvariant="normal">营收</mtext><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>T</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">= 100 \times (\text{营收}_{i,t+1} - \text{营收}_{i,t})/TA_{i,t-1}</annotation></semantics></math>。</p>
+<h3 id="33-统一控制变量-mathbfz_it固定效应与短面板规范必须由程序按固定设定统一执行">3.3 统一控制变量 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐙</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">\mathbf{Z}_{i,t}</annotation></semantics></math>、固定效应与短面板规范（必须，由程序按固定设定统一执行）</h3>
+<p>为确保全班各组结果横向可比且彻底排除行业周期错位与短面板偏误，Coding Agent 在运行主模型时必须统一锁定以下右侧设定：</p>
+<ul>
+<li><strong>固定效应 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mrow><mi>s</mi><mo>,</mo><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">\lambda_{s,t}</annotation></semantics></math></strong>：<strong>申万二级行业 × 年份交互固定效应</strong>（约 6 个二级行业 × 10 年 = 60 组虚拟变量），吸收光伏、锂电、电网各自错位的景气波动。</li>
+<li><strong>严禁短面板 Nickell 偏误</strong>：在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>≈</mo><mn>9</mn><mtext mathvariant="normal">–</mtext><mn>10</mn></mrow><annotation encoding="application/x-tex">T \approx 9\text{--}10</annotation></semantics></math> 年短面板主模型中，严禁同时放入公司固定效应 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\mu_i</annotation></semantics></math> 与滞后盈余或现金流控制变量（静态公司 FE 仅单列作稳健性检验）。</li>
+<li><strong>右侧控制变量矩阵 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐙</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">\mathbf{Z}_{i,t}</annotation></semantics></math></strong>：
+<ul>
+<li><code>E_clean_t</code>（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>×</mo><msubsup><mi>E</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow><mtext mathvariant="normal">clean</mtext></msubsup><mi>/</mi><mi>T</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">100 \times E^{\text{clean}}_{i,t} / TA_{i,t-1}</annotation></semantics></math>）及<strong>同申万二级行业同年度五分位虚拟变量 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>q</mi></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>E</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow><mtext mathvariant="normal">clean</mtext></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Q_q(E^{\text{clean}}_{i,t})</annotation></semantics></math></strong>（吸收极端亏损企业的非线性均值回归）；</li>
+<li><code>FFO_fixed_t</code>（基期营运资本变动前现金流率）；</li>
+<li><code>Size</code> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">= \ln(TA_{i,t-1})</annotation></semantics></math>；<code>Lev</code> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>100</mn><mo>×</mo><mi>T</mi><msub><mi>L</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mi>/</mi><mi>T</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">= 100 \times TL_{i,t-1} / TA_{i,t-1}</annotation></semantics></math>；<code>Growth</code> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>100</mn><mo>×</mo><mo stretchy="false" form="prefix">(</mo><msub><mtext mathvariant="normal">营业收入</mtext><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><mi>/</mi><msub><mtext mathvariant="normal">营业收入</mtext><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">= 100 \times (\text{营业收入}_{i,t} / \text{营业收入}_{i,t-1} - 1)</annotation></semantics></math>；</li>
+<li><code>CapEx</code> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>100</mn><mo>×</mo><msub><mtext mathvariant="normal">购建固定资产、无形资产和其他长期资产支付的现金</mtext><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><mi>/</mi><mi>T</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">= 100 \times \text{购建固定资产、无形资产和其他长期资产支付的现金}_{i,t} / TA_{i,t-1}</annotation></semantics></math>（分离资本开支扩缩产对折旧率与盈利的干扰）。</li>
+</ul></li>
+<li><strong>缩尾与共同样本规则（必须）</strong>：在每个报告期 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> 内对所有原子连续变量按 <strong>1% 与 99% 分位缩尾</strong>；为保证加总恒等精确成立，<strong>先对原子分量 <code>Y_noninv</code> 至 <code>Y_clean</code>、<code>FFO_fixed</code>、<code>WCRel</code> 按年缩尾，再分别求和构造 <code>Y_pbt = Y_noninv + Y_inv + Y_da + Y_clean</code> 与 <code>CFO_fixed = FFO_fixed + WCRel</code></strong>。所有共同基准方程必须在<strong>同一套完整非空样本 <code>common_ok</code></strong>（<code>Y_noninv</code> 至 <code>Y_clean</code> 及 <code>FFO_fixed</code>、<code>WCRel</code> 均非空）上估计，标准误按公司代码聚类（<code>vce(cluster stkcd)</code>）。</li>
+</ul>
+<hr />
+<h2 id="四三步共同基准模型3-张主表12-个核心回归-1-张四格表次年-h1">四、三步共同基准模型（3 张主表、12 个核心回归＋ 1 张四格表，次年 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h=1</annotation></semantics></math>）</h2>
+<h3 id="基准一步骤一利润真伪检验3-个回归-1-张四格表">基准一（步骤一：利润真伪检验，3 个回归＋ 1 张四格表）</h3>
+<p>在固定设定 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐙</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>+</mo><msub><mi>λ</mi><mrow><mi>s</mi><mo>,</mo><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\mathbf{Z}_{i,t} + \lambda_{s,t}</annotation></semantics></math> 下，分别以 <strong><code>d_ROA_rep</code></strong>、<strong><code>Y_pbt</code></strong>、<strong><code>Y_clean</code></strong> 为因变量对 <strong><code>IMP_flow</code></strong> 回归： <span class="formula-block" tabindex="0" role="region" aria-label="公式"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>α</mi><mo>+</mo><mi>β</mi><msub><mtext mathvariant="normal">IMP_flow</mtext><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>+</mo><msup><mi>𝛄</mi><mo>′</mo></msup><msub><mi>𝐙</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>+</mo><msub><mi>λ</mi><mrow><mi>s</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>+</mo><msub><mi>ε</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">Y_{i,t+1} = \alpha + \beta \text{IMP\_flow}_{i,t} + \boldsymbol{\gamma}&#39; \mathbf{Z}_{i,t} + \lambda_{s,t} + \varepsilon_{i,t+1}</annotation></semantics></math></span></p>
+<p>同时，在同一样本上按 <strong><code>(PreLoss_{i,t}, HighIMP_{i,t})</code></strong> 构造四格描述对照表，逐组汇报观测数、公司数以及 <code>IMP_flow</code>、<code>d_ROA_rep</code>、<code>Y_pbt</code>、<code>Y_clean</code>、<code>CFO_fixed</code>、<code>FFO_fixed</code>、<code>WCRel</code> 的均值与中位数（<code>%</code>）。</p>
+<ul>
+<li><strong>判读焦点</strong>：观察常规同比 <code>d_ROA_rep</code> 是否呈强正向反弹，而固定分母的 <code>Y_pbt</code> 与剥除会计通道后的 <code>Y_clean</code> 是否转为负向、零或显著回落；同时检查 <code>(1,1)</code> 亏损高减值组次年究竟是实质扭亏还是仍然亏损。</li>
+</ul>
+<h3 id="基准二步骤二现金流造血拆分检验6-个回归">基准二（步骤二：现金流造血拆分检验，6 个回归）</h3>
+<p>在完全相同的样本与右侧设定下，以 <strong><code>CFO_fixed</code></strong>、<strong><code>FFO_fixed</code></strong>、<strong><code>WCRel</code></strong> 为因变量：</p>
+<ol type="1">
+<li>先对总减值强度 <code>IMP_flow</code> 跑 3 个回归；</li>
+<li>再对三类附注减值 <code>IMP_inv + IMP_cred + IMP_long</code> 同时入模跑 3 个回归。</li>
+</ol>
+<ul>
+<li><strong>必须自检的加总恒等式</strong>：对于 <code>IMP_flow</code> 及三类分项各自均须满足 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mrow><mi>C</mi><mi>F</mi><mi>O</mi></mrow></msub><mo>≡</mo><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mrow><mi>F</mi><mi>F</mi><mi>O</mi></mrow></msub><mo>+</mo><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mtext mathvariant="normal">WCRel</mtext></msub></mrow><annotation encoding="application/x-tex">\hat{\beta}_{CFO} \equiv \hat{\beta}_{FFO} + \hat{\beta}_{\text{WCRel}}</annotation></semantics></math>（误差 <code>&lt; 1e-8</code>）。若总现金流看似改善，但系数主要落在 <code>WCRel</code> 而 <code>FFO_fixed</code> 为负或不显著，则证伪主业造血修复。</li>
+</ul>
+<h3 id="基准三步骤三三类减值准备分通道检验3-个回归-wald-检验">基准三（步骤三：三类减值准备分通道检验，3 个回归＋ Wald 检验）</h3>
+<p>以附注三类变量同时进入右侧，检验是否精准命中准则预期的传导通道： <span class="formula-block" tabindex="0" role="region" aria-label="公式"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mrow><mi>c</mi><mo>,</mo><mi>i</mi><mo>,</mo><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>α</mi><mi>c</mi></msub><mo>+</mo><msubsup><mi>β</mi><mtext mathvariant="normal">inv</mtext><mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mi>I</mi><mi>M</mi><msubsup><mi>P</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow><mtext mathvariant="normal">inv</mtext></msubsup><mo>+</mo><msubsup><mi>β</mi><mtext mathvariant="normal">cred</mtext><mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mi>I</mi><mi>M</mi><msubsup><mi>P</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow><mtext mathvariant="normal">cred</mtext></msubsup><mo>+</mo><msubsup><mi>β</mi><mtext mathvariant="normal">long</mtext><mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mi>I</mi><mi>M</mi><msubsup><mi>P</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow><mtext mathvariant="normal">long</mtext></msubsup><mo>+</mo><msubsup><mi>𝛄</mi><mi>c</mi><mi>′</mi></msubsup><msub><mi>𝐙</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>+</mo><msub><mi>λ</mi><mrow><mi>s</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>+</mo><msub><mi>ε</mi><msub><mi>c</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub></msub></mrow><annotation encoding="application/x-tex">Y_{c,i,t+1} = \alpha_{c} + \beta_{\text{inv}}^{(k)} IMP^{\text{inv}}_{i,t} + \beta_{\text{cred}}^{(k)} IMP^{\text{cred}}_{i,t} + \beta_{\text{long}}^{(k)} IMP^{\text{long}}_{i,t} + \boldsymbol{\gamma}_{c}^{\prime}\mathbf{Z}_{i,t} + \lambda_{s,t} + \varepsilon_{c}_{i,t+1}</annotation></semantics></math></span></p>
+<p>分别对 <strong><code>Y_inv</code></strong>（存货转回与转销）、<strong><code>Y_noninv</code></strong>（非存货次年续提或转回）、<strong><code>d_DeprRate</code></strong>（有效折旧摊销率变动）估计上述方程，并对每个方程检验 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mtext mathvariant="normal">inv</mtext></msub><mo>=</mo><msub><mi>β</mi><mtext mathvariant="normal">long</mtext></msub></mrow><annotation encoding="application/x-tex">\beta_{\text{inv}} = \beta_{\text{long}}</annotation></semantics></math> 与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mtext mathvariant="normal">inv</mtext></msub><mo>=</mo><msub><mi>β</mi><mtext mathvariant="normal">cred</mtext></msub></mrow><annotation encoding="application/x-tex">\beta_{\text{inv}} = \beta_{\text{cred}}</annotation></semantics></math> 的跨系数相等 <strong>Wald 检验</strong>。</p>
+<h3 id="小组可选拓展方向供-g5-方案选做不列入三步共同基准硬要求">小组可选拓展方向（供 G5 方案选做，不列入三步共同基准硬要求）</h3>
+<ol type="1">
+<li><strong>两年期动态延续（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">h=2</annotation></semantics></math>）</strong>：检验利润、现金流与营收扩张 <code>d_Sales</code> 在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">t+2</annotation></semantics></math> 年的表现。</li>
+<li><strong>完整五通道精确加总与交互瀑布</strong>：补全折旧通道 <code>Y_da</code> 验证 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mtext mathvariant="normal">pbt</mtext></msub><mo>≡</mo><msub><mo>∑</mo><mrow><mi>c</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mtext mathvariant="normal">noninv</mtext><mo>,</mo><mtext mathvariant="normal">inv</mtext><mo>,</mo><mtext mathvariant="normal">da</mtext><mo>,</mo><mtext mathvariant="normal">clean</mtext><mo stretchy="false" form="postfix">}</mo></mrow></msub><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">\hat{\beta}_{\text{pbt}} \equiv \sum_{c\in\{\text{noninv},\text{inv},\text{da},\text{clean}\}} \hat{\beta}_{c}</annotation></semantics></math>，以及 <code>HighIMP × PreLoss</code> 交互瀑布回归。</li>
+<li><strong>盈余持续性拆解（衔接第四次课）</strong>：用核心盈余 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>E</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow><mtext mathvariant="normal">clean</mtext></msubsup><annotation encoding="application/x-tex">E^{\text{clean}}_{i,t}</annotation></semantics></math>、减值强度 <code>IMP_flow</code> 共同预测次年 <code>Y_clean</code> 与 <code>Y_pbt</code>，比较持续性权重差异。</li>
+<li><strong>行业或公司异质性对比</strong>：对比光伏、锂电与电网设备子行业，或检验期末减值准备存量厚度 <code>PROV_bal</code> 与产权性质差异。</li>
+</ol>
+<h3 id="stata--python-参考命令骨架">Stata / Python 参考命令骨架</h3>
+<pre class="stata"><code>* Stata 参考（请先完成主键去重、分段变号、附注防重算聚合、年度缩尾与 common_ok 标记）
+encode stkcd, gen(firm_id)
+xtset firm_id year
+egen subind_year = group(sw_l2_code year)
+bys subind_year: xtile q_Eclean = E_clean_t if common_ok, nq(5)
+
+local ctrl &quot;E_clean_t FFO_fixed_t Size Lev Growth CapEx&quot;
+
+* 基准一：利润真伪（3 个回归）
+foreach y in d_ROA_rep Y_pbt Y_clean {
+    reghdfe `y&#39; IMP_flow `ctrl&#39; if common_ok, absorb(subind_year q_Eclean) vce(cluster firm_id)
+}
+
+* 基准二：现金流拆分与加总校验（6 个回归）
+foreach y in CFO_fixed FFO_fixed WCRel {
+    reghdfe `y&#39; IMP_flow `ctrl&#39; if common_ok, absorb(subind_year q_Eclean) vce(cluster firm_id)
+    scalar b_`y&#39; = _b[IMP_flow]
+}
+di &quot;现金流加总误差 = &quot; (b_CFO_fixed - (b_FFO_fixed + b_WCRel))
+
+foreach y in CFO_fixed FFO_fixed WCRel {
+    reghdfe `y&#39; IMP_inv IMP_cred IMP_long `ctrl&#39; if common_ok, absorb(subind_year q_Eclean) vce(cluster firm_id)
+}
+
+* 基准三：三类资产分通道检验（3 个回归 + Wald 检验）
+foreach y in Y_inv Y_noninv d_DeprRate {
+    reghdfe `y&#39; IMP_inv IMP_cred IMP_long `ctrl&#39; if common_ok, absorb(subind_year q_Eclean) vce(cluster firm_id)
+    test IMP_inv = IMP_long
+    test IMP_inv = IMP_cred
+}</code></pre>
+<pre class="python"><code># Python 参考（statsmodels，严禁在短面板中将公司 FE 与滞后盈利混用）
+import statsmodels.formula.api as smf
+
+sub = df[df[&quot;common_ok&quot;]].copy()
+ctrl = &quot;E_clean_t + FFO_fixed_t + Size + Lev + Growth + CapEx + C(subind_year) + C(q_Eclean)&quot;
+
+def fit_cl(dep, exog):
+    return smf.ols(f&quot;{dep} ~ {exog} + {ctrl}&quot;, data=sub).fit(
+        cov_type=&quot;cluster&quot;, cov_kwds={&quot;groups&quot;: sub[&quot;stkcd&quot;]}
+    )
+
+# 基准一（利润真伪）与基准二（现金流拆分）
+res_profit = {y: fit_cl(y, &quot;IMP_flow&quot;) for y in [&quot;d_ROA_rep&quot;, &quot;Y_pbt&quot;, &quot;Y_clean&quot;]}
+res_cf_all = {y: fit_cl(y, &quot;IMP_flow&quot;) for y in [&quot;CFO_fixed&quot;, &quot;FFO_fixed&quot;, &quot;WCRel&quot;]}
+assert abs(
+    res_cf_all[&quot;CFO_fixed&quot;].params[&quot;IMP_flow&quot;]
+    - (res_cf_all[&quot;FFO_fixed&quot;].params[&quot;IMP_flow&quot;] + res_cf_all[&quot;WCRel&quot;].params[&quot;IMP_flow&quot;])
+) &lt; 1e-8
+
+# 基准二分项与基准三（分通道）
+struct_x = &quot;IMP_inv + IMP_cred + IMP_long&quot;
+res_cf_struct = {y: fit_cl(y, struct_x) for y in [&quot;CFO_fixed&quot;, &quot;FFO_fixed&quot;, &quot;WCRel&quot;]}
+res_channel = {y: fit_cl(y, struct_x) for y in [&quot;Y_inv&quot;, &quot;Y_noninv&quot;, &quot;d_DeprRate&quot;]}
+for dep, m in res_channel.items():
+    print(dep, &quot;Wald inv=long p=&quot;, m.wald_test(&quot;IMP_inv = IMP_long&quot;).pvalue)</code></pre>
+<hr />
+<h2 id="五数据核对基准清洗完成后跑回归前必做">五、数据核对基准（清洗完成后、跑回归前必做）</h2>
+<p>清洗并统一单位为“元”后，<strong>必须</strong>先在你们清洗好的数据集中核对下列三家「电力设备」代表性公司 <strong>2023 与 2024 年报（合并报表首次披露版）</strong>的全部数字。任何一项不符，必须先排查 CSMAR 原表报表类型、重复记录、正负号或单位问题，核对无误后方可开始跑模型（以下数值已通过官方年报与数据源核验，单位：人民币元）：</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>公司</th>
+<th>报告期</th>
+<th style="text-align: right;">营业收入</th>
+<th style="text-align: right;">资产减值损失（原表损益格式）</th>
+<th style="text-align: right;">信用减值损失（原表损益格式）</th>
+<th style="text-align: right;">利润总额</th>
+<th style="text-align: right;">净利润（合并）</th>
+<th style="text-align: right;">经营活动现金流净额</th>
+<th style="text-align: right;">期末资产总计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>阳光电源</strong><br>(<code>300274</code>)</td>
+<td>2024</td>
+<td style="text-align: right;"><code>77,856,966,964.63</code></td>
+<td style="text-align: right;"><code>-777,799,786.84</code></td>
+<td style="text-align: right;"><code>-1,002,249,850.96</code></td>
+<td style="text-align: right;"><code>13,544,291,141.69</code></td>
+<td style="text-align: right;"><code>11,264,227,262.05</code></td>
+<td style="text-align: right;"><code>12,068,326,644.66</code></td>
+<td style="text-align: right;"><code>115,073,771,122.86</code></td>
+</tr>
+<tr>
+<td><strong>阳光电源</strong><br>(<code>300274</code>)</td>
+<td>2023</td>
+<td style="text-align: right;"><code>72,250,674,939.46</code></td>
+<td style="text-align: right;"><code>-1,300,637,092.52</code></td>
+<td style="text-align: right;"><code>-727,817,342.49</code></td>
+<td style="text-align: right;"><code>11,459,963,161.04</code></td>
+<td style="text-align: right;"><code>9,608,739,771.97</code></td>
+<td style="text-align: right;"><code>6,981,838,977.28</code></td>
+<td style="text-align: right;"><code>82,876,506,727.57</code></td>
+</tr>
+<tr>
+<td><strong>宁德时代</strong><br>(<code>300750</code>)</td>
+<td>2024</td>
+<td style="text-align: right;"><code>362,012,554,000.00</code></td>
+<td style="text-align: right;"><code>-8,423,325,000.00</code></td>
+<td style="text-align: right;"><code>-872,526,000.00</code></td>
+<td style="text-align: right;"><code>63,182,039,000.00</code></td>
+<td style="text-align: right;"><code>54,006,794,000.00</code></td>
+<td style="text-align: right;"><code>96,990,345,000.00</code></td>
+<td style="text-align: right;"><code>786,658,123,000.00</code></td>
+</tr>
+<tr>
+<td><strong>宁德时代</strong><br>(<code>300750</code>)</td>
+<td>2023</td>
+<td style="text-align: right;"><code>400,917,044,900.00</code></td>
+<td style="text-align: right;"><code>-5,853,926,900.00</code></td>
+<td style="text-align: right;"><code>-254,041,400.00</code></td>
+<td style="text-align: right;"><code>53,914,053,400.00</code></td>
+<td style="text-align: right;"><code>46,761,034,500.00</code></td>
+<td style="text-align: right;"><code>92,826,124,400.00</code></td>
+<td style="text-align: right;"><code>717,168,041,100.00</code></td>
+</tr>
+<tr>
+<td><strong>隆基绿能</strong><br>(<code>601012</code>)</td>
+<td>2024</td>
+<td style="text-align: right;"><code>82,582,273,118.72</code></td>
+<td style="text-align: right;"><code>-8,700,743,502.63</code></td>
+<td style="text-align: right;"><code>-177,134,549.81</code></td>
+<td style="text-align: right;"><code>-10,205,897,803.72</code></td>
+<td style="text-align: right;"><code>-8,677,451,528.22</code></td>
+<td style="text-align: right;"><code>-4,724,978,931.84</code></td>
+<td style="text-align: right;"><code>152,844,602,368.05</code></td>
+</tr>
+<tr>
+<td><strong>隆基绿能</strong><br>(<code>601012</code>)</td>
+<td>2023</td>
+<td style="text-align: right;"><code>129,497,674,192.20</code></td>
+<td style="text-align: right;"><code>-7,024,764,420.39</code></td>
+<td style="text-align: right;"><code>-58,410,225.97</code></td>
+<td style="text-align: right;"><code>11,989,167,993.75</code></td>
+<td style="text-align: right;"><code>10,686,657,614.81</code></td>
+<td style="text-align: right;"><code>8,117,363,683.48</code></td>
+<td style="text-align: right;"><code>163,969,201,409.91</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>补充核对（间接法折旧与减值）</em>：2024 年固定资产折旧、油气资产折耗、生产性生物资产折旧分别为阳光电源 <code>681,989,359.34</code> 元、宁德时代 <code>22,437,872,000.00</code> 元、隆基绿能 <code>6,056,133,223.78</code> 元；阳光电源 2023 年间接法将资产减值与信用减值合计列于“资产减值准备”行（<code>2,028,454,435.01 = 1,300,637,092.52 + 727,817,342.49</code>），2024 年始分两行披露。</p>
+<hr />
+<h2 id="六稳健性检查清单每组至少完成-1-项">六、稳健性检查清单（每组至少完成 1 项）</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>稳健性设定</th>
+<th>它专门回答什么质疑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. <strong>静态公司固定效应对照（不放滞后盈利与现金流）</strong></td>
+<td>去掉动态滞后项后加入公司 FE <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\mu_i</annotation></semantics></math>，企业不可观测长期特质是否改变组内结论</td>
+</tr>
+<tr>
+<td>2. <strong>分段检验 <code>2015–2018</code> vs <code>2019–2024</code> 及剔除 <code>2023–2024</code> 光伏／锂电下行期</strong></td>
+<td>结论是跨周期规律还是单一产业下跌期现象</td>
+</tr>
+<tr>
+<td>3. <strong>替换 <code>HighIMP</code> 阈值</strong></td>
+<td>将同二级行业前 20% 改为前 10% 或前 25%，检验分组敏感性</td>
+</tr>
+<tr>
+<td>4. <strong>归母净利润（<code>B002000101</code>）与附注字段口径核验</strong></td>
+<td>少数股东损益是否影响结论；当前数据包是否按 <code>Fn01405 - Fn01407 - Fn01408</code> 构造存货准备净影响；其他数据版本是否严格依其字段字典处理</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="七准则换版提示清洗与解释必读">七、准则换版提示（清洗与解释必读）</h2>
+<ol type="1">
+<li><strong>CAS 22（2017 修订，其他境内上市企业 2019 年起施行）</strong>：此前坏账减值统一记入利润表“资产减值损失”；施行后拆入新增行“信用减值损失”。跨年总减值必须将两行加总。</li>
+<li><strong>CAS 14（2017 修订，2020 年起境内施行）</strong>：出现“合同资产”，电力设备系统集成企业部分未开票款项转入合同资产并计提减值。</li>
+<li><strong>CAS 21（2018 修订，2021 年起境内施行）</strong>：使用权资产纳入 CAS 8 减值范围（不得转回），同时原经营租赁租金部分转为<strong>使用权资产折旧</strong>与筹资现金流，因此构造 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>&amp;</mi><msub><mi>A</mi><mrow><mi>i</mi><mo>,</mo><mi>τ</mi></mrow></msub></mrow><annotation encoding="application/x-tex">D\&amp;A_{i,\tau}</annotation></semantics></math> 时务必加回“使用权资产折旧”并控制 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mrow><mi>s</mi><mo>,</mo><mi>t</mi></mrow></msub><annotation encoding="application/x-tex">\lambda_{s,t}</annotation></semantics></math> 年份效应。</li>
+</ol>
+<hr />
+<h2 id="八g6-实证报告必须写明的事项">八、G6 实证报告必须写明的事项（正文 4–6 页）</h2>
+<ol type="1">
+<li><strong>数据源与标杆核对</strong>：CSMAR 数据源表名、字段字典核对记录与取数日期，以及第五节三家标杆公司 2023–2024 年报数字与间接法折旧的逐元核对表。</li>
+<li><strong>样本流失与描述统计</strong>：逐步样本流失表（含未上市剔除、退市保留、共同样本与附注覆盖率）及核心变量描述统计表。</li>
+<li><strong>三步核心基准主表</strong>：
+<ul>
+<li>表 1（基准一）：利润真伪回归对比（<code>d_ROA_rep</code>、<code>Y_pbt</code>、<code>Y_clean</code>）与 <code>(PreLoss, HighIMP)</code> 四格均值/中位数表；</li>
+<li>表 2（基准二）：现金流造血拆分回归表（<code>CFO_fixed</code> = <code>FFO_fixed</code> + <code>WCRel</code> 对 <code>IMP_flow</code> 及三类分项）与系数加总校验误差；</li>
+<li>表 3（基准三）：三类减值分通道检验（<code>Y_inv</code>、<code>Y_noninv</code>、<code>d_DeprRate</code>）与跨系数 Wald 检验 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> 值。</li>
+</ul></li>
+<li><strong>经济含义与机制解释</strong>：用平实财经语言解释核心回归系数大小、经济量级（每增 1 个百分点带来多少变化，相对样本均值的比重）及三类减值的不同传导路径。</li>
+<li><strong>小组拓展、稳健性与证据边界</strong>：至少 1 项预设拓展与 1 项稳健性检验，结合任务 3 年报个案作出真伪经营修复联合判定，并诚实写明替代解释与证据边界。</li>
+<li><strong>复现附件</strong>：可从原始 CSMAR 文件一键复现全部表图的完整代码（Stata <code>.do</code> 或 Python <code>.py</code>）、AI 审查表及人机协作会话记录。</li>
+</ol>
+  </article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>财务报表分析 · 专题七 · 资产减值准备</span>
+    <div class="footer-links">
+      <a href="./materials.html">专题资料</a>
+      <a href="../">返回课程主页</a>
+    </div>
+  </div>
+</footer>
+<script>
+  (function () {
+    var btn = document.getElementById('theme-toggle');
+    if (!btn || !window.Theme) return;
+    btn.addEventListener('click', function () { window.Theme.toggle(); });
+  })();
+</script>
+</body>
+</html>
