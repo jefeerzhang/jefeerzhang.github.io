@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reframe · 用专业词汇重写需求 · 小工具 · 张剑</title>
+  <meta name="description" content="土豆姐 pstack 的 reframe 技能：教你这个领域真正的术语，借邻近领域的说法，再用新词重写你的需求。">
+  <script src="../../assets/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=22">
+  <style>
+    .prompt-box { position: relative; margin: 16px 0 26px; padding: 20px 22px; background: var(--surface-soft); border: 1px solid var(--line); border-radius: 10px; }
+    .prompt-box .copy-btn { position: absolute; top: 12px; right: 12px; padding: 5px 14px; font-family: var(--mono); font-size: 12px; font-weight: 700; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--accent); cursor: pointer; transition: all 150ms ease; }
+    .prompt-box .copy-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .prompt-box pre { margin: 0; padding-top: 10px; white-space: pre-wrap; word-wrap: break-word; font-family: var(--mono); font-size: 13px; line-height: 1.75; color: var(--ink); max-height: 620px; overflow-y: auto; }
+    .lesson-body .source-list { margin: 0; padding-left: 1.4em; font-family: var(--serif); font-size: 16.5px; line-height: 1.85; color: var(--text); }
+    .lesson-body .source-list a { color: var(--accent); }
+  </style>
+</head>
+<body class="home-page">
+  <header class="site-header">
+    <nav class="site-nav" aria-label="主导航">
+      <div class="container nav-inner">
+        <a class="site-brand" href="../../">张剑 <span>/ Jian Zhang</span></a>
+        <div class="nav-links">
+          <a href="../../">首页</a>
+          <a href="../../cv/">个人简历</a>
+          <a href="../../courses/">课程中心</a>
+          <a href="../../knowledge/">知识学习</a>
+          <a href="../" aria-current="page">小工具</a>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换主题"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.9 4.9l1.4 1.4"/><path d="M17.7 17.7l1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.9 19.1l1.4-1.4"/><path d="M17.7 6.3l1.4-1.4"/></svg></button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="lesson-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="../">小工具</a>
+          <span class="sep">/</span>
+          <span class="current">Reframe</span>
+        </nav>
+
+        <div class="lesson-hero-text">
+          <span class="lesson-tag-pill">SKILL · PSTACK</span>
+          <h1>Reframe：让 AI 教你专业词汇，再用新词重写需求</h1>
+          <p class="hero-summary">土豆姐 Lauren Tan 的开源技能。你说不清自己在做的东西叫什么、该向 AI 要什么的时候用它：先教 8 到 12 个本领域的术语，再借邻近领域的说法，最后用新词把你的需求重写一遍。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-body">
+      <div class="container">
+
+        <section>
+          <h2>什么时候用</h2>
+          <p>你知道想做成什么，但缺词。脑子里只有一句「做个能自动整理文献的东西」，说不清它在方法上属于哪个问题，也就没法向 AI 提出像样的要求。</p>
+          <p>缺词的时候，AI 只能按字面理解，交出来的东西也就停在字面水平。这个词不是摆设，它决定了你能问出什么问题。</p>
+          <div class="callout"><strong>它的前提</strong>：从你自己的文件、代码和描述出发，不看摘要，也不接受二手转述。描述里缺的东西，它靠追问和举例补，不靠猜。</div>
+        </section>
+
+        <section>
+          <h2>它做的四件事</h2>
+          <ol>
+            <li><strong>先判问题</strong>：如果描述可能指向不止一个问题，先列出两三个，各给一个命名它的术语和区分迹象，再挑最可能的那个往下教，并说明为什么挑它。</li>
+            <li><strong>教 8 到 12 个术语</strong>：按「这个词在多大程度上会改变最终成品」排序。每个词配一句大白话含义、对应你描述里的哪一句、一个真实项目或论文这样使用它的例子（带链接）、以及掌握它之后你能向 Agent 提出什么要求。</li>
+            <li><strong>借邻近领域的名字</strong>：挑 2 到 3 个用别的名字解决过同类问题的领域，逐个说明什么能迁移、类比在哪里失效、哪些术语会回流到你的问题里。</li>
+            <li><strong>补你没提的，再重写</strong>：指出你没提到但应该关心的事，然后用这些新词把你的描述重写一遍。</li>
+          </ol>
+          <p>最后有一条硬约束：每一个链接都要打开确认它确实这样使用该术语，确认不了的引用直接删掉，不许凑数。所以它给的文献和案例是可以点开核实的那种。</p>
+        </section>
+
+        <section>
+          <h2>提示词原文（英文）</h2>
+          <p>复制后贴在任务描述前面，或直接对 Agent 说 <code>/reframe</code>。这一段就是 SKILL.md 的正文。</p>
+          <div class="prompt-box">
+            <button class="copy-btn" type="button" data-target="prompt-en">复制</button>
+            <pre id="prompt-en">Teach the operator the expert words for what they are building. Start from their own files, code and description, not a summary.
+
+If their description could name more than one problem, first list the two or three problems it could be, each with the one term that names it and the sign that would tell it apart from the others. Then teach the words for the most likely one and say why you picked it.
+
+1. Give 8 to 12 terms, ranked by how much each would change what gets built. For each, give the word and its meaning in one plain sentence, the part of their description it names, one real project, paper or system that uses it that way, with a link, and what it lets them ask an agent for.
+2. Pick 2 or 3 neighboring fields that solved the same shape of problem under other names. For each, say what carries over, where the analogy breaks, and which terms come back.
+3. Name what they didn't mention but should care about.
+4. Rewrite their description with the new words.
+
+Open every link and confirm it uses the term that way. Cut any citation you can't confirm. No padding.</pre>
+          </div>
+        </section>
+
+        <section>
+          <h2>中文对照</h2>
+          <p>同样的要求，用中文说一遍。给中文模型用时，这一段和上面那段等效。</p>
+          <div class="prompt-box">
+            <button class="copy-btn" type="button" data-target="prompt-zh">复制</button>
+            <pre id="prompt-zh">请把我在做的东西对应的专业词汇教给我。从你自己的文件、代码和描述出发，不要基于摘要。
+
+如果我的描述可能指向不止一个问题，先列出它可能的两三个问题，每个问题给出一个命名它的术语，以及能把它与其他问题区分开的迹象。然后针对最可能的那个问题教我相应的词汇，并说明你为什么选它。
+
+1. 给出 8 到 12 个术语，按每个术语会在多大程度上改变最终成品排序。每个术语给出：词本身、一句大白话的含义、它对应我描述里的哪一部分、一个真实项目或论文或系统中这样使用它的例子（附链接）、以及掌握这个词之后我能向 Agent 提出什么要求。
+2. 挑 2 到 3 个用别的名字解决过同类问题的邻近领域。对每个领域说明：哪些可以迁移、类比在哪里失效、哪些术语会回流到我的问题里。
+3. 指出我没有提到但应该关心的事。
+4. 用这些新词重写我的描述。
+
+每一个链接都要打开确认它确实这样使用该术语。无法确认的引用一律删掉，不要凑数。</pre>
+          </div>
+        </section>
+
+        <section>
+          <h2>装到本地</h2>
+          <p>完整的 SKILL.md 在 <a href="https://github.com/cursor/plugins/tree/main/pstack/skills/reframe" target="_blank" rel="noopener">cursor/plugins 仓库</a>的 pstack/skills/reframe 下。文件顶部是 name 和 description 两行，正文就是上面那段英文。</p>
+          <p>放进你所用的 Agent 的 skills 目录即可，Claude Code 是 <code>~/.claude/skills/reframe/SKILL.md</code>；Cursor 里通过 pstack 插件使用。</p>
+          <p>文件里带着 <code>disable-model-invocation: true</code>，它不会自动触发，需要你手动敲 <code>/reframe</code>。它和 <a href="../sharpen/">Sharpen</a> 常配套用：先用这个把词换对，再用那个把活做深。</p>
+        </section>
+
+        <section>
+          <h2>出处</h2>
+          <ul class="source-list">
+            <li>作者：土豆姐 Lauren Tan（poteto），Cursor 工程负责人。</li>
+            <li>技能库：<a href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noopener">cursor/plugins · pstack</a></li>
+            <li>原文：<a href="https://raw.githubusercontent.com/cursor/plugins/main/pstack/skills/reframe/SKILL.md" target="_blank" rel="noopener">pstack/skills/reframe/SKILL.md</a></li>
+          </ul>
+        </section>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>由 GitHub Pages 托管</span>
+      <div class="footer-links">
+        <a href="https://github.com/jefeerzhang" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://orcid.org/0000-0002-8024-5483" target="_blank" rel="noopener">ORCID</a>
+      </div>
+    </div>
+  </footer>
+<script>
+  (function () {
+    var btn = document.getElementById("theme-toggle");
+    if (btn && window.Theme) {
+      btn.addEventListener("click", function () { window.Theme.toggle(); });
+    }
+
+    document.querySelectorAll(".copy-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var box = document.getElementById(b.dataset.target);
+        if (!box) return;
+        var text = box.innerText;
+        var done = function () {
+          b.textContent = "已复制";
+          setTimeout(function () { b.textContent = "复制"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { b.textContent = "复制失败"; });
+        } else {
+          var range = document.createRange();
+          range.selectNodeContents(box);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          b.textContent = "按 Ctrl+C";
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
