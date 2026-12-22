@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Orca 个人 AI 工作流 · 视频演示 · 张剑</title>
-  <meta name="description" content="Orca 个人 AI 工作流演示：先对齐，再分工，查一手，去机器腔，人拍板。视频时长 3 分 51 秒。">
+  <title>Orca 个人 AI 工作流与常用 Skills · 张剑</title>
+  <meta name="description" content="Orca 个人 AI 工作流演示与 13 项常用 Skills 清单，附用途说明和对应 GitHub 链接。">
   <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/site.css?v=22">
   <style>
@@ -44,13 +44,17 @@
       font-family: var(--sans);
       font-size: 12.5px;
     }
-    .video-meta span {
+    .video-meta span,
+    .video-meta a {
       padding: 4px 11px;
       border: 1px solid var(--line);
       border-radius: 999px;
       background: var(--surface);
       color: var(--muted);
+      text-decoration: none;
     }
+    .video-meta a { color: var(--accent); font-weight: 650; }
+    .video-meta a:hover { border-color: var(--accent); }
     .player-card {
       padding: 12px;
       border: 1px solid var(--line-strong);
@@ -129,12 +133,153 @@
       font-size: 11px;
       letter-spacing: 0.08em;
     }
+    .skills-section { margin-top: 44px; }
+    .skills-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .skills-heading .eyebrow { margin: 0 0 8px; }
+    .skills-heading h2 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 3vw, 34px);
+      line-height: 1.25;
+    }
+    .skills-heading p {
+      max-width: 720px;
+      margin: 0;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+    .skills-count {
+      flex: 0 0 auto;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--accent);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .skill-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 18px 20px 15px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+    .skill-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .skill-card.is-supplement { background: var(--surface-soft); }
+    @media (min-width: 981px) {
+      .supplement-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .skill-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .skill-index {
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .skill-bot {
+      overflow: hidden;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 11.5px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .skill-name {
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+    .skill-name.is-long { font-size: 14px; }
+    .skill-name a { text-decoration: none; }
+    .skill-name a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .skill-desc {
+      margin: 0 0 16px;
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.72;
+    }
+    .skill-source {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .skill-source:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .repo-path {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .repo-arrow { flex: 0 0 auto; font-size: 15px; }
+    .supplement-heading {
+      margin: 30px 0 0;
+      padding-top: 24px;
+      border-top: 1px dashed var(--line-strong);
+    }
+    .supplement-heading h3 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      line-height: 1.4;
+    }
+    .supplement-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.7;
+    }
     @media (max-width: 760px) {
       .video-page { padding: 26px 0 48px; }
       .player-card { padding: 7px; border-radius: 9px; }
       .video-notes { padding: 20px 18px 22px; }
       .workflow-steps { grid-template-columns: repeat(2, 1fr); }
       .workflow-steps li:last-child { grid-column: 1 / -1; }
+      .skills-section { margin-top: 34px; }
+      .skills-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .skill-card { padding: 17px 17px 14px; }
     }
   </style>
 </head>
@@ -167,6 +312,7 @@
           <span>03:51</span>
           <span>1920 × 1080</span>
           <span>中文讲解</span>
+          <a href="#skills">附 13 项常用 Skills ↓</a>
         </div>
       </header>
 
@@ -191,6 +337,142 @@
           <li>去机器腔</li>
           <li>人拍板</li>
         </ol>
+      </section>
+
+      <section class="skills-section" id="skills" aria-labelledby="skills-title">
+        <div class="skills-heading">
+          <div>
+            <p class="eyebrow">Toolbox · GitHub</p>
+            <h2 id="skills-title">常用 Skills</h2>
+            <p>与日常工作流配套的 10 个主清单技能，另附 3 个可替换项。点击技能名或来源链接，可在 GitHub 查看说明、安装方式与源码。</p>
+          </div>
+          <span class="skills-count">10 个主清单 + 3 个补充项</span>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card">
+            <div class="skill-top"><span class="skill-index">01</span><span class="skill-bot">四个 Bot · 默认启用</span></div>
+            <h3 class="skill-name"><a href="https://github.com/dualface/ste-zh" target="_blank" rel="noopener">ste</a></h3>
+            <p class="skill-desc">按 ASD-STE100 原则写中文汇报，统一技术表达。</p>
+            <a class="skill-source" href="https://github.com/dualface/ste-zh" target="_blank" rel="noopener" aria-label="在 GitHub 查看 ste">
+              <span class="repo-path">GitHub · dualface/ste-zh</span><span class="repo-arrow" aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-top"><span class="skill-index">02</span><span class="skill-bot">文稿 / 大管家</span></div>
+            <h3 class="skill-name is-long"><a href="https://github.com/ditingdapeng/ThinkingLearning/tree/main/chinese-pos-expression-audit" target="_blank" rel="noopener">chinese-pos-expression-audit</a></h3>
+            <p class="skill-desc">词性表达审查与中文去 AI 味。</p>
+            <a class="skill-source" href="https://github.com/ditingdapeng/ThinkingLearning/tree/main/chinese-pos-expression-audit" target="_blank" rel="noopener" aria-label="在 GitHub 查看 chinese-pos-expression-audit">
+              <span class="repo-path">GitHub · ThinkingLearning/chinese-pos-expression-audit</span><span class="repo-arrow" aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-top"><span class="skill-index">03</span><span class="skill-bot">大管家</span></div>
+            <h3 class="skill-name is-long"><a href="https://github.com/QingYunA/answer-me-with-html" target="_blank" rel="noopener">answer-me-with-html</a></h3>
+            <p class="skill-desc">把结论、汇总或方案做成可直接阅读的单页 HTML。</p>
+            <a class="skill-source" href="https://github.com/QingYunA/answer-me-with-html" target="_blank" rel="noopener" aria-label="在 GitHub 查看 answer-me-with-html">
+              <span class="repo-path">GitHub · QingYunA/answer-me-with-html</span><span class="repo-arrow" aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-top"><span class="skill-index">04</span><span class="skill-bot">大管家 / 信息检索</span></div>
+            <h3 class="skill-name"><a href="https://github.com/Panniantong/Agent-Reach" target="_blank" rel="noopener">agent-reach</a></h3>
+            <p class="skill-desc">只读读取小红书、B 站、X 等社交平台内容。</p>
+            <a class="skill-source" href="https://github.com/Panniantong/Agent-Reach" target="_blank" rel="noopener" aria-label="在 GitHub 查看 Agent-Reach">
+              <span class="repo-path">GitHub · Panniantong/Agent-Reach</span><span class="repo-arrow" aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-top"><span class="skill-index">05</span><span class="skill-bot">大管家</span></div>
+            <h3 class="skill-name is-long"><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/in-your-own-words" target="_blank" rel="noopener">in-your-own-words</a></h3>
+            <p class="skill-desc">复杂任务开工前复述目标、约束与验收标准。</p>
+            <a class="skill-source" href="https://github.com/cursor/plugins/tree/main/pstack/skills/in-your-own-words" target="_blank" rel="noopener" aria-label="在 GitHub 查看 in-your-own-words">
+              <span class="repo-path">GitHub · cursor/plugins/pstack</span><span class="repo-arrow" aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-top"><span class="skill-index">06</span><span class="skill-bot">PPT 制作人</span></div>
+            <h3 class="skill-name"><a href="https://github.com/hugohe3/ppt-master" target="_blank" rel="noopener">ppt-master</a></h3>
+            <p class="skill-desc">教学课件 PPT 生成、排版与改版。</p>
+            <a class="skill-source" href="https://github.com/hugohe3/ppt-master" target="_blank" rel="noopener" aria-label="在 GitHub 查看 ppt-master">
+              <span class="repo-path">GitHub · hugohe3/ppt-master</span><span class="repo-arrow" aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-top"><span class="skill-index">07</span><span class="skill-bot">大管家 / PPT 制作人</span></div>
+            <h3 class="skill-name"><a href="https://github.com/iOfficeAI/OfficeCLI" target="_blank" rel="noopener">officecli</a></h3>
+            <p class="skill-desc">Word、Excel、PPT 文件生成与格式检查。</p>
+            <a class="skill-source" href="https://github.com/iOfficeAI/OfficeCLI" target="_blank" rel="noopener" aria-label="在 GitHub 查看 OfficeCLI">
+              <span class="repo-path">GitHub · iOfficeAI/OfficeCLI</span><span class="repo-arrow" aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-top"><span class="skill-index">08</span><span class="skill-bot">大管家</span></div>
+            <h3 class="skill-name"><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/sharpen" target="_blank" rel="noopener">sharpen</a></h3>
+            <p class="skill-desc">用四问结构把模糊任务改写为可验证提示词。</p>
+            <a class="skill-source" href="https://github.com/cursor/plugins/tree/main/pstack/skills/sharpen" target="_blank" rel="noopener" aria-label="在 GitHub 查看 sharpen">
+              <span class="repo-path">GitHub · cursor/plugins/pstack</span><span class="repo-arrow" aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-top"><span class="skill-index">09</span><span class="skill-bot">大管家</span></div>
+            <h3 class="skill-name"><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/reframe" target="_blank" rel="noopener">reframe</a></h3>
+            <p class="skill-desc">借用其他领域术语重新描述和拆解问题。</p>
+            <a class="skill-source" href="https://github.com/cursor/plugins/tree/main/pstack/skills/reframe" target="_blank" rel="noopener" aria-label="在 GitHub 查看 reframe">
+              <span class="repo-path">GitHub · cursor/plugins/pstack</span><span class="repo-arrow" aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-top"><span class="skill-index">10</span><span class="skill-bot">大管家</span></div>
+            <h3 class="skill-name"><a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">hyperframes</a></h3>
+            <p class="skill-desc">用 HTML 时间轴制作动效与讲解视频。</p>
+            <a class="skill-source" href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener" aria-label="在 GitHub 查看 hyperframes">
+              <span class="repo-path">GitHub · heygen-com/hyperframes</span><span class="repo-arrow" aria-hidden="true">↗</span>
+            </a>
+          </article>
+        </div>
+
+        <div class="supplement-heading">
+          <h3>另外 3 个可替换项</h3>
+          <p>截图中未进入主表的补充技能，也一并保留源码入口。</p>
+        </div>
+        <div class="skills-grid supplement-grid">
+          <article class="skill-card is-supplement">
+            <div class="skill-top"><span class="skill-index">11</span><span class="skill-bot">大管家 · 浏览器操作</span></div>
+            <h3 class="skill-name"><a href="https://github.com/citrolabs/ego-lite/tree/main/skills/ego-browser" target="_blank" rel="noopener">ego-browser</a></h3>
+            <p class="skill-desc">驱动 Ego Lite 浏览器，在独立任务空间中使用已授权的浏览器会话。</p>
+            <a class="skill-source" href="https://github.com/citrolabs/ego-lite/tree/main/skills/ego-browser" target="_blank" rel="noopener" aria-label="在 GitHub 查看 ego-browser">
+              <span class="repo-path">GitHub · citrolabs/ego-lite</span><span class="repo-arrow" aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="skill-card is-supplement">
+            <div class="skill-top"><span class="skill-index">12</span><span class="skill-bot">文稿 · 自有 Fork</span></div>
+            <h3 class="skill-name"><a href="https://github.com/jefeerzhang/natural-chinese" target="_blank" rel="noopener">natural-chinese</a></h3>
+            <p class="skill-desc">按自然中文协议检查文本，为去 AI 味改写与自检提供评分。</p>
+            <a class="skill-source" href="https://github.com/jefeerzhang/natural-chinese" target="_blank" rel="noopener" aria-label="在 GitHub 查看 natural-chinese">
+              <span class="repo-path">GitHub · jefeerzhang/natural-chinese</span><span class="repo-arrow" aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="skill-card is-supplement">
+            <div class="skill-top"><span class="skill-index">13</span><span class="skill-bot">案例论文 · 自建技能</span></div>
+            <h3 class="skill-name is-long"><a href="https://github.com/jefeerzhang/case-paper-drafter" target="_blank" rel="noopener">case-paper-drafter</a></h3>
+            <p class="skill-desc">按 V3 写作方法生成中文工商管理案例论文初稿，并保留可追溯的分析与复核记录。</p>
+            <a class="skill-source" href="https://github.com/jefeerzhang/case-paper-drafter" target="_blank" rel="noopener" aria-label="在 GitHub 查看 case-paper-drafter">
+              <span class="repo-path">GitHub · jefeerzhang/case-paper-drafter</span><span class="repo-arrow" aria-hidden="true">↗</span>
+            </a>
+          </article>
+        </div>
       </section>
     </div>
   </main>

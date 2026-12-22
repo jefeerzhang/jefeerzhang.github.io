@@ -205,9 +205,9 @@ sections:
       - id: orca-workflow
         path: /knowledge/orca-workflow.html
         title: Orca 个人 AI 工作流
-        summary: 从单窗口聊天到分工工作台,先对齐目标,再拆分任务、核查资料、清理表达,最后由人确认。
+        summary: 从单窗口聊天到分工工作台,附 13 项常用 Skills、用途说明与 GitHub 源码入口。
         tag: 视频演示
-        meta: 视频 · 3 分 51 秒 · 1080p
+        meta: 视频 3 分 51 秒 · 13 项 Skills · GitHub 链接
         shell: none
         status: live
 
