@@ -202,6 +202,14 @@ sections:
         meta: 流程笔记 · 参考 PDF · Stata
         shell: knowledge-shell-index-only
         status: live
+      - id: orca-workflow
+        path: /knowledge/orca-workflow.html
+        title: Orca 个人 AI 工作流
+        summary: 从单窗口聊天到分工工作台,先对齐目标,再拆分任务、核查资料、清理表达,最后由人确认。
+        tag: 视频演示
+        meta: 视频 · 3 分 51 秒 · 1080p
+        shell: none
+        status: live
 
   - id: tools
     path: /tools/
