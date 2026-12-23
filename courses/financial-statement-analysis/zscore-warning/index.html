@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Z-score 与三年序列财务风险预警｜财务报表分析</title>
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css?v=22">
+<link rel="stylesheet" href="./zscore-warning.css">
+</head>
+<body class="home-page">
+<header class="site-header">
+  <nav class="site-nav" aria-label="主导航">
+    <div class="container nav-inner">
+      <a class="site-brand" href="../../../">张剑 <span>/ Jian Zhang</span></a>
+      <div class="nav-links">
+        <a href="../../../">首页</a>
+        <a href="../../../cv/">个人简历</a>
+        <a href="../../" aria-current="page">课程中心</a>
+        <a href="../../../knowledge/">知识学习</a>
+        <a href="../../../tools/">小工具</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换主题">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.9 4.9l1.4 1.4"/><path d="M17.7 17.7l1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.9 19.1l1.4-1.4"/><path d="M17.7 6.3l1.4 1.4"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>
+<main id="main-content">
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../">课程中心</a>
+      <span class="sep">/</span>
+      <a href="../../#panel-graduate">硕士课程</a>
+      <span class="sep">/</span>
+      <a href="../">财报分析</a>
+      <span class="sep">/</span>
+      <span class="current">专题九 · Z-score 与三年序列财务风险预警</span>
+    </nav>
+    <p class="eyebrow">Financial Statement Analysis · 专题九</p>
+    <h1>基于 Z-score 与三年序列的<br>财务与债务风险预警</h1>
+    <p class="hero-summary">从 Altman Z 模型家族、中国会计准则映射与制度性边界出发，把单年得分放入三年滚动窗口，并联看现金短债比、全口径利息保障倍数、净负债率与受限资金，区分周期波动、估值假阳性与真实断链。</p>
+  </div>
+</section>
+<div class="container card-grid">
+  <a class="card" href="./slides.html">
+    <h2>教师讲授课件</h2>
+    <p>共 19 页，覆盖模型公式与阈值、CAS 科目映射、三年滚动窗口、偿债指标、四家公司序列复盘、模型谱系与研究前沿。可在线阅读 PDF，也可下载含逐页备注的 PPTX。</p>
+    <span>查看课件 →</span>
+  </a>
+  <a class="card" href="./student.html">
+    <h2>学生任务书：A 股财务风险预警分析</h2>
+    <p>在四个研究方向中选择其一，自选非金融行业样本，计算连续多年 Z、Z′ 或 Z″ 与三年滚动序列，并以年报附注和后续公告检验模型误判；提交研究报告与计算底稿。</p>
+    <span>进入任务书 →</span>
+  </a>
+  <a class="card" href="./zscore_3yr_series.csv" download>
+    <h2>课堂三年序列数据 CSV</h2>
+    <p>包含鸿达兴业、保利发展、华鲁恒升与蓝光发展的年度 Z 值、三年滚动均值及现金短债比、ICR、净负债率、经营现金流指标，供课堂核对与复算。</p>
+    <span>下载 CSV 数据 →</span>
+  </a>
+  <a class="card" href="https://send2me.cn/fAmv-n6r/Thyfs318Zeddhg" target="_blank" rel="noopener noreferrer">
+    <h2>课程统一作业提交入口</h2>
+    <p>报告与数据底稿建议放入以“学号_姓名”命名的文件夹并压缩上传。文件命名、提交方式与截止时间以提交页面要求为准。</p>
+    <span>打开提交入口 ↗</span>
+  </a>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>财务报表分析 · 专题九 · Z-score 与三年序列财务风险预警</span>
+    <div class="footer-links">
+      <a href="../">返回课程主页</a>
+    </div>
+  </div>
+</footer>
+<script>
+  (function () {
+    var btn = document.getElementById('theme-toggle');
+    if (!btn || !window.Theme) return;
+    btn.addEventListener('click', function () { window.Theme.toggle(); });
+  })();
+</script>
+</body>
+</html>
