@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>如何做好一项实证研究——十本教材的核心思想与研究判断</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --surface-soft: #f3f1ec;
+    --ink: #1e242b;
+    --ink-muted: #525d6b;
+    --ink-light: #6e7a88;
+    --line: #dfdbd2;
+    --line-strong: #c2bbb0;
+    --primary: #1b3a57;
+    --primary-soft: #eaf0f6;
+    --accent: #9c4a2e;
+    --accent-soft: #f9efe9;
+    --sage: #2b5f4c;
+    --sage-soft: #ebf3ef;
+    --amber: #8a5a18;
+    --amber-soft: #fbf4e6;
+    --serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+    --sans: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+    --radius: 8px;
+    --shadow: 0 1px 3px rgba(27, 58, 87, 0.06), 0 4px 16px rgba(27, 58, 87, 0.04);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.82;
+  }
+
+  a {
+    color: var(--primary);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  a:hover { color: var(--accent); }
+
+  /* Layout */
+  .layout {
+    display: grid;
+    grid-template-columns: 274px minmax(0, 1fr);
+    min-height: 100vh;
+    max-width: 1380px;
+    margin: 0 auto;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 28px 20px 40px;
+    border-right: 1px solid var(--line);
+    background: #f5f3ee;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .sidebar-brand {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 4px;
+    letter-spacing: 0.02em;
+  }
+
+  .sidebar-sub {
+    font-size: 0.78rem;
+    color: var(--ink-light);
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .toc-group {
+    margin-bottom: 14px;
+  }
+
+  .toc-group-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin: 0 0 6px;
+    padding-left: 8px;
+  }
+
+  .toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .toc-list a {
+    display: block;
+    padding: 5px 8px;
+    border-radius: 5px;
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease;
+    border-left: 2px solid transparent;
+  }
+
+  .toc-list a:hover {
+    background: rgba(27, 58, 87, 0.06);
+    color: var(--primary);
+  }
+
+  .toc-list a.active {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 600;
+    border-left-color: var(--primary);
+  }
+
+  .toc-num {
+    display: inline-block;
+    min-width: 22px;
+    font-size: 0.84em;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .sidebar-actions {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn-print {
+    flex: 1;
+    appearance: none;
+    border: 1px solid var(--primary);
+    background: var(--primary);
+    color: #fff;
+    padding: 7px 12px;
+    border-radius: 5px;
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+  .btn-print:hover { opacity: 0.9; }
+
+  /* Mobile bar */
+  .mobile-bar {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: #f5f3ee;
+    border-bottom: 1px solid var(--line);
+    padding: 10px 16px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .mobile-bar-title {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: var(--primary);
+  }
+  .mobile-toggle {
+    appearance: none;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+
+  /* Main Content */
+  .main {
+    padding: 48px 56px 88px;
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  /* Hero */
+  .hero {
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 28px;
+    margin-bottom: 36px;
+  }
+
+  .hero-kicker {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.6vw, 2.75rem);
+    line-height: 1.24;
+    margin: 0 0 12px;
+    color: var(--primary);
+    letter-spacing: 0.01em;
+  }
+
+  .hero-subtitle {
+    font-family: var(--serif);
+    font-size: 1.16rem;
+    line-height: 1.6;
+    color: var(--ink-muted);
+    margin: 0 0 18px;
+    font-weight: 400;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    font-size: 0.84rem;
+    color: var(--ink-light);
+  }
+
+  .hero-meta span strong {
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  /* Headings */
+  h2 {
+    font-family: var(--serif);
+    font-size: 1.56rem;
+    line-height: 1.35;
+    color: var(--primary);
+    margin: 52px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .part-tag {
+    display: block;
+    font-family: var(--sans);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+
+  h3 {
+    font-family: var(--serif);
+    font-size: 1.22rem;
+    line-height: 1.4;
+    color: var(--ink);
+    margin: 30px 0 12px;
+  }
+
+  h4 {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 18px 0 8px;
+  }
+
+  p {
+    margin: 0 0 14px;
+    text-align: justify;
+  }
+
+  ul, ol {
+    margin: 0 0 16px;
+    padding-left: 1.45em;
+  }
+
+  li {
+    margin-bottom: 6px;
+  }
+
+  /* Lead summary box */
+  .lead-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--primary);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 20px 24px;
+    margin: 20px 0 28px;
+    box-shadow: var(--shadow);
+  }
+
+  .lead-box p:last-child, .lead-box ul:last-child { margin-bottom: 0; }
+
+  .lead-box-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+
+  /* Callouts */
+  .callout {
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin: 18px 0;
+    font-size: 0.95rem;
+    break-inside: avoid;
+  }
+
+  .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+
+  .callout-warn {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout-warn .callout-title {
+    color: var(--accent);
+  }
+
+  .callout-note {
+    background: var(--amber-soft);
+    border-left: 4px solid var(--amber);
+  }
+
+  .callout-note .callout-title {
+    color: var(--amber);
+  }
+
+  .callout-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+
+  /* Comparison grid */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 18px 0;
+    break-inside: avoid;
+  }
+
+  .compare-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+
+  .compare-card.bad {
+    border-top: 3px solid var(--accent);
+  }
+
+  .compare-card.good {
+    border-top: 3px solid var(--sage);
+  }
+
+  .compare-card h4 {
+    margin: 0 0 8px;
+    font-size: 0.92rem;
+  }
+  .compare-card.bad h4 { color: var(--accent); }
+  .compare-card.good h4 { color: var(--sage); }
+
+  .compare-card p { font-size: 0.93rem; margin: 0; }
+
+  /* Book Section Cards */
+  .book-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px 28px 22px;
+    margin: 26px 0;
+    box-shadow: var(--shadow);
+  }
+
+  .book-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .book-title-wrap {
+    flex: 1;
+    min-width: 240px;
+  }
+
+  .book-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .badge-num {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .badge-scope {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .badge-warn {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .badge-sage {
+    background: var(--sage-soft);
+    color: var(--sage);
+  }
+
+  .book-title {
+    font-family: var(--serif);
+    font-size: 1.28rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 0 0 4px;
+    line-height: 1.35;
+  }
+
+  .book-meta {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  .book-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+    margin: 14px 0;
+  }
+
+  .book-block-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--primary);
+    margin: 14px 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .book-block-label::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .book-sources {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line-strong);
+    font-size: 0.83rem;
+    color: var(--ink-muted);
+    line-height: 1.65;
+  }
+
+  .book-sources strong {
+    color: var(--ink);
+  }
+
+  .book-sources ul {
+    margin: 6px 0 0;
+    padding-left: 1.2em;
+  }
+
+  .book-sources li {
+    margin-bottom: 3px;
+    word-break: break-word;
+  }
+
+  /* Tables (Three-line Academic Style) */
+  .table-wrap {
+    margin: 20px 0 24px;
+    overflow-x: auto;
+    break-inside: avoid;
+  }
+
+  .table-caption {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+    line-height: 1.45;
+  }
+
+  .table-note {
+    font-size: 0.79rem;
+    color: var(--ink-light);
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    background: transparent;
+  }
+
+  thead tr {
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+
+  th {
+    text-align: left;
+    padding: 9px 10px;
+    font-weight: 700;
+    color: var(--ink);
+    background: rgba(27, 58, 87, 0.03);
+    vertical-align: bottom;
+  }
+
+  td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    color: var(--ink);
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .num-cell {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* Figures / SVGs */
+  .figure {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 20px 14px;
+    margin: 22px 0;
+    break-inside: avoid;
+  }
+
+  .figure-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 0 0 12px;
+    line-height: 1.45;
+  }
+
+  .figure svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .figure-caption {
+    font-size: 0.79rem;
+    color: var(--ink-light);
+    margin-top: 10px;
+    line-height: 1.55;
+  }
+
+  /* Tags inline */
+  .tag-sim {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--amber);
+    background: var(--amber-soft);
+    border: 1px solid #e6d0a6;
+    padding: 0 6px;
+    border-radius: 3px;
+    vertical-align: 1px;
+    margin: 0 2px;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 56px;
+    padding-top: 18px;
+    border-top: 2px solid var(--line-strong);
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    line-height: 1.7;
+  }
+
+  .back-top {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--primary);
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  .back-top.visible { opacity: 1; pointer-events: auto; }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .layout {
+      display: block;
+    }
+    .mobile-bar {
+      display: flex;
+    }
+    .sidebar {
+      display: none;
+      position: fixed;
+      inset: 49px 0 0 0;
+      width: 100%;
+      height: calc(100vh - 49px);
+      z-index: 39;
+      border-right: none;
+    }
+    .sidebar.open {
+      display: block;
+    }
+    .main {
+      padding: 28px 18px 64px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .book-grid, .compare-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Print */
+  @media print {
+    @page {
+      size: A4;
+      margin: 18mm 15mm;
+    }
+    html { font-size: 10.5pt; }
+    body {
+      background: #fff;
+      color: #111;
+      line-height: 1.65;
+    }
+    .layout {
+      display: block;
+      max-width: none;
+    }
+    .sidebar, .mobile-bar, .back-top, .btn-print {
+      display: none !important;
+    }
+    .main {
+      padding: 0;
+      max-width: none;
+    }
+    .book-card {
+      box-shadow: none;
+      border: 1px solid #bbb;
+      padding: 16px 18px;
+      margin: 16px 0;
+      page-break-inside: auto;
+    }
+    .book-header, .figure, .table-wrap, .callout, .compare-grid, .lead-box {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    h2, h3 {
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    a {
+      color: #111;
+      text-decoration: underline;
+    }
+    .badge {
+      border: 1px solid #888;
+      background: #f2f2f2 !important;
+      color: #111 !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="mobile-bar">
+  <span class="mobile-bar-title">如何做好一项实证研究</span>
+  <button class="mobile-toggle" type="button" onclick="toggleToc()">目录导航</button>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="报告导航">
+    <div class="sidebar-brand">如何做好一项实证研究</div>
+    <div class="sidebar-sub">十本教材深度调研 · 经管研究生与教师</div>
+
+    <div class="toc-group">
+      <div class="toc-group-label">总论与情境</div>
+      <ul class="toc-list">
+        <li><a href="#sec-intro">核心结论与来源范围</a></li>
+        <li><a href="#sec-scenario">教学情境：AI 做作业与独立解题</a></li>
+        <li><a href="#sec-map">研究链路与版本总览</a></li>
+      </ul>
+    </div>
+
+    <div class="toc-group">
+      <div class="toc-group-label">一、研究设计与问题界定</div>
+      <ul class="toc-list">
+        <li><a href="#book-creswell"><span class="toc-num">②</span>研究设计与写作指导</a></li>
+      </ul>
+    </div>
+
+    <div class="toc-group">
+      <div class="toc-group-label">二、统计思维与数据生成</div>
+      <ul class="toc-list">
+        <li><a href="#book-griffiths"><span class="toc-num">⑧</span>深入浅出统计学</a></li>
+        <li><a href="#book-poldrack"><span class="toc-num">⑥</span>斯坦福大学统计思维入门</a></li>
+        <li><a href="#book-martin"><span class="toc-num">③</span>领悟统计</a></li>
+      </ul>
+    </div>
+
+    <div class="toc-group">
+      <div class="toc-group-label">三、因果推断与识别前提</div>
+      <ul class="toc-list">
+        <li><a href="#book-hayashi"><span class="toc-num">①</span>因果推断</a></li>
+        <li><a href="#book-pearl"><span class="toc-num">⑦</span>为什么</a></li>
+        <li><a href="#book-chenxu"><span class="toc-num">⑨</span>社会科学中的因果推断</a></li>
+      </ul>
+    </div>
+
+    <div class="toc-group">
+      <div class="toc-group-label">四、论证逻辑与报告写作</div>
+      <ul class="toc-list">
+        <li><a href="#book-weston"><span class="toc-num">④</span>论证逻辑入门（第五版）</a></li>
+        <li><a href="#book-morrow"><span class="toc-num">⑤</span>逻辑是练出来的</a></li>
+        <li><a href="#book-galvan"><span class="toc-num">⑩</span>实证研究报告写作</a></li>
+      </ul>
+    </div>
+
+    <div class="toc-group">
+      <div class="toc-group-label">综合与清单</div>
+      <ul class="toc-list">
+        <li><a href="#sec-synthesis">互补、差异与本文综合判断</a></li>
+        <li><a href="#sec-checklist">实证研究操作自查清单</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-actions">
+      <button class="btn-print" type="button" onclick="window.print()">打印 / 导出 PDF</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="hero">
+      <div class="hero-kicker">实证研究方法论 · 十本教材深度调研报告</div>
+      <h1>如何做好一项实证研究</h1>
+      <p class="hero-subtitle">从研究提问、数据生成与因果识别，到严密论证与规范报告：十本教材的核心思想与研究判断</p>
+      <div class="hero-meta">
+        <span><strong>面向读者：</strong>经管研究生与方法课教师</span>
+        <span><strong>原书单：</strong><a href="https://mp.weixin.qq.com/s/-jhLRpKo24wQgjy9VdJgUA" target="_blank" rel="noopener">書將第 207 期书单（①–⑩）</a></span>
+        <span><strong>更新日期：</strong>2026 年 12 月</span>
+      </div>
+    </header>
+
+    <!-- Intro -->
+    <section id="sec-intro">
+      <div class="lead-box">
+        <div class="lead-box-title">先看一个课堂问题</div>
+        <p><strong>用 AI 做作业的学生分数更高，就说明他们学得更好吗？不能。</strong>单看当期作业得分，既分不清是学生自己学会了还是工具代劳，也分不清高分源于使用 AI 还是学生原本基础更好。做好一项实证研究，关键不在模型有多复杂，而在五个判断能否前后贯通：问题界定清楚、数据分布与生成透明、比较前提可信、替代解释得到回应、结论严格守住证据边界。</p>
+      </div>
+
+      <p>经管初学者常把实证研究缩窄为“找数据、跑回归、看星号”。软件命令能算出系数和 p 值，却答不了四个核心追问：比较对象是否可比？测量指标是否偏离目标构念？遗漏关键变量时结论会不会翻转？结果能否推到样本之外？</p>
+      <p>本报告按研究流程组织十本教材，保留原书单编号 ①–⑩，并用上述课堂问题贯穿全文。阅读各书时，需要留意实际接触材料的层级差异：本报告严格区分<strong>作者原文</strong>（试读章、开放版章节）、<strong>目录与官方简介</strong>、<strong>书评转述</strong>以及<strong>本文原创的教学例子</strong>。凡属假设或教学示意，一律明示，不虚构任何研究发现。</p>
+
+      <div class="callout callout-note">
+        <div class="callout-title">来源与阅读范围说明</div>
+        <p>本报告书单顺序依据公众号<a href="https://mp.weixin.qq.com/s/-jhLRpKo24wQgjy9VdJgUA" target="_blank" rel="noopener">書將第 207 期原文</a>确认（①–⑩）。十本书的中译本正文均未完整读到；各书实际可读到的是部分英文/日文原版试读、波德拉克开放版部分章节、出版社与高校官方目录、及少数公开书评（逐书明细见表 2）。文中“对经管研究者的启发”及贯穿全篇的 AI 作业情境，均为本文应用示意，非原书内容。</p>
+      </div>
+    </section>
+
+    <!-- Scenario -->
+    <section id="sec-scenario">
+      <h2>教学情境：用 AI 做作业的学生分数更高，就说明他们学得更好吗？</h2>
+      <p>设想一门经管研究生统计课，学期中段助教观察到：平时作业使用生成式 AI 的学生，平均得分高于不使用的学生。系里讨论教学安排时，有人建议全面鼓励学生用 AI 做作业。 <span class="tag-sim">原创教学情境</span></p>
+      <p>这个判断跳过了四个实证关卡：<strong>混淆结果指标</strong>、<strong>忽视自选择偏倚</strong>、<strong>混淆分配权限与实际使用</strong>，以及<strong>越界推广结论</strong>。</p>
+
+      <h3>一、先分清指标：作业表现 ≠ 隔一周独立完成新题的能力</h3>
+      <p>“当期作业分数”反映人机协作下的即时产出。“隔一周撤去 AI 后独立完成同类新题的小测成绩”，只是衡量<strong>独立解题能力的一个指标</strong>，它也无法穷尽“学得更好”的全部含义（如长期记忆或跨情境迁移）。把作业分直接当成学习成效，研究从第一步就选错了代理指标。</p>
+
+      <h3>二、再分清比较机制：自选使用 vs. 随机分配练习时的 AI 使用权限</h3>
+      <p>如果允许学生自愿决定是否用 AI，两组学生在实验开始前就可能不同：基础扎实、动机强或熟悉工具的学生可能更早尝试 AI；基础薄弱、急于补救的学生也可能更依赖 AI。无论偏向哪一端，直接比较“用 AI 组”与“不用 AI 组”的均值差，都会把学生原有差异与 AI 的作用混在一起。</p>
+      <p>更可信的设计是在练习阶段<strong>随机分配使用权限</strong>：将选课学生随机分为“允许使用 AI 练习组”与“禁止使用 AI 练习组”，一周后两组统一在无 AI 条件下闭卷完成同类新题。随机分配在期望意义上使两组原有特征分布接近，从而切断指向“分配权限”的混杂路径。</p>
+
+      <div class="figure">
+        <div class="figure-title">图 1　教学情境的因果结构对比：自选使用存在混杂，随机分配切断指向“分配权限”的混杂路径</div>
+        <svg viewBox="0 0 820 270" role="img" aria-label="自选使用与随机分配权限的因果路径对比图">
+          <defs>
+            <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#1b3a57"/>
+            </marker>
+            <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#9c4a2e"/>
+            </marker>
+            <marker id="arrow-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#2b5f4c"/>
+            </marker>
+          </defs>
+          <!-- Left panel -->
+          <rect x="10" y="10" width="380" height="248" rx="8" fill="#fbfaf7" stroke="#dfdbd2"/>
+          <text x="200" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#9c4a2e">A. 观察情境：学生自选使用 AI</text>
+
+          <rect x="118" y="54" width="164" height="40" rx="6" fill="#f9efe9" stroke="#9c4a2e"/>
+          <text x="200" y="79" text-anchor="middle" font-size="12" fill="#1e242b">原有基础 / 动机 / 习惯</text>
+
+          <rect x="28" y="150" width="126" height="44" rx="6" fill="#ffffff" stroke="#1b3a57"/>
+          <text x="91" y="169" text-anchor="middle" font-size="12" fill="#1e242b">自选使用 AI</text>
+          <text x="91" y="185" text-anchor="middle" font-size="10.5" fill="#525d6b">(实际行为)</text>
+
+          <rect x="234" y="142" width="138" height="36" rx="6" fill="#ffffff" stroke="#1b3a57"/>
+          <text x="303" y="165" text-anchor="middle" font-size="11.5" fill="#1e242b">当期作业分数</text>
+
+          <rect x="234" y="192" width="138" height="38" rx="6" fill="#eaf0f6" stroke="#1b3a57" stroke-width="1.5"/>
+          <text x="303" y="216" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b3a57">一周后独立新题</text>
+
+          <line x1="162" y1="94" x2="108" y2="146" stroke="#9c4a2e" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+          <line x1="238" y1="94" x2="290" y2="138" stroke="#9c4a2e" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+          <line x1="248" y1="94" x2="298" y2="188" stroke="#9c4a2e" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow-red)"/>
+          <line x1="154" y1="168" x2="229" y2="160" stroke="#1b3a57" stroke-width="1.6" marker-end="url(#arrow-navy)"/>
+          <line x1="154" y1="180" x2="229" y2="208" stroke="#1b3a57" stroke-width="1.6" marker-end="url(#arrow-navy)"/>
+          <text x="200" y="246" text-anchor="middle" font-size="10.5" fill="#9c4a2e">红色箭头打开后门路径：组间差异混杂了选择偏倚</text>
+
+          <!-- Right panel -->
+          <rect x="414" y="10" width="396" height="248" rx="8" fill="#f7faf8" stroke="#d1dfd7"/>
+          <text x="612" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#2b5f4c">B. 设计情境：随机分配练习时 AI 使用权限</text>
+
+          <rect x="530" y="54" width="164" height="40" rx="6" fill="#ebf3ef" stroke="#2b5f4c"/>
+          <text x="612" y="79" text-anchor="middle" font-size="12" fill="#1e242b">原有基础 / 动机 / 习惯</text>
+
+          <rect x="428" y="150" width="102" height="46" rx="6" fill="#2b5f4c"/>
+          <text x="479" y="170" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">随机分配权限</text>
+          <text x="479" y="186" text-anchor="middle" font-size="10" fill="#dcece4">(ITT 比较基准)</text>
+
+          <rect x="556" y="150" width="96" height="46" rx="6" fill="#ffffff" stroke="#1b3a57"/>
+          <text x="604" y="170" text-anchor="middle" font-size="11.5" fill="#1e242b">实际使用</text>
+          <text x="604" y="186" text-anchor="middle" font-size="10" fill="#525d6b">(可能不依从)</text>
+
+          <rect x="676" y="148" width="120" height="50" rx="6" fill="#eaf0f6" stroke="#1b3a57" stroke-width="1.5"/>
+          <text x="736" y="169" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1b3a57">一周后独立新题</text>
+          <text x="736" y="186" text-anchor="middle" font-size="10" fill="#525d6b">(无 AI 闭卷)</text>
+
+          <line x1="608" y1="94" x2="604" y2="145" stroke="#9c4a2e" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-red)"/>
+          <line x1="650" y1="94" x2="725" y2="144" stroke="#2b5f4c" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow-sage)"/>
+          <line x1="530" y1="173" x2="552" y2="173" stroke="#2b5f4c" stroke-width="1.8" marker-end="url(#arrow-sage)"/>
+          <line x1="652" y1="173" x2="672" y2="173" stroke="#1b3a57" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+          <text x="612" y="218" text-anchor="middle" font-size="10.5" fill="#2b5f4c">随机分配切断指向“分配权限”的混杂箭头</text>
+          <text x="612" y="236" text-anchor="middle" font-size="10.5" fill="#525d6b">但“分配权限 → 实际使用”之间仍可能不依从</text>
+        </svg>
+        <div class="figure-caption">说明：本图为本文原创教学示意。图 B 展示了为什么“随机分配权限”后，仍需区分<strong>分配权限</strong>与<strong>实际使用</strong>——后者依然可能受到学生原有基础和动机的自我选择影响。</div>
+      </div>
+
+      <h3>三、按原分组比较（ITT）：分清“分配权限”与“实际使用”</h3>
+      <p>即便实施了随机分配，课堂里也<strong>可能有人未按分组使用</strong>：允许组的学生可能根本没打开 AI，禁止组的学生也可能通过个人设备私下使用。此时若把不依从者移组或剔除，就会破坏随机分配建立的组间可比性。</p>
+      <p>因此，基准分析应<strong>按原分配分组比较</strong>（意向性分析，Intention-to-Treat，ITT），估计的是“在当前课程安排下，给予练习阶段 AI 使用权限”的平均效应。若要进一步追问“实际使用 AI”对依从者的局部平均效应（LATE），则需要把随机分配当作工具变量，并依靠制度与行为逻辑论证关键假定——例如<strong>排他性限制</strong>（被分到哪一组本身是否改变了学习投入，而非仅通过实际使用 AI 起作用）与<strong>单调性</strong>（允许使用是否不会反过来促使某类学生拒绝使用）。这两项假设均<strong>无法仅凭数据直接检验</strong>，必须交代论证依据与可能违背的情形。</p>
+
+      <div class="table-wrap">
+        <div class="table-caption">表 1　教学情境的四种比较口径与可回答问题（教学示意，无模拟数值）</div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:18%;">比较口径</th>
+              <th style="width:20%;">分组依据</th>
+              <th style="width:18%;">结果指标</th>
+              <th style="width:22%;">能否排除自选择</th>
+              <th style="width:22%;">实际回答的问题</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>观察比较 A</td>
+              <td>学生自选是否用 AI</td>
+              <td>当期作业分数</td>
+              <td>不能；混杂原有基础与动机</td>
+              <td>用 AI 交的作业分是不是更高</td>
+            </tr>
+            <tr>
+              <td>观察比较 B</td>
+              <td>学生自选是否用 AI</td>
+              <td>一周后独立新题</td>
+              <td>不能；混杂原有基础与动机</td>
+              <td>平时爱用 AI 的人考得是不是更好</td>
+            </tr>
+            <tr>
+              <td><strong>原分组比较（ITT）</strong></td>
+              <td><strong>随机分配的使用权限</strong></td>
+              <td><strong>一周后独立新题</strong></td>
+              <td>在期望意义上消除分配混杂</td>
+              <td><strong>放开练习权限的平均效应及其不确定性</strong></td>
+            </tr>
+            <tr>
+              <td>按实际使用比较</td>
+              <td>实验后重排的实际行为</td>
+              <td>一周后独立新题</td>
+              <td>不能；不依从重新引入偏倚</td>
+              <td>只描述行为相关性，不宜作因果推断</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="table-note">注：本表为本文原创教学框架示意，不构成任何真实课程发现。若在真实课堂实施，还需说明样本流失、题型难度与批改标准是否一致。</div>
+      </div>
+
+      <h3>四、谨慎可落笔的结论示例</h3>
+      <div class="compare-grid">
+        <div class="compare-card bad">
+          <h4>过度断言（应避免）</h4>
+          <p>“数据分析证明，使用 AI 做作业显著提高了学生的学习能力，高校应在所有课程中全面推广 AI 辅助教学。”<br><br>
+          <span style="font-size:0.84rem;color:#525d6b;">问题所在：① 将相关说成“证明”；② 把作业分或单次小测等同于整体学习能力；③ 未交代自选择与不依从；④ 无依据外推至所有课程。</span></p>
+        </div>
+        <div class="compare-card good">
+          <h4>谨慎规范示例（条件式表述模板）</h4>
+          <p>“若本课程完成随机分配练习，且允许组与禁止组在隔一周无 AI 闭卷新题得分上的<strong>均值差为 Δ（附置信区间或标准误）</strong>，则按原分组比较（ITT）估计的是<strong>赋予练习阶段 AI 使用权限</strong>对该新题指标的平均效应及其不确定性；它不等同于学生实际使用 AI 的个体效应，也不宜直接外推至其他课程、题型或更长周期。”</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Map & Overview -->
+    <section id="sec-map">
+      <h2>研究链路与十本教材版本总览</h2>
+      <p>以下保留公众号<a href="https://mp.weixin.qq.com/s/-jhLRpKo24wQgjy9VdJgUA" target="_blank" rel="noopener">書將第 207 期原书单编号 ①–⑩</a>，按实证研究的工作顺序重新编排，展示各书分别对应哪一环判断。</p>
+
+      <div class="figure">
+        <div class="figure-title">图 2　从研究提问到规范报告：十本教材在实证研究链路上的分工（保留原书单编号 ①–⑩）</div>
+        <svg viewBox="0 0 840 205" role="img" aria-label="十本教材在实证研究五阶段的分工图">
+          <!-- Stage 1 -->
+          <rect x="8" y="18" width="148" height="162" rx="7" fill="#eaf0f6" stroke="#1b3a57"/>
+          <text x="82" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b3a57">1. 研究设计与提问</text>
+          <line x1="22" y1="52" x2="142" y2="52" stroke="#1b3a57" stroke-opacity="0.25"/>
+          <text x="82" y="76" text-anchor="middle" font-size="11" font-weight="600" fill="#1e242b">② 克雷斯维尔</text>
+          <text x="82" y="94" text-anchor="middle" font-size="10" fill="#525d6b">《研究设计与写作指导》</text>
+          <text x="82" y="122" text-anchor="middle" font-size="10" fill="#525d6b">三种路向 · 缺陷模型</text>
+          <text x="82" y="138" text-anchor="middle" font-size="10" fill="#525d6b">目的陈述脚本</text>
+          <text x="82" y="164" text-anchor="middle" font-size="9.5" fill="#9c4a2e">定清构念与研究范围</text>
+
+          <!-- Arrow -->
+          <text x="167" y="102" text-anchor="middle" font-size="16" fill="#1b3a57">→</text>
+
+          <!-- Stage 2 -->
+          <rect x="178" y="18" width="174" height="162" rx="7" fill="#f5f3ee" stroke="#525d6b"/>
+          <text x="265" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e242b">2. 统计思维与数据生成</text>
+          <line x1="192" y1="52" x2="338" y2="52" stroke="#525d6b" stroke-opacity="0.25"/>
+          <text x="265" y="74" text-anchor="middle" font-size="11" font-weight="600" fill="#1e242b">⑧ 格里菲斯 · 视觉直觉</text>
+          <text x="265" y="98" text-anchor="middle" font-size="11" font-weight="600" fill="#1e242b">⑥ 波德拉克 · 生成与复现</text>
+          <text x="265" y="122" text-anchor="middle" font-size="11" font-weight="600" fill="#1e242b">③ 马丁 · 模型审问</text>
+          <text x="265" y="164" text-anchor="middle" font-size="9.5" fill="#9c4a2e">看清分布、误差与误设</text>
+
+          <!-- Arrow -->
+          <text x="363" y="102" text-anchor="middle" font-size="16" fill="#1b3a57">→</text>
+
+          <!-- Stage 3 -->
+          <rect x="374" y="18" width="174" height="162" rx="7" fill="#ebf3ef" stroke="#2b5f4c"/>
+          <text x="461" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2b5f4c">3. 因果推断与识别</text>
+          <line x1="388" y1="52" x2="534" y2="52" stroke="#2b5f4c" stroke-opacity="0.25"/>
+          <text x="461" y="74" text-anchor="middle" font-size="11" font-weight="600" fill="#1e242b">① 林岳彦 · 特性分布平衡</text>
+          <text x="461" y="98" text-anchor="middle" font-size="11" font-weight="600" fill="#1e242b">⑦ 珀尔/麦肯齐 · 因果之梯</text>
+          <text x="461" y="122" text-anchor="middle" font-size="11" font-weight="600" fill="#1e242b">⑨ 陈云松/许琪 · 双基础</text>
+          <text x="461" y="164" text-anchor="middle" font-size="9.5" fill="#2b5f4c">写明比较成立的前提</text>
+
+          <!-- Arrow -->
+          <text x="559" y="102" text-anchor="middle" font-size="16" fill="#1b3a57">→</text>
+
+          <!-- Stage 4 -->
+          <rect x="570" y="18" width="128" height="162" rx="7" fill="#fbf4e6" stroke="#8a5a18"/>
+          <text x="634" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8a5a18">4. 论证逻辑训练</text>
+          <line x1="582" y1="52" x2="686" y2="52" stroke="#8a5a18" stroke-opacity="0.25"/>
+          <text x="634" y="76" text-anchor="middle" font-size="11" font-weight="600" fill="#1e242b">④ 韦斯顿</text>
+          <text x="634" y="93" text-anchor="middle" font-size="10" fill="#525d6b">50 条论证规则</text>
+          <text x="634" y="119" text-anchor="middle" font-size="11" font-weight="600" fill="#1e242b">⑤ 莫罗/韦斯顿</text>
+          <text x="634" y="136" text-anchor="middle" font-size="10" fill="#525d6b">配套练习与反馈</text>
+          <text x="634" y="164" text-anchor="middle" font-size="9.5" fill="#8a5a18">检查推论是否越界</text>
+
+          <!-- Arrow -->
+          <text x="709" y="102" text-anchor="middle" font-size="16" fill="#1b3a57">→</text>
+
+          <!-- Stage 5 -->
+          <rect x="720" y="18" width="112" height="162" rx="7" fill="#f9efe9" stroke="#9c4a2e"/>
+          <text x="776" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9c4a2e">5. 报告写作</text>
+          <line x1="730" y1="52" x2="822" y2="52" stroke="#9c4a2e" stroke-opacity="0.25"/>
+          <text x="776" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#1e242b">⑩ 加尔万/</text>
+          <text x="776" y="95" text-anchor="middle" font-size="11" font-weight="600" fill="#1e242b">皮尔查克</text>
+          <text x="776" y="122" text-anchor="middle" font-size="10" fill="#525d6b">191 条准则</text>
+          <text x="776" y="138" text-anchor="middle" font-size="10" fill="#525d6b">体裁规范自查</text>
+          <text x="776" y="164" text-anchor="middle" font-size="9.5" fill="#9c4a2e">准确克制地落笔</text>
+        </svg>
+        <div class="figure-caption">说明：编号 ①–⑩ 与原书单一致；正文按研究流程分四部分依次展开。</div>
+      </div>
+
+      <div class="table-wrap">
+        <div class="table-caption">表 2　十本教材版本、原书单编号与实际接触材料类型总览</div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:7%;">编号</th>
+              <th style="width:23%;">书名与作者</th>
+              <th style="width:24%;">版本信息</th>
+              <th style="width:28%;">实际接触范围与材料类型</th>
+              <th style="width:18%;">对应研究环节</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>①</strong></td>
+              <td>《因果推断》<br>林岳彦</td>
+              <td>华龄出版社 2026；岩波書店 2024（日文原版）</td>
+              <td>目录与出版页、日文试读片段（作者原文）、作者勘误页、书评转述；未读中译正文</td>
+              <td>特性分布平衡与边界</td>
+            </tr>
+            <tr>
+              <td><strong>②</strong></td>
+              <td>《研究设计与写作指导》<br>克雷斯维尔、克雷斯维尔</td>
+              <td>重庆大学社 2024（据第5版）；SAGE 第6版 2022</td>
+              <td>官方目录、第5版要点摘要与课件（二手整理）、第6版改版说明；未读全书原文</td>
+              <td>开题设计与研究问题</td>
+            </tr>
+            <tr>
+              <td><strong>③</strong></td>
+              <td>《领悟统计》<br>约翰·李维·马丁</td>
+              <td>重庆大学社 2024；Chicago 2018（英文原版）</td>
+              <td>英文第1章（作者原文，含表1.1）、中英文目录；未读第2–9章与中译正文</td>
+              <td>模型批判与三类错误</td>
+            </tr>
+            <tr>
+              <td><strong>④</strong></td>
+              <td>《论证逻辑入门（第五版）》<br>安东尼·韦斯顿</td>
+              <td>金城出版社 2025（译自第5版）；Hackett 第5版 2017/18</td>
+              <td>中文目录与第5版序言、Hackett 说明、英文第3版部分正文（作者原文）；未读第5版正文</td>
+              <td>50 条短/长论证规则</td>
+            </tr>
+            <tr>
+              <td><strong>⑤</strong></td>
+              <td>《逻辑是练出来的》<br>莫罗、韦斯顿</td>
+              <td>金城出版社 2025；Hackett 第3版 2019</td>
+              <td>英文第3版目录、官方配套站练习 9.5 样例、中文目录前段；未核中文活动细目</td>
+              <td>论证练习与评分反馈</td>
+            </tr>
+            <tr>
+              <td><strong>⑥</strong></td>
+              <td>《斯坦福大学统计思维入门》<br>拉塞尔·波德拉克</td>
+              <td>研究出版社 2026；Princeton 2023；开放版 2024 草稿</td>
+              <td>开放版部分章节（第1/3/5–11/17–18章，作者原文）、商业版试读、中文目录；分开引用</td>
+              <td>数据生成、模拟与复现</td>
+            </tr>
+            <tr>
+              <td><strong>⑦</strong></td>
+              <td>《为什么：关于因果关系的新科学》<br>珀尔、麦肯齐</td>
+              <td>中信出版集团 2019；Basic/Allen Lane 2018</td>
+              <td>官方目录、英文第1章试读（作者原文）、JEM 2022 书评；未读第2–10章正文</td>
+              <td>因果之梯、图模型与识别</td>
+            </tr>
+            <tr>
+              <td><strong>⑧</strong></td>
+              <td>《深入浅出统计学》<br>道恩·格里菲斯</td>
+              <td>电子工业社 2018 / 2012；O'Reilly 2008</td>
+              <td>英文试读（前置页、目录、第1章，作者原文）、独立书评；未读中译正文</td>
+              <td>图表、离散度与推断直觉</td>
+            </tr>
+            <tr>
+              <td><strong>⑨</strong></td>
+              <td>《社会科学中的因果推断》<br>陈云松、许琪（中文原著）</td>
+              <td>北京大学出版社 2024</td>
+              <td>南京大学社会学院教材页与两处一致目录；未读任何正文、案例或习题</td>
+              <td>双理论基础与 Stata 目录</td>
+            </tr>
+            <tr>
+              <td><strong>⑩</strong></td>
+              <td>《实证研究报告写作》<br>加尔万、皮尔查克</td>
+              <td>新华出版社 2026；Routledge 第9版 2023</td>
+              <td>中文前言与191条准则目录、Routledge/Perlego 目录与附录题名；未读英文逐条原文</td>
+              <td>学术报告体裁规范自查</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="table-note">注：涉及不同来源间有争议的页数或活动数量，本报告一律省略具体数字。</div>
+      </div>
+    </section>
+
+    <!-- Part 1: Research Design -->
+    <section id="part-1">
+      <h2><span class="part-tag">第一部分</span>研究设计与问题界定</h2>
+
+      <article class="book-card" id="book-creswell">
+        <div class="book-header">
+          <div class="book-title-wrap">
+            <div class="book-badge-row">
+              <span class="badge badge-num">原书单 ②</span>
+              <span class="badge badge-scope">目录 · 二手摘要/课件 · 改版说明</span>
+            </div>
+            <h3 class="book-title">《研究设计与写作指导：定性、定量与混合研究的路向（原书第5版）》</h3>
+            <p class="book-meta">约翰·W. 克雷斯维尔、J. 大卫·克雷斯维尔 著｜重庆大学出版社 2024-06（ISBN 978-7-5689-4381-9）｜对应英文第5版（2018）；外文第6版（SAGE, 2022）已出，引用勿混章号</p>
+          </div>
+        </div>
+
+        <div class="book-block-label">独特主张与推理依据</div>
+        <p>本书把研究设计界定为三个要素的组合：<strong>哲学世界假设</strong>（后实证主义、建构主义、变革主义、实用主义）、<strong>研究路向</strong>（定性、定量、混合方法）与<strong>具体研究方法</strong>（第 1 章，据 Westcliff 第 5 版摘要）。研究问题、证据类型与方法之间必须一致，不能先选时髦的技术再倒推研究到底想验证理论还是生成新意义。</p>
+        <p>在开题写作上，作者主张引言遵循<strong>“缺陷模型”（deficiency model）</strong>，按“研究问题—现有文献归并—文献缺陷—受众与意义—本文目的”五步推进（第 5 章）。并把<strong>目的陈述</strong>称为整个引言里最重要的句子，因为它直接划定了研究范围与观察对象（第 6 章）。</p>
+
+        <div class="book-grid">
+          <div>
+            <div class="book-block-label">可定位方法与实例</div>
+            <ul>
+              <li><strong>定量/定性目的陈述脚本（第 6 章，二手摘要与课件）</strong>：定量脚本要求在一句话内交代研究策略、待检验理论、自变量、因变量、控制变量及样本场景；定性脚本强调核心现象、参与者与场域，并提醒避免预设价值词（如“successful / positive / useful”）。</li>
+              <li><strong>研究问题写法分工（第 7 章）</strong>：定量问题询问变量间关系或配合假设预测关系；定性问题采用中心问题加子问题（建议子问题不超过 5–7 个），两者不无谓重复。</li>
+              <li><strong>引言缺陷类型（第 5 章摘要转述原书例）</strong>：如“企业裁员的影响因素”（定量导向）与“某州部分地区的城市蔓延”（定性导向），缺陷可落在未研究的群体、相互矛盾的旧结果或被忽略的声音。</li>
+            </ul>
+          </div>
+          <div>
+            <div class="book-block-label">适用边界</div>
+            <ul>
+              <li>它是<strong>开题与研究设计阶段</strong>的框架书，不讲因果识别策略、计量估计、统计检验或稳健性验证。</li>
+              <li>第 6 章的“填空脚本”有助于避免写漏要素，但脚本本身不能判断构念效度或外生性。</li>
+              <li>中文版译自第 5 版；英文第 6 版已更新 APA 第 7 版并调整后三章结构，不可将第 6 版章号套用于中文版。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="book-block-label">本文应用：AI 作业情境</div>
+        <p>套用定量目的陈述脚本后，研究目标不再笼统写成“探讨 AI 对学习的影响”，而是写清：“检验在研究生统计课的练习阶段，随机赋予 AI 使用权限（自变量）相对于禁止使用，如何影响一周后无 AI 闭卷新题得分（因变量），并记录先修基础与分组层次。”作业表现与独立解题指标在立题阶段就已分开。</p>
+
+        <div class="book-sources">
+          <strong>出处链接：</strong>
+          <ul>
+            <li>重庆大学出版社官方书页（中文版目录与版本）：<a href="http://www.cqup.com.cn/index.php?a=show&c=index&catid=16&id=18213&m=content" target="_blank" rel="noopener">cqup.com.cn</a></li>
+            <li>中科院文献情报中心书目：<a href="https://www.las.ac.cn/front/book/detail?id=d41e67666c805333dcb35498ad882beb" target="_blank" rel="noopener">las.ac.cn</a></li>
+            <li>Westcliff 写作中心第 5 版逐章要点摘要（二手摘要）：<a href="https://writingcenter.westcliff.edu/wp-content/uploads/2022/06/Creswell-Creswell-2018.pdf" target="_blank" rel="noopener">Creswell-Creswell-2018.pdf</a></li>
+            <li>SAGE 第 6 版配套站（核对第 5/6 版差异）：<a href="https://edge.sagepub.com/creswellrd6e" target="_blank" rel="noopener">edge.sagepub.com/creswellrd6e</a></li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- Part 2: Statistical Thinking -->
+    <section id="part-2">
+      <h2><span class="part-tag">第二部分</span>统计思维与数据生成</h2>
+
+      <!-- Griffiths -->
+      <article class="book-card" id="book-griffiths">
+        <div class="book-header">
+          <div class="book-title-wrap">
+            <div class="book-badge-row">
+              <span class="badge badge-num">原书单 ⑧</span>
+              <span class="badge badge-sage">作者原文试读（第1章）· 目录 · 书评</span>
+            </div>
+            <h3 class="book-title">《深入浅出统计学》（<em>Head First Statistics</em>）</h3>
+            <p class="book-meta">道恩·格里菲斯 著｜电子工业出版社 2018-04（李芳译，ISBN 9787121338908）；英文原版 O'Reilly 2008-08（ISBN 978-0-596-52758-7）</p>
+          </div>
+        </div>
+
+        <div class="book-block-label">独特主张与推理依据</div>
+        <p>本书处于统计入门的视觉直觉层。作者将统计学界定为“把原始事实与数字以有意义方式汇总起来的数字”，并强调学习统计必须同时追问<strong>统计量从哪来、怎样计算、怎样有效使用</strong>（英文原版第 1 章）。她通过图形、对照与分步练习，帮读者在接触公式前建立对数据形状与抽样波动的敏感度。</p>
+
+        <div class="book-grid">
+          <div>
+            <div class="book-block-label">可定位方法与实例</div>
+            <ul>
+              <li><strong>“两张图的故事”（英文第 1 章，pp.3–5，作者原文）</strong>：同一组 7–12 月利润数据（2.0、2.1、2.2、2.1、2.3、2.4 百万美元），纵轴从 0 起步显得平稳，从 2.0 起步显得猛涨，直观说明坐标尺度如何影响读者判断。</li>
+              <li><strong>离散度工具组（第 3 章，目录）</strong>：依次展开极差、四分位距（排除离群值）、箱线图、方差与标准差，强调只报中心位置会掩盖数据散布。</li>
+              <li><strong>抽样到假设检验的流程链（第 10–13 章，目录）</strong>：抽样框与“抽样出错”（第 10 章）→ 抽样分布与点估计（第 11 章）→ 置信区间四步法（第 12 章）→ SnoreCull 治鼾药假设检验六步法及两类错误（第 13 章）。</li>
+            </ul>
+          </div>
+          <div>
+            <div class="book-block-label">适用边界</div>
+            <ul>
+              <li>原版成书于 2008 年，仅覆盖到卡方与简单线性回归，<strong>不含多元回归、面板数据、因果识别与编程实现</strong>。</li>
+              <li>独立书评指出书中存在局部排印错误与过简化倾向，不适合作为研究生阶段的唯一参考。</li>
+              <li>中译本正文未读，本文依据英文原版试读与目录定位。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="book-block-label">本文应用：AI 作业情境</div>
+        <p>报告作业分数与隔周独立新题得分时，不宜使用截断纵轴的柱状图，也不该只放均值。应并报<strong>分布形状、标准差或四分位距</strong>——平均分持平的背后，可能隐藏着高分段与低分段学生的相反变化。第 13 章的假设检验六步法也适合用作课堂脚手架，减少初学者“盯着 p 值编故事”。</p>
+
+        <div class="book-sources">
+          <strong>出处链接：</strong>
+          <ul>
+            <li>O'Reilly 原版试读 PDF（前置页、目录、第 1 章）：<a href="https://api.pageplace.de/preview/DT0400.9780596800864_A23630121/preview-9780596800864_A23630121.pdf" target="_blank" rel="noopener">Head First Statistics 试读 PDF</a></li>
+            <li>电子工业出版社 2018 版书页：<a href="https://www.phei.com.cn/module/goods/wssd_content.jsp?bookid=51965" target="_blank" rel="noopener">phei.com.cn</a></li>
+            <li>Roger Spooner 书评（Edinburgh Perl Mongers）：<a href="https://edinburgh.pm.org/book-reviews/head-first-statistics.html" target="_blank" rel="noopener">edinburgh.pm.org</a></li>
+            <li>StackExchange 读者讨论（SnoreCull 正态近似，非官方勘误）：<a href="https://stats.stackexchange.com/questions/657544/head-first-statistics-book-error-in-hypothesis-test" target="_blank" rel="noopener">stats.stackexchange.com</a></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Poldrack -->
+      <article class="book-card" id="book-poldrack">
+        <div class="book-header">
+          <div class="book-title-wrap">
+            <div class="book-badge-row">
+              <span class="badge badge-num">原书单 ⑥</span>
+              <span class="badge badge-sage">开放版部分章节原文 · 商业版试读 · 中文目录</span>
+              <span class="badge badge-warn">开放版与译本分开引</span>
+            </div>
+            <h3 class="book-title">《斯坦福大学统计思维入门》（开放版与商业/中译版分开引）</h3>
+            <p class="book-meta">拉塞尔·波德拉克 著｜中译本：研究出版社 2026-08（赵丽霞译，ISBN 9787519921804）｜英文商业版：Princeton University Press 2023（ISBN 9780691250939）｜英文开放版：<em>Statistical Thinking for the 21st Century</em>（CC BY-NC 4.0, Draft 2024-03-31）</p>
+          </div>
+        </div>
+
+        <div class="callout callout-warn">
+          <div class="callout-title">版本说明：同源不同文</div>
+          <p>英文商业版前言说明该书由在线开放版发展而来，但两者并非逐字相同。例如第 17 章，开放版以 Gardner 等（2007）A TO Z 饮食试验单个案例走完建模流程，而中译本目录第 17 章列出了四个示例。下文引用定义、模拟数字与案例时，均标明来自<strong>开放版（Draft 2024-03-31）</strong>已读章节，不混作中译本正文。</p>
+        </div>
+
+        <div class="book-block-label">独特主张与推理依据</div>
+        <p>商业版前言将统计思维定义为：在现实世界固有的不确定性中，系统思考如何<strong>描述（describe）、决策（decide）与预测（predict）</strong>（第 1 章）。波德拉克把现代统计实践连成一条链条：测量信度与效度 → 抽样与抽样分布 → <strong>生成模型（generative models）</strong> → 模拟与重抽样 → 效应量与假设检验 → <strong>可重复性研究实践</strong>。他把预注册、开放代码与抵制可疑研究实践（QRPs）纳入统计思维本身，强调研究透明是统计推断的组成部分。</p>
+
+        <div class="book-grid">
+          <div>
+            <div class="book-block-label">可定位方法与实例（均为开放版）</div>
+            <ul>
+              <li><strong>抽样分布与模拟（开放版第 7–8 章）</strong>：以 NHANES 成人身高总体（均值 168.35，标准差 10.16）反复抽取 50 人样本 5000 次，模拟标准误约 1.43，贴近理论值 10.16/√50 ≈ 1.44；并用 bootstrap 构造置信区间。</li>
+              <li><strong>右偏分布与过拟合（开放版第 3、5 章）</strong>：Facebook 好友数均值 24.09、最大 1043，说明均值未必代表“典型个体”；高阶多项式降低训练误差却抬高新样本误差。</li>
+              <li><strong>生成模型与基率更新（开放版第 11 章 §11.1）</strong>：机场爆炸物筛查例中，在极低先验概率下即便三次检测均阳性，后验概率仍约 0.492，说明基率不可忽略。</li>
+              <li><strong>可重复性危机（开放版第 18 章）</strong>：援引心理学 100 项研究重复项目（原研究 97% 显著，重复研究仅 37% 显著），说明低功效下仅报显著结果会膨胀效应量。</li>
+            </ul>
+          </div>
+          <div>
+            <div class="book-block-label">适用边界</div>
+            <ul>
+              <li>案例偏重美国调查与心理学/认知科学，作者在前言中亦提及这一局限。</li>
+              <li>开放版与商业版/中译本存在章节改写，引用时须标清具体版本。</li>
+              <li>本书是现代统计实践导论，<strong>不讲计量因果识别设计</strong>（DID、IV、RDD 等），不能替代识别策略教材。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="book-block-label">本文应用：AI 作业情境</div>
+        <p>做课程随机练习实验前，应先估算样本量与检验功效：班级只有数十人时，能检出的最小效应量有多大？是否预先锁定“隔一周无 AI 闭卷新题得分”为主结果，避免事后在多种指标里挑显著项报告？第 9–10 章对 p 值常见误读的拆解，也适合用来区分“统计显著”与“教学意义”。</p>
+
+        <div class="book-sources">
+          <strong>出处链接（开放版与商业/中译本分列）：</strong>
+          <ul>
+            <li>[开放版] 主页（CC BY-NC 4.0, Draft 2024-03-31）：<a href="https://statsthinking21.github.io/statsthinking21-core-site/index.html" target="_blank" rel="noopener">statsthinking21.github.io</a>（另见已读 <a href="https://statsthinking21.github.io/statsthinking21-core-site/bayesian-statistics.html" target="_blank" rel="noopener">第11章</a>、<a href="https://statsthinking21.github.io/statsthinking21-core-site/resampling-and-simulation.html" target="_blank" rel="noopener">第8章</a>、<a href="https://statsthinking21.github.io/statsthinking21-core-site/doing-reproducible-research.html" target="_blank" rel="noopener">第18章</a>、<a href="https://statsthinking21.github.io/statsthinking21-core-site/practical-example.html" target="_blank" rel="noopener">第17章 A TO Z 例</a>）</li>
+            <li>[商业版] Princeton University Press 书页：<a href="https://press.princeton.edu/books/hardcover/9780691250939/statistical-thinking" target="_blank" rel="noopener">press.princeton.edu</a>｜29 页试读 PDF：<a href="https://api.pageplace.de/preview/DT0400.9780691230825_A45735772/preview-9780691230825_A45735772.pdf" target="_blank" rel="noopener">商业版试读 PDF</a></li>
+            <li>[中译本] 目录与起始页（研究出版社 2026）：<a href="https://huaxiahistory.com/books/891529" target="_blank" rel="noopener">huaxiahistory.com</a></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Martin -->
+      <article class="book-card" id="book-martin">
+        <div class="book-header">
+          <div class="book-title-wrap">
+            <div class="book-badge-row">
+              <span class="badge badge-num">原书单 ③</span>
+              <span class="badge badge-sage">英文第1章原文（含表1.1）· 中英文目录</span>
+            </div>
+            <h3 class="book-title">《领悟统计》（<em>Thinking Through Statistics</em>）</h3>
+            <p class="book-meta">约翰·李维·马丁 著｜重庆大学出版社 2024-07（高勇译，ISBN 9787568944793）｜英文原版：University of Chicago Press 2018（9 章 + 结论）</p>
+          </div>
+        </div>
+
+        <div class="book-block-label">独特主张与推理依据</div>
+        <p>马丁在第 1 章指出：多数统计教科书默认研究者已经知道“真模型”，重心放在求解“最佳估计”（bestimates）；但社会科学研究者常常并不知道真模型。因此，社会统计学的任务不仅是精炼估计量，而是“提出关于社会世界的想法，让世界有机会告诉我们错了——而且在我们真错时更常如此”（英文第 1 章，p.2）。</p>
+        <p>他把误差分为三层（英文第 1 章，p.9）：<strong>计算错误</strong>（程序或算术出错）、<strong>推断错误</strong>（样本与总体不符）与<strong>质问错误（interrogation error）</strong>（计算和抽样都没错，但模型本身问错了问题）。这也解释了他为何主张区分“不依赖模型的描述”（a mean is a mean，p.7）与“依赖设定的模型参数”：先做稳妥的描述，再谨慎地走向模型。</p>
+
+        <div class="table-wrap">
+          <div class="table-caption">表 3　马丁英文第 1 章表 1.1（ANES 1976，N = 1088，117 个选区）原表数值与方法含义</div>
+          <table>
+            <thead>
+              <tr>
+                <th>变量 / 指标</th>
+                <th class="num-cell">模型 1<br>OLS</th>
+                <th class="num-cell">模型 2<br>Logistic</th>
+                <th class="num-cell">模型 3<br>HGLM</th>
+                <th class="num-cell">模型 4<br>OLS（+收入）</th>
+                <th class="num-cell">模型 5<br>HGLM（+收入）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>性别（GENDER）</td>
+                <td class="num-cell">−0.017 (0.031)</td>
+                <td class="num-cell">−0.071 (0.130)</td>
+                <td class="num-cell">−0.011 (0.152)</td>
+                <td class="num-cell">−0.039 (0.033)</td>
+                <td class="num-cell">−0.107 (0.164)</td>
+              </tr>
+              <tr>
+                <td><strong>教育（EDUCATION）</strong></td>
+                <td class="num-cell"><strong>−0.083***</strong> (0.018)</td>
+                <td class="num-cell">−0.348*** (0.078)</td>
+                <td class="num-cell"><strong>−0.383***</strong> (0.093)</td>
+                <td class="num-cell"><strong>−0.029</strong> (0.022)</td>
+                <td class="num-cell"><strong>−0.166</strong> (0.108)</td>
+              </tr>
+              <tr>
+                <td>收入（原表标 SECRET）</td>
+                <td class="num-cell">—</td>
+                <td class="num-cell">—</td>
+                <td class="num-cell">—</td>
+                <td class="num-cell">−0.081*** (0.021)</td>
+                <td class="num-cell">−0.352** (0.111)</td>
+              </tr>
+              <tr>
+                <td>拟合指标</td>
+                <td class="num-cell">R² = 0.021</td>
+                <td class="num-cell">AIC = 1374.9</td>
+                <td class="num-cell">AIC = 1264.5</td>
+                <td class="num-cell">R² = 0.028</td>
+                <td class="num-cell">AIC = 1112.6</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="table-note">数据来源：马丁英文原版导言 PDF 表 1.1（p.5）。括号内为标准误；*** p &lt; 0.001，** p &lt; 0.01。</div>
+        </div>
+
+        <p><strong>如何正确解读表 1.1：</strong>在 <strong>OLS 同模型口径</strong>下（模型 1 → 模型 4），加入收入变量后教育系数从 <strong>−0.083***</strong> 降至 <strong>−0.029</strong>（不再显著）。这一对比的方法含义是：<strong>遗漏重要变量会显著改变回归系数，仅在 OLS、Logistic 与 HGLM 之间更换估计方法，并不能自动解决模型误设。</strong>对于 <strong>HGLM</strong>（模型 3 → 模型 5，教育系数从 <strong>−0.383***</strong> 变为 <strong>−0.166</strong>），由于非线性模型跨规格比较时系数还会受到<strong>隐含尺度变化（rescaling）</strong>的影响，不能把系数变动单纯归因于加入收入本身。同时，无论哪个模型，该例都<strong>不能推断“收入就是投票取向的原因”</strong>。</p>
+
+        <div class="figure">
+          <div class="figure-title">图 3　OLS 模型家族内加入收入前后的教育系数变化（HGLM 与 OLS 单位不同，不跨模型比较）</div>
+          <svg viewBox="0 0 760 190" role="img" aria-label="马丁表1.1教育系数同模型家族对比图">
+            <!-- Left: OLS -->
+            <rect x="20" y="14" width="330" height="162" rx="6" fill="#faf9f6" stroke="#dfdbd2"/>
+            <text x="185" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1b3a57">OLS 模型家族（线性概率尺度，可比）</text>
+            <line x1="65" y1="62" x2="315" y2="62" stroke="#1e242b" stroke-width="1"/>
+            <text x="58" y="66" text-anchor="end" font-size="10" fill="#525d6b">0</text>
+            <rect x="108" y="62" width="54" height="72" fill="#1b3a57"/>
+            <text x="135" y="149" text-anchor="middle" font-size="11" font-weight="700" fill="#1b3a57">−0.083***</text>
+            <text x="135" y="54" text-anchor="middle" font-size="10" fill="#525d6b">模型 1</text>
+            <rect x="218" y="62" width="54" height="25" fill="#9fb2c4"/>
+            <text x="245" y="103" text-anchor="middle" font-size="11" font-weight="700" fill="#525d6b">−0.029 (不显著)</text>
+            <text x="245" y="54" text-anchor="middle" font-size="10" fill="#525d6b">模型 4 (+收入)</text>
+
+            <!-- Divider -->
+            <line x1="380" y1="20" x2="380" y2="170" stroke="#9c4a2e" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <rect x="348" y="84" width="64" height="22" rx="4" fill="#f9efe9" stroke="#9c4a2e"/>
+            <text x="380" y="99" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9c4a2e">不可跨比</text>
+
+            <!-- Right: HGLM -->
+            <rect x="410" y="14" width="330" height="162" rx="6" fill="#faf9f6" stroke="#dfdbd2"/>
+            <text x="575" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2b5f4c">HGLM（对数优势比，跨规格含尺度变化）</text>
+            <line x1="455" y1="62" x2="705" y2="62" stroke="#1e242b" stroke-width="1"/>
+            <text x="448" y="66" text-anchor="end" font-size="10" fill="#525d6b">0</text>
+            <rect x="498" y="62" width="54" height="72" fill="#2b5f4c"/>
+            <text x="525" y="149" text-anchor="middle" font-size="11" font-weight="700" fill="#2b5f4c">−0.383***</text>
+            <text x="525" y="54" text-anchor="middle" font-size="10" fill="#525d6b">模型 3</text>
+            <rect x="608" y="62" width="54" height="31" fill="#9bb8ad"/>
+            <text x="635" y="109" text-anchor="middle" font-size="11" font-weight="700" fill="#525d6b">−0.166 (不显著)</text>
+            <text x="635" y="54" text-anchor="middle" font-size="10" fill="#525d6b">模型 5 (+收入)</text>
+          </svg>
+          <div class="figure-caption">说明：左图 OLS 两个模型处于同一线性尺度，可直接比较；右图 HGLM 属于非线性模型，加入协变量后的系数变化同时可能混有尺度变化，不宜简单归因于收入。</div>
+        </div>
+
+        <div class="book-block-label">适用边界与本文应用</div>
+        <p><strong>适用边界：</strong>本文仅读通英文第 1 章，第 2–9 章仅见目录，不据章名展开正文观点；本书偏重社会学取向的模型批判，不提供面板、工具变量或双重差分的实操教程。</p>
+        <p><strong>AI 作业情境应用：</strong>分析自选使用 AI 与成绩的关系时，若只把普通回归换成多层次模型或稳健标准误，却遗漏了先修成绩与学习动机，结果依然不可信。先报告不依赖模型的分组均值与分布表，再谨慎解释模型系数，能降低误读风险。</p>
+
+        <div class="book-sources">
+          <strong>出处链接：</strong>
+          <ul>
+            <li>University of Chicago Press 官方导言 PDF（英文第 1 章，含表 1.1）：<a href="https://press.uchicago.edu/dam/ucp/books/pdf/course_intro/978-0-226-56763-1_introduction.pdf" target="_blank" rel="noopener">martin_intro.pdf</a></li>
+            <li>University of Chicago Press 原版书页（9 章 + 结论目录）：<a href="https://press.uchicago.edu/ucp/books/book/chicago/T/bo28394847.html" target="_blank" rel="noopener">press.uchicago.edu</a></li>
+            <li>重庆大学出版社中译本目录：<a href="http://www.cqup.com.cn/index.php?a=show&c=index&catid=101&id=134&m=content&page=5" target="_blank" rel="noopener">cqup.com.cn</a></li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- Part 3: Causal Inference -->
+    <section id="part-3">
+      <h2><span class="part-tag">第三部分</span>因果推断与识别前提</h2>
+
+      <!-- Hayashi -->
+      <article class="book-card" id="book-hayashi">
+        <div class="book-header">
+          <div class="book-title-wrap">
+            <div class="book-badge-row">
+              <span class="badge badge-num">原书单 ①</span>
+              <span class="badge badge-scope">目录 · 日文试读片段 · 勘误页 · 书评</span>
+            </div>
+            <h3 class="book-title">《因果推断》（日文原版『はじめての統計的因果推論』）</h3>
+            <p class="book-meta">林岳彦 著｜华龄出版社 2026-09（樊颖译，ISBN 9787516932780）｜日文原版：岩波書店 2024-02（ISBN 9784000058421）</p>
+          </div>
+        </div>
+
+        <div class="book-block-label">独特主张与推理依据</div>
+        <p>林岳彦在入门阶段同时衔接统计学派（潜在结果模型）与结构学派（因果图）。专栏 0.1 点明全书路线：<strong>从“差异”与“机制”两个维度探讨因果推断</strong>。他把因果偏倚拉回到直观的<strong>“特性分布（不）平衡”（1.1–1.3 节）</strong>：先看清分析对象的构成状态；如果处理组与对照组在与处理无关的特性上分布失衡，组间均值差就会产生偏倚。因此，比较前需要尽可能让两组特性分布可比。</p>
+        <p>第 Ⅲ 部（第 8–9 章，据目录）进一步讨论随机实验与统计学的边界：第 9.5 节直接提出<strong>“RCT 不是最强，统计学也不是最强”</strong>，并将语境依赖、处理测度准确性、平均效应的遮蔽效应与外部一般化列为独立议题。</p>
+
+        <div class="book-grid">
+          <div>
+            <div class="book-block-label">可定位方法与实例（定性转述）</div>
+            <ul>
+              <li><strong>苹果园例子（日文原版第 1 章）</strong>：以施肥对糖度的影响为例，说明两个苹果品种的基础糖度不同；即使施肥对两个品种具有相同的正向效果，只要处理组与对照组的品种构成失衡，简单组间均值差仍可能失真甚至反向。</li>
+              <li><strong>因果图与后门基准（第 2 章）</strong>：并设专栏直面实操难点——“因果图画不出来”“满足后门基准的变量集观测不到”（2.7–2.8 节，目录）。</li>
+              <li><strong>处理定义与失效警示（第 8–9 章，目录）</strong>：专栏 BOX8.1“柑橘类是什么——坏血病试验的成功与概念审视的失败”、BOX8.2“先讲 SUTVA”及 BOX9.1“棉花糖实验的教训”（正文未读，仅确认主题）。</li>
+            </ul>
+          </div>
+          <div>
+            <div class="book-block-label">适用边界</div>
+            <ul>
+              <li>作者定位为少公式、重理解对象状态的入门书，<strong>不是 Stata/R 操作手册</strong>（星野匡郎书评同此判断）。</li>
+              <li><strong>特性分布平衡只是必要思路之一，绝不足以单独识别因果。</strong>即便可观测协变量平衡，未观测混杂、反向因果、处理定义不一致（SUTVA 违背）或误控处理后变量，仍会让结论失效。</li>
+              <li>中文版正文与日文第 8–9 章正文未读；中文同名书较多，须以 ISBN 9787516932780 及译者樊颖核对。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="book-block-label">本文应用：AI 作业情境</div>
+        <p>在回归之前，先列出“用 AI 组”与“不用 AI 组”在先修成绩、专业背景、以往作业习惯上的<strong>特性分布平衡表</strong>。同时，像 BOX8.1 追问“柑橘类到底是什么”那样，界定清楚“使用 AI”究竟是指代写答案、解释概念，还是按提示追问迭代——如果处理含义因人而异，平均效应就缺乏明确的操作定义。</p>
+
+        <div class="book-sources">
+          <strong>出处链接：</strong>
+          <ul>
+            <li>岩波書店日文原版官方页（目录）：<a href="https://www.iwanami.co.jp/book/b639904.html" target="_blank" rel="noopener">iwanami.co.jp/book/b639904.html</a></li>
+            <li>日文官方试读 PDF：<a href="https://www.iwanami.co.jp/moreinfo/tachiyomi/0058420.pdf" target="_blank" rel="noopener">0058420.pdf</a>｜作者勘误页：<a href="https://takehikoihayashi.github.io/index.html" target="_blank" rel="noopener">takehikoihayashi.github.io</a></li>
+            <li>中文版豆瓣书目页（核对 ISBN 与译者）：<a href="https://book.douban.com/subject/38676863/" target="_blank" rel="noopener">book.douban.com</a></li>
+            <li>星野匡郎书评（《経済セミナー》2024 年 8・9 月号转载）：<a href="https://note.com/keisemi/n/nac502db2dda0" target="_blank" rel="noopener">note.com/keisemi</a></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Pearl & Mackenzie -->
+      <article class="book-card" id="book-pearl">
+        <div class="book-header">
+          <div class="book-title-wrap">
+            <div class="book-badge-row">
+              <span class="badge badge-num">原书单 ⑦</span>
+              <span class="badge badge-scope">目录 · 英文第1章试读 · 书评</span>
+            </div>
+            <h3 class="book-title">《为什么：关于因果关系的新科学》（<em>The Book of Why</em>）</h3>
+            <p class="book-meta">朱迪亚·珀尔、达纳·麦肯齐 著｜中信出版集团 2019-07（江生、于华译，ISBN 9787521705072）｜英文原版：Basic Books / Allen Lane 2018</p>
+          </div>
+        </div>
+
+        <div class="book-block-label">独特主张与推理依据</div>
+        <p>珀尔与麦肯齐提出<strong>因果之梯（Ladder of Causation，第 1 章试读原文）</strong>，把“相关不等于因果”拆解为三个层级：第一层<strong>关联（Association / Seeing）</strong>，从被动观察中找规律；第二层<strong>干预（Intervention / Doing）</strong>，追问主动改变某个变量后会发生什么；第三层<strong>反事实（Counterfactuals / Imagining）</strong>，回溯已发生的历史，问“如果当时没这么做，结果会怎样”。</p>
+        <p>作者强调：<strong>仅靠被动观察数据，无论样本多大，都回答不了第二层的干预问题</strong>——因为“看到烟”和“制造烟”遵循不同的概率机制。要从观察量推出干预量，研究者必须把对世界结构的假设画进因果图，再用后门准则、前门准则或 do 演算判断能否识别。</p>
+
+        <div class="book-grid">
+          <div>
+            <div class="book-block-label">可定位方法与实例</div>
+            <ul>
+              <li><strong>三层梯子经典例（第 1 章试读原文）</strong>：关联层如猫头鹰预测猎物或围棋程序；干预层如“牙膏价格加倍，牙线销售额会怎样”；反事实层如“我吃了阿司匹林头不痛了，究竟该归因于药、食物还是好消息？”以及行刑队例子。</li>
+              <li><strong>历史论证与识别工具（官方目录）</strong>：第 4 章混杂与去混杂；第 5 章吸烟与肺癌之争（<em>The Smoke-Filled Debate</em>）；第 6 章悖论（辛普森、伯克森等）；第 7 章前门准则、do 演算，并以 John Snow 霍乱研究与胆固醇研究引出工具变量；第 8 章反事实；第 9 章中介分析。</li>
+            </ul>
+          </div>
+          <div>
+            <div class="book-block-label">适用边界（据同行评议书评）</div>
+            <ul>
+              <li>Huntington-Klein（2022, <em>JEM</em>）指出：结构因果模型与潜在结果模型逻辑等价，本书不是用来替代计量工具箱；因果图在协变量选择、安慰剂检验设计与复杂识别上很有价值，但难以直接处理<strong>带反馈环的均衡模型</strong>（如供需联立）和<strong>依赖函数形式的设计</strong>（如断点回归、单调性）。</li>
+              <li>对性别、族群等不可直接操纵的属性，直接实验干预难以实施，在反事实与结构模型中该如何定义比较仍需审慎，学界对此存在分歧。</li>
+              <li>全书属科普导论；第 2–10 章正文与中文版正文未读。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="book-block-label">本文应用：AI 作业情境</div>
+        <p>“看到用 AI 的学生分数高”停留在第一层关联；“把练习阶段的 AI 权限放开，隔一周无 AI 闭卷新题得分会怎样”是第二层干预；“某个依赖 AI 的学生，如果当时没用 AI 会考几分”则进入第三层反事实。借助因果图还能避免<strong>“坏控制”</strong>：例如不要把“作业完成时间”或“练习中的中间正确率”放进估计“分配权限 → 新题成绩”的回归里，因为它们位于因果路径上。</p>
+
+        <div class="book-sources">
+          <strong>出处链接：</strong>
+          <ul>
+            <li>珀尔官方书页与试读：<a href="https://bayes.cs.ucla.edu/WHY/" target="_blank" rel="noopener">bayes.cs.ucla.edu/WHY/</a>｜官方目录 PDF：<a href="https://www.cs.ucla.edu/~kaoru/book5p/toc.pdf" target="_blank" rel="noopener">toc.pdf</a>｜第 1 章试读 PDF：<a href="https://bayes.cs.ucla.edu/WHY/why-ch1.pdf" target="_blank" rel="noopener">why-ch1.pdf</a></li>
+            <li>官方勘误页：<a href="https://bayes.cs.ucla.edu/WHY/errata-pages-PearlMackenzie_BookofWhy_Final.pdf" target="_blank" rel="noopener">errata.pdf</a>｜中文版馆藏：<a href="https://jp.tfswufe.edu.cn/opac/book/de7fc3c5fba853a6f129c1103796147d" target="_blank" rel="noopener">馆藏书目</a></li>
+            <li>Huntington-Klein (2022) <em>JEM</em> 书评 PDF：<a href="https://ftp.cs.ucla.edu/pub/stat_ser/huntington-klein-jem-june2022.pdf" target="_blank" rel="noopener">huntington-klein-jem-june2022.pdf</a>（DOI: <a href="https://doi.org/10.1080/1350178X.2022.2088085" target="_blank" rel="noopener">10.1080/1350178X.2022.2088085</a>）</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Chen & Xu -->
+      <article class="book-card" id="book-chenxu">
+        <div class="book-header">
+          <div class="book-title-wrap">
+            <div class="book-badge-row">
+              <span class="badge badge-num">原书单 ⑨</span>
+              <span class="badge badge-sage">中文原著</span>
+              <span class="badge badge-warn">仅限官方教材页与目录</span>
+            </div>
+            <h3 class="book-title">《社会科学中的因果推断》（中文原著）</h3>
+            <p class="book-meta">陈云松、许琪 著（南京大学社会学院）｜北京大学出版社 2024-10（ISBN 9787301356173）｜当代社会研究方法丛书</p>
+          </div>
+        </div>
+
+        <div class="callout callout-note">
+          <div class="callout-title">阅读范围说明</div>
+          <p>本书<strong>未取得任何正文、前言、案例、习题原文或学术书评</strong>。以下介绍仅依据南京大学社会学院官方教材页简介、两处逐节一致的目录及馆藏并列题名，不超出目录层级推演书内观点。</p>
+        </div>
+
+        <div class="book-block-label">可核主张与结构（据官方简介与目录）</div>
+        <p>据南京大学社会学院官方教材页简介，本书围绕“如何从统计相关中剥离因果关系”这一核心难点，<strong>以潜在结果模型和因果图为双理论基础</strong>，介绍常用因果推断方法的原理、适用条件与 Stata 软件实现，并随书配有习题、答案和数据包。</p>
+
+        <div class="book-grid">
+          <div>
+            <div class="book-block-label">目录可见的方法谱系</div>
+            <ul>
+              <li><strong>理论基础（上编）</strong>：导论（内生性）、第 1 章因果推断简史、第 2 章反事实与潜在结果模型（含干预效应、可忽略性假定）、第 3 章因果图（含概念要素、理论逻辑、内生性）。</li>
+              <li><strong>控制与匹配（第 4–7 章）</strong>：线性回归（模型设定假定、条件独立假定、因果效应异质性）、匹配、倾向值匹配（含敏感性分析）、倾向值细分与加权（独立成章）。</li>
+              <li><strong>准实验与进阶（第 8–12 章）</strong>：工具变量（含局部平均干预效应 LATE）、断点回归、面板数据（短/长/动态）、双重差分（含方法拓展）、合成控制（含方法拓展），每章末节设 Stata 命令。</li>
+            </ul>
+          </div>
+          <div>
+            <div class="book-block-label">适用边界</div>
+            <ul>
+              <li>从目录架构看，本书定位为兼顾原理、适用条件与 Stata 操作的中文教材。</li>
+              <li>具体案例内容、命令细节与习题质量未核实，选用前宜先阅览样章。</li>
+              <li>各类方法依赖的识别假定（如可忽略性、平行趋势、排除性限制、断点连续性）均不能仅凭回归显著性判断成立。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="book-block-label">本文应用：AI 作业情境</div>
+        <p>对照目录章节顺序可理清实操节点：第 2 章对应写清潜在结果与可忽略性假定；第 4 章提醒报告异质性分析；若无法随机分组而只有观察数据，可按第 5–7 章搭配匹配、加权与敏感性分析；若已随机分配权限但存在未按分组使用的情况，第 8 章关于工具变量与 <strong>LATE</strong> 的框架提示我们区分权限效应与依从者效应。</p>
+
+        <div class="book-sources">
+          <strong>出处链接：</strong>
+          <ul>
+            <li>南京大学社会学院官方教材页：<a href="https://sociology.nju.edu.cn/15/02/c17645a791810/pagem.htm" target="_blank" rel="noopener">sociology.nju.edu.cn（一）</a>｜<a href="https://sociology.nju.edu.cn/22/8a/c63949a795274/pagem.htm" target="_blank" rel="noopener">sociology.nju.edu.cn（二）</a></li>
+            <li>目录核对（两处逐节一致）：<a href="https://www.books.com.tw/products/CN12024722" target="_blank" rel="noopener">博客来</a>｜<a href="https://www.tenlong.com.tw/products/9787301356173" target="_blank" rel="noopener">天珑书店</a></li>
+            <li>对外经贸大学馆藏记录（并列题名）：<a href="https://opac.uibe.edu.cn/opac/book/53c91fb762d6bdaa1b042ef7a7aa66b2" target="_blank" rel="noopener">opac.uibe.edu.cn</a></li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- Part 4: Argumentation & Reporting -->
+    <section id="part-4">
+      <h2><span class="part-tag">第四部分</span>论证逻辑与报告写作</h2>
+
+      <!-- Weston -->
+      <article class="book-card" id="book-weston">
+        <div class="book-header">
+          <div class="book-title-wrap">
+            <div class="book-badge-row">
+              <span class="badge badge-num">原书单 ④</span>
+              <span class="badge badge-scope">中文目录与序言 · 英文第3版部分正文</span>
+            </div>
+            <h3 class="book-title">《论证逻辑入门：如何让你的思考与写作清晰严谨（第五版）》</h3>
+            <p class="book-meta">安东尼·韦斯顿 著｜金城出版社 2025-03（ISBN 9787515526577，译自 Hackett 第 5 版 2017/2018）｜英文第 6 版 2026-09 已出，第 5 版停印</p>
+          </div>
+        </div>
+
+        <div class="book-block-label">独特主张与推理依据</div>
+        <p>本书定位是<strong>规则手册而非厚重教科书</strong>，用 50 条编号规则指导读者把想法组织成可检视的论证：区分前提与结论、理顺顺序、从可靠前提出发、用语前后一致（规则 1–6）；再分别给出举例、类比、诉诸权威、因果论证与演绎推理的检验规则（规则 7–28）；进而过渡到详论、议论文与口头/公共辩论。第五版新增第十章“公共辩论”六条规则（中文版第五版序言）。</p>
+
+        <div class="book-grid">
+          <div>
+            <div class="book-block-label">可定位规则与实例</div>
+            <ul>
+              <li><strong>规则 9“背景率可能很关键”与规则 10“慎重对待统计数字”</strong>：只报“多少人满意”没有意义，必须交代“有多少人试过”作为基线分母。（Slapdash Services、百慕大三角、1936 年《文学文摘》民调偏倚与《罗密欧与朱丽叶》等例读自英文<strong>第 3 版</strong>第 14–15 页，第 5 版是否原样保留未核。）</li>
+              <li><strong>规则 18–21 因果论证链（中文第 5 版目录）</strong>：因果论证始于关联 → 一种关联可能有多种解释 → 寻求最有可能的解释，对应实证论文的“发现相关—排查替代解释—审慎结论”。</li>
+              <li><strong>规则 34–39 议论文写作（目录）</strong>：开门见山、提出明确主张、按提纲论证、详述并驳斥反对意见、搜集反馈、保持谦虚。</li>
+            </ul>
+          </div>
+          <div>
+            <div class="book-block-label">适用边界</div>
+            <ul>
+              <li>这是一本<strong>逻辑与议论文写作</strong>规则手册，不处理抽样方差、计量识别或统计检验；规则 18–21 是逻辑清单，不是 DAG、IV 或 DID。</li>
+              <li>第 5 版 50 条规则的逐条英文字句未读，具体例证均注明来源版次。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="book-block-label">本文应用：AI 作业情境</div>
+        <p>当有人说“班里有 20 个用 AI 的学生拿了高分，所以 AI 有效”时，调用<strong>规则 9（背景率）</strong>追问：总共多少人用了 AI？没用 AI 的人里拿高分的比例是多少？调用<strong>规则 19–20（多种解释）</strong>，在讨论段主动列出多种竞争性解释：原有基础更强（混杂）、作业分数只测到人机代工（代理指标偏差）、使用 AI 改善了理解（可能机制）。</p>
+
+        <div class="book-sources">
+          <strong>出处链接：</strong>
+          <ul>
+            <li>中文第 5 版馆配页（中文目录与第五版序言）：<a href="http://zj.tsxcfw.com/bookshow.asp?id=2921350" target="_blank" rel="noopener">zj.tsxcfw.com</a>｜三民书局书目：<a href="https://www.sanmin.com.tw/product/index/014364064" target="_blank" rel="noopener">sanmin.com.tw</a></li>
+            <li>Hackett 官方第 5 版页：<a href="https://hackettpublishing.com/philosophy/a-rulebook-for-arguments-group" target="_blank" rel="noopener">第 5 版页</a>｜第 6 版页：<a href="https://hackettpublishing.com/a-rulebook-for-arguments-sixth-edition-g" target="_blank" rel="noopener">第 6 版页</a></li>
+            <li>英文第 3 版 PDF（第 14–15 页案例原文）：<a href="https://tiffanydimatteo.weebly.com/uploads/3/0/4/4/30448982/a_rulebook_for_arguments__3rd_ed_.pdf" target="_blank" rel="noopener">Rulebook 3rd ed. PDF</a></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Morrow & Weston -->
+      <article class="book-card" id="book-morrow">
+        <div class="book-header">
+          <div class="book-title-wrap">
+            <div class="book-badge-row">
+              <span class="badge badge-num">原书单 ⑤</span>
+              <span class="badge badge-scope">英文第3版目录 · 配套练习9.5样例 · 中文目录前段</span>
+            </div>
+            <h3 class="book-title">《逻辑是练出来的：论证与批判性思考方法训练》</h3>
+            <p class="book-meta">大卫·莫罗、安东尼·韦斯顿 著｜金城出版社 2025-06（ISBN 9787515527673）｜英文原版：<em>A Workbook for Arguments</em>, 3rd ed., Hackett 2019</p>
+          </div>
+        </div>
+
+        <div class="book-block-label">独特主张与推理依据</div>
+        <p>本书收入《论证逻辑入门》第 5 版全文，在其上建立<strong>“规则—练习—示范答案（model responses）”</strong>的训练闭环（Hackett 第 3 版官方页）。只读规则未必能形成批判性思考习惯，需要借助真实素材（报纸、文学、电影、演讲视频、政策辩论）动手拆解，再对照示范答案理解评价标准。</p>
+
+        <div class="book-grid">
+          <div>
+            <div class="book-block-label">可定位练习与活动</div>
+            <ul>
+              <li><strong>配套练习 9.5（官方配套站样例）</strong>：专门训练<strong>评价口头论证</strong>。样例中要求学生观看演讲视频（如 Steve Forbes 关于选举与信贷危机的演讲），按规则评估开场吸引力、肢体互动、路标提示（signposting）、主张与视觉辅助、收束等，并明确说明“只按口语呈现评分，不评论证本身对错”。</li>
+              <li><strong>第三部分代表性活动（英文第 3 版目录）</strong>：包含“重构科学推理”“分析科学推理中的论证”“识别误导性统计”“伪相关解释练习”“同行互评工作坊”“论证导图工作坊”等。</li>
+            </ul>
+          </div>
+          <div>
+            <div class="book-block-label">适用边界</div>
+            <ul>
+              <li>本书是配套练习册，规则来源于原书单 ④；素材多为通识与公共议题，不涉及经管回归表或因果识别策略。</li>
+              <li>中英文活动数量与细目对应尚未核清，使用中文版教学时须以手头实书目录为准。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="book-block-label">本文应用：AI 作业情境</div>
+        <p>研讨课上可把“AI 作业分数更高”的短报道发给学生，先拆成“前提—结论”形式，再用“伪相关解释练习”要求每人写出三种竞争性解释；在组会汇报点评中借鉴练习 9.5 的做法，<strong>把“口头呈现是否清晰”与“研究论证是否成立”分开评分</strong>，避免流畅表达掩盖薄弱设计。</p>
+
+        <div class="book-sources">
+          <strong>出处链接：</strong>
+          <ul>
+            <li>Hackett 第 3 版官方页：<a href="https://hackettpublishing.com/student-writing-guides/a-workbook-for-arguments-a-complete-course-in-critical-thinking-third-edition" target="_blank" rel="noopener">hackettpublishing.com</a>｜英文第 3 版目录 PDF：<a href="https://www.hackettpublishing.com/pdfs/WorkbookForArguments_3rdEd_TOC.pdf" target="_blank" rel="noopener">Workbook TOC PDF</a></li>
+            <li>官方配套站示范答案（练习 9.5，评价口头论证）：<a href="https://hackettpublishing.com/workbookforarguments/exercise_set_9-5.html" target="_blank" rel="noopener">exercise_set_9-5.html</a></li>
+            <li>伪相关辅助资源（Chapter V）：<a href="http://www.tylervigen.com/spurious-correlations" target="_blank" rel="noopener">spurious-correlations</a>｜中文版三民书目：<a href="https://www.sanmin.com.tw/product/index/014604482" target="_blank" rel="noopener">sanmin.com.tw</a></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Galvan & Pyrczak -->
+      <article class="book-card" id="book-galvan">
+        <div class="book-header">
+          <div class="book-title-wrap">
+            <div class="book-badge-row">
+              <span class="badge badge-num">原书单 ⑩</span>
+              <span class="badge badge-scope">中文前言与191条准则目录 · 英文第9版目录</span>
+            </div>
+            <h3 class="book-title">《实证研究报告写作：初学者应该严格遵守的191个准则（第9版）》</h3>
+            <p class="book-meta">梅丽莎·C. 加尔万、弗雷德·皮尔查克 著｜新华出版社 2026-01（ISBN 9787516682296）｜英文第 9 版：Routledge 2023（ISBN 9781032136806）</p>
+          </div>
+        </div>
+
+        <div class="book-block-label">独特主张与推理依据</div>
+        <p>本书假定读者<strong>已完成选题、研究设计与数据分析</strong>，只专注最后一公里——把实证工作写成符合同行评议期刊体裁规范的报告（中文版前言）。两位作者从广泛阅读社会科学期刊的经验出发，把标题、摘要、引言与文献综述、定义、方法、结果、讨论、参考文献及质性/混合方法部分，拆解为可逐条核对的祈使式准则。初学者严格遵守能减少低级失误，有经验的作者可按需灵活调整。</p>
+
+        <div class="book-grid">
+          <div>
+            <div class="book-block-label">可定位准则（来自中文目录）</div>
+            <ul>
+              <li><strong>研究假设与用语（第 2 章）</strong>：2.12 避免随意使用“显著/显著性”，2.13 <strong>避免使用“证明”</strong>；变量按出现或测量顺序排列。</li>
+              <li><strong>定义与局限（第 7–8 章）</strong>：概念性定义应能区别于相关概念（7.4），操作性定义要具体到可重复（7.7、7.11）；区分<strong>局限性（limitations）与研究界限（delimitations）</strong>（8.4）。</li>
+              <li><strong>方法、结果与讨论（第 9–12 章）</strong>：区分<strong>随机选择与随机分配</strong>（10.3），交代对照组条件（10.7）与样本流失（10.9）；结果先报描述统计再报推断统计（11.8）；讨论段<strong>不宜引入新数据或新参考文献</strong>（12.7）。</li>
+              <li><strong>质性/混合报告与参考文献（第 14–15 章）</strong>：说明选质性理由、交代研究者自身位置（14.4）；参考文献表与正文引文交叉核对（15.6–15.7）。</li>
+            </ul>
+          </div>
+          <div>
+            <div class="book-block-label">适用边界</div>
+            <ul>
+              <li>本书<strong>不教选题、因果识别或统计计算</strong>，也不替代具体期刊或 APA 的格式手册。</li>
+              <li>准则归纳自英文社会科学期刊常规（以 APA 体系为主），投递中文经管期刊时需按目标期刊体例调整。</li>
+              <li>英文第 9 版逐条原文及附录二正文未读，仅核对中文目录与 Routledge 附录题名。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="book-block-label">本文应用：AI 作业情境</div>
+        <p>成文时可用本书准则逐项核对：假设里不用“证明 AI 提升学习能力”；在方法段按准则 10.3 明确写出这是<strong>“面向选课学生的随机分配权限”</strong>而非全校随机抽样；按准则 10.9 报告隔周闭卷小测的缺考与流失情况；讨论段遵守准则 12.7，不突然塞入前文未提的新文献来强行解释意外结果。</p>
+
+        <div class="book-sources">
+          <strong>出处链接：</strong>
+          <ul>
+            <li>中文版前言与 191 条准则目录（转载页）：<a href="https://www.diaifu.net/post/57614.html" target="_blank" rel="noopener">diaifu.net</a>｜四川省图书馆馆配：<a href="https://opac.cdclib.cn/opac/book/1005005543" target="_blank" rel="noopener">opac.cdclib.cn</a></li>
+            <li>Routledge 第 9 版官方页（DOI: <a href="https://doi.org/10.4324/9781003230410" target="_blank" rel="noopener">10.4324/9781003230410</a>）：<a href="https://www.routledge.com/Writing-Empirical-Research-Reports-A-Basic-Guide-for-Students-of-the-Social-and-Behavioral-Sciences/Galvan/p/book/9781032136806" target="_blank" rel="noopener">routledge.com</a></li>
+            <li>VitalSource 书目（合著者列示）：<a href="https://www.vitalsource.com/products/writing-empirical-research-reports-melisa-c-galvan-fred-pyrczak-v9781000961959" target="_blank" rel="noopener">vitalsource.com</a></li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- Synthesis -->
+    <section id="sec-synthesis">
+      <h2>互补、差异与本文综合判断</h2>
+      <p>把十本教材放在一起，关键在于看清它们在<strong>互补关系</strong>与<strong>取向差异</strong>上的真实边界，避免拿一本书去解决它本不涵盖的问题。</p>
+
+      <div class="table-wrap">
+        <div class="table-caption">表 4　十本教材的跨书互补与有依据的取向差异</div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:19%;">核心判断维度</th>
+              <th style="width:30%;">互补关系（如何接力）</th>
+              <th style="width:30%;">有依据的差异与侧重</th>
+              <th style="width:21%;">常见误用（应避免）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 问题与指标界定</strong></td>
+              <td>② 克雷斯维尔定清构念与场景；① 林岳彦（8.4）追问测到的处理是不是真正的处理；⑩ 加尔万区分概念性定义与可重复的操作性定义。</td>
+              <td>② 面向开题结构与研究路向选择；⑩ 假定已完成分析，只规范落笔；① 从因果识别失效角度审视处理定义。</td>
+              <td>未区分“作业分”和“独立新题指标”就急于跑回归。</td>
+            </tr>
+            <tr>
+              <td><strong>2. 数据、分布与变异</strong></td>
+              <td>⑧ 格里菲斯建立图表伦理与离散度直觉；⑥ 波德拉克引入测量、抽样模拟与基率更新；③ 马丁区分不依赖模型的描述与依赖设定的参数。</td>
+              <td>⑧ 偏零基础视觉脚手架；⑥ 偏计算模拟与心理学实验可复现；③ 偏社会学式的模型设定批判。</td>
+              <td>只报平均数和截断纵轴图；把模型参数当成客观常量。</td>
+            </tr>
+            <tr>
+              <td><strong>3. 从观察到干预</strong></td>
+              <td>⑦ 珀尔/麦肯齐用因果之梯区分关联、干预与反事实；① 林岳彦强调特性分布平衡与边界；⑨ 陈/许（据目录）提供双基础与 Stata 目录。</td>
+              <td>⑦ 突出图模型、前门准则与 do 演算；① 突出特性分布平衡与 RCT/统计学局限；⑨ 突出教科书式条件与软件对应。</td>
+              <td>把“分布平衡”等同于已识别因果；认为画张 DAG 就替代了外生设计。</td>
+            </tr>
+            <tr>
+              <td><strong>4. 误差、检验与复现</strong></td>
+              <td>③ 马丁拆解计算、推断与质问三层误差；⑥ 波德拉克用 NHST 拆解、功效与预注册守住可复现；⑨（据目录）单列敏感性分析。</td>
+              <td>③ 聚焦“别被错模型误导”；⑥ 聚焦“别被低功效和选择性报告误导”。两者角度不同但相互补充。</td>
+              <td>误以为 p &lt; 0.05 即证实理论，忽略样本流失与多重尝试。</td>
+            </tr>
+            <tr>
+              <td><strong>5. 论证与报告落笔</strong></td>
+              <td>④ 韦斯顿给出可查号规则（背景率、多解释）；⑤ 莫罗/韦斯顿把规则练成反馈机制；⑩ 加尔万约束学术体裁与用词（避免“证明”）。</td>
+              <td>④⑤ 面向议论文、公共辩论与口头呈现；⑩ 专攻实证期刊报告体裁。两者均不能替代因果识别设计。</td>
+              <td>用流畅演讲掩盖弱设计；讨论段突兀引入新数据或新文献。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>本文综合判断</h3>
+      <p>以下三条是本文在并读十本书后提出的综合判断，不代表十位作者各自表达过相同的原话：</p>
+      <ul>
+        <li><strong>观察关联不能直接等同于因果效应：</strong>在经管实证里，只要研究问题涉及“如果改变某项做法或政策会怎样”，就必须补足研究设计或明示不可检验的识别假设，而不能只靠扩大样本量。</li>
+        <li><strong>研究设计优先于估计量复杂度：</strong>在回归前先检查遗漏变量、代理指标偏离和自选择机制；当比较基础本身存在严重偏倚时，仅靠更换非线性模型或复杂设定很难补救。</li>
+        <li><strong>克制表述是研究可信度的一部分：</strong>在报告里清楚交代测量边界、不依从情况、样本流失与不确定性，避免用“证明”或过度外推掩盖证据限度，更便于同行复核与后续研究接力。</li>
+      </ul>
+    </section>
+
+    <!-- Checklist -->
+    <section id="sec-checklist">
+      <h2>实证研究操作自查清单（研究生论文与课程设计可用）</h2>
+      <div class="table-wrap">
+        <div class="table-caption">表 5　从开题到投稿的五阶段自查要点（对应原书单编号）</div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:16%;">阶段</th>
+              <th style="width:46%;">动手前必问的核心问题</th>
+              <th style="width:20%;">主要参考书目</th>
+              <th style="width:18%;">对应 AI 情境核查</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>一、立题与定义</strong></td>
+              <td>是否用一句话写清自变量、因变量、控制变量与场景？概念定义与操作测量是否对得上？</td>
+              <td>② 第 5–7 章；⑩ 第 7 章</td>
+              <td>分清“作业分”与“独立新题指标”</td>
+            </tr>
+            <tr>
+              <td><strong>二、描述与分布</strong></td>
+              <td>是否展示了不依赖模型的均值、离散度（SD/IQR）与基线比例？坐标轴是否从零起步或显式标注？</td>
+              <td>⑧ 第 1、3 章；③ 第 1 章；④ 规则 9</td>
+              <td>并报两组分数分布与高低分段差异</td>
+            </tr>
+            <tr>
+              <td><strong>三、设计与识别</strong></td>
+              <td>比较凭什么成立？是随机分配还是观察数据？是否误控了处理后的中介/碰撞变量？平衡之外还有无未观测混杂？</td>
+              <td>⑦ 第 1、4 章；① 1.3 与第 8 章；⑨ 第 2–3 章</td>
+              <td>按原分配权限比较（ITT），不删改不依从者</td>
+            </tr>
+            <tr>
+              <td><strong>四、检验与复现</strong></td>
+              <td>结果翻转时，是计算错、抽样错还是模型误设？是否报了效应量、置信区间、功效与样本流失？</td>
+              <td>③ 第 1 章；⑥ 第 8–10、18 章；⑩ 准则 10.9</td>
+              <td>报告闭卷小测缺考率与预设主结果指标</td>
+            </tr>
+            <tr>
+              <td><strong>五、论证与报告</strong></td>
+              <td>是否写出了多种替代解释并逐一回应？是否删掉了“证明”与无依据外推？讨论段有无突兀引入新数据？</td>
+              <td>④ 规则 18–21；⑤ 配套练习；⑩ 第 2、12 章</td>
+              <td>结论限定在本课程、当前题型与权限政策内</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p><strong>《如何做好一项实证研究》——十本教材的核心思想与研究判断</strong><br>
+      原书单来源：<a href="https://mp.weixin.qq.com/s/-jhLRpKo24wQgjy9VdJgUA" target="_blank" rel="noopener">公众号書將第 207 期原文（①–⑩）</a>。点击文中链接可直达对应出版页、试读或目录；各书实际阅读范围见表 2。</p>
+    </footer>
+  </main>
+</div>
+
+<button class="back-top" id="backTop" type="button" title="返回顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  function toggleToc() {
+    document.getElementById('sidebar').classList.toggle('open');
+  }
+
+  document.querySelectorAll('.toc-list a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      document.getElementById('sidebar').classList.remove('open');
+    });
+  });
+
+  const backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 400) {
+      backTop.classList.add('visible');
+    } else {
+      backTop.classList.remove('visible');
+    }
+  }, { passive: true });
+
+  const tocLinks = Array.from(document.querySelectorAll('.toc-list a'));
+  const targets = tocLinks
+    .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window && targets.length) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          const id = '#' + entry.target.id;
+          tocLinks.forEach(function (a) {
+            a.classList.toggle('active', a.getAttribute('href') === id);
+          });
+        }
+      });
+    }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+
+    targets.forEach(function (el) { observer.observe(el); });
+  }
+</script>
+</body>
+</html>

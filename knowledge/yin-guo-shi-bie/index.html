@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>因果识别 · 如何做好一项实证研究 · 张剑</title>
+  <meta name="description" content="用一次 24 人的课堂随机分组模拟走完实证研究的六步：定问题、随机分组、算均分、看分布、读区间、写结论。附十本教材深度报告。">
+  <script src="../../assets/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=22">
+  <style>
+    .video-page { padding: 34px 0 64px; }
+    .video-shell { max-width: 1080px; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--accent);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .back-link:hover { color: var(--accent-hover); text-decoration: underline; }
+    .video-head { margin: 24px 0 22px; }
+    .video-head .eyebrow { margin-bottom: 10px; }
+    .video-head h1 {
+      margin: 0 0 12px;
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .video-summary {
+      max-width: 760px;
+      margin: 0;
+      color: var(--text);
+      font-size: clamp(15.5px, 1.4vw, 18px);
+      line-height: 1.75;
+    }
+    .video-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      font-family: var(--sans);
+      font-size: 12.5px;
+    }
+    .video-meta span,
+    .video-meta a {
+      padding: 4px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .video-meta a { color: var(--accent); font-weight: 650; }
+    .video-meta a:hover { border-color: var(--accent); }
+    .player-card {
+      padding: 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    .player-card video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 6px;
+      background: #111812;
+    }
+    .video-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 12px 4px 2px;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .download-link {
+      color: var(--accent);
+      font-weight: 650;
+      text-underline-offset: 3px;
+    }
+    .video-notes {
+      margin-top: 26px;
+      padding: 24px 28px 26px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .video-notes h2 {
+      margin: 0 0 10px;
+      font-size: 23px;
+      line-height: 1.35;
+    }
+    .video-notes > p {
+      max-width: 760px;
+      margin: 0;
+      color: var(--text);
+      font-size: 15.5px;
+      line-height: 1.8;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 20px 0 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: steps;
+    }
+    .steps li {
+      position: relative;
+      padding: 15px 15px 14px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--surface-soft);
+      counter-increment: steps;
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .steps li b {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--accent);
+      font-weight: 650;
+    }
+    .steps li b::before {
+      content: "0" counter(steps) "  ";
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+    }
+    .steps li span { color: var(--text); }
+    .report-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      padding: 22px 26px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: var(--surface);
+      text-decoration: none;
+    }
+    .report-card:hover { border-color: var(--accent); }
+    .report-card h2 {
+      margin: 0 0 6px;
+      color: var(--ink);
+      font-size: 21px;
+      line-height: 1.4;
+    }
+    .report-card p {
+      max-width: 640px;
+      margin: 0;
+      color: var(--text);
+      font-size: 14.5px;
+      line-height: 1.75;
+    }
+    .report-cta {
+      flex: 0 0 auto;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 650;
+    }
+    @media (max-width: 760px) {
+      .steps { grid-template-columns: 1fr; }
+      .video-notes { padding: 20px 18px 22px; }
+    }
+  </style>
+</head>
+<body class="home-page">
+  <header class="site-header">
+    <nav class="site-nav" aria-label="主导航">
+      <div class="container nav-inner">
+        <a class="site-brand" href="../../">张剑 <span>/ Jian Zhang</span></a>
+        <div class="nav-links">
+          <a href="../../">首页</a>
+          <a href="../../cv/">个人简历</a>
+          <a href="../../courses/">课程中心</a>
+          <a href="../" aria-current="page">知识学习</a>
+          <a href="../../tools/">小工具</a>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换主题"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.9 4.9l1.4 1.4"/><path d="M17.7 17.7l1.4-1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.9 19.1l1.4-1.4"/><path d="M17.7 6.3l1.4 1.4"/></svg></button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="video-page" id="main-content">
+    <div class="container video-shell">
+      <a class="back-link" href="../">← 返回知识学习</a>
+
+      <header class="video-head">
+        <p class="eyebrow">Knowledge · 课堂视频</p>
+        <h1>因果识别 · 如何做好一项实证研究</h1>
+        <p class="video-summary">24 名学生随机抽签分成两组，一组在练习阶段可以用 AI 助教，一组独立做题。一周后统一闭卷测新题，两组均分差 5.50 分。这个差能不能读成 AI 的作用，要沿着备份分组、算均分、看分布、读区间一步步判断。</p>
+        <div class="video-meta" aria-label="视频信息">
+          <span>08:36</span>
+          <span>1920 × 1080</span>
+          <span>中文讲解</span>
+          <a href="#report">配套十本教材报告 ↓</a>
+        </div>
+      </header>
+
+      <section class="player-card" aria-label="视频播放">
+        <video controls preload="metadata" poster="videos/causal-identification-poster.jpg" aria-label="如何做好一项实证研究，课堂详讲版">
+          <source src="videos/causal-identification-deep.mp4" type="video/mp4">
+          您的浏览器不支持 HTML5 视频播放，请直接下载 <a href="videos/causal-identification-deep.mp4">课堂详讲版视频</a> 观看。
+        </video>
+        <div class="video-toolbar">
+          <span>如播放不流畅，可下载后本地观看。</span>
+          <a class="download-link" href="videos/causal-identification-deep.mp4" download>下载 MP4 视频</a>
+        </div>
+      </section>
+
+      <section class="video-notes" aria-labelledby="notes-title">
+        <h2 id="notes-title">这段视频走完的六步</h2>
+        <p>用一次课堂模拟把实证研究的主线走一遍：先定清楚测什么，再让两组从公平的起点出发，然后读原始分数、均值、分布与区间，最后把结果和下一步写进结论。</p>
+        <ol class="steps">
+          <li><b>定问题</b><span>开放练习阶段的 AI 权限，会不会改变一周后独立闭卷新题的平均分。</span></li>
+          <li><b>随机分组</b><span>24 人抽签成两组，各 12 人，同时保存原始分组名单与先修成绩。</span></li>
+          <li><b>算均分</b><span>允许组 81.67 分，对照组 76.17 分，均分差 5.50 分。</span></li>
+          <li><b>看分布</b><span>两组分数大幅重叠，均分差讲的是整组的平均水平，单个同学各有高低。</span></li>
+          <li><b>读区间</b><span>标准误 3.06 分，95% 置信区间负 0.85 到正 11.85 分，跨过 0 分。</span></li>
+          <li><b>写结论</b><span>说清平均影响仍有不确定性，下一步扩样、按先修成绩分层、统一闭卷复测。</span></li>
+        </ol>
+      </section>
+
+      <a class="report-card" id="report" href="report.html">
+        <div>
+          <h2>配套报告 · 十本教材的核心思想与研究判断</h2>
+          <p>把实证研究拆成一道道具体判断，对照十本教材看各自的写法、分寸与短板，每本书都注明实际读到的范围。文末附研究生论文与课程设计的操作自查清单。</p>
+        </div>
+        <span class="report-cta">阅读报告 →</span>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>由 GitHub Pages 托管</span>
+      <div class="footer-links">
+        <a href="https://github.com/jefeerzhang" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://orcid.org/0000-0002-8024-5483" target="_blank" rel="noopener">ORCID</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-toggle");
+      if (!btn || !window.Theme) return;
+      btn.addEventListener("click", function () { window.Theme.toggle(); });
+    })();
+  </script>
+</body>
+</html>

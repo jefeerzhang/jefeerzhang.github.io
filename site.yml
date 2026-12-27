@@ -211,6 +211,15 @@ sections:
         shell: none
         status: live
 
+      - id: yin-guo-shi-bie
+        path: /knowledge/yin-guo-shi-bie/
+        title: 因果识别 · 如何做好一项实证研究
+        summary: 用一次 24 人的课堂随机分组模拟走完实证研究六步,附十本教材深度报告。
+        tag: 课堂视频
+        meta: 视频 8 分 36 秒 · 十本教材报告 · 入门 → 实战
+        shell: knowledge-shell-index-only
+        status: live
+
   - id: tools
     path: /tools/
     intro: 学术研究常用的小工具合集。
