@@ -220,6 +220,15 @@ sections:
         shell: knowledge-shell-index-only
         status: live
 
+      - id: li-wei-tui-chu
+        path: /knowledge/li-wei-tui-chu/
+        title: 礼为何退出了日常 · 从三纲五常到契约社会
+        summary: 从酒桌冷场、天价彩礼、职场服从测试说起,用一问一答讲清旧礼如何退出日常。附逐拍讲稿与一手溯源。
+        tag: 课堂视频
+        meta: 视频 9 分 22 秒 · 逐拍讲稿 · 从旧礼到契约
+        shell: knowledge-shell-index-only
+        status: live
+
   - id: tools
     path: /tools/
     intro: 学术研究常用的小工具合集。

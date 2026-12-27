@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>礼为何退出了日常 · 从三纲五常到契约社会 · 张剑</title>
+  <meta name="description" content="春节圆桌上，年轻人敬完酒就看手机，长辈也不发火了。旧规矩松了这么久，为什么大家还为酒桌、彩礼、服从测试吵得心累？本片用一问一答，从三纲五常讲到民法典，看清旧礼如何退出日常。">
+  <script src="../../assets/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=22">
+  <style>
+    .video-page { padding: 34px 0 64px; }
+    .video-shell { max-width: 1080px; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--accent);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .back-link:hover { color: var(--accent-hover); text-decoration: underline; }
+    .video-head { margin: 24px 0 22px; }
+    .video-head .eyebrow { margin-bottom: 10px; }
+    .video-head h1 {
+      margin: 0 0 12px;
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .video-summary {
+      max-width: 760px;
+      margin: 0;
+      color: var(--text);
+      font-size: clamp(15.5px, 1.4vw, 18px);
+      line-height: 1.75;
+    }
+    .video-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      font-family: var(--sans);
+      font-size: 12.5px;
+    }
+    .video-meta span,
+    .video-meta a {
+      padding: 4px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .video-meta a { color: var(--accent); font-weight: 650; }
+    .video-meta a:hover { border-color: var(--accent); }
+    .player-card {
+      padding: 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    .player-card video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 6px;
+      background: #FBEDE3;
+    }
+    .video-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 12px 4px 2px;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .download-link {
+      color: var(--accent);
+      font-weight: 650;
+      text-underline-offset: 3px;
+    }
+    .video-notes {
+      margin-top: 26px;
+      padding: 24px 28px 26px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .video-notes h2 {
+      margin: 0 0 10px;
+      font-size: 23px;
+      line-height: 1.35;
+    }
+    .video-notes > p {
+      max-width: 760px;
+      margin: 0;
+      color: var(--text);
+      font-size: 15.5px;
+      line-height: 1.8;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 20px 0 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: steps;
+    }
+    .steps li {
+      position: relative;
+      padding: 15px 15px 14px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--surface-soft);
+      counter-increment: steps;
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .steps li b {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--accent);
+      font-weight: 650;
+    }
+    .steps li b::before {
+      content: "0" counter(steps) "  ";
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+    }
+    .steps li span { color: var(--text); }
+    .report-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      padding: 22px 26px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: var(--surface);
+      text-decoration: none;
+    }
+    .report-card:hover { border-color: var(--accent); }
+    .report-card h2 {
+      margin: 0 0 6px;
+      color: var(--ink);
+      font-size: 21px;
+      line-height: 1.4;
+    }
+    .report-card p {
+      max-width: 640px;
+      margin: 0;
+      color: var(--text);
+      font-size: 14.5px;
+      line-height: 1.75;
+    }
+    .report-cta {
+      flex: 0 0 auto;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 650;
+    }
+    @media (max-width: 760px) {
+      .steps { grid-template-columns: 1fr; }
+      .video-notes { padding: 20px 18px 22px; }
+    }
+  </style>
+</head>
+<body class="home-page">
+  <header class="site-header">
+    <nav class="site-nav" aria-label="主导航">
+      <div class="container nav-inner">
+        <a class="site-brand" href="../../">张剑 <span>/ Jian Zhang</span></a>
+        <div class="nav-links">
+          <a href="../../">首页</a>
+          <a href="../../cv/">个人简历</a>
+          <a href="../../courses/">课程中心</a>
+          <a href="../" aria-current="page">知识学习</a>
+          <a href="../../tools/">小工具</a>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换主题"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.9 4.9l1.4 1.4"/><path d="M17.7 17.7l1.4-1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.9 19.1l1.4-1.4"/><path d="M17.7 6.3l1.4 1.4"/></svg></button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="video-page" id="main-content">
+    <div class="container video-shell">
+      <a class="back-link" href="../">← 返回知识学习</a>
+
+      <header class="video-head">
+        <p class="eyebrow">Knowledge · 课堂视频</p>
+        <h1>礼为何退出了日常 · 从三纲五常到契约社会</h1>
+        <p class="video-summary">春节圆桌上，年轻人敬完酒就看手机，长辈也不发火了。旧规矩松了这么久，为什么大家还为酒桌、彩礼、服从测试吵得心累？本片用一问一答，从三纲五常讲到民法典，看清旧礼怎样退出日常，以及今天该留下什么。</p>
+        <div class="video-meta" aria-label="视频信息">
+          <span>09:22</span>
+          <span>1280 × 720</span>
+          <span>中文讲解</span>
+          <a href="#report">配套讲稿 ↓</a>
+        </div>
+      </header>
+
+      <section class="player-card" aria-label="视频播放">
+        <video controls preload="metadata" poster="videos/li-wei-tui-chu-poster.jpg" aria-label="礼为何退出了日常，白板讲解">
+          <source src="videos/li-wei-tui-chu.mp4" type="video/mp4">
+          您的浏览器不支持 HTML5 视频播放，请直接下载 <a href="videos/li-wei-tui-chu.mp4">视频</a> 观看。
+        </video>
+        <div class="video-toolbar">
+          <span>如播放不流畅，可下载后本地观看。</span>
+          <a class="download-link" href="videos/li-wei-tui-chu.mp4" download>下载 MP4 视频</a>
+        </div>
+      </section>
+
+      <section class="video-notes" aria-labelledby="notes-title">
+        <h2 id="notes-title">全片走过的七段</h2>
+        <p>先问一句关我什么事，再回到旧礼的秩序里拆四层底盘，顺着生产关系、彩礼与契约讲清退出的机制，最后落到今天的春节圆桌。</p>
+        <ol class="steps">
+          <li><b>为什么要追问「礼」</b><span>酒桌冷场、天价彩礼、职场服从测试，牵动每个人的权利边界与退出代价。</span></li>
+          <li><b>旧礼与熟人秩序</b><span>旧礼是一张规范总包：差序格局、礼治秩序、共财经济单元。</span></li>
+          <li><b>四层底盘的松动</b><span>家族从生产单位变为生活单位，单位制托底，礼刑分离，日常演练场退场。</span></li>
+          <li><b>资本主义三重角色与彩礼案例</b><span>脱离人身依附而缺乏生产资料，关系走向货币化，彩礼返还回到法定尺度。</span></li>
+          <li><b>从身分到契约</b><span>梅因的判断：人格状态由契约取代，代价是处处留痕，防弊成本上升。</span></li>
+          <li><b>生产力、退出成本与新礼</b><span>退出成本沿五环节传导；民法典第 1043 条与人工智能生成内容标识办法划出新的界线。</span></li>
+          <li><b>结语：回到那张春节圆桌</b><span>剔除人身依附、等级压迫与服从测试，留下敬人、分寸、诚信与互惠。</span></li>
+        </ol>
+      </section>
+
+      <a class="report-card" id="report" href="jiang-gao.html">
+        <div>
+          <h2>配套讲稿 · 逐拍口播与一手溯源</h2>
+          <p>与成片配音、字幕逐字一致的 78 拍口播全文，按七段编排；文末列出理论原典、法规文件与统计报告，注明页码和条号。</p>
+        </div>
+        <span class="report-cta">阅读讲稿 →</span>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>由 GitHub Pages 托管</span>
+      <div class="footer-links">
+        <a href="https://github.com/jefeerzhang" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://orcid.org/0000-0002-8024-5483" target="_blank" rel="noopener">ORCID</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-toggle");
+      if (!btn || !window.Theme) return;
+      btn.addEventListener("click", function () { window.Theme.toggle(); });
+    })();
+  </script>
+</body>
+</html>
