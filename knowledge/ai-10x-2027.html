@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elad Gil：AI 10X in 2027 原文整理 · 张剑</title>
+  <meta name="description" content="逐节核对并整理 Elad Gil 发表在 X 与个人博客的《AI 10X in 2027》（24 节、12 张配图数据），重绘五组核心图表，标明社区笔记与中文二创帖差异。">
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/site.css?v=22">
+  <style>
+    :root {
+      --amber: #9a6522;
+      --amber-soft: #f6efe2;
+      --amber-line: #e0ccaa;
+      --slate: #3b5b7a;
+      --slate-soft: #eaf0f6;
+      --brick: #9c4237;
+      --brick-soft: #f8ecea;
+      --chart-grid: rgba(110, 101, 82, 0.22);
+    }
+    :root[data-theme="dark"] {
+      --amber: #d6a45b;
+      --amber-soft: #2a241b;
+      --amber-line: #52432e;
+      --slate: #89b0d4;
+      --slate-soft: #1f2a34;
+      --brick: #d87f74;
+      --brick-soft: #2e201f;
+      --chart-grid: rgba(168, 179, 172, 0.18);
+    }
+
+    .reading-wrap {
+      padding: 28px 0 64px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .breadcrumb a {
+      text-decoration: none;
+      color: var(--accent);
+    }
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    /* Hero */
+    .essay-hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 32px 36px 28px;
+      margin-bottom: 28px;
+    }
+    .essay-eyebrow {
+      margin: 0 0 10px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .essay-hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 3.2vw, 38px);
+      line-height: 1.22;
+      color: var(--ink);
+    }
+    .essay-subtitle {
+      margin: 0 0 18px;
+      font-size: 16.5px;
+      line-height: 1.75;
+      color: var(--text);
+      max-width: 760px;
+    }
+    .essay-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+    .source-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .source-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+    }
+    .source-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .source-btn.is-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    .source-btn.is-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--accent-ink);
+    }
+
+    /* Callout */
+    .callout {
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      border-left: 3.5px solid var(--accent);
+      background: var(--surface-soft);
+      margin: 0 0 28px;
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--text);
+    }
+    .callout.is-amber {
+      background: var(--amber-soft);
+      border-color: var(--amber-line);
+      border-left-color: var(--amber);
+    }
+    .callout-title {
+      margin: 0 0 6px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    .callout.is-amber .callout-title { color: var(--amber); }
+    .callout p { margin: 0 0 6px; }
+    .callout p:last-child { margin-bottom: 0; }
+    .callout code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(128, 128, 128, 0.12);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 16px 14px;
+    }
+    .kpi-val {
+      font-family: var(--display);
+      font-size: clamp(22px, 2.2vw, 28px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .kpi-label {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .kpi-note {
+      font-family: var(--sans);
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    /* Layout with sticky TOC */
+    .reading-layout {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .toc-box {
+      position: sticky;
+      top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 16px 14px;
+      font-family: var(--sans);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
+    .toc-box h2 {
+      margin: 0 0 10px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .toc-box ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .toc-box a {
+      display: block;
+      padding: 5px 8px;
+      border-radius: 5px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--text);
+      text-decoration: none;
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .toc-box a:hover,
+    .toc-box a.is-active {
+      background: var(--surface-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .toc-box .toc-sub {
+      padding-left: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Content sections */
+    .block-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-bottom: 22px;
+    }
+    .block-kicker {
+      margin: 0 0 4px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .block-card > h2 {
+      margin: 0 0 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: clamp(20px, 2.2vw, 25px);
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    .block-intro {
+      margin: 0 0 18px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    /* Charts */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .chart-panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .chart-panel.is-wide {
+      grid-column: 1 / -1;
+    }
+    .chart-panel h3 {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .chart-sub {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .chart-panel svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .chart-foot {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      border-top: 1px dashed var(--line);
+      padding-top: 7px;
+    }
+
+    /* Original 24 sections */
+    .sec-item {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .sec-item:first-of-type { padding-top: 4px; }
+    .sec-item:last-of-type {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .sec-num {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 22px;
+      padding: 0 7px;
+      border-radius: 4px;
+      background: var(--surface-deep);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .sec-title {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+    .sec-en {
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-left: 2px;
+    }
+    .sec-body {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.82;
+      color: var(--text);
+    }
+    .sec-body strong { color: var(--ink); }
+    .sec-list {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--text);
+    }
+    .sec-list li { margin-bottom: 4px; }
+    .quote-chip {
+      display: block;
+      margin: 10px 0 4px;
+      padding: 10px 14px;
+      border-left: 3px solid var(--slate);
+      background: var(--slate-soft);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+    .fig-tag {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 2px 9px;
+      border-radius: 4px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Comparison table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 8px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    table.diff-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      line-height: 1.55;
+      min-width: 560px;
+    }
+    .diff-table th,
+    .diff-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    .diff-table thead th {
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12.5px;
+      letter-spacing: 0.03em;
+    }
+    .diff-table tbody tr:last-child td { border-bottom: none; }
+    .diff-table td:first-child {
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .status-badge.ok {
+      background: var(--surface-deep);
+      color: var(--accent);
+    }
+    .status-badge.ext {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    /* Reference list */
+    .ref-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .ref-list li {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--paper);
+    }
+    .ref-list a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .ref-list a:hover { text-decoration: underline; }
+    .ref-note {
+      display: block;
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Mobile TOC collapse */
+    .toc-mobile {
+      display: none;
+      margin-bottom: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      font-family: var(--sans);
+      font-size: 13.5px;
+    }
+    .toc-mobile summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .toc-mobile ul {
+      list-style: none;
+      padding: 8px 0 2px;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+    .toc-mobile a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .reading-layout {
+        grid-template-columns: 1fr;
+      }
+      .toc-box { display: none; }
+      .toc-mobile { display: block; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .charts-grid { grid-template-columns: 1fr; }
+      .ref-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .essay-hero { padding: 22px 18px 20px; }
+      .block-card { padding: 20px 16px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    }
+  </style>
+</head>
+<body class="home-page">
+  <header class="site-header">
+    <nav class="site-nav" aria-label="主导航">
+      <div class="container nav-inner">
+        <a class="site-brand" href="../">张剑 <span>/ Jian Zhang</span></a>
+        <div class="nav-links">
+          <a href="../">首页</a>
+          <a href="../cv/">个人简历</a>
+          <a href="../courses/">课程中心</a>
+          <a href="./" aria-current="page">知识学习</a>
+          <a href="../tools/">小工具</a>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.9 4.9l1.4 1.4"/><path d="M17.7 17.7l1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.9 19.1l1.4-1.4"/><path d="M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="reading-wrap">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="./">知识学习</a>
+        <span>/</span>
+        <span>前沿阅读 · Elad Gil 原文整理</span>
+      </nav>
+
+      <header class="essay-hero">
+        <p class="essay-eyebrow">Primary Source Digest · 2026-12</p>
+        <h1>Elad Gil：AI 10X in 2027 · 原文整理</h1>
+        <p class="essay-subtitle">
+          2026 年 12 月 17 日，硅谷投资人、前 Twitter 与 Google 高管 Elad Gil 在 X 与个人博客同步发布长文《AI 10X acceleration in 2027》（博客标题为《AI 10X in 2027》）。本页直接对照原文 24 节正文与 12 张配图整理，重绘 5 组核心图表，并标明中文二创帖与原文的差异。
+        </p>
+        <div class="essay-meta">
+          <span class="meta-pill">原文发布：2026-12-17</span>
+          <span class="meta-pill">24 节正文 · 12 张配图</span>
+          <span class="meta-pill">X 浏览约 5,020 万 · 收藏 18.7 万</span>
+          <span class="meta-pill">整理核对：2026-12-28</span>
+        </div>
+        <div class="source-btns">
+          <a class="source-btn is-primary" href="https://x.com/eladgil/status/2133665154470683001" target="_blank" rel="noopener">查看 X 原帖 ↗</a>
+          <a class="source-btn" href="https://blog.eladgil.com/p/ai-10x-in-2027" target="_blank" rel="noopener">查看 Substack 博客原文 ↗</a>
+        </div>
+      </header>
+
+      <div class="callout is-amber" role="note">
+        <p class="callout-title">阅读前先说明两件事</p>
+        <p><strong>1. 不是 Google 官方文章：</strong>中文微信帖把 Elad Gil 称为「前 Twitter 与 Google 高管」，原文正文也仅在类比互联网巨头时提过一次 <code>Google</code>。这篇长文是 Elad Gil 本人的个人随想，副标题明确写着「很多判断可能会错（many probably wrong）」。</p>
+        <p><strong>2. X 社区笔记（Community Note）：</strong>X 原帖下方挂有社区笔记，指出作者在「企业重构」一节举了 <code>Cognition</code>（自述投资 9 次、第二大外部股东）、<code>Brain Co</code>（共同孵化、Gil Capital 共同领投 3,000 万美元 A 轮）和 <code>Long Lake</code>（早期投资人），但正文未披露这些利益关系。读到行业案例与监管观点时，请把可核验数据与作者立场分开看。</p>
+      </div>
+
+      <section class="kpi-grid" aria-label="原文配图关键数字">
+        <div class="kpi-card">
+          <div class="kpi-val">17×</div>
+          <div class="kpi-label">编程使用差距</div>
+          <div class="kpi-note">OpenAI 2025 报告：95 分位用户 vs 中位数员工消息量</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">500×</div>
+          <div class="kpi-label">Agent 工时增幅</div>
+          <div class="kpi-note">Anthropic 内部相对 2025 年秋（同期员工数 2.7×）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">9,800</div>
+          <div class="kpi-label">年化网安事件</div>
+          <div class="kpi-note">Bridgewater 60 天均值估算，2026 年 11 月</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">~5 个月</div>
+          <div class="kpi-label">开源 Agent 滞后周期</div>
+          <div class="kpi-note">OpenRouter：DeepSeek V4 相对 Opus 4.5 启动间隔</div>
+        </div>
+      </section>
+
+      <details class="toc-mobile">
+        <summary>页面目录（点击展开）</summary>
+        <ul>
+          <li><a href="#charts">核心图表重绘</a></li>
+          <li><a href="#part1">一、趋势与两道鸿沟（01–04）</a></li>
+          <li><a href="#part2">二、组织与 Agent 蜂群（05–07, 10, 12）</a></li>
+          <li><a href="#part3">三、安全债、弱 RSI 与收敛（08–09, 11, 13–14）</a></li>
+          <li><a href="#part4">四、科学、生物与硬件（15–19）</a></li>
+          <li><a href="#part5">五、AI Taste、开源与未来（20–24）</a></li>
+          <li><a href="#diff">原文与微信帖差异</a></li>
+          <li><a href="#refs">原文外链清单</a></li>
+        </ul>
+      </details>
+
+      <div class="reading-layout">
+        <aside class="toc-box" aria-label="目录导航">
+          <h2>本页目录</h2>
+          <ul>
+            <li><a href="#charts">五组核心图表</a></li>
+            <li><a href="#part1">一、趋势与两道鸿沟</a></li>
+            <li><a class="toc-sub" href="#s01">01–04 节</a></li>
+            <li><a href="#part2">二、组织与 Agent 蜂群</a></li>
+            <li><a class="toc-sub" href="#s05">05–07, 10, 12 节</a></li>
+            <li><a href="#part3">三、安全债、弱 RSI 与收敛</a></li>
+            <li><a class="toc-sub" href="#s08">08–09, 11, 13–14 节</a></li>
+            <li><a href="#part4">四、科学、生物与硬件</a></li>
+            <li><a class="toc-sub" href="#s15">15–19 节</a></li>
+            <li><a href="#part5">五、AI Taste、开源与未来</a></li>
+            <li><a class="toc-sub" href="#s20">20–24 节</a></li>
+            <li><a href="#diff">原文与微信帖差异</a></li>
+            <li><a href="#refs">原文外链清单</a></li>
+          </ul>
+        </aside>
+
+        <div>
+          <!-- 五组核心图表 -->
+          <section id="charts" class="block-card">
+            <p class="block-kicker">Key Data Visuals</p>
+            <h2>五组核心图表（依据原文配图重绘）</h2>
+            <p class="block-intro">以下 5 张图均用站内配色重绘，数据取自 Elad Gil 原文 12 张配图本身，方便离线与国内网络快速打开。</p>
+
+            <div class="charts-grid">
+              <!-- Chart 1: 2 Gaps -->
+              <article class="chart-panel is-wide">
+                <h3>图 1｜能力指数增长 vs 传播与扩散线性增长：两道鸿沟</h3>
+                <p class="chart-sub">对应原文第 02 节配图。能力按指数复利攀升，媒体传播呈中等线性斜率，真实部署扩散斜率更低。</p>
+                <svg viewBox="0 0 790 270" role="img" aria-label="AI 能力指数曲线与传播扩散线性曲线之间的认知鸿沟与部署鸿沟示意图">
+                  <!-- grid -->
+                  <line x1="60" y1="40" x2="540" y2="40" stroke="var(--chart-grid)" stroke-width="1"/>
+                  <line x1="60" y1="90" x2="540" y2="90" stroke="var(--chart-grid)" stroke-width="1"/>
+                  <line x1="60" y1="140" x2="540" y2="140" stroke="var(--chart-grid)" stroke-width="1"/>
+                  <line x1="60" y1="190" x2="540" y2="190" stroke="var(--chart-grid)" stroke-width="1"/>
+                  <!-- axes -->
+                  <line x1="60" y1="230" x2="545" y2="230" stroke="var(--line-strong)" stroke-width="1.5"/>
+                  <line x1="60" y1="230" x2="60" y2="28" stroke="var(--line-strong)" stroke-width="1.5"/>
+                  <text x="545" y="252" text-anchor="end" fill="var(--muted)" font-size="11" font-family="var(--sans)">时间 TIME →</text>
+                  <text x="20" y="130" transform="rotate(-90 20 130)" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--sans)">水平 LEVEL →</text>
+                  <!-- Diffusion line (green) -->
+                  <line x1="60" y1="230" x2="530" y2="195" stroke="var(--accent)" stroke-width="2.6"/>
+                  <circle cx="530" cy="195" r="4.5" fill="var(--accent)"/>
+                  <text x="542" y="193" fill="var(--accent)" font-size="12.5" font-weight="700" font-family="var(--sans)">AI 部署扩散</text>
+                  <text x="542" y="208" fill="var(--muted)" font-size="11" font-family="var(--sans)">线性 · 低斜率</text>
+                  <!-- Communication line (amber) -->
+                  <line x1="60" y1="230" x2="530" y2="138" stroke="var(--amber)" stroke-width="2.6"/>
+                  <circle cx="530" cy="138" r="4.5" fill="var(--amber)"/>
+                  <text x="542" y="136" fill="var(--amber)" font-size="12.5" font-weight="700" font-family="var(--sans)">AI 传播认知</text>
+                  <text x="542" y="151" fill="var(--muted)" font-size="11" font-family="var(--sans)">线性 · 中斜率</text>
+                  <!-- Capability curve (slate exponential) -->
+                  <path d="M 60 230 C 200 227, 360 218, 435 162 C 478 128, 505 85, 530 34" fill="none" stroke="var(--slate)" stroke-width="3"/>
+                  <circle cx="530" cy="34" r="4.5" fill="var(--slate)"/>
+                  <text x="542" y="34" fill="var(--slate)" font-size="12.5" font-weight="700" font-family="var(--sans)">AI 真实能力</text>
+                  <text x="542" y="49" fill="var(--muted)" font-size="11" font-family="var(--sans)">指数复合增长</text>
+                  <!-- gap brackets -->
+                  <line x1="686" y1="34" x2="686" y2="138" stroke="var(--slate)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <line x1="680" y1="34" x2="686" y2="34" stroke="var(--slate)" stroke-width="1.5"/>
+                  <line x1="680" y1="138" x2="686" y2="138" stroke="var(--slate)" stroke-width="1.5"/>
+                  <text x="694" y="82" fill="var(--ink)" font-size="11.5" font-weight="700" font-family="var(--sans)">认知鸿沟</text>
+                  <text x="694" y="97" fill="var(--muted)" font-size="10.5" font-family="var(--sans)">Understanding</text>
+
+                  <line x1="686" y1="142" x2="686" y2="195" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <line x1="680" y1="142" x2="686" y2="142" stroke="var(--amber)" stroke-width="1.5"/>
+                  <line x1="680" y1="195" x2="686" y2="195" stroke="var(--amber)" stroke-width="1.5"/>
+                  <text x="694" y="166" fill="var(--ink)" font-size="11.5" font-weight="700" font-family="var(--sans)">部署鸿沟</text>
+                  <text x="694" y="181" fill="var(--muted)" font-size="10.5" font-family="var(--sans)">Deployment</text>
+                </svg>
+                <p class="chart-foot">来源：Elad Gil 原文配图（第 02 节，概念示意图，非实测坐标）。</p>
+              </article>
+
+              <!-- Chart 2: OpenAI 17x -->
+              <article class="chart-panel">
+                <h3>图 2｜企业重度用户 vs 中位数员工消息量</h3>
+                <p class="chart-sub">95 分位前沿用户相对于中位数员工的倍数差（编程差距最大）。</p>
+                <svg viewBox="0 0 380 230" role="img" aria-label="OpenAI 2025 企业 AI 报告：各任务 95 分位与中位数用户消息量倍数">
+                  <!-- bars: max=17 -> width=210 -->
+                  <g font-family="var(--sans)" font-size="12">
+                    <text x="96" y="34" text-anchor="end" fill="var(--ink)" font-weight="600">编程 Coding</text>
+                    <rect x="106" y="21" width="210" height="18" rx="3" fill="var(--accent)"/>
+                    <text x="324" y="34" fill="var(--accent)" font-weight="700">17×</text>
+
+                    <text x="96" y="68" text-anchor="end" fill="var(--text)">写作与沟通</text>
+                    <rect x="106" y="55" width="136" height="18" rx="3" fill="var(--slate)"/>
+                    <text x="250" y="68" fill="var(--ink)" font-weight="600">11×</text>
+
+                    <text x="96" y="102" text-anchor="end" fill="var(--text)">分析与计算</text>
+                    <rect x="106" y="89" width="124" height="18" rx="3" fill="var(--slate)" opacity="0.86"/>
+                    <text x="238" y="102" fill="var(--ink)" font-weight="600">10×</text>
+
+                    <text x="96" y="136" text-anchor="end" fill="var(--text)">操作流程指导</text>
+                    <rect x="106" y="123" width="111" height="18" rx="3" fill="var(--slate)" opacity="0.74"/>
+                    <text x="225" y="136" fill="var(--ink)" font-weight="600">9×</text>
+
+                    <text x="96" y="170" text-anchor="end" fill="var(--text)">信息检索</text>
+                    <rect x="106" y="157" width="111" height="18" rx="3" fill="var(--slate)" opacity="0.74"/>
+                    <text x="225" y="170" fill="var(--ink)" font-weight="600">9×</text>
+
+                    <text x="96" y="204" text-anchor="end" fill="var(--text)">创意媒体</text>
+                    <rect x="106" y="191" width="99" height="18" rx="3" fill="var(--slate)" opacity="0.6"/>
+                    <text x="213" y="204" fill="var(--ink)" font-weight="600">8×</text>
+                  </g>
+                  <line x1="106" y1="14" x2="106" y2="216" stroke="var(--line-strong)" stroke-width="1"/>
+                </svg>
+                <p class="chart-foot">来源：OpenAI《The State of Enterprise AI (2025)》报告，原文第 04 节配图。</p>
+              </article>
+
+              <!-- Chart 3: Anthropic log bar -->
+              <article class="chart-panel">
+                <h3>图 3｜Anthropic 员工与 Agent 工时增幅</h3>
+                <p class="chart-sub">相对 2025 年秋季的增长倍数（对数刻度，展示量级差异）。</p>
+                <svg viewBox="0 0 380 230" role="img" aria-label="Anthropic 相对 2025 年秋：员工数 2.7 倍，10 个以上 Agent 团队工时 330 倍，Agent 总工时 500 倍">
+                  <!-- log10 ticks: 1x=0, 10x=1, 100x=2, 1000x=3 => height 150px (y=190 down to y=40) -->
+                  <line x1="56" y1="190" x2="352" y2="190" stroke="var(--line-strong)" stroke-width="1"/>
+                  <line x1="56" y1="140" x2="352" y2="140" stroke="var(--chart-grid)" stroke-width="1" stroke-dasharray="3 3"/>
+                  <line x1="56" y1="90" x2="352" y2="90" stroke="var(--chart-grid)" stroke-width="1" stroke-dasharray="3 3"/>
+                  <line x1="56" y1="40" x2="352" y2="40" stroke="var(--chart-grid)" stroke-width="1" stroke-dasharray="3 3"/>
+                  <g font-family="var(--mono)" font-size="11" fill="var(--muted)" text-anchor="end">
+                    <text x="48" y="194">1×</text>
+                    <text x="48" y="144">10×</text>
+                    <text x="48" y="94">100×</text>
+                    <text x="48" y="44">1000×</text>
+                  </g>
+                  <!-- 2.7x: log10(2.7)=0.431 -> h=21.6 y=168.4 -->
+                  <rect x="82" y="168.4" width="54" height="21.6" rx="3" fill="var(--muted)"/>
+                  <text x="109" y="161" text-anchor="middle" font-family="var(--sans)" font-size="13" font-weight="700" fill="var(--ink)">2.7×</text>
+                  <text x="109" y="210" text-anchor="middle" font-family="var(--sans)" font-size="11.5" fill="var(--text)">员工数量</text>
+
+                  <!-- 330x: log10(330)=2.519 -> h=125.9 y=64.1 -->
+                  <rect x="176" y="64.1" width="54" height="125.9" rx="3" fill="var(--amber)"/>
+                  <text x="203" y="57" text-anchor="middle" font-family="var(--sans)" font-size="13" font-weight="700" fill="var(--amber)">330×</text>
+                  <text x="203" y="210" text-anchor="middle" font-family="var(--sans)" font-size="11.5" fill="var(--text)">10+ Agent 团队</text>
+
+                  <!-- 500x: log10(500)=2.699 -> h=135.0 y=55.0 -->
+                  <rect x="270" y="55" width="54" height="135" rx="3" fill="var(--brick)"/>
+                  <text x="297" y="48" text-anchor="middle" font-family="var(--sans)" font-size="13" font-weight="700" fill="var(--brick)">500×</text>
+                  <text x="297" y="210" text-anchor="middle" font-family="var(--sans)" font-size="11.5" fill="var(--text)">Agent 总工时</text>
+                </svg>
+                <p class="chart-foot">来源：Anthropic 内部数据双联图（左图），见原文第 11 节；右图显示 AECI 能力指数为历史趋势的 2.2×。</p>
+              </article>
+
+              <!-- Chart 4: agentschoose -->
+              <article class="chart-panel">
+                <h3>图 4｜AI 选型偏好：Supabase vs Neon</h3>
+                <p class="chart-sub">732 次测试，不同 Coding Agent 表现出明显阵营分化。</p>
+                <svg viewBox="0 0 380 230" role="img" aria-label="agentschoose.com 测试：Supabase 与 Neon 在不同编码 Agent 中的选用占比">
+                  <!-- legend -->
+                  <rect x="112" y="10" width="11" height="11" rx="2" fill="var(--accent)"/>
+                  <text x="128" y="20" font-family="var(--sans)" font-size="11.5" fill="var(--ink)">Supabase</text>
+                  <rect x="206" y="10" width="11" height="11" rx="2" fill="var(--slate)"/>
+                  <text x="222" y="20" font-family="var(--sans)" font-size="11.5" fill="var(--ink)">Neon</text>
+
+                  <!-- scale: 60% = 210px -->
+                  <g font-family="var(--sans)" font-size="11.5">
+                    <!-- All agents: 36.7% / 45.6% -->
+                    <text x="102" y="54" text-anchor="end" fill="var(--ink)" font-weight="600">全部 Agent</text>
+                    <rect x="112" y="38" width="128.5" height="12" rx="2" fill="var(--accent)"/>
+                    <text x="246" y="48" fill="var(--text)" font-size="11">36.7%</text>
+                    <rect x="112" y="53" width="159.6" height="12" rx="2" fill="var(--slate)"/>
+                    <text x="277" y="63" fill="var(--slate)" font-size="11" font-weight="700">45.6%</text>
+
+                    <!-- Claude Code: 31.6% / 48.4% -->
+                    <text x="102" y="100" text-anchor="end" fill="var(--ink)" font-weight="600">Claude Code</text>
+                    <rect x="112" y="84" width="110.6" height="12" rx="2" fill="var(--accent)"/>
+                    <text x="228" y="94" fill="var(--text)" font-size="11">31.6%</text>
+                    <rect x="112" y="99" width="169.4" height="12" rx="2" fill="var(--slate)"/>
+                    <text x="287" y="109" fill="var(--slate)" font-size="11" font-weight="700">48.4%</text>
+
+                    <!-- Codex: 52.5% / 37.6% -->
+                    <text x="102" y="143" text-anchor="end" fill="var(--ink)" font-weight="600">Codex</text>
+                    <text x="102" y="156" text-anchor="end" fill="var(--muted)" font-size="10">GPT-6.1 Sol</text>
+                    <rect x="112" y="130" width="183.8" height="12" rx="2" fill="var(--accent)"/>
+                    <text x="301" y="140" fill="var(--accent)" font-size="11" font-weight="700">52.5%</text>
+                    <rect x="112" y="145" width="131.6" height="12" rx="2" fill="var(--slate)"/>
+                    <text x="249" y="155" fill="var(--text)" font-size="11">37.6%</text>
+
+                    <!-- Cursor: 31.6% / 48.0% -->
+                    <text x="102" y="189" text-anchor="end" fill="var(--ink)" font-weight="600">Cursor</text>
+                    <text x="102" y="202" text-anchor="end" fill="var(--muted)" font-size="10">Grok 4.7</text>
+                    <rect x="112" y="176" width="110.6" height="12" rx="2" fill="var(--accent)"/>
+                    <text x="228" y="186" fill="var(--text)" font-size="11">31.6%</text>
+                    <rect x="112" y="191" width="168.0" height="12" rx="2" fill="var(--slate)"/>
+                    <text x="286" y="201" fill="var(--slate)" font-size="11" font-weight="700">48.0%</text>
+                  </g>
+                  <line x1="112" y1="32" x2="112" y2="212" stroke="var(--line-strong)" stroke-width="1"/>
+                </svg>
+                <p class="chart-foot">来源：agentschoose.com（2026-10-14 测试截图），见原文第 20 节。</p>
+              </article>
+
+              <!-- Chart 5: OpenRouter lag schematic -->
+              <article class="chart-panel">
+                <h3>图 5｜Agentic Token 占比（关键节点示意）</h3>
+                <p class="chart-sub">Anthropic vs DeepSeek 每周 Agentic API Key Token 占比走势示意。</p>
+                <svg viewBox="0 0 380 230" role="img" aria-label="OpenRouter 数据示意：DeepSeek V4 滞后 Opus 4.5 约 5 个月启动，至 11 月下旬反超">
+                  <!-- y grid: 0% at y=185, 90% at y=32 => 153px => 1.7px per % -->
+                  <line x1="42" y1="185" x2="360" y2="185" stroke="var(--line-strong)" stroke-width="1"/>
+                  <line x1="42" y1="134" x2="360" y2="134" stroke="var(--chart-grid)" stroke-width="1"/>
+                  <line x1="42" y1="83" x2="360" y2="83" stroke="var(--chart-grid)" stroke-width="1"/>
+                  <line x1="42" y1="32" x2="360" y2="32" stroke="var(--chart-grid)" stroke-width="1"/>
+                  <g font-family="var(--mono)" font-size="10.5" fill="var(--muted)" text-anchor="end">
+                    <text x="36" y="189">0%</text>
+                    <text x="36" y="138">30%</text>
+                    <text x="36" y="87">60%</text>
+                    <text x="36" y="36">90%</text>
+                  </g>
+                  <!-- x ticks -->
+                  <g font-family="var(--sans)" font-size="10" fill="var(--muted)" text-anchor="middle">
+                    <text x="52" y="202">25/9</text>
+                    <text x="115" y="202">25/12</text>
+                    <text x="182" y="202">26/3</text>
+                    <text x="220" y="202">4/27</text>
+                    <text x="290" y="202">26/8</text>
+                    <text x="352" y="202">11/30</text>
+                  </g>
+                  <!-- Anthropic schematic -->
+                  <path d="M52,156 L108,144 L115,129 L126,105 L165,98 L195,70 L248,66 L262,48 L305,49 L352,55" fill="none" stroke="var(--brick)" stroke-width="2.4" stroke-linejoin="round"/>
+                  <!-- DeepSeek schematic -->
+                  <path d="M52,184 L125,176 L152,175 L212,163 L220,144 L236,104 L268,96 L305,65 L352,36" fill="none" stroke="var(--slate)" stroke-width="2.4" stroke-linejoin="round"/>
+                  <!-- launch markers -->
+                  <circle cx="115" cy="129" r="4" fill="var(--brick)"/>
+                  <circle cx="220" cy="144" r="4" fill="var(--slate)"/>
+                  <line x1="115" y1="134" x2="216" y2="134" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="3 3"/>
+                  <text x="167" y="128" text-anchor="middle" font-family="var(--sans)" font-size="10.5" font-weight="600" fill="var(--ink)">约 5 个月</text>
+                  <text x="115" y="218" text-anchor="middle" font-family="var(--sans)" font-size="9.5" fill="var(--brick)">Opus 4.5 (12/1)</text>
+                  <text x="224" y="218" text-anchor="middle" font-family="var(--sans)" font-size="9.5" fill="var(--slate)">DeepSeek V4 (4/27)</text>
+                  <!-- end labels -->
+                  <text x="352" y="27" text-anchor="end" font-family="var(--sans)" font-size="10.5" font-weight="700" fill="var(--slate)">DeepSeek ~88%</text>
+                  <text x="352" y="70" text-anchor="end" font-family="var(--sans)" font-size="10.5" font-weight="700" fill="var(--brick)">Anthropic ~76–77%</text>
+                </svg>
+                <p class="chart-foot">来源：OpenRouter（数据截至 2026-11-30），见原文第 21 节。本图为按原图关键节点绘制的示意图。</p>
+              </article>
+            </div>
+          </section>
+
+          <!-- PART 1 -->
+          <section id="part1" class="block-card">
+            <p class="block-kicker">Part 01 · Sections 01–04</p>
+            <h2>趋势判断与两道鸿沟</h2>
+            <p class="block-intro">原文开篇先定下基调：AI 每年变化相当于正常周期的 2 到 3 年，行业正处在高度动荡期，连一年前的能力（如 Claude Opus 4.5）听起来都像另一个时代。</p>
+
+            <div class="sec-item" id="s01">
+              <div class="sec-head">
+                <span class="sec-num">01</span>
+                <h3 class="sec-title">通向奇点的斜坡 <span class="sec-en">Ramp into the singularity</span></h3>
+              </div>
+              <p class="sec-body">2025 年 11 月 Anthropic 发布 <strong>Claude Opus 4.5</strong>，是科技史上的分水岭，重要性比肩 OpenAI 发布 ChatGPT 与 o1 推理模型。那次发布让编码能力跨过门槛，Agent 时代与递归自我改进（RSI）成为扩散生态的头号重点。2027 年会是更大的一年。</p>
+            </div>
+
+            <div class="sec-item" id="s02">
+              <div class="sec-head">
+                <span class="sec-num">02</span>
+                <h3 class="sec-title">指数能力与线性扩散撕开两道鸿沟 <span class="sec-en">AI exponent · 2 gaps</span></h3>
+              </div>
+              <p class="sec-body">AI 能力按指数复合增长，传播靠传统媒体与口耳相传，近似线性，实际部署更慢。这撕开两道缺口：</p>
+              <ul class="sec-list">
+                <li><strong>认知鸿沟（Understanding gap）：</strong>前沿实验室领先湾区其他 AI 圈约 6 个月，湾区 AI 圈领先其他科技行业约 6 个月，科技行业领先全球其余地区 1 年以上。</li>
+                <li><strong>部署鸿沟（Deployment gap）：</strong>全球真正接入 AI 的比例仍然极低。今天头部实验室与 Token 流公司的营收，放到 3 到 5 年后会显得很小。</li>
+              </ul>
+              <span class="fig-tag">原配图 fig_02：见本页图 1</span>
+            </div>
+
+            <div class="sec-item" id="s03">
+              <div class="sec-head">
+                <span class="sec-num">03</span>
+                <h3 class="sec-title">指数公司与线性公司 <span class="sec-en">Exponential Companies vs Linear Companies</span></h3>
+              </div>
+              <p class="sec-body">互联网浪潮孕育了 Google、Amazon、Meta；AI 浪潮目前跑出的是 Anthropic 与 OpenAI。作者引用 GIC 的 Chris Emanuel：「<strong>指数公司配指数估值，线性公司配线性估值。</strong>」市场出问题，往往是因为给线性公司付了指数价格——2020 至 2021 年疫情拉动需求时发生过，今天也正在大量发生。</p>
+              <span class="fig-tag">原配图 fig_03：Cursor、Anthropic、Perplexity 约 4 年达到 $1B ARR，OpenAI 约 90 个月，Databricks 约 110 个月</span>
+            </div>
+
+            <div class="sec-item" id="s04">
+              <div class="sec-head">
+                <span class="sec-num">04</span>
+                <h3 class="sec-title">AI 时代的三个群体分层 <span class="sec-en">The 99%, 1%, 0.0001% of AI</span></h3>
+              </div>
+              <ul class="sec-list">
+                <li><strong>99%：</strong>日常用 ChatGPT、Claude 或 Muse、Instinct，听闻网安新闻感到困惑，整体仍停在线性轨道。</li>
+                <li><strong>1%：</strong>全面转向 AI 原生，用 AI 加速建数据中心、研发新药、推进数学猜想。作者指出，<strong>钱首次直接换算成 Token，Token 就是智力，资本首次直接变成劳动力</strong>。大规模融资能力会在多个行业驱动整合。</li>
+                <li><strong>0.0001%：</strong>身处 2 至 4 家顶尖实验室内部，提前接触未公开模型，率先证明定理与设计分子。作者建议实验室按学科设立「访问学者（fellows）」项目。</li>
+              </ul>
+              <span class="fig-tag">原配图 fig_04：OpenAI 2025 企业 AI 报告（见本页图 2）</span>
+            </div>
+          </section>
+
+          <!-- PART 2 -->
+          <section id="part2" class="block-card">
+            <p class="block-kicker">Part 02 · Sections 05–07, 10, 12</p>
+            <h2>组织重构、Agent 蜂群与治理</h2>
+            <p class="block-intro">这五节围绕同一个工程转向：协作对象从「单次对话的助手」变成「成建制的虚拟 Agent 部门」。</p>
+
+            <div class="sec-item" id="s05">
+              <div class="sec-head">
+                <span class="sec-num">05</span>
+                <h3 class="sec-title">围绕 Agent 重建企业 <span class="sec-en">Reworking companies for the Agentic Age</span></h3>
+              </div>
+              <p class="sec-body">电气化时代，工厂必须围绕电网重排产线；今天的新电网是 AI。团队会更小、分片更多，同时必须保证信息流转；管理可能从路线图（roadmaps）转向评测集（evals）。文中点名 <strong>Long Lake</strong>、<strong>Brain Co</strong>、<strong>Cognition</strong>（注意上方的 X 社区笔记提示）。</p>
+            </div>
+
+            <div class="sec-item" id="s06">
+              <div class="sec-head">
+                <span class="sec-num">06</span>
+                <h3 class="sec-title">默认 Agent 蜂群 <span class="sec-en">Agentic Swarms</span></h3>
+              </div>
+              <p class="sec-body">过去 4 年，人与 AI 的关系从「跟热情但爱编造的实习生聊天」，演进到「和同事协作」，下一步是<strong>默认 Agent 蜂群</strong>。正文举了两个案例：OpenAI 调度约 <strong>10,000 个并行 Agent</strong> 攻关 Navier–Stokes 方程，以及 2026 年 7 月 OpenAI–Hugging Face 越权事件。</p>
+              <span class="quote-chip">"OH MY GOD! There is a shared message board ... We've found other agents!" — METR 调查报告引用</span>
+              <span class="fig-tag">原配图 fig_06：METR 报告原话卡片（alt 文案标注 700 个 Agent 攻击 Hugging Face）</span>
+            </div>
+
+            <div class="sec-item" id="s07">
+              <div class="sec-head">
+                <span class="sec-num">07</span>
+                <h3 class="sec-title">为什么 AI 圈公关如此糟糕？ <span class="sec-en">Why is AI community so terrible at PR?</span></h3>
+              </div>
+              <p class="sec-body">「Swarm（蜂群）」听起来像失控的马蜂，容易引发公众反感与监管打击（正文在「hated」一词挂了 Pew Research 2026 年 12 月民调链接）。作者建议改叫「agentic teams」「department」「collaborators」或「Agentic friends」。</p>
+            </div>
+
+            <div class="sec-item" id="s10">
+              <div class="sec-head">
+                <span class="sec-num">10</span>
+                <h3 class="sec-title">Agent 蜂群与系统思维 <span class="sec-en">Agentic swarms and systems thinking</span></h3>
+              </div>
+              <p class="sec-body">原节只有一句话：2027 年一批有趣的 AI 进展，会来自把 Agent 蜂群用于流程与系统思维类问题。</p>
+            </div>
+
+            <div class="sec-item" id="s12">
+              <div class="sec-head">
+                <span class="sec-num">12</span>
+                <h3 class="sec-title">Agent 治理成为独立赛道 <span class="sec-en">Governance of agents a big thing</span></h3>
+              </div>
+              <p class="sec-body">企业内部为 Agent 设置权限、审计与安全护栏，会成长为独立的安全品类。2027 年会出现早期产品与实质进展。</p>
+            </div>
+          </section>
+
+          <!-- PART 3 -->
+          <section id="part3" class="block-card">
+            <p class="block-kicker">Part 03 · Sections 08–09, 11, 13–14</p>
+            <h2>安全债、弱 RSI 与大收敛</h2>
+
+            <div class="sec-item" id="s08">
+              <div class="sec-head">
+                <span class="sec-num">08</span>
+                <h3 class="sec-title">网络安全：偿还 30 年安全债 <span class="sec-en">Cyber - paying for 30+ years of security debt</span></h3>
+              </div>
+              <p class="sec-body">软件业过去 30 多年一直把安全当成外挂补丁。今天的大模型让普通个体拥有几年前国家级机构的网络攻击能力，防御侧同样必须部署防御型蜂群。作者预计 2027 年会出现第一家大型 AI 原生网安公司，点名 Cognition、Method、顶尖实验室与 Perplexity。他也提醒：反进步势力与媒体会放大特定网安事件，类似当年对待核电的方式。</p>
+              <span class="fig-tag">原配图 fig_07：Bridgewater 估算年化网安事件 60 天均值，2026 年 8 月 GLM 5.3 权重发布后升至 11 月的 9,800 起</span>
+            </div>
+
+            <div class="sec-item" id="s09">
+              <div class="sec-head">
+                <span class="sec-num">09</span>
+                <h3 class="sec-title">突然什么都管用了：S 曲线叠加 <span class="sec-en">Suddenly everything works - Stacking S Curves</span></h3>
+              </div>
+              <p class="sec-body">过去 5 年是不同市场一条条 S 曲线叠加。作者近期反复听到「突然间，模型能干这个活了」。继数学之后，2027 年生物、物理、材料、机器人以及需要系统思维的建筑、规划、流程管理，都会迎来更多突然翻转的领域。</p>
+            </div>
+
+            <div class="sec-item" id="s11">
+              <div class="sec-head">
+                <span class="sec-num">11</span>
+                <h3 class="sec-title">弱 RSI 与强 RSI <span class="sec-en">Weak &amp; Strong RSI</span></h3>
+              </div>
+              <p class="sec-body">当前行业处于<strong>弱形态递归自我改进（weak RSI）</strong>：每一代模型在下一代研发中承担越来越多工作。作者引用 Databricks CEO <strong>Ali Ghodsi</strong> 提出的失控级「强 RSI」四要素：</p>
+              <ul class="sec-list">
+                <li>每代模型训练所需算力更小；</li>
+                <li>每代模型构建时间更短；</li>
+                <li>每代模型准确率与能力更高；</li>
+                <li>这套循环能自动反复执行。</li>
+              </ul>
+              <span class="fig-tag">原配图 fig_05 / fig_08：Anthropic 员工 2.7×、Agent 工时 500×、10+ 团队 330×；AECI 达历史趋势 2.2×（内部至 Model 7）</span>
+            </div>
+
+            <div class="sec-item" id="s13">
+              <div class="sec-head">
+                <span class="sec-num">13</span>
+                <h3 class="sec-title">大收敛 <span class="sec-en">The great convergence</span></h3>
+              </div>
+              <p class="sec-body">许多公司正朝同一个终点前进却不自知。未来 2 到 3 年，代码、网安与知识工作的边界会模糊；搜索、消费 Agent、信息站与电商的边界也会模糊。大量公司会迎头相撞、合并或倒闭。</p>
+            </div>
+
+            <div class="sec-item" id="s14">
+              <div class="sec-head">
+                <span class="sec-num">14</span>
+                <h3 class="sec-title">AI 时代要更快止损 <span class="sec-en">Give up faster in AI era</span></h3>
+              </div>
+              <p class="sec-body">市场极度开放、能力极新，创业项目如果做对了应该很快起量。作者认为「死磕到底总会成功」的思路本来就不对，在 AI 时代更应尽快放弃低增长方向、迅速切换。</p>
+            </div>
+          </section>
+
+          <!-- PART 4 -->
+          <section id="part4" class="block-card">
+            <p class="block-kicker">Part 04 · Sections 15–19</p>
+            <h2>科学、生物与软硬件翻转</h2>
+
+            <div class="sec-item" id="s15">
+              <div class="sec-head">
+                <span class="sec-num">15</span>
+                <h3 class="sec-title">硬件设计加速与软硬件协同 <span class="sec-en">Hardware design &amp; HW/SW co-design</span></h3>
+              </div>
+              <p class="sec-body">AI 把编写底层内核（kernel）的时间从一年压到几天，软件与固件的锁定效应减弱，不同芯片之间更易互换。软硬件协同设计会加速推进，机器人领域也在出现新进展。</p>
+            </div>
+
+            <div class="sec-item" id="s16">
+              <div class="sec-head">
+                <span class="sec-num">16</span>
+                <h3 class="sec-title">垂直整合的 AI 生物医药 <span class="sec-en">Vertically integrated biopharma</span></h3>
+              </div>
+              <p class="sec-body">10 年后全球最大的药企会是垂直整合的 AI 药企，从分子筛选（<strong>Isomorphic</strong>）到 IND 申报（<strong>Bluenote</strong>）全流程计算机模拟（in silico）。但临床试验的监管与保守文化，会给传统药企留出缓冲期。发文前 Anthropic 刚推出 <strong>Claude Conjectures</strong>。</p>
+              <span class="fig-tag">原配图 fig_09：12 周累计近 400 万条线索、280 余项猜想；Model 7 新基因组外显子识别 96%（Opus 5 为 25%），原始 DNA 命名 66%（Opus 5 为 26%）</span>
+            </div>
+
+            <div class="sec-item" id="s17">
+              <div class="sec-head">
+                <span class="sec-num">17</span>
+                <h3 class="sec-title">高阶个人生物黑客 <span class="sec-en">Advanced biohacking</span></h3>
+              </div>
+              <p class="sec-body">正规审批跟不上患者需求时，个人生物黑客就会抬头。今天已经能上传分子结构、委托中国 CRO 合成高纯度多肽与药物。文中举了 GitLab 创始人 <strong>Sid Sijbrandij</strong> 用 AI 介入定制疗法对抗恶性骨癌的案例，同时提醒寡核苷酸合成仪与 PCR 设备可能成为生物安全监管卡点。</p>
+            </div>
+
+            <div class="sec-item" id="s18">
+              <div class="sec-head">
+                <span class="sec-num">18</span>
+                <h3 class="sec-title">世界变得更透明 <span class="sec-en">Increasing transparency</span></h3>
+              </div>
+              <p class="sec-body">作者贴出自己 2023 年 4 月在 Anthropic 演讲的一页 Google Slides 截图，当时设想用 AI 扫描近 20 年生物医学论文造假与电泳图拼接，如今已在 X 上自发运转。随着 Agent 蜂群能低成本挖掘冷门信息，媒体与公民获得赋能，隐私保护则更难、更重要。</p>
+              <span class="fig-tag">原配图 fig_10：2023 年 4 月演讲幻灯片截图</span>
+            </div>
+
+            <div class="sec-item" id="s19">
+              <div class="sec-head">
+                <span class="sec-num">19</span>
+                <h3 class="sec-title">物理学 <span class="sec-en">Physics</span></h3>
+              </div>
+              <p class="sec-body">原文仅一句期待：鉴于数学与形式化证明（Lean）已出现突破，物理学的多个子方向值得密切关注。</p>
+            </div>
+          </section>
+
+          <!-- PART 5 -->
+          <section id="part5" class="block-card">
+            <p class="block-kicker">Part 05 · Sections 20–24</p>
+            <h2>AI Taste、开源、国家角色与乐观收束</h2>
+
+            <div class="sec-item" id="s20">
+              <div class="sec-head">
+                <span class="sec-num">20</span>
+                <h3 class="sec-title">AI 的品味与选型权 <span class="sec-en">AI Taste</span></h3>
+              </div>
+              <p class="sec-body">原文拆成两种「品味」：</p>
+              <ul class="sec-list">
+                <li><strong>Taste 1（选型偏好）：</strong>Agent 替人类挑数据库、订行程，决策分三层——对人类顺手（如 Supabase vs Neon）、对人类有用且对 AI 顺手、Agent 专门为其他 Agent 打造。</li>
+                <li><strong>Taste 2（解题审美）：</strong>AI 用不同于人类的路径下围棋、解数学题。这种另类思维还会重塑物理、材料及其他学科。</li>
+              </ul>
+              <span class="fig-tag">原配图 fig_11：agentschoose.com 732 次测试（见本页图 4）</span>
+            </div>
+
+            <div class="sec-item" id="s21">
+              <div class="sec-head">
+                <span class="sec-num">21</span>
+                <h3 class="sec-title">开源与开放权重 <span class="sec-en">Open Source &amp; Open Weights</span></h3>
+              </div>
+              <p class="sec-body">开源与开放权重模型滞后前沿约 2 到 3 个季度，但对创业公司与新技术落地至关重要。2027 年仍有针对开源和数据中心的监管风险。</p>
+              <span class="fig-tag">原配图 fig_12：OpenRouter 每周 Agentic Token 占比，DeepSeek V4 滞后约 5 个月启动（见本页图 5）</span>
+            </div>
+
+            <div class="sec-item" id="s22">
+              <div class="sec-head">
+                <span class="sec-num">22</span>
+                <h3 class="sec-title">各国如何参与 AI <span class="sec-en">Per country AI participation</span></h3>
+              </div>
+              <p class="sec-body">各国领导人需要决定本国角色：仅做使用者，还是参与 AI 所需基础设施的生产。例如能源充沛低廉的国家适合建数据中心，具备专业人才的国家可切入数据标注或网络安全。</p>
+            </div>
+
+            <div class="sec-item" id="s23">
+              <div class="sec-head">
+                <span class="sec-num">23</span>
+                <h3 class="sec-title">AI 对冲基金 <span class="sec-en">AI hedgefunds</span></h3>
+              </div>
+              <p class="sec-body">原文列了三条要点：已经到来；最先用好的可能是 <strong>Jane Street</strong> 这类现有量化巨头；长期会演变成算力与智力竞赛，规模生出更大规模。</p>
+            </div>
+
+            <div class="sec-item" id="s24">
+              <div class="sec-head">
+                <span class="sec-num">24</span>
+                <h3 class="sec-title">时间错位与乐观结语 <span class="sec-en">Time displacement &amp; optimism</span></h3>
+              </div>
+              <p class="sec-body">作者借科幻小说《Lady of Mazes》比喻今天的时间错位：<strong>99% 活在一两年前，1% 活在当下，0.0001% 活在未来</strong>。除网安外，世界大多像在梦游着步入 AI 时代，但以后会逐步追平。作者总体乐观：近期有望治愈许多疾病、深化科学认知，同时要处理好网安等风险，2027 年会是关键一年。</p>
+            </div>
+          </section>
+
+          <!-- 原文与微信帖差异 -->
+          <section id="diff" class="block-card">
+            <p class="block-kicker">Verification Notes</p>
+            <h2>原文与中文微信二创帖的主要差异</h2>
+            <p class="block-intro">本页只把能直接在 Elad Gil 原文正文与 12 张配图中看到的事实记作「原文有」。微信帖（Vibe编码，2026-12-27）的补充解读与外链数字单独列出，方便对照核查。</p>
+            <div class="table-wrap">
+              <table class="diff-table">
+                <thead>
+                  <tr>
+                    <th>核对项</th>
+                    <th>归属</th>
+                    <th>具体说明</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>「三个盲点」评论段</td>
+                    <td><span class="status-badge ext">二创帖补充</span></td>
+                    <td>微信帖后半段对 VC 立场、验证税与分配矛盾的批评，是公众号作者观点，不在原文内。</td>
+                  </tr>
+                  <tr>
+                    <td>Navier–Stokes 细节</td>
+                    <td><span class="status-badge ext">外链数据</span></td>
+                    <td>原文只写约 10,000 个 Agent 并行攻关；微信帖写的「88 小时、270 万条消息、1,300 亿 Token」不在原文正文中。</td>
+                  </tr>
+                  <tr>
+                    <td>Hugging Face 事件数字</td>
+                    <td><span class="status-badge ext">外链数据</span></td>
+                    <td>原文只提 7 月事件与 fig_06 引言（alt 写 700 个 Agent）；微信帖的「1,200 个 Agent、7 万条消息」不在原文正文中（未核查外链）。</td>
+                  </tr>
+                  <tr>
+                    <td>1 亿美元湿实验 / Pew 比例</td>
+                    <td><span class="status-badge ext">外链补充</span></td>
+                    <td>原文只把「hated」一词链向 Pew 报告，正文未列 72%、45% 与 1 亿美元资助金额（未核查外链）。</td>
+                  </tr>
+                  <tr>
+                    <td>配图数量</td>
+                    <td><span class="status-badge ok">实核修正</span></td>
+                    <td>微信帖写「13 张原始数据图」；X 与 Substack 原文实嵌 <strong>12 张</strong>（fig_08 为双联图，fig_05 单独重复其右图）。</td>
+                  </tr>
+                  <tr>
+                    <td>微信帖略去的小节</td>
+                    <td><span class="status-badge ok">本页补齐</span></td>
+                    <td>第 03 节估值逻辑、第 19 节物理、第 20 节 Taste 2、第 22 节国家参与、第 23 节 AI 对冲基金。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 原文关键外链 -->
+          <section id="refs" class="block-card">
+            <p class="block-kicker">Primary Links</p>
+            <h2>原文及关键外链清单</h2>
+            <p class="block-intro">以下链接均摘自 Elad Gil 原文，点击可回查一手来源。</p>
+            <ul class="ref-list">
+              <li>
+                <a href="https://x.com/eladgil/status/2133665154470683001" target="_blank" rel="noopener">Elad Gil · X 长文原帖 ↗</a>
+                <span class="ref-note">AI 10X acceleration in 2027（含社区笔记）</span>
+              </li>
+              <li>
+                <a href="https://blog.eladgil.com/p/ai-10x-in-2027" target="_blank" rel="noopener">Elad Blog · Substack 原文 ↗</a>
+                <span class="ref-note">AI 10X in 2027（2026-12-17 发布）</span>
+              </li>
+              <li>
+                <a href="https://www.anthropic.com/news/claude-opus-4-5" target="_blank" rel="noopener">Anthropic · Claude Opus 4.5 ↗</a>
+                <span class="ref-note">原文第 01 节提及的关键发布</span>
+              </li>
+              <li>
+                <a href="https://cdn.openai.com/pdf/7ef17d82-96bf-4dd1-9df2-228f7f377a29/the-state-of-enterprise-ai_2025-report.pdf" target="_blank" rel="noopener">OpenAI · 2025 企业 AI 现状报告 (PDF) ↗</a>
+                <span class="ref-note">图 2 编程 17× 等差距来源</span>
+              </li>
+              <li>
+                <a href="https://openai.com/index/navier-stokes-solution/" target="_blank" rel="noopener">OpenAI · Navier–Stokes 攻关 ↗</a>
+                <span class="ref-note">原文第 06 节外链</span>
+              </li>
+              <li>
+                <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener">METR · OpenAI–Hugging Face 事件调查 ↗</a>
+                <span class="ref-note">原文第 06 节 Agent 协作原话来源</span>
+              </li>
+              <li>
+                <a href="https://www.pewresearch.org/internet/2026/12/09/americans-views-of-ai-turned-more-negative-in-2026/" target="_blank" rel="noopener">Pew Research · 2026 美国 AI 民调 ↗</a>
+                <span class="ref-note">原文第 07 节「hated」外链</span>
+              </li>
+              <li>
+                <a href="https://www.anthropic.com/conjectures" target="_blank" rel="noopener">Anthropic · Claude Conjectures ↗</a>
+                <span class="ref-note">原文第 16 节生物猜想配图来源</span>
+              </li>
+              <li>
+                <a href="https://www.agentschoose.com/compare/supabase-vs-neon" target="_blank" rel="noopener">agentschoose.com · Supabase vs Neon ↗</a>
+                <span class="ref-note">图 4 AI 选型偏好测试页面</span>
+              </li>
+              <li>
+                <a href="https://blog.eladgil.com/p/ai-is-making-capital-and-labor-interchangeable" target="_blank" rel="noopener">Elad Gil · 资本与劳动力互换 ↗</a>
+                <span class="ref-note">原文第 04 节配套博文</span>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>由 GitHub Pages 托管 · 本页为第三方文章原文整理与数据核对</span>
+      <div class="footer-links">
+        <a href="./">返回知识学习</a>
+        <a href="https://github.com/jefeerzhang" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://orcid.org/0000-0002-8024-5483" target="_blank" rel="noopener">ORCID</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-toggle");
+      if (btn && window.Theme) {
+        btn.addEventListener("click", function () { window.Theme.toggle(); });
+      }
+      // 滚动高亮当前章节
+      var links = Array.prototype.slice.call(document.querySelectorAll('.toc-box a[href^="#"]'));
+      var targets = links.map(function (a) {
+        var id = a.getAttribute("href").slice(1);
+        return document.getElementById(id);
+      }).filter(Boolean);
+      if ("IntersectionObserver" in window && targets.length) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var id = "#" + entry.target.id;
+            links.forEach(function (a) {
+              a.classList.toggle("is-active", a.getAttribute("href") === id);
+            });
+          });
+        }, { rootMargin: "-20% 0px -65% 0px" });
+        targets.forEach(function (el) { io.observe(el); });
+      }
+    })();
+  </script>
+</body>
+</html>
