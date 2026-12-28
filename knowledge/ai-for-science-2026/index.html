@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>一万名研究者怎样用 AI：一份全球调查说了什么 · AI for Science 2026 导读 · 张剑</title>
+  <meta name="description" content="解读《AI for Science 2026, Part I》对 117 个国家或经济体 10,480 名受访者的调查：七项主要发现、数据口径、研究边界，以及与中文公众号转述的对照。">
+  <script src="../../assets/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=22">
+  <style>
+    :root {
+      --amber: #8a5a1b;
+      --amber-soft: #f7efe0;
+      --amber-line: #e3cfa8;
+      --slate: #315a7d;
+      --slate-soft: #eaf1f7;
+      --brick: #984237;
+      --brick-soft: #f8eeeb;
+      --taupe: #9c8e72;
+      --taupe-soft: #efe8da;
+      --chart-grid: rgba(110, 101, 82, 0.20);
+    }
+    :root[data-theme="dark"] {
+      --amber: #d9ab63;
+      --amber-soft: #2b251b;
+      --amber-line: #574933;
+      --slate: #8cb5dc;
+      --slate-soft: #1d2934;
+      --brick: #dc857a;
+      --brick-soft: #2e201f;
+      --taupe: #9aa3a8;
+      --taupe-soft: #252d32;
+      --chart-grid: rgba(168, 179, 172, 0.16);
+    }
+
+    html { scroll-padding-top: 76px; }
+
+    .reading-wrap { padding: 28px 0 64px; }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .breadcrumb a { color: var(--accent); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    /* Hero */
+    .essay-hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 32px 36px 28px;
+      margin-bottom: 24px;
+    }
+    .essay-eyebrow {
+      margin: 0 0 10px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+    }
+    .essay-hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 3.3vw, 38px);
+      line-height: 1.25;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .essay-subtitle {
+      margin: 0 0 18px;
+      max-width: 820px;
+      font-size: 16.5px;
+      line-height: 1.78;
+      color: var(--text);
+    }
+    .essay-subtitle em { font-style: italic; }
+    .essay-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-family: var(--sans);
+      font-size: 12.5px;
+    }
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+    .source-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .source-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+      padding: 7px 13px;
+      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+    }
+    .source-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .source-btn.is-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    .source-btn.is-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--accent-ink);
+    }
+
+    /* Callouts & quotes */
+    .callout {
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      border-left: 3.5px solid var(--accent);
+      background: var(--surface-soft);
+      margin: 0 0 24px;
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--text);
+    }
+    .callout.is-amber {
+      background: var(--amber-soft);
+      border-color: var(--amber-line);
+      border-left-color: var(--amber);
+    }
+    .callout.is-slate {
+      background: var(--slate-soft);
+      border-left-color: var(--slate);
+    }
+    .callout-title {
+      margin: 0 0 6px;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .callout.is-amber .callout-title { color: var(--amber); }
+    .callout.is-slate .callout-title { color: var(--slate); }
+    .callout p { margin: 0 0 7px; }
+    .callout p:last-child { margin-bottom: 0; }
+    .callout a, .body-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; word-break: break-all; }
+
+    .quote-box {
+      margin: 18px 0;
+      padding: 18px 22px;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      background: var(--surface-soft);
+    }
+    .quote-en {
+      margin: 0 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15px;
+      font-style: italic;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    .quote-zh {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.75;
+      color: var(--ink);
+    }
+    .quote-src {
+      margin: 8px 0 0;
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* KPI strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 18px 14px;
+    }
+    .kpi-val {
+      font-family: var(--display);
+      font-size: clamp(24px, 2.4vw, 30px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+    .kpi-label {
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .kpi-note {
+      font-family: var(--sans);
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    /* Layout with sticky TOC */
+    .reading-layout {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .toc-box {
+      position: sticky;
+      top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 16px 14px;
+      font-family: var(--sans);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
+    .toc-box h2 {
+      margin: 0 0 10px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    .toc-box ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .toc-box a {
+      display: block;
+      padding: 5px 8px;
+      border-radius: 5px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text);
+      text-decoration: none;
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .toc-box a:hover,
+    .toc-box a.is-active {
+      background: var(--surface-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .toc-box a.toc-sub { padding-left: 22px; font-size: 12px; color: var(--muted); }
+
+    .toc-mobile {
+      display: none;
+      margin-bottom: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      font-family: var(--sans);
+      font-size: 13.5px;
+    }
+    .toc-mobile summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+    .toc-mobile ul {
+      list-style: none;
+      padding: 8px 0 2px;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+    }
+    .toc-mobile a { color: var(--accent); text-decoration: none; font-size: 13px; }
+
+    /* Content blocks */
+    .content-main { min-width: 0; }
+    .block-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-bottom: 22px;
+      min-width: 0;
+    }
+    .block-kicker {
+      margin: 0 0 4px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+    .block-card > h2 {
+      margin: 0 0 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: clamp(20px, 2.2vw, 25px);
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .block-intro {
+      margin: 0 0 18px;
+      font-size: 15.5px;
+      line-height: 1.8;
+      color: var(--text);
+    }
+    .block-card p.body-p {
+      margin: 0 0 13px;
+      font-size: 15.5px;
+      line-height: 1.82;
+      color: var(--text);
+    }
+    .block-card p.body-p strong, .sec-text strong { color: var(--ink); }
+    .sec-list {
+      margin: 8px 0 16px;
+      padding-left: 22px;
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--text);
+    }
+    .sec-list li { margin-bottom: 7px; }
+    .sec-list li strong { color: var(--ink); }
+
+    .finding-item {
+      padding: 22px 0 20px;
+      border-top: 1px dashed var(--line-strong);
+    }
+    .finding-item:first-of-type { border-top: none; padding-top: 4px; }
+    .finding-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .finding-num {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 5px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .finding-head h3 {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: clamp(16.5px, 1.6vw, 19px);
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .sec-text {
+      margin: 0 0 12px;
+      font-size: 15.5px;
+      line-height: 1.82;
+      color: var(--text);
+    }
+
+    /* Charts (pure HTML/CSS, explicit common scales) */
+    .chart-panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 18px 14px;
+      margin: 14px 0 16px;
+      --label-w: 128px;
+      --val-w: 62px;
+      min-width: 0;
+    }
+    .chart-title {
+      margin: 0 0 4px;
+      font-family: var(--sans);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .chart-sub {
+      margin: 0 0 12px;
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin-bottom: 10px;
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--text);
+    }
+    .legend-key { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-swatch {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+    .legend-swatch.is-muted { background: var(--taupe); }
+    .legend-swatch.is-slate { background: var(--slate); }
+    .legend-swatch.is-amber { background: var(--amber); }
+
+    .axis-row {
+      display: grid;
+      grid-template-columns: var(--label-w) minmax(0, 1fr) var(--val-w);
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 4px;
+      font-family: var(--sans);
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .axis-ticks {
+      display: flex;
+      justify-content: space-between;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: var(--label-w) minmax(0, 1fr) var(--val-w);
+      gap: 10px;
+      align-items: center;
+      padding: 4px 0;
+      font-family: var(--sans);
+    }
+    .bar-label {
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--ink);
+      font-weight: 600;
+      overflow-wrap: break-word;
+    }
+    .bar-sub-label {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+    .bar-track {
+      position: relative;
+      height: 18px;
+      background-image: repeating-linear-gradient(to right, var(--chart-grid) 0, var(--chart-grid) 1px, transparent 1px, transparent 20%);
+      background-color: var(--surface-soft);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .bar-track.is-thin { height: 13px; }
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 0 2px 2px 0;
+    }
+    .bar-fill.is-muted { background: var(--taupe); }
+    .bar-fill.is-slate { background: var(--slate); }
+    .bar-fill.is-amber { background: var(--amber); }
+    .bar-val {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .pair-group {
+      padding: 6px 0 5px;
+      border-bottom: 1px dotted var(--line);
+    }
+    .pair-group:last-child { border-bottom: none; }
+    .pair-group .bar-row { padding: 2px 0; }
+    .chart-foot {
+      margin: 12px 0 0;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+      font-family: var(--sans);
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* 100% stacked bar */
+    .stacked-bar {
+      display: flex;
+      width: 100%;
+      height: 34px;
+      border-radius: 5px;
+      overflow: hidden;
+      margin: 10px 0 12px;
+      border: 1px solid var(--line);
+    }
+    .stacked-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .stack-legend {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 6px 14px;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      color: var(--text);
+    }
+    .stack-legend b { color: var(--ink); }
+
+    /* Two-column mini panels */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      -webkit-overflow-scrolling: touch;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    table.data-table.is-wide { min-width: 620px; }
+    table.data-table.is-mid { min-width: 500px; }
+    .data-table th, .data-table td {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+    .data-table thead th {
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+    .data-table tbody tr:last-child td { border-bottom: none; }
+    .data-table td.num {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .table-hint {
+      display: none;
+      margin: 4px 0 0;
+      font-family: var(--sans);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 4px;
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge.report { background: var(--surface-deep); color: var(--accent); }
+    .badge.author { background: var(--amber-soft); color: var(--amber); }
+    .badge.guide { background: var(--slate-soft); color: var(--slate); }
+
+    /* Advice cards */
+    .advice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .advice-card {
+      padding: 15px 17px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+    }
+    .advice-card h3 {
+      margin: 0 0 6px;
+      font-family: var(--sans);
+      font-size: 14.5px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .advice-card h3 span { color: var(--slate); font-family: var(--mono); margin-right: 5px; }
+    .advice-card p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.72;
+      color: var(--text);
+    }
+
+    /* Reference cards */
+    .ref-list {
+      margin: 12px 0 16px;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 14px;
+      font-family: var(--sans);
+    }
+    .ref-list li {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--paper);
+      font-size: 13.5px;
+      line-height: 1.55;
+      min-width: 0;
+    }
+    .ref-list a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+      overflow-wrap: break-word;
+    }
+    .ref-list a:hover { text-decoration: underline; }
+    .ref-url {
+      display: block;
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--mono);
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 980px) {
+      .reading-layout { grid-template-columns: minmax(0, 1fr); }
+      .toc-box { display: none; }
+      .toc-mobile { display: block; }
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .two-col, .advice-grid, .ref-list { grid-template-columns: 1fr; }
+      .table-hint { display: block; }
+      .chart-panel { --label-w: 96px; --val-w: 50px; padding: 13px 12px 12px; }
+      .bar-label { font-size: 11.5px; }
+      .bar-val { font-size: 11.5px; }
+      .axis-row { gap: 6px; font-size: 9.5px; }
+      .bar-row { gap: 6px; }
+    }
+    @media (max-width: 640px) {
+      .essay-hero { padding: 22px 18px 20px; }
+      .block-card { padding: 20px 16px; }
+      .callout { padding: 14px 15px; }
+      .quote-box { padding: 14px 15px; }
+      .quote-zh { font-size: 15.5px; }
+      .kpi-card { padding: 13px 13px 12px; }
+    }
+
+    @media print {
+      html { scroll-padding-top: 0; }
+      body { background: #ffffff !important; color: #000000 !important; font-size: 12pt; }
+      .site-header, .site-footer, .toc-box, .toc-mobile, .source-btns, #theme-fab { display: none !important; }
+      .reading-wrap { padding: 0; }
+      .reading-layout { display: block; }
+      .essay-hero, .block-card, .kpi-card, .chart-panel, .advice-card, .ref-list li {
+        background: #ffffff !important;
+        border: 1px solid #cccccc !important;
+        box-shadow: none !important;
+      }
+      .block-card { padding: 14px 16px; margin-bottom: 14px; }
+      .block-kicker, .kpi-val, .essay-eyebrow, .essay-eyebrow, .block-card > h2, .finding-head h3,
+      .sec-text, .block-card p.body-p, .sec-list, .bar-label, .bar-val, .chart-title {
+        color: #111111 !important;
+      }
+      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+      .kpi-card, .chart-panel, .advice-card, tr, .quote-box, .callout { break-inside: avoid; }
+      .callout, .quote-box { background: #f6f6f6 !important; border-color: #999999 !important; }
+      a { color: #000000 !important; text-decoration: underline; }
+      .source-btns a { display: inline !important; }
+      .print-urls { display: block !important; }
+    }
+    .print-urls { display: none; }
+  </style>
+</head>
+<body class="home-page">
+  <header class="site-header">
+    <nav class="site-nav" aria-label="主导航">
+      <div class="container nav-inner">
+        <a class="site-brand" href="../../">张剑 <span>/ Jian Zhang</span></a>
+        <div class="nav-links">
+          <a href="../../">首页</a>
+          <a href="../../cv/">个人简历</a>
+          <a href="../../courses/">课程中心</a>
+          <a href="../" aria-current="page">知识学习</a>
+          <a href="../../tools/">小工具</a>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换主题"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.9 4.9l1.4 1.4"/><path d="M17.7 17.7l1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.9 19.1l1.4-1.4"/><path d="M17.7 6.3l1.4-1.4"/></svg></button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="reading-wrap">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../">知识学习</a>
+        <span>/</span>
+        <span>研究报告导读 · AI for Science 2026</span>
+      </nav>
+
+      <header class="essay-hero">
+        <p class="essay-eyebrow">研究报告导读 · Research Report Guide · 2026-12-28</p>
+        <h1>一万名研究者怎样用 AI：一份全球调查说了什么</h1>
+        <p class="essay-subtitle">
+          本页解读全球调查报告 <em>AI for Science 2026, Part I: The State of AI Use among Researchers</em>。报告覆盖 117 个国家或经济体的 10,480 份合格答卷，于 2026 年 7 月出版。下面按报告原文与附录核对七项主要发现，写清数据口径与研究边界，并区分报告结论与中文公众号文章的转述。
+        </p>
+        <div class="essay-meta" aria-label="报告基本信息">
+          <span class="meta-pill">出版日期：2026 年 7 月</span>
+          <span class="meta-pill">10,480 份合格答卷 · 117 个国家/经济体</span>
+          <span class="meta-pill">性质：调查报告（非期刊论文）</span>
+          <span class="meta-pill">标签：研究报告导读 · 科研方法 · AI 素养</span>
+        </div>
+        <div class="source-btns">
+          <a class="source-btn is-primary" href="https://www.nature.com/immersive/partnercontent/fudan/aiforscience/ai-for-science-2026.pdf" target="_blank" rel="noopener">报告 PDF（Nature 官网）↗</a>
+          <a class="source-btn" href="https://www.nature.com/immersive/partnercontent/fudan/aiforscience/index.html" target="_blank" rel="noopener">HTML 首页 ↗</a>
+          <a class="source-btn" href="https://www.nature.com/immersive/partnercontent/fudan/aiforscience/executive-summary.html" target="_blank" rel="noopener">执行摘要 ↗</a>
+          <a class="source-btn" href="https://www.nature.com/immersive/partnercontent/fudan/aiforscience/conclusions.html" target="_blank" rel="noopener">结论 ↗</a>
+          <a class="source-btn" href="https://www.nature.com/immersive/partnercontent/fudan/aiforscience/appendix.html" target="_blank" rel="noopener">附录 ↗</a>
+        </div>
+      </header>
+
+      <div class="callout is-amber" role="note">
+        <p class="callout-title">阅读前先对齐三件事</p>
+        <p><strong>1. 报告不是期刊论文，也不是营销标题。</strong>正式英文题名是 <em>AI for Science 2026, Part I: The State of AI Use among Researchers</em>，属于调查报告。公众号文章的标题不能当作报告题名。</p>
+        <p><strong>2. 官网链接与访问状态。</strong>上方按钮均指向 Nature 官网，本页不在站内托管或镜像 PDF 下载文件。如官网暂时无法访问（例如返回 503），可稍后再试。</p>
+        <p><strong>3. 本页核对过的公众号文章。</strong>本文核对的公众号文章是<a href="https://mp.weixin.qq.com/s/yG8qWdZr1vHDuSRP6du_Lg" target="_blank" rel="noopener">《全球一万名研究者在怎么用 AI：读〈AI for Science 2026〉》（The Writer Way，作者西西弗斯林）</a>。它是中文转述参考，<strong>不是本页主要信息源</strong>。本页在<a href="#wechat">第 5 节</a>单独列出作者自己加上的比喻、归纳与建议。</p>
+      </div>
+
+      <section class="kpi-grid" aria-label="核心数字速览">
+        <div class="kpi-card">
+          <div class="kpi-val">10,480</div>
+          <div class="kpi-label">合格答卷总数</div>
+          <div class="kpi-note">覆盖 117 个国家/经济体、12 个学科；2026-03-02 至 03-30 调查</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">44.6%</div>
+          <div class="kpi-label">经常用 AI 改进或编辑论文</div>
+          <div class="kpi-note">“经常使用”比例；从不使用为 11.4%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">75.9%</div>
+          <div class="kpi-label">通用模型占工具提及份额</div>
+          <div class="kpi-note">分母为 23,842 次工具提及，不是受访者人数比例</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">45.4%</div>
+          <div class="kpi-label">受访者使用免费版</div>
+          <div class="kpi-note">付费来源口径：个人付费 41.3%，机构付费仅 11.1%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">65.2%</div>
+          <div class="kpi-label">满意或非常满意（子样本）</div>
+          <div class="kpi-note">满意度题分母 n=1,746（49.8% + 15.4%），不是全部 10,480 人</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">4,935 条</div>
+          <div class="kpi-label">担忧中提及准确性与幻觉</div>
+          <div class="kpi-note">“担忧”开放回答共 7,560 条；由 AI 辅助归纳、人工核验</div>
+        </div>
+      </section>
+
+      <details class="toc-mobile">
+        <summary>页面目录（点击展开）</summary>
+        <ul>
+          <li><a href="#what">1. 报告是什么</a></li>
+          <li><a href="#method">2. 数据怎样</a></li>
+          <li><a href="#findings">3. 七项发现</a></li>
+          <li><a href="#boundary">4. 研究边界</a></li>
+          <li><a href="#wechat">5. 公众号加了什么</a></li>
+          <li><a href="#takeaway">6. 读者如何使用</a></li>
+          <li><a href="#sources">7. 方法与来源</a></li>
+        </ul>
+      </details>
+
+      <div class="reading-layout">
+        <aside class="toc-box" aria-label="本页目录">
+          <h2>目录</h2>
+          <ul>
+            <li><a href="#what">1. 报告是什么</a></li>
+            <li><a href="#method">2. 数据怎样：口径与权重</a></li>
+            <li><a href="#findings">3. 七项主要发现</a></li>
+            <li><a class="toc-sub" href="#f1">发现 1：探索生成 vs 判断问责</a></li>
+            <li><a class="toc-sub" href="#f2">发现 2：使用随资历下降</a></li>
+            <li><a class="toc-sub" href="#f3">发现 3：通用模型主导入口</a></li>
+            <li><a class="toc-sub" href="#f4">发现 4：内容发现与东亚</a></li>
+            <li><a class="toc-sub" href="#f5">发现 5：机构付费缺口</a></li>
+            <li><a class="toc-sub" href="#f6">发现 6：满意度与引用支持</a></li>
+            <li><a class="toc-sub" href="#f7">发现 7：希望与担忧</a></li>
+            <li><a href="#boundary">4. 研究边界</a></li>
+            <li><a href="#wechat">5. 公众号作者加了什么</a></li>
+            <li><a href="#takeaway">6. 读者如何使用</a></li>
+            <li><a href="#sources">7. 方法与来源</a></li>
+          </ul>
+        </aside>
+
+        <div class="content-main">
+          <section class="block-card" id="what" aria-labelledby="what-title">
+            <p class="block-kicker">01 · What it is</p>
+            <h2 id="what-title">报告是什么：一份全球调查，不是一篇期刊论文</h2>
+            <p class="block-intro">
+              先把它放进正确的文献类别里：这是一份<strong>机构联合开展的问卷调查报告</strong>，不是经过期刊同行评审的研究论文，也不是 Nature 编辑部写的社论。
+            </p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <tbody>
+                  <tr><th scope="row" style="width:130px;">正式英文题名</th><td><em>AI for Science 2026, Part I: The State of AI Use among Researchers</em></td></tr>
+                  <tr><th scope="row">发布方</th><td>复旦大学、上海科学智能研究院、Nature Research Intelligence</td></tr>
+                  <tr><th scope="row">出版方</th><td>Nature Research Intelligence 与 Nature Custom Media（隶属 Springer Nature）</td></tr>
+                  <tr><th scope="row">出版日期</th><td>2026 年 7 月</td></tr>
+                  <tr><th scope="row">报告主线</th><td>七项 Key Findings（见 PDF 第 3 页及各对应章节），回答研究者在哪里用 AI、用什么工具、谁付费、满意与担忧什么</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="body-p">
+              对经管类读者来说，这份报告最有用的地方不是给你一句「AI 很重要」的口号，而是提供了一组可以对照自己实验室、课题组或课堂经验的基准数字：别人的使用集中在哪一步，卡在哪一步，又是谁在替工具付钱。
+            </p>
+          </section>
+
+          <section class="block-card" id="method" aria-labelledby="method-title">
+            <p class="block-kicker">02 · Data &amp; method</p>
+            <h2 id="method-title">数据怎样：10,480 份答卷背后的口径、权重与分母</h2>
+            <p class="body-p">
+              报告数据由 Springer Nature 于 <strong>2026-03-02 至 2026-03-30</strong> 收集，共获得 <strong>10,480 份合格答卷</strong>，覆盖 <strong>117 个国家/经济体</strong>和 <strong>12 个学科</strong>。读具体数字之前，有五个方法细节会直接影响你怎么解释结果。
+            </p>
+            <ul class="sec-list">
+              <li><strong>邀请信没有透露 AI 主题。</strong>这能减少「因为关心 AI 才点进来作答」的自我选择偏差。做问卷设计的同学可以直接借鉴这一点：如果标题写「人工智能使用情况调查」，招募来的样本天然会对 AI 更感兴趣。</li>
+              <li><strong>样本按论文产出加权。</strong>报告按各国 2024 年全部出版社论文总产出对样本加权。附录表显示：中国未加权样本为 <strong>361 人（约占 4%）</strong>，加权后占比变为 <strong>22%</strong>。由此按附录数字换算，中国单个受访者的权重约为原权重的 5 倍（这是依据附录数字的换算，不是报告直接写出的句子）。因此「全球平均」很大程度上反映中国样本的表现。</li>
+              <li><strong>“AI tools”没有统一正式定义。</strong>问卷先写 “AI tools (e.g., ChatGPT, Copilot)”，之后简称 AI tools。不同受访者心里的「AI 工具」可能不完全一样：有人只想到聊天机器人，有人把写作插件、文献工具也算进去。</li>
+              <li><strong>自我报告 + 横断面，不能单独证明因果。</strong>受访者说自己怎么用，不等于后台日志记录的实际行为；所有数据来自同一时点，能描述使用、满意与担忧的相关格局，不能单独证明「用了 AI 导致产量上升」或「资历变深导致不用 AI」。</li>
+              <li><strong>报告内部存在分母不一致。</strong>第四章正文写了 12,027，与总合格答卷 10,480 不一致；工具渗透率题分母是 9,386；满意度题分母是 1,746。因此<strong>本导读一律按报告原表引用比例，不自行反推人数</strong>，也不把不同小节的百分比当成同一总人数算出来的子集。部分国家分组人数少，置信区间较宽。</li>
+            </ul>
+
+            <div class="chart-panel">
+              <p class="chart-title">中国样本：未加权人数占比 vs 按论文产出加权后占比</p>
+              <p class="chart-sub">口径：两条横条统一按 0–100% 刻度绘制</p>
+              <div class="axis-row"><span>口径</span><div class="axis-ticks"><span>0%</span><span>20%</span><span>40%</span><span>60%</span><span>80%</span><span>100%</span></div><span></span></div>
+              <div class="bar-row">
+                <span class="bar-label">未加权（约 4%）</span>
+                <div class="bar-track"><div class="bar-fill is-muted" style="width:4%"></div></div>
+                <span class="bar-val">≈4%</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">加权后</span>
+                <div class="bar-track"><div class="bar-fill" style="width:22%"></div></div>
+                <span class="bar-val">22%</span>
+              </div>
+              <p class="chart-foot">注：中国未加权样本 n=361（附录标为约占 4%），按论文产出加权后占 22%。按附录这组数字换算，单个中国受访者的权重约为原权重的 5 倍。这是依据附录数字的换算，不是报告直接写出的原句。</p>
+            </div>
+          </section>
+
+          <section class="block-card" id="findings" aria-labelledby="findings-title">
+            <p class="block-kicker">03 · Seven key findings</p>
+            <h2 id="findings-title">七项主要发现：数据、解释与容易读错的地方</h2>
+            <p class="block-intro">以下七项对应报告 PDF 第 3 页 Key Findings 及各章节。每张图都标明了刻度与分母；不同图的横轴上限不同，跨图比较时请直接看标注数值。</p>
+
+            <!-- Finding 1 -->
+            <div class="finding-item" id="f1">
+              <div class="finding-head">
+                <span class="finding-num">1</span>
+                <h3>AI 主要用于增强探索与生成，较少进入判断与问责环节</h3>
+              </div>
+              <p class="sec-text">
+                报告第一项发现回答「AI 在研究流程里站在哪一步」。信息收集、改进或编辑论文、规划研究这三类探索与表达环节，经常使用 AI 的比例都在 40% 以上；到了审稿、投稿决策这类需要专业判断并承担责任的环节，经常使用比例降到四分之一左右，从不使用的人反而更多。
+              </p>
+
+              <div class="chart-panel">
+                <p class="chart-title">不同研究任务中「经常使用」与「从不使用」AI 的比例</p>
+                <p class="chart-sub">分母：报告对应任务题受访者（按原表引用比例）；横轴统一为 0–50% 刻度</p>
+                <div class="chart-legend">
+                  <span class="legend-key"><i class="legend-swatch"></i>经常使用 AI</span>
+                  <span class="legend-key"><i class="legend-swatch is-muted"></i>从不使用 AI</span>
+                </div>
+                <div class="axis-row"><span>研究任务</span><div class="axis-ticks"><span>0%</span><span>10%</span><span>20%</span><span>30%</span><span>40%</span><span>50%</span></div><span style="text-align:right">比例</span></div>
+                <div class="pair-group">
+                  <div class="bar-row"><span class="bar-label">信息收集</span><div class="bar-track is-thin"><div class="bar-fill" style="width:87.6%"></div></div><span class="bar-val">43.8%</span></div>
+                  <div class="bar-row"><span class="bar-sub-label">（从不使用）</span><div class="bar-track is-thin"><div class="bar-fill is-muted" style="width:18.4%"></div></div><span class="bar-val">9.2%</span></div>
+                </div>
+                <div class="pair-group">
+                  <div class="bar-row"><span class="bar-label">改进或编辑论文</span><div class="bar-track is-thin"><div class="bar-fill" style="width:89.2%"></div></div><span class="bar-val">44.6%</span></div>
+                  <div class="bar-row"><span class="bar-sub-label">（从不使用）</span><div class="bar-track is-thin"><div class="bar-fill is-muted" style="width:22.8%"></div></div><span class="bar-val">11.4%</span></div>
+                </div>
+                <div class="pair-group">
+                  <div class="bar-row"><span class="bar-label">规划研究</span><div class="bar-track is-thin"><div class="bar-fill" style="width:81.8%"></div></div><span class="bar-val">40.9%</span></div>
+                </div>
+                <div class="pair-group">
+                  <div class="bar-row"><span class="bar-label">审稿</span><div class="bar-track is-thin"><div class="bar-fill" style="width:47%"></div></div><span class="bar-val">23.5%</span></div>
+                  <div class="bar-row"><span class="bar-sub-label">（从不使用）</span><div class="bar-track is-thin"><div class="bar-fill is-muted" style="width:63.6%"></div></div><span class="bar-val">31.8%</span></div>
+                </div>
+                <div class="pair-group">
+                  <div class="bar-row"><span class="bar-label">投稿决策</span><div class="bar-track is-thin"><div class="bar-fill" style="width:51.4%"></div></div><span class="bar-val">25.7%</span></div>
+                  <div class="bar-row"><span class="bar-sub-label">（从不使用）</span><div class="bar-track is-thin"><div class="bar-fill is-muted" style="width:53.4%"></div></div><span class="bar-val">26.7%</span></div>
+                </div>
+                <p class="chart-foot">注：规划研究一项此处列出经常使用比例 40.9%（公众号文章也写到这一项），本页未列出其从不使用比例，故不补画。其余百分比均按报告原表引用。</p>
+              </div>
+
+              <div class="callout is-slate">
+                <p class="callout-title">口径提醒：经常用 AI ≠ 这件事本身发生得频繁</p>
+                <p>报告在合作与行政上还列了一组对照：<strong>合作</strong>有 31.3% 经常使用 AI，但有 <strong>59.0%</strong> 的人每天或每周进行合作；<strong>行政</strong>有 26.0% 经常使用 AI，但有 <strong>58.1%</strong> 的人经常做行政。</p>
+                <p>前一组数字衡量「用不用 AI、用得多密」，后一组衡量「任务本身发生得多频繁」。不能把 31.3% 和 59.0% 当成同一指标的高低值去比较，「经常用 AI 的比例」更不能直接当成「这项任务的占比」。</p>
+              </div>
+              <p class="sec-text">
+                <strong>报告怎样解释：</strong>探索与生成环节的产出容易检查——资料找错了可以再查，句子改坏了可以还原；审稿意见和投稿去向则直接牵涉学术判断、他人权益与署名责任。研究者用行为划出了一条「可以试错」与「必须负责」的分界线。
+              </p>
+            </div>
+
+            <!-- Finding 2 -->
+            <div class="finding-item" id="f2">
+              <div class="finding-head">
+                <span class="finding-num">2</span>
+                <h3>使用频率随资历下降</h3>
+              </div>
+              <p class="sec-text">
+                按研究年限分组后，资历越浅的研究者使用越密。改进或编辑论文的经常使用比例从不足 3 年组的 46.8% 降到 20 年以上组的 36.1%；信息收集从年轻组的接近一半降到 20 年以上组的三分之一左右。
+              </p>
+
+              <div class="chart-panel">
+                <p class="chart-title">不同研究年限组的「经常使用 AI」比例</p>
+                <p class="chart-sub">分母：各研究年限组受访者；横轴统一为 0–50% 刻度</p>
+                <div class="chart-legend">
+                  <span class="legend-key"><i class="legend-swatch"></i>改进或编辑论文</span>
+                  <span class="legend-key"><i class="legend-swatch is-slate"></i>信息收集</span>
+                </div>
+                <div class="axis-row"><span>研究年限</span><div class="axis-ticks"><span>0%</span><span>10%</span><span>20%</span><span>30%</span><span>40%</span><span>50%</span></div><span style="text-align:right">比例</span></div>
+                <div class="pair-group">
+                  <div class="bar-row"><span class="bar-label">不足 3 年</span><div class="bar-track is-thin"><div class="bar-fill" style="width:93.6%"></div></div><span class="bar-val">46.8%</span></div>
+                  <div class="bar-row"><span class="bar-sub-label">（信息收集）</span><div class="bar-track is-thin"><div class="bar-fill is-slate" style="width:95.6%"></div></div><span class="bar-val">47.8%</span></div>
+                </div>
+                <div class="pair-group">
+                  <div class="bar-row"><span class="bar-label">3–10 年</span><div class="bar-track is-thin"><div class="bar-fill" style="width:95.8%"></div></div><span class="bar-val">47.9%</span></div>
+                  <div class="bar-row"><span class="bar-sub-label">（信息收集）</span><div class="bar-track is-thin"><div class="bar-fill is-slate" style="width:97.8%"></div></div><span class="bar-val">48.9%</span></div>
+                </div>
+                <div class="pair-group">
+                  <div class="bar-row"><span class="bar-label">11–19 年</span><div class="bar-track is-thin"><div class="bar-fill" style="width:88.6%"></div></div><span class="bar-val">44.3%</span></div>
+                  <div class="bar-row"><span class="bar-sub-label">（信息收集）</span><div class="bar-track is-thin"><div class="bar-fill is-slate" style="width:79.2%"></div></div><span class="bar-val">39.6%</span></div>
+                </div>
+                <div class="pair-group">
+                  <div class="bar-row"><span class="bar-label">20 年以上</span><div class="bar-track is-thin"><div class="bar-fill" style="width:72.2%"></div></div><span class="bar-val">36.1%</span></div>
+                  <div class="bar-row"><span class="bar-sub-label">（信息收集）</span><div class="bar-track is-thin"><div class="bar-fill is-slate" style="width:66.8%"></div></div><span class="bar-val">33.4%</span></div>
+                </div>
+                <p class="chart-foot">注：改进或编辑论文依次为 46.8%、47.9%、44.3%、36.1%；信息收集按最年轻两组 47.8% / 48.9%、最资深两组 39.6% / 33.4% 的顺序对应到四个年限组。</p>
+              </div>
+
+              <p class="sec-text">
+                <strong>报告怎样解释：</strong>资历差异来自两个叠加的来源——第一，更多资深研究者根本不用 AI（拉低了整体经常使用比例）；第二，在已经在用 AI 的人里面，资深者的使用频率也更低。也就是说，这不只是「老教授还没装软件」的问题，已经进入使用者内部的深度也存在梯度。
+              </p>
+            </div>
+
+            <!-- Finding 3 -->
+            <div class="finding-item" id="f3">
+              <div class="finding-head">
+                <span class="finding-num">3</span>
+                <h3>通用模型主导入口，专用工具补充</h3>
+              </div>
+              <p class="sec-text">
+                研究者主要从哪里进入 AI？报告给了两个不同口径的数字：<strong>工具提及份额</strong>（分母是 23,842 次提及）和<strong>工具渗透率</strong>（分母是 9,386 名受访者，一人可以提及多个工具）。这两个分母不能混用。
+              </p>
+
+              <div class="two-col">
+                <div class="chart-panel" style="margin-top:6px;">
+                  <p class="chart-title">工具类别提及份额</p>
+                  <p class="chart-sub">分母：23,842 次工具提及 · 横轴 0–100%</p>
+                  <div class="axis-row" style="grid-template-columns:100px minmax(0,1fr) 46px;"><span>类别</span><div class="axis-ticks"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span><span>100%</span></div><span></span></div>
+                  <div class="bar-row" style="grid-template-columns:100px minmax(0,1fr) 46px;"><span class="bar-label">通用模型</span><div class="bar-track"><div class="bar-fill" style="width:75.9%"></div></div><span class="bar-val">75.9%</span></div>
+                  <div class="bar-row" style="grid-template-columns:100px minmax(0,1fr) 46px;"><span class="bar-label">写作编辑</span><div class="bar-track"><div class="bar-fill is-slate" style="width:7.2%"></div></div><span class="bar-val">7.2%</span></div>
+                  <div class="bar-row" style="grid-template-columns:100px minmax(0,1fr) 46px;"><span class="bar-label">文献与证据发现</span><div class="bar-track"><div class="bar-fill is-slate" style="width:5.6%"></div></div><span class="bar-val">5.6%</span></div>
+                  <div class="bar-row" style="grid-template-columns:100px minmax(0,1fr) 46px;"><span class="bar-label">搜索</span><div class="bar-track"><div class="bar-fill is-slate" style="width:5.3%"></div></div><span class="bar-val">5.3%</span></div>
+                  <p class="chart-foot">四类合计 94.0%，其余 6.0% 类别此处从略。</p>
+                </div>
+
+                <div class="chart-panel" style="margin-top:6px;">
+                  <p class="chart-title">主要品牌的工具提及份额</p>
+                  <p class="chart-sub">分母：23,842 次工具提及 · 横轴 0–50%</p>
+                  <div class="axis-row" style="grid-template-columns:88px minmax(0,1fr) 46px;"><span>品牌</span><div class="axis-ticks"><span>0%</span><span>10%</span><span>20%</span><span>30%</span><span>40%</span><span>50%</span></div><span></span></div>
+                  <div class="bar-row" style="grid-template-columns:88px minmax(0,1fr) 46px;"><span class="bar-label">ChatGPT</span><div class="bar-track"><div class="bar-fill" style="width:73.6%"></div></div><span class="bar-val">36.8%</span></div>
+                  <div class="bar-row" style="grid-template-columns:88px minmax(0,1fr) 46px;"><span class="bar-label">Gemini</span><div class="bar-track"><div class="bar-fill" style="width:38.8%"></div></div><span class="bar-val">19.4%</span></div>
+                  <div class="bar-row" style="grid-template-columns:88px minmax(0,1fr) 46px;"><span class="bar-label">Claude</span><div class="bar-track"><div class="bar-fill" style="width:13%"></div></div><span class="bar-val">6.5%</span></div>
+                  <p class="chart-foot">三者提及份额合计 62.7%，其余品牌此处从略；不能与右侧或下方的「渗透率」混加。</p>
+                </div>
+              </div>
+
+              <p class="sec-text">
+                <strong>渗透率与地区差异（分母 n=9,386，一人可用多个工具，因此各国渗透率之和远大于 100%）：</strong>
+              </p>
+              <ul class="sec-list">
+                <li><strong>ChatGPT 在所有地区以及渗透率国家排名中都是第一</strong>，全球主入口的地位最稳。</li>
+                <li><strong>DeepSeek 高度集中在中国市场：</strong>在中国的渗透率为 <strong>48.8%</strong>，在其他地方通常低于 10%。</li>
+                <li><strong>Claude 与 Copilot 有各自的优势区域：</strong>Claude 在美国渗透率为 <strong>21.3%</strong>、北美为 <strong>19.9%</strong>；Copilot 在澳大拉西亚为 <strong>28.8%</strong>。</li>
+              </ul>
+              <p class="sec-text">
+                <strong>报告怎样判断：</strong>通用大模型已经成为研究者接触 AI 的主入口；专用工具并没有消失，而是在<strong>准确性、合规、系统集成和高质量数据</strong>要求较高的场景里保留优势。对经管研究者的直接含义是：日常脑暴和改文字多半从一个通用聊天框开始，但到了批量文献管理、精确检索或接校内系统时，专用工具仍有用武之地。
+              </p>
+            </div>
+
+            <!-- Finding 4 -->
+            <div class="finding-item" id="f4">
+              <div class="finding-head">
+                <span class="finding-num">4</span>
+                <h3>内容发现的重度 AI 使用在东亚更常见，但不能扩大解释</h3>
+              </div>
+              <p class="sec-text">
+                这是七项发现里<strong>最容易被媒体放大</strong>的一条。先看清指标定义：报告把「主要靠 AI、偶尔用传统平台」与「完全用 AI」合并，作为内容发现环节的「重度 AI 使用」。<strong>它只描述找资料、发现内容这一件事，不等于整体 AI 使用强度，更不等于「科研全靠 AI」。</strong>
+              </p>
+
+              <div class="chart-panel">
+                <p class="chart-title">内容发现环节「重度 AI 使用」比例：部分国家与全球对比</p>
+                <p class="chart-sub">口径：合并「主要靠 AI、偶尔用传统平台」与「完全用 AI」；横轴满刻度为 25%（非 100%）</p>
+                <div class="axis-row"><span>国家/范围</span><div class="axis-ticks"><span>0%</span><span>5%</span><span>10%</span><span>15%</span><span>20%</span><span>25%</span></div><span style="text-align:right">比例</span></div>
+                <div class="bar-row"><span class="bar-label">韩国 (20/176)</span><div class="bar-track"><div class="bar-fill" style="width:45.6%"></div></div><span class="bar-val">11.4%</span></div>
+                <div class="bar-row"><span class="bar-label">中国 (37/361)</span><div class="bar-track"><div class="bar-fill" style="width:41.2%"></div></div><span class="bar-val">10.3%</span></div>
+                <div class="bar-row"><span class="bar-label">日本 (51/544)</span><div class="bar-track"><div class="bar-fill" style="width:37.6%"></div></div><span class="bar-val">9.4%</span></div>
+                <div class="bar-row"><span class="bar-label">美国</span><div class="bar-track"><div class="bar-fill is-muted" style="width:18%"></div></div><span class="bar-val">4.5%</span></div>
+                <div class="bar-row"><span class="bar-label">加拿大</span><div class="bar-track"><div class="bar-fill is-muted" style="width:15.6%"></div></div><span class="bar-val">3.9%</span></div>
+                <div class="bar-row"><span class="bar-label">英国</span><div class="bar-track"><div class="bar-fill is-muted" style="width:13.2%"></div></div><span class="bar-val">3.3%</span></div>
+                <div class="bar-row"><span class="bar-label">全球总体（约）</span><div class="bar-track"><div class="bar-fill is-slate" style="width:22.8%"></div></div><span class="bar-val">≈5.7%</span></div>
+                <p class="chart-foot">括号内为报告给出的分子/分母（如韩国 176 人中 20 人，中国 361 人中 37 人）。部分国家分组人数少，最高值只宜看作趋势指示。注意横轴满刻度 25%，条间差距比 0–100% 图看起来更宽。</p>
+              </div>
+
+              <ul class="sec-list">
+                <li><strong>按年限分组看「不足 3 年」研究者：</strong>这一组内容发现重度使用总体为 <strong>11.4%</strong>，其中国内差异依然明显——日本 <strong>21.2%</strong>、中国 <strong>15.2%</strong>、欧洲 <strong>8.9%</strong>、印度 <strong>7.5%</strong>、美国 <strong>5.7%</strong>。</li>
+                <li><strong>3–10 年组总体</strong>为 <strong>12.3%</strong>，与不足 3 年组的 11.4% 接近，提示内容发现环节的重度使用并不只集中在最入门的一两年。</li>
+              </ul>
+
+              <p class="sec-text">
+                <strong>回归模型里还有什么：</strong>在回归中，<strong>自费者</strong>成为这类内容发现重度用户的优势约为机构付费者的<strong>两倍</strong>；<strong>免费版使用者与机构付费者之间的差异不显著</strong>；研究年限越长，成为这类重度用户的优势越低。而且在控制了国家差异之后，国家之间的差异依然显著——说明这不只是「哪个国家样本里年轻人多」造成的。
+              </p>
+              <p class="sec-text">
+                把这些放在一起看：东亚的高比例与年轻学者较多、个人自费订阅较普遍等因素交织在一起。但分组样本不大（例如韩国只有 176 人、20 个重度用户），结论适合当「值得继续追踪的信号」，不适合写成「东亚科研方式已经根本改变」。
+              </p>
+            </div>
+
+            <!-- Finding 5 -->
+            <div class="finding-item" id="f5">
+              <div class="finding-head">
+                <span class="finding-num">5</span>
+                <h3>机构付费少，大量个人使用游离于组织监管之外</h3>
+              </div>
+              <p class="sec-text">
+                AI 用得很热闹，但账单主要由谁付？只有 <strong>11.1%</strong> 的受访者走机构付费。免费版和个人掏钱加起来接近九成，这就是报告说的「两套平行体系」。
+              </p>
+
+              <div class="two-col">
+                <div class="chart-panel" style="margin-top:6px;">
+                  <p class="chart-title">受访者的付费来源</p>
+                  <p class="chart-sub">付费来源口径 · 横轴 0–100%，四项合计 100.0%</p>
+                  <div class="bar-row" style="grid-template-columns:80px minmax(0,1fr) 52px;"><span class="bar-label">免费</span><div class="bar-track"><div class="bar-fill is-muted" style="width:45.4%"></div></div><span class="bar-val">45.4%</span></div>
+                  <div class="bar-row" style="grid-template-columns:80px minmax(0,1fr) 52px;"><span class="bar-label">个人付费</span><div class="bar-track"><div class="bar-fill is-amber" style="width:41.3%"></div></div><span class="bar-val">41.3%</span></div>
+                  <div class="bar-row" style="grid-template-columns:80px minmax(0,1fr) 52px;"><span class="bar-label">机构付费</span><div class="bar-track"><div class="bar-fill" style="width:11.1%"></div></div><span class="bar-val">11.1%</span></div>
+                  <div class="bar-row" style="grid-template-columns:80px minmax(0,1fr) 52px;"><span class="bar-label">不清楚</span><div class="bar-track"><div class="bar-fill is-muted" style="width:2.2%"></div></div><span class="bar-val">2.2%</span></div>
+                </div>
+
+                <div class="table-wrap" style="margin-top:6px;">
+                  <table class="data-table">
+                    <thead><tr><th>工具 / 机构类型</th><th>指标</th><th>比例</th></tr></thead>
+                    <tbody>
+                      <tr><td>Copilot</td><td>机构付费</td><td class="num">48.5%</td></tr>
+                      <tr><td>DeepSeek</td><td>免费版</td><td class="num">93.9%</td></tr>
+                      <tr><td>主流助手</td><td>机构付费区间</td><td class="num">6.9%–14.5%</td></tr>
+                      <tr><td>医院</td><td>个人付费</td><td class="num">49.1%</td></tr>
+                      <tr><td>学术界</td><td>个人付费</td><td class="num">42.0%</td></tr>
+                      <tr><td>慈善 / NGO</td><td>机构付费</td><td class="num">24.1%</td></tr>
+                      <tr><td>企业</td><td>机构付费</td><td class="num">22.0%</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <p class="sec-text">
+                <strong>报告怎样解释：</strong>一套是<strong>大规模免费版与个人支出体系</strong>，另一套是<strong>较小规模的机构付费体系</strong>（其中一部分借助企业软件捆绑销售，Copilot 的机构付费比例高正是典型例子）。风险恰恰集中在两套体系的缺口处：
+              </p>
+              <ul class="sec-list">
+                <li><strong>监管盲区：</strong>个人付费或免费使用的账号，常常不在机构的安全审查、合规流程与 IT 监管视野之内。学校买了什么、禁了什么，管不到老师自己手机里的 App。</li>
+                <li><strong>敏感场景风险：</strong>医院场景下个人付费比例达 49.1%，而医疗数据涉及严格的隐私义务，个人账号处理机构数据的风险被进一步放大。</li>
+                <li><strong>公平风险：</strong>报告也指出，当进阶功能依赖个人自掏腰包时，能负担得起订阅费的研究者会获得更多工具优势，机构条件差的团队差距可能被拉大。</li>
+              </ul>
+            </div>
+
+            <!-- Finding 6 -->
+            <div class="finding-item" id="f6">
+              <div class="finding-head">
+                <span class="finding-num">6</span>
+                <h3>满意度较高，引用支持是具体满意理由的首位</h3>
+              </div>
+              <p class="sec-text">
+                先用对分母：这道满意度题的受访者分母是 <strong>1,746 人</strong>（特定子样本），<strong>不是全部 10,480 人</strong>。在这 1,746 人中，满意与非常满意合计 65.2%，不满意与非常不满意合计 5.3%。
+              </p>
+
+              <div class="chart-panel">
+                <p class="chart-title">满意度分布（子样本 n = 1,746，整条约 100%）</p>
+                <div class="stacked-bar" role="img" aria-label="满意 49.8%，非常满意 15.4%，中立 29.5%，不满意 4.5%，非常不满意 0.8%">
+                  <div class="stacked-seg" style="width:49.8%;background:#245642;">满意 49.8%</div>
+                  <div class="stacked-seg" style="width:15.4%;background:#3e7860;">非常满意 15.4%</div>
+                  <div class="stacked-seg" style="width:29.5%;background:#8f846d;">中立 29.5%</div>
+                  <div class="stacked-seg" style="width:4.5%;background:#984237;"></div>
+                  <div class="stacked-seg" style="width:0.8%;background:#5c2c25;"></div>
+                </div>
+                <div class="stack-legend">
+                  <span class="legend-key"><i class="legend-swatch" style="background:#245642;"></i>满意：<b>49.8%</b></span>
+                  <span class="legend-key"><i class="legend-swatch" style="background:#3e7860;"></i>非常满意：<b>15.4%</b></span>
+                  <span class="legend-key"><i class="legend-swatch" style="background:#8f846d;"></i>中立：<b>29.5%</b></span>
+                  <span class="legend-key"><i class="legend-swatch" style="background:#984237;"></i>不满意：<b>4.5%</b></span>
+                  <span class="legend-key"><i class="legend-swatch" style="background:#5c2c25;"></i>非常不满意：<b>0.8%</b></span>
+                </div>
+                <p class="chart-foot">最右两小段（4.5% 与 0.8%，合计不满意 5.3%）因宽度较小未在条内写字，以图例数字为准。五项合计 100.0%。</p>
+              </div>
+
+              <div class="chart-panel">
+                <p class="chart-title">满意用户在开放回答中给出的具体理由（按主题条数）</p>
+                <p class="chart-sub">分母：满意用户的开放回答共 1,145 条 · 横轴满刻度 500 条</p>
+                <div class="axis-row" style="grid-template-columns:120px minmax(0,1fr) 52px;"><span>满意理由</span><div class="axis-ticks"><span>0</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span></div><span style="text-align:right">条数</span></div>
+                <div class="bar-row" style="grid-template-columns:120px minmax(0,1fr) 52px;"><span class="bar-label">笼统好评</span><div class="bar-track"><div class="bar-fill is-muted" style="width:80.8%"></div></div><span class="bar-val">404</span></div>
+                <div class="bar-row" style="grid-template-columns:120px minmax(0,1fr) 52px;"><span class="bar-label">来源或引用支持</span><div class="bar-track"><div class="bar-fill" style="width:47%"></div></div><span class="bar-val">235</span></div>
+                <div class="bar-row" style="grid-template-columns:120px minmax(0,1fr) 52px;"><span class="bar-label">准确性</span><div class="bar-track"><div class="bar-fill" style="width:29.6%"></div></div><span class="bar-val">148</span></div>
+                <div class="bar-row" style="grid-template-columns:120px minmax(0,1fr) 52px;"><span class="bar-label">效率</span><div class="bar-track"><div class="bar-fill is-slate" style="width:18%"></div></div><span class="bar-val">90</span></div>
+                <div class="bar-row" style="grid-template-columns:120px minmax(0,1fr) 52px;"><span class="bar-label">相关性</span><div class="bar-track"><div class="bar-fill is-slate" style="width:15.2%"></div></div><span class="bar-val">76</span></div>
+                <div class="bar-row" style="grid-template-columns:120px minmax(0,1fr) 52px;"><span class="bar-label">可用性 / 交互</span><div class="bar-track"><div class="bar-fill is-slate" style="width:14.4%"></div></div><span class="bar-val">72</span></div>
+                <p class="chart-foot">直接列出报告主题条数，不换算成百分比。若排除「笼统好评」，在具体功能性理由中，「来源或引用支持」（235 条）排第一。</p>
+              </div>
+
+              <p class="sec-text">
+                <strong>报告怎样理解：</strong>受访者的引语显示，满意的人通常不是把 AI 输出原封不动交上去，而是把 AI 当作<strong>检索的起点</strong>——先用它拿到一个大致方向和候选文献，然后自己去核对输出与原始文献。这恰好解释了为什么「来源或引用支持」成为具体理由之首：能被追溯来源的答案，才谈得上核对。
+              </p>
+            </div>
+
+            <!-- Finding 7 -->
+            <div class="finding-item" id="f7">
+              <div class="finding-head">
+                <span class="finding-num">7</span>
+                <h3>把 AI 当能力增强工具，但信任受准确性担忧限制</h3>
+              </div>
+              <p class="sec-text">
+                最后一项发现把镜头从「现在用得怎样」拉到「希望它做什么、担心它出什么错」。两组开放回答分别由 <strong>Microsoft Copilot 辅助归纳，再经人工核验</strong>。左组「希望」共 7,592 条，右组「担忧」共 7,560 条——两组总条数各自独立，下面只标原报告条数与各自分母。
+              </p>
+
+              <div class="two-col">
+                <div class="chart-panel" style="margin-top:6px;">
+                  <p class="chart-title">「希望」主题（共 7,592 条）</p>
+                  <p class="chart-sub">分母：7,592 条希望类回答 · 横轴满刻度 5,000 条</p>
+                  <div class="axis-row" style="grid-template-columns:106px minmax(0,1fr) 46px;"><span>主题</span><div class="axis-ticks"><span>0</span><span>1k</span><span>2k</span><span>3k</span><span>4k</span><span>5k</span></div><span></span></div>
+                  <div class="bar-row" style="grid-template-columns:106px minmax(0,1fr) 46px;"><span class="bar-label">效率 / 产出率</span><div class="bar-track"><div class="bar-fill" style="width:68.84%"></div></div><span class="bar-val">3,442</span></div>
+                  <div class="bar-row" style="grid-template-columns:106px minmax(0,1fr) 46px;"><span class="bar-label">文献发现</span><div class="bar-track"><div class="bar-fill" style="width:40.38%"></div></div><span class="bar-val">2,019</span></div>
+                  <div class="bar-row" style="grid-template-columns:106px minmax(0,1fr) 46px;"><span class="bar-label">写作质量</span><div class="bar-track"><div class="bar-fill" style="width:16.16%"></div></div><span class="bar-val">808</span></div>
+                  <div class="bar-row" style="grid-template-columns:106px minmax(0,1fr) 46px;"><span class="bar-label">可及性与包容</span><div class="bar-track"><div class="bar-fill" style="width:15.22%"></div></div><span class="bar-val">761</span></div>
+                  <p class="chart-foot">前两项合计 5,461 条，说明研究者最期待的还是「省时间、找得到文献」这类能力增强。横轴 1k–5k 表示 1,000–5,000 条。</p>
+                </div>
+
+                <div class="chart-panel" style="margin-top:6px;">
+                  <p class="chart-title">「担忧」主题（共 7,560 条）</p>
+                  <p class="chart-sub">分母：7,560 条担忧类回答 · 横轴满刻度 5,000 条</p>
+                  <div class="axis-row" style="grid-template-columns:106px minmax(0,1fr) 46px;"><span>主题</span><div class="axis-ticks"><span>0</span><span>1k</span><span>2k</span><span>3k</span><span>4k</span><span>5k</span></div><span></span></div>
+                  <div class="bar-row" style="grid-template-columns:106px minmax(0,1fr) 46px;"><span class="bar-label">准确性与幻觉</span><div class="bar-track"><div class="bar-fill is-amber" style="width:98.7%"></div></div><span class="bar-val">4,935</span></div>
+                  <div class="bar-row" style="grid-template-columns:106px minmax(0,1fr) 46px;"><span class="bar-label">批判性思维丧失</span><div class="bar-track"><div class="bar-fill is-amber" style="width:23.34%"></div></div><span class="bar-val">1,167</span></div>
+                  <div class="bar-row" style="grid-template-columns:106px minmax(0,1fr) 46px;"><span class="bar-label">研究诚信</span><div class="bar-track"><div class="bar-fill is-amber" style="width:14.04%"></div></div><span class="bar-val">702</span></div>
+                  <div class="bar-row" style="grid-template-columns:106px minmax(0,1fr) 46px;"><span class="bar-label">数据安全与知识产权</span><div class="bar-track"><div class="bar-fill is-amber" style="width:4.32%"></div></div><span class="bar-val">216</span></div>
+                  <div class="bar-row" style="grid-template-columns:106px minmax(0,1fr) 46px;"><span class="bar-label">透明度与问责</span><div class="bar-track"><div class="bar-fill is-amber" style="width:1.88%"></div></div><span class="bar-val">94</span></div>
+                  <div class="bar-row" style="grid-template-columns:106px minmax(0,1fr) 46px;"><span class="bar-label">Other</span><div class="bar-track"><div class="bar-fill is-muted" style="width:8.92%"></div></div><span class="bar-val">446</span></div>
+                  <p class="chart-foot">横轴 1k–5k 表示 1,000–5,000 条。准确性与幻觉一项 4,935 条，远超其他担忧主题。</p>
+                </div>
+              </div>
+
+              <p class="sec-text">
+                <strong>把希望与担忧放在一起看：</strong>研究者想要的（效率、文献发现、写作质量）和害怕的（编造与幻觉、批判性思维退化、研究诚信受损）是同一件事的两面——你越让 AI 深入研究与写作流程，它节省的时间越多，你核对它、约束它的成本也跟着上升。
+              </p>
+            </div>
+          </section>
+
+          <section class="block-card" id="boundary" aria-labelledby="boundary-title">
+            <p class="block-kicker">04 · Boundaries</p>
+            <h2 id="boundary-title">研究边界：这份调查能说明什么、不能说明什么</h2>
+            <p class="block-intro">把七项发现放进论文综述或课堂讨论之前，先把下面六条边界写在旁边，能避开大多数误读。</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th style="width:145px;">边界</th><th>具体含义</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>横断面 ≠ 因果</strong></td><td>数据来自 2026 年 3 月同一时段的自我报告。资历与使用频率负相关，既可能是「资深者更谨慎」，也可能是 cohort（世代）差异，还可能是学术工作类型不同，调查本身不能裁定因果方向。</td></tr>
+                  <tr><td><strong>自我报告 ≠ 实际行为</strong></td><td>「经常使用」「从不使用」来自受访者自我填答，没有平台日志交叉验证，可能受回忆偏差或社会期许影响。</td></tr>
+                  <tr><td><strong>“AI tools”边界模糊</strong></td><td>没有给所有人统一的正式定义，只举了 ChatGPT、Copilot 为例。不同学科的人把不同工具算进「AI」，跨学科比例差异里混有定义理解差异。</td></tr>
+                  <tr><td><strong>分母不统一</strong></td><td>总合格答卷 10,480，第四章正文出现 12,027，渗透率题 9,386，满意度题 1,746。各题比例只能按各自原表口径理解，不能用同一个总人数互推。</td></tr>
+                  <tr><td><strong>加权与小样本波动</strong></td><td>按 2024 年各国论文总产出加权后，中国占比从约 4% 升至 22%，「全球数字」受中国样本影响很大；同时部分国家分组人数很少、置信区间宽，国别排名不宜过度解读。</td></tr>
+                  <tr><td><strong>指标口径窄 + 时点快变</strong></td><td>「内容发现重度使用」不等于整体 AI 使用强度；调查反映的是 2026 年 3 月截面，而大模型与工具生态迭代很快，具体品牌渗透率容易过时。</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="block-card" id="wechat" aria-labelledby="wechat-title">
+            <p class="block-kicker">05 · Report vs. retelling</p>
+            <h2 id="wechat-title">公众号作者加了什么：转述、浓缩与作者建议</h2>
+            <p class="block-intro">
+              本文核对的公众号文章是<a class="body-link" href="https://mp.weixin.qq.com/s/yG8qWdZr1vHDuSRP6du_Lg" target="_blank" rel="noopener">《全球一万名研究者在怎么用 AI：读〈AI for Science 2026〉》（The Writer Way，作者西西弗斯林）</a>。它写得通俗、好读，但作者自己的话和报告的话混在了一起。下表只做事实对照，不评价文章好坏。
+            </p>
+
+            <div class="table-wrap">
+              <table class="data-table is-wide">
+                <thead>
+                  <tr>
+                    <th style="width:30%;">报告原文怎么说</th>
+                    <th style="width:31%;">公众号怎样转述或延伸</th>
+                    <th style="width:39%;">两者差在哪里</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="badge report">报告</span> 发现 1 的数据格局：AI 增强探索与生成，较少进入判断与问责环节（审稿 23.5% 常用、投稿决策 25.7% 常用，也并非零使用）。</td>
+                    <td><span class="badge author">作者浓缩</span><br>“找资料、改句子，可以交给 AI；下判断、担责任，还得是人。”</td>
+                    <td>这是一句上口的好总结，方向抓得准。但要注意它强调的是<strong>责任归属</strong>而非「使用率为零」：仍有约四分之一的人在审稿和投稿决策中经常使用 AI，只是责任仍落在人身上。</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge report">报告</span> 发现 6 的开放回答显示，受访者引语把 AI 当检索起点，满意者常核对输出与文献；发现 6 中「来源或引用支持」是具体满意理由首位。</td>
+                    <td><span class="badge author">作者归纳</span><br>“满意来自把 AI 当起点，然后自己核对”<br><br><span class="badge author">作者推介</span><br>“AI 可以带你进文献的球场”以及 Claude × Zotero 系列阅读法。</td>
+                    <td>「把 AI 当起点再核对」是作者对受访者引语的归纳，<strong>不是报告的完整原句</strong>。「进文献的球场」是作者自己的比喻；Claude × Zotero 阅读法更是作者的个人方法推介——<strong>报告没有推荐 Claude 或 Zotero</strong>。</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge report">报告</span> 付费来源为免费 45.4%、个人付费 41.3%、机构付费 11.1%、不清楚 2.2%；概括为「免费版与个人支出」与「机构付费」两套平行体系。</td>
+                    <td><span class="badge author">口语转译</span><br>用「白嫖 / 自费 / 报销」对应免费、个人付费、机构付费。</td>
+                    <td>口语词更好记，但只近似对应：「报销」容易让人以为是自己先垫再报销，而报告口径是机构付费（含软件捆绑）；「白嫖」也遮住了 2.2%「不清楚」这类中性选项。</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge report">报告</span> 以描述性统计、回归关联和结论中的核实原则为主，没有发布五条具体操作清单。</td>
+                    <td><span class="badge author">作者建议</span><br>五条行动建议：画个人流程图、抽查五篇文献、保留非 AI 检索渠道、敏感数据不放个人订阅 AI、查询机构订阅。</td>
+                    <td>这五条<strong>主要是作者的建议</strong>，不是报告官方给出的建议清单。其中「敏感数据不放个人订阅 AI」「查询机构订阅」与报告发现 5 的监管缺口方向一致，但具体做法出自作者。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-hint">← 表格较宽，可左右滑动查看完整三列 →</p>
+
+            <h3 style="font-family:var(--sans);font-size:17px;margin:20px 0 8px;color:var(--ink);">报告结论真正落在哪句话上</h3>
+            <p class="sec-text">
+              报告结论（Conclusions）点出了全篇最耐人寻味的一个矛盾：<strong>citation support（来源或引用支持）是满意的重要来源，但包括编造引用在内的幻觉也是头号担忧。</strong>研究者喜欢 AI 给来源，可这些来源里偏偏可能混着编出来的假文献。因此报告提出要减少虚假或不准确的引用，并给出了下面这句结论原话：
+            </p>
+            <div class="quote-box">
+              <p class="quote-en" lang="en">“Regardless of how well AI appears to think, its value in research will ultimately depend on how critically researchers evaluate its outputs and how carefully they verify the information it produces.”</p>
+              <p class="quote-zh">“无论 AI 表现得多么会思考，它在研究中的价值最终取决于研究者多么批判性地评估其输出，以及多么仔细地核实它提供的信息。”</p>
+              <p class="quote-src">——《AI for Science 2026, Part I》结论（Conclusions），中文为本页翻译</p>
+            </div>
+            <p class="sec-text">
+              把这句话和公众号金句放在一起，你会发现两者并不冲突，只是分工不同：公众号的话告诉你「分工边界在哪」，报告的原话告诉你「跨过边界之后，决定 AI 有没有用的是你自己的核实动作」。
+            </p>
+          </section>
+
+          <section class="block-card" id="takeaway" aria-labelledby="takeaway-title">
+            <p class="block-kicker">06 · For readers</p>
+            <h2 id="takeaway-title">读者如何使用：给经管学生和研究者六条可执行做法</h2>
+            <p class="block-intro">
+              <span class="badge guide">本导读建议</span> <strong>以下六条是本导读作者结合报告数据写给经管读者的操作建议，不是报告官方发布的建议清单。</strong>报告官方结论请以第 5 节引用的核实原则为准。
+            </p>
+            <div class="advice-grid">
+              <div class="advice-card">
+                <h3><span>01</span>把 AI 当检索起点，不当数据库终点</h3>
+                <p>用 AI 帮你扩展关键词、梳理理论流派、列出可能的文献线索；真正的文献证据回到知网、Web of Science、Google Scholar 或出版社官网核对。这对应报告发现 1（信息收集高频）和发现 6（满意者核对文献）的做法。</p>
+              </div>
+              <div class="advice-card">
+                <h3><span>02</span>每条引用回原文核对四要素</h3>
+                <p>题名、作者、年份、DOI 逐项对照原文页面，确认文献真实存在且观点确如所述。报告发现 6 与结论的矛盾正出在引用上：带引用的回答让人安心，但编造引用恰恰是最常见的幻觉之一。</p>
+              </div>
+              <div class="advice-card">
+                <h3><span>03</span>把「文献证据」和「模型解释」分两列记</h3>
+                <p>做文献综述矩阵或读书笔记时，一列写原文作者的研究设计、数据与结论，另一列写 AI 的概括或跨领域类比。写作引用时只用前一列做论据，后一列只当帮你理解的脚手架。</p>
+              </div>
+              <div class="advice-card">
+                <h3><span>04</span>审稿、投稿决策与原创判断保留人工主导</h3>
+                <p>报告发现 1 中审稿和投稿决策的经常使用率最低（23.5% 和 25.7%），因为它们连着责任归属。帮别人审稿时，还要先确认期刊政策是否允许把稿件内容交给外部 AI 工具。</p>
+              </div>
+              <div class="advice-card">
+                <h3><span>05</span>未公开数据先脱敏，先查机构规定</h3>
+                <p>访谈逐字稿、企业调研问卷、未公开微观数据里常有敏感信息。报告发现 5 显示 45.4% 的人用免费版、41.3% 的人个人付费，个人账号常游离于机构安全审查之外——不确定能不能上传时，先默认不上传。</p>
+              </div>
+              <div class="advice-card">
+                <h3><span>06</span>主动查机构订阅，别只靠个人免费账号</h3>
+                <p>问一句学校图书馆或学院：是否已经买了机构版大模型、文献工具或企业捆绑版 Copilot？工具渗透率（如 Copilot 澳大拉西亚 28.8%）和付费结构差异很大，走机构通道往往同时解决合规和额度问题。</p>
+              </div>
+            </div>
+
+            <div class="callout is-slate" style="margin-top:18px;margin-bottom:0;">
+              <p class="callout-title">如果你只有 10 分钟读英文原文，建议这个顺序</p>
+              <p>① <a href="https://www.nature.com/immersive/partnercontent/fudan/aiforscience/executive-summary.html" target="_blank" rel="noopener">执行摘要</a>（3 分钟，抓七项结论）→ ② <a href="https://www.nature.com/immersive/partnercontent/fudan/aiforscience/conclusions.html" target="_blank" rel="noopener">结论</a>（2 分钟，看报告如何收束到核实责任）→ ③ PDF 第 3 页 Key Findings（2 分钟，对一眼原始百分比）→ ④ <a href="https://www.nature.com/immersive/partnercontent/fudan/aiforscience/appendix.html" target="_blank" rel="noopener">附录</a>（3 分钟，查你关心的国家样本量与加权口径）。</p>
+            </div>
+          </section>
+
+          <section class="block-card" id="sources" aria-labelledby="sources-title">
+            <p class="block-kicker">07 · Methods &amp; sources</p>
+            <h2 id="sources-title">方法与来源</h2>
+            <p class="body-p">
+              <strong>报告正式引用信息：</strong><em>AI for Science 2026, Part I: The State of AI Use among Researchers</em>。发布方：复旦大学、上海科学智能研究院、Nature Research Intelligence；出版方：Nature Research Intelligence 与 Nature Custom Media（隶属 Springer Nature）；出版日期：2026 年 7 月。调查报告，非期刊论文。
+            </p>
+            <ul class="ref-list">
+              <li>
+                <a href="https://www.nature.com/immersive/partnercontent/fudan/aiforscience/ai-for-science-2026.pdf" target="_blank" rel="noopener">报告全文 PDF ↗</a>
+                <span class="ref-url">https://www.nature.com/immersive/partnercontent/fudan/aiforscience/ai-for-science-2026.pdf</span>
+              </li>
+              <li>
+                <a href="https://www.nature.com/immersive/partnercontent/fudan/aiforscience/index.html" target="_blank" rel="noopener">报告 HTML 首页 ↗</a>
+                <span class="ref-url">https://www.nature.com/immersive/partnercontent/fudan/aiforscience/index.html</span>
+              </li>
+              <li>
+                <a href="https://www.nature.com/immersive/partnercontent/fudan/aiforscience/executive-summary.html" target="_blank" rel="noopener">执行摘要（Executive Summary）↗</a>
+                <span class="ref-url">https://www.nature.com/immersive/partnercontent/fudan/aiforscience/executive-summary.html</span>
+              </li>
+              <li>
+                <a href="https://www.nature.com/immersive/partnercontent/fudan/aiforscience/conclusions.html" target="_blank" rel="noopener">结论（Conclusions）↗</a>
+                <span class="ref-url">https://www.nature.com/immersive/partnercontent/fudan/aiforscience/conclusions.html</span>
+              </li>
+              <li>
+                <a href="https://www.nature.com/immersive/partnercontent/fudan/aiforscience/appendix.html" target="_blank" rel="noopener">附录（Appendix）↗</a>
+                <span class="ref-url">https://www.nature.com/immersive/partnercontent/fudan/aiforscience/appendix.html</span>
+              </li>
+              <li>
+                <a href="https://mp.weixin.qq.com/s/yG8qWdZr1vHDuSRP6du_Lg" target="_blank" rel="noopener">核对的公众号文章 ↗</a>
+                <span style="display:block;font-size:12px;color:var(--text);margin-top:3px;">《全球一万名研究者在怎么用 AI：读〈AI for Science 2026〉》（The Writer Way，作者西西弗斯林）——中文转述参考，非本页主要信息源。</span>
+              </li>
+            </ul>
+
+            <ul class="sec-list" style="font-size:13.5px;">
+              <li><strong>链接与访问说明：</strong>上述报告链接均指向 Nature 官网，本页未在本地服务器存放 PDF 副本供下载。如官网暂时无法访问（例如返回 503），可稍后再试。</li>
+              <li><strong>数字引用原则：</strong>本页百分比与主题条数均按报告原表或正文引用，不自行用统一总人数反推；中国样本「约 5 倍权重」为根据附录中国未加权约 4%（n=361）与加权后 22% 所作的近似换算；开放回答的希望与担忧主题由 Microsoft Copilot 辅助归纳、经人工核验。</li>
+              <li><strong>本页整理日期：</strong>2026-12-28。本导读面向经管类学生与研究者，用于学习和课堂讨论。</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>由 GitHub Pages 托管</span>
+      <div class="footer-links">
+        <a href="https://github.com/jefeerzhang" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://orcid.org/0000-0002-8024-5483" target="_blank" rel="noopener">ORCID</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-toggle");
+      if (btn && window.Theme) {
+        btn.addEventListener("click", function () { window.Theme.toggle(); });
+      }
+      var links = Array.prototype.slice.call(document.querySelectorAll('.toc-box a[href^="#"]'));
+      var targets = links.map(function (a) {
+        var id = a.getAttribute("href").slice(1);
+        return document.getElementById(id);
+      }).filter(Boolean);
+      if ("IntersectionObserver" in window && targets.length) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var id = "#" + entry.target.id;
+            links.forEach(function (a) {
+              a.classList.toggle("is-active", a.getAttribute("href") === id);
+            });
+          });
+        }, { rootMargin: "-15% 0px -70% 0px" });
+        targets.forEach(function (el) { io.observe(el); });
+      }
+    })();
+  </script>
+</body>
+</html>
