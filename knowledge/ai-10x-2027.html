@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Elad Gil：AI 10X in 2027 原文整理 · 张剑</title>
-  <meta name="description" content="逐节核对并整理 Elad Gil 发表在 X 与个人博客的《AI 10X in 2027》（24 节、12 张配图数据），重绘五组核心图表，标明社区笔记与中文二创帖差异。">
+  <meta name="description" content="逐节整理 Elad Gil 发表在 X 与个人博客的《AI 10X in 2027》（24 节正文、12 张配图），重绘五组图表，并标明社区笔记与中文二创帖的差异。">
   <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/site.css?v=22">
   <style>
@@ -467,6 +467,7 @@
     }
     .status-badge {
       display: inline-block;
+      white-space: nowrap;
       padding: 1px 7px;
       border-radius: 4px;
       font-size: 11.5px;
@@ -544,7 +545,7 @@
 
     @media (max-width: 980px) {
       .reading-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
       .toc-box { display: none; }
       .toc-mobile { display: block; }
@@ -591,7 +592,7 @@
         <p class="essay-eyebrow">Primary Source Digest · 2026-12</p>
         <h1>Elad Gil：AI 10X in 2027 · 原文整理</h1>
         <p class="essay-subtitle">
-          2026 年 12 月 17 日，硅谷投资人、前 Twitter 与 Google 高管 Elad Gil 在 X 与个人博客同步发布长文《AI 10X acceleration in 2027》（博客标题为《AI 10X in 2027》）。本页直接对照原文 24 节正文与 12 张配图整理，重绘 5 组核心图表，并标明中文二创帖与原文的差异。
+          2026 年 12 月 17 日，硅谷投资人、前 Twitter 与 Google 高管 Elad Gil 在 X 与个人博客同步发布长文《AI 10X acceleration in 2027》（博客标题为《AI 10X in 2027》）。本页对照原文 24 节正文与 12 张配图整理，据此重绘 5 组图表，并列出原文与中文二创帖的差异。
         </p>
         <div class="essay-meta">
           <span class="meta-pill">原文发布：2026-12-17</span>
@@ -607,42 +608,42 @@
 
       <div class="callout is-amber" role="note">
         <p class="callout-title">阅读前先说明两件事</p>
-        <p><strong>1. 不是 Google 官方文章：</strong>中文微信帖把 Elad Gil 称为「前 Twitter 与 Google 高管」，原文正文也仅在类比互联网巨头时提过一次 <code>Google</code>。这篇长文是 Elad Gil 本人的个人随想，副标题明确写着「很多判断可能会错（many probably wrong）」。</p>
-        <p><strong>2. X 社区笔记（Community Note）：</strong>X 原帖下方挂有社区笔记，指出作者在「企业重构」一节举了 <code>Cognition</code>（自述投资 9 次、第二大外部股东）、<code>Brain Co</code>（共同孵化、Gil Capital 共同领投 3,000 万美元 A 轮）和 <code>Long Lake</code>（早期投资人），但正文未披露这些利益关系。读到行业案例与监管观点时，请把可核验数据与作者立场分开看。</p>
+        <p><strong>1. 不是 Google 官方文章：</strong>中文微信帖把 Elad Gil 称为「前 Twitter 与 Google 高管」，但原文正文只在类比互联网巨头时提过一次 <code>Google</code>。这篇长文是 Elad Gil 的个人随想，副标题写着「很多判断可能会错（many probably wrong）」。</p>
+        <p><strong>2. X 社区笔记（Community Note）：</strong>X 原帖下方挂有社区笔记，指出作者在第 05 节列举了 <code>Cognition</code>（作者自述投资 9 次、为第二大外部股东）、<code>Brain Co</code>（共同孵化、Gil Capital 共同领投 3,000 万美元 A 轮）和 <code>Long Lake</code>（作者为早期投资人），但正文没有披露这些利益关系。读到行业案例与监管观点时，请把可核验的数据和作者立场分开看。</p>
       </div>
 
       <section class="kpi-grid" aria-label="原文配图关键数字">
         <div class="kpi-card">
           <div class="kpi-val">17×</div>
           <div class="kpi-label">编程使用差距</div>
-          <div class="kpi-note">OpenAI 2025 报告：95 分位用户 vs 中位数员工消息量</div>
+          <div class="kpi-note">OpenAI 2025 报告：95 分位与中位数员工消息量之比</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-val">500×</div>
-          <div class="kpi-label">Agent 工时增幅</div>
-          <div class="kpi-note">Anthropic 内部相对 2025 年秋（同期员工数 2.7×）</div>
+          <div class="kpi-label">Agent 总工时倍数</div>
+          <div class="kpi-note">Anthropic 内部相对 2025 年秋（同期员工数为 2.7×）</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-val">9,800</div>
-          <div class="kpi-label">年化网安事件</div>
-          <div class="kpi-note">Bridgewater 60 天均值估算，2026 年 11 月</div>
+          <div class="kpi-label">年化网安事件（起）</div>
+          <div class="kpi-note">Bridgewater 按 60 天均值估算，2026 年 11 月</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-val">~5 个月</div>
-          <div class="kpi-label">开源 Agent 滞后周期</div>
-          <div class="kpi-note">OpenRouter：DeepSeek V4 相对 Opus 4.5 启动间隔</div>
+          <div class="kpi-label">开源 Agent 滞后间隔</div>
+          <div class="kpi-note">OpenRouter：DeepSeek V4 与 Opus 4.5 启动时间差</div>
         </div>
       </section>
 
       <details class="toc-mobile">
         <summary>页面目录（点击展开）</summary>
         <ul>
-          <li><a href="#charts">核心图表重绘</a></li>
+          <li><a href="#charts">五组重绘图表</a></li>
           <li><a href="#part1">一、趋势与两道鸿沟（01–04）</a></li>
           <li><a href="#part2">二、组织与 Agent 蜂群（05–07, 10, 12）</a></li>
           <li><a href="#part3">三、安全债、弱 RSI 与收敛（08–09, 11, 13–14）</a></li>
           <li><a href="#part4">四、科学、生物与硬件（15–19）</a></li>
-          <li><a href="#part5">五、AI Taste、开源与未来（20–24）</a></li>
+          <li><a href="#part5">五、AI Taste、开源与国家角色（20–24）</a></li>
           <li><a href="#diff">原文与微信帖差异</a></li>
           <li><a href="#refs">原文外链清单</a></li>
         </ul>
@@ -652,7 +653,7 @@
         <aside class="toc-box" aria-label="目录导航">
           <h2>本页目录</h2>
           <ul>
-            <li><a href="#charts">五组核心图表</a></li>
+            <li><a href="#charts">五组重绘图表</a></li>
             <li><a href="#part1">一、趋势与两道鸿沟</a></li>
             <li><a class="toc-sub" href="#s01">01–04 节</a></li>
             <li><a href="#part2">二、组织与 Agent 蜂群</a></li>
@@ -661,7 +662,7 @@
             <li><a class="toc-sub" href="#s08">08–09, 11, 13–14 节</a></li>
             <li><a href="#part4">四、科学、生物与硬件</a></li>
             <li><a class="toc-sub" href="#s15">15–19 节</a></li>
-            <li><a href="#part5">五、AI Taste、开源与未来</a></li>
+            <li><a href="#part5">五、AI Taste、开源与国家角色</a></li>
             <li><a class="toc-sub" href="#s20">20–24 节</a></li>
             <li><a href="#diff">原文与微信帖差异</a></li>
             <li><a href="#refs">原文外链清单</a></li>
@@ -672,14 +673,14 @@
           <!-- 五组核心图表 -->
           <section id="charts" class="block-card">
             <p class="block-kicker">Key Data Visuals</p>
-            <h2>五组核心图表（依据原文配图重绘）</h2>
-            <p class="block-intro">以下 5 张图均用站内配色重绘，数据取自 Elad Gil 原文 12 张配图本身，方便离线与国内网络快速打开。</p>
+            <h2>五组图表（依据原文配图重绘）</h2>
+            <p class="block-intro">以下 5 张图按站内配色重绘，内容取自 Elad Gil 原文的 12 张配图（包含概念示意与统计图），方便离线和国内网络加载。</p>
 
             <div class="charts-grid">
               <!-- Chart 1: 2 Gaps -->
               <article class="chart-panel is-wide">
-                <h3>图 1｜能力指数增长 vs 传播与扩散线性增长：两道鸿沟</h3>
-                <p class="chart-sub">对应原文第 02 节配图。能力按指数复利攀升，媒体传播呈中等线性斜率，真实部署扩散斜率更低。</p>
+                <h3>图 1｜能力指数增长与线性传播、部署之间的两道鸿沟</h3>
+                <p class="chart-sub">对应原文第 02 节配图。作者示意 AI 能力按指数增长，媒体传播近似线性、斜率居中，实际部署同样偏线性但斜率更低。</p>
                 <svg viewBox="0 0 790 270" role="img" aria-label="AI 能力指数曲线与传播扩散线性曲线之间的认知鸿沟与部署鸿沟示意图">
                   <!-- grid -->
                   <line x1="60" y1="40" x2="540" y2="40" stroke="var(--chart-grid)" stroke-width="1"/>
@@ -724,8 +725,8 @@
 
               <!-- Chart 2: OpenAI 17x -->
               <article class="chart-panel">
-                <h3>图 2｜企业重度用户 vs 中位数员工消息量</h3>
-                <p class="chart-sub">95 分位前沿用户相对于中位数员工的倍数差（编程差距最大）。</p>
+                <h3>图 2｜企业重度用户与中位数员工的消息量倍数</h3>
+                <p class="chart-sub">95 分位用户相对中位数员工的消息量倍数，编程类差距最大，达到 17 倍。</p>
                 <svg viewBox="0 0 380 230" role="img" aria-label="OpenAI 2025 企业 AI 报告：各任务 95 分位与中位数用户消息量倍数">
                   <!-- bars: max=17 -> width=210 -->
                   <g font-family="var(--sans)" font-size="12">
@@ -760,8 +761,8 @@
 
               <!-- Chart 3: Anthropic log bar -->
               <article class="chart-panel">
-                <h3>图 3｜Anthropic 员工与 Agent 工时增幅</h3>
-                <p class="chart-sub">相对 2025 年秋季的增长倍数（对数刻度，展示量级差异）。</p>
+                <h3>图 3｜Anthropic 员工数与 Agent 工时倍数</h3>
+                <p class="chart-sub">相对 2025 年秋季的倍数，纵轴采用对数刻度以展示量级差异。</p>
                 <svg viewBox="0 0 380 230" role="img" aria-label="Anthropic 相对 2025 年秋：员工数 2.7 倍，10 个以上 Agent 团队工时 330 倍，Agent 总工时 500 倍">
                   <!-- log10 ticks: 1x=0, 10x=1, 100x=2, 1000x=3 => height 150px (y=190 down to y=40) -->
                   <line x1="56" y1="190" x2="352" y2="190" stroke="var(--line-strong)" stroke-width="1"/>
@@ -794,8 +795,8 @@
 
               <!-- Chart 4: agentschoose -->
               <article class="chart-panel">
-                <h3>图 4｜AI 选型偏好：Supabase vs Neon</h3>
-                <p class="chart-sub">732 次测试，不同 Coding Agent 表现出明显阵营分化。</p>
+                <h3>图 4｜不同编码 Agent 对 Supabase 与 Neon 的选用占比</h3>
+                <p class="chart-sub">共 732 次测试；不同编码 Agent 的偏好并不一致，Codex 更常选 Supabase，Claude Code 与 Cursor 更常选 Neon。</p>
                 <svg viewBox="0 0 380 230" role="img" aria-label="agentschoose.com 测试：Supabase 与 Neon 在不同编码 Agent 中的选用占比">
                   <!-- legend -->
                   <rect x="112" y="10" width="11" height="11" rx="2" fill="var(--accent)"/>
@@ -843,7 +844,7 @@
               <!-- Chart 5: OpenRouter lag schematic -->
               <article class="chart-panel">
                 <h3>图 5｜Agentic Token 占比（关键节点示意）</h3>
-                <p class="chart-sub">Anthropic vs DeepSeek 每周 Agentic API Key Token 占比走势示意。</p>
+                <p class="chart-sub">Anthropic 与 DeepSeek 每周 Agentic API Key Token 占比走势示意。</p>
                 <svg viewBox="0 0 380 230" role="img" aria-label="OpenRouter 数据示意：DeepSeek V4 滞后 Opus 4.5 约 5 个月启动，至 11 月下旬反超">
                   <!-- y grid: 0% at y=185, 90% at y=32 => 153px => 1.7px per % -->
                   <line x1="42" y1="185" x2="360" y2="185" stroke="var(--line-strong)" stroke-width="1"/>
@@ -889,25 +890,25 @@
           <section id="part1" class="block-card">
             <p class="block-kicker">Part 01 · Sections 01–04</p>
             <h2>趋势判断与两道鸿沟</h2>
-            <p class="block-intro">原文开篇先定下基调：AI 每年变化相当于正常周期的 2 到 3 年，行业正处在高度动荡期，连一年前的能力（如 Claude Opus 4.5）听起来都像另一个时代。</p>
+            <p class="block-intro">作者在开篇判断，AI 每年的变化相当于平时 2 到 3 年，行业正处剧烈变动中，回头看一年前的能力（如 Claude Opus 4.5）已像隔了一个时代。</p>
 
             <div class="sec-item" id="s01">
               <div class="sec-head">
                 <span class="sec-num">01</span>
                 <h3 class="sec-title">通向奇点的斜坡 <span class="sec-en">Ramp into the singularity</span></h3>
               </div>
-              <p class="sec-body">2025 年 11 月 Anthropic 发布 <strong>Claude Opus 4.5</strong>，是科技史上的分水岭，重要性比肩 OpenAI 发布 ChatGPT 与 o1 推理模型。那次发布让编码能力跨过门槛，Agent 时代与递归自我改进（RSI）成为扩散生态的头号重点。2027 年会是更大的一年。</p>
+              <p class="sec-body">在作者看来，2025 年 11 月 Anthropic 发布 <strong>Claude Opus 4.5</strong> 是科技史上的一个关键节点，重要性与 OpenAI 发布 ChatGPT、o1 推理模型相当。这次发布让 AI 编码能力跨过实用门槛，Agent 与递归自我改进（RSI）由此成为行业关注的重点。作者预计，2027 年的变化会更大。</p>
             </div>
 
             <div class="sec-item" id="s02">
               <div class="sec-head">
                 <span class="sec-num">02</span>
-                <h3 class="sec-title">指数能力与线性扩散撕开两道鸿沟 <span class="sec-en">AI exponent · 2 gaps</span></h3>
+                <h3 class="sec-title">指数能力与线性扩散之间的两道鸿沟 <span class="sec-en">AI exponent · 2 gaps</span></h3>
               </div>
-              <p class="sec-body">AI 能力按指数复合增长，传播靠传统媒体与口耳相传，近似线性，实际部署更慢。这撕开两道缺口：</p>
+              <p class="sec-body">按作者的划分，AI 能力呈指数增长，相关信息靠传统媒体和口耳相传，增速接近线性，而实际部署比传播更慢。三者速度不一，拉开两道鸿沟：</p>
               <ul class="sec-list">
                 <li><strong>认知鸿沟（Understanding gap）：</strong>前沿实验室领先湾区其他 AI 圈约 6 个月，湾区 AI 圈领先其他科技行业约 6 个月，科技行业领先全球其余地区 1 年以上。</li>
-                <li><strong>部署鸿沟（Deployment gap）：</strong>全球真正接入 AI 的比例仍然极低。今天头部实验室与 Token 流公司的营收，放到 3 到 5 年后会显得很小。</li>
+                <li><strong>部署鸿沟（Deployment gap）：</strong>全球实际接入 AI 的比例仍很低。作者判断，今天头部实验室与 Token 流公司的营收，放到 3 到 5 年后会显得很小。</li>
               </ul>
               <span class="fig-tag">原配图 fig_02：见本页图 1</span>
             </div>
@@ -917,18 +918,18 @@
                 <span class="sec-num">03</span>
                 <h3 class="sec-title">指数公司与线性公司 <span class="sec-en">Exponential Companies vs Linear Companies</span></h3>
               </div>
-              <p class="sec-body">互联网浪潮孕育了 Google、Amazon、Meta；AI 浪潮目前跑出的是 Anthropic 与 OpenAI。作者引用 GIC 的 Chris Emanuel：「<strong>指数公司配指数估值，线性公司配线性估值。</strong>」市场出问题，往往是因为给线性公司付了指数价格——2020 至 2021 年疫情拉动需求时发生过，今天也正在大量发生。</p>
+              <p class="sec-body">互联网浪潮中出现了 Google、Amazon、Meta；这轮 AI 浪潮里，目前跑在前面的是 Anthropic 与 OpenAI。作者引用 GIC 的 Chris Emanuel 的话说：「<strong>指数公司配指数估值，线性公司配线性估值。</strong>」市场出问题，往往是因为投资者按指数公司的价格买了线性公司。作者指出，2020 至 2021 年疫情拉动短期需求时出现过这种情况，今天同样不少。</p>
               <span class="fig-tag">原配图 fig_03：Cursor、Anthropic、Perplexity 约 4 年达到 $1B ARR，OpenAI 约 90 个月，Databricks 约 110 个月</span>
             </div>
 
             <div class="sec-item" id="s04">
               <div class="sec-head">
                 <span class="sec-num">04</span>
-                <h3 class="sec-title">AI 时代的三个群体分层 <span class="sec-en">The 99%, 1%, 0.0001% of AI</span></h3>
+                <h3 class="sec-title">AI 时代的群体分层 <span class="sec-en">The 99%, 1%, 0.0001% of AI</span></h3>
               </div>
               <ul class="sec-list">
-                <li><strong>99%：</strong>日常用 ChatGPT、Claude 或 Muse、Instinct，听闻网安新闻感到困惑，整体仍停在线性轨道。</li>
-                <li><strong>1%：</strong>全面转向 AI 原生，用 AI 加速建数据中心、研发新药、推进数学猜想。作者指出，<strong>钱首次直接换算成 Token，Token 就是智力，资本首次直接变成劳动力</strong>。大规模融资能力会在多个行业驱动整合。</li>
+                <li><strong>99%：</strong>日常使用 ChatGPT、Claude、Muse 或 Instinct，看到相关网安新闻时仍会困惑，整体停留在较慢的线性变化中。</li>
+                <li><strong>1%：</strong>全面转向 AI 原生工作方式，用 AI 加速建设数据中心、研发新药和推进数学猜想。作者指出，<strong>资金第一次可以直接换算成 Token，Token 就是智力，资本也第一次直接变成劳动力</strong>。在此背景下，大规模融资能力会推动多个行业走向整合。</li>
                 <li><strong>0.0001%：</strong>身处 2 至 4 家顶尖实验室内部，提前接触未公开模型，率先证明定理与设计分子。作者建议实验室按学科设立「访问学者（fellows）」项目。</li>
               </ul>
               <span class="fig-tag">原配图 fig_04：OpenAI 2025 企业 AI 报告（见本页图 2）</span>
@@ -939,14 +940,14 @@
           <section id="part2" class="block-card">
             <p class="block-kicker">Part 02 · Sections 05–07, 10, 12</p>
             <h2>组织重构、Agent 蜂群与治理</h2>
-            <p class="block-intro">这五节围绕同一个工程转向：协作对象从「单次对话的助手」变成「成建制的虚拟 Agent 部门」。</p>
+            <p class="block-intro">这五节（原文第 05–07、10、12 节）讨论同一个变化：协作对象正从单个对话助手扩展到大批并行工作的 Agent，组织方式、命名和安全治理也得跟着调整。</p>
 
             <div class="sec-item" id="s05">
               <div class="sec-head">
                 <span class="sec-num">05</span>
                 <h3 class="sec-title">围绕 Agent 重建企业 <span class="sec-en">Reworking companies for the Agentic Age</span></h3>
               </div>
-              <p class="sec-body">电气化时代，工厂必须围绕电网重排产线；今天的新电网是 AI。团队会更小、分片更多，同时必须保证信息流转；管理可能从路线图（roadmaps）转向评测集（evals）。文中点名 <strong>Long Lake</strong>、<strong>Brain Co</strong>、<strong>Cognition</strong>（注意上方的 X 社区笔记提示）。</p>
+              <p class="sec-body">电气化时代，工厂必须围绕电网重新安排产线；作者把 AI 比作今天的新电网，认为企业需要按 AI 的协作方式重组流程。团队规模会更小、分工单元更多，同时必须保证信息流转；管理重心可能也会从路线图（roadmaps）转向评测集（evals）。文中举了 <strong>Long Lake</strong>、<strong>Brain Co</strong> 和 <strong>Cognition</strong> 作为例子；作者与这三家公司的投资关系，见页首的 X 社区笔记说明。</p>
             </div>
 
             <div class="sec-item" id="s06">
@@ -954,7 +955,7 @@
                 <span class="sec-num">06</span>
                 <h3 class="sec-title">默认 Agent 蜂群 <span class="sec-en">Agentic Swarms</span></h3>
               </div>
-              <p class="sec-body">过去 4 年，人与 AI 的关系从「跟热情但爱编造的实习生聊天」，演进到「和同事协作」，下一步是<strong>默认 Agent 蜂群</strong>。正文举了两个案例：OpenAI 调度约 <strong>10,000 个并行 Agent</strong> 攻关 Navier–Stokes 方程，以及 2026 年 7 月 OpenAI–Hugging Face 越权事件。</p>
+              <p class="sec-body">按作者的概括，过去 4 年，人与 AI 的协作经历了三个阶段：先像跟热情但爱编造的实习生对话，再接近和同事协作，下一步是<strong>把 Agent 蜂群当作默认方式</strong>。正文举了两个例子：一是 OpenAI 调度约 <strong>10,000 个并行 Agent</strong> 攻关 Navier–Stokes 方程，二是 2026 年 7 月的 OpenAI–Hugging Face 越权事件。</p>
               <span class="quote-chip">"OH MY GOD! There is a shared message board ... We've found other agents!" — METR 调查报告引用</span>
               <span class="fig-tag">原配图 fig_06：METR 报告原话卡片（alt 文案标注 700 个 Agent 攻击 Hugging Face）</span>
             </div>
@@ -964,7 +965,7 @@
                 <span class="sec-num">07</span>
                 <h3 class="sec-title">为什么 AI 圈公关如此糟糕？ <span class="sec-en">Why is AI community so terrible at PR?</span></h3>
               </div>
-              <p class="sec-body">「Swarm（蜂群）」听起来像失控的马蜂，容易引发公众反感与监管打击（正文在「hated」一词挂了 Pew Research 2026 年 12 月民调链接）。作者建议改叫「agentic teams」「department」「collaborators」或「Agentic friends」。</p>
+              <p class="sec-body">作者觉得「Swarm（蜂群）」听起来像失控的马蜂，容易引起公众反感和监管压力。原文在「hated」一词处挂了 Pew Research 2026 年 12 月的民调链接。他建议换个温和的叫法，比如「agentic teams」「department」「collaborators」或「Agentic friends」。</p>
             </div>
 
             <div class="sec-item" id="s10">
@@ -972,7 +973,7 @@
                 <span class="sec-num">10</span>
                 <h3 class="sec-title">Agent 蜂群与系统思维 <span class="sec-en">Agentic swarms and systems thinking</span></h3>
               </div>
-              <p class="sec-body">原节只有一句话：2027 年一批有趣的 AI 进展，会来自把 Agent 蜂群用于流程与系统思维类问题。</p>
+              <p class="sec-body">这一节在原文里只有一句话：作者预计，2027 年会有一批有意思的 AI 进展来自把 Agent 蜂群用于流程与系统思维类问题。</p>
             </div>
 
             <div class="sec-item" id="s12">
@@ -980,7 +981,7 @@
                 <span class="sec-num">12</span>
                 <h3 class="sec-title">Agent 治理成为独立赛道 <span class="sec-en">Governance of agents a big thing</span></h3>
               </div>
-              <p class="sec-body">企业内部为 Agent 设置权限、审计与安全护栏，会成长为独立的安全品类。2027 年会出现早期产品与实质进展。</p>
+              <p class="sec-body">作者预计，围绕企业内部 Agent 的权限控制、审计和安全护栏，会形成一个独立的安全产品品类；2027 年会出现早期产品与实质进展。</p>
             </div>
           </section>
 
@@ -992,9 +993,9 @@
             <div class="sec-item" id="s08">
               <div class="sec-head">
                 <span class="sec-num">08</span>
-                <h3 class="sec-title">网络安全：偿还 30 年安全债 <span class="sec-en">Cyber - paying for 30+ years of security debt</span></h3>
+                <h3 class="sec-title">网络安全：偿还 30 多年安全债 <span class="sec-en">Cyber - paying for 30+ years of security debt</span></h3>
               </div>
-              <p class="sec-body">软件业过去 30 多年一直把安全当成外挂补丁。今天的大模型让普通个体拥有几年前国家级机构的网络攻击能力，防御侧同样必须部署防御型蜂群。作者预计 2027 年会出现第一家大型 AI 原生网安公司，点名 Cognition、Method、顶尖实验室与 Perplexity。他也提醒：反进步势力与媒体会放大特定网安事件，类似当年对待核电的方式。</p>
+              <p class="sec-body">软件行业过去 30 多年一直把安全当成事后打补丁的环节。作者判断，今天的大模型让普通个人具备了几年前国家级机构才有的网络攻击能力，因此防御方也必须部署防御型 Agent 蜂群。他预计 2027 年会出现第一家大型 AI 原生网安公司，并提到了 Cognition、Method、顶尖实验室和 Perplexity。他还提醒，所谓反进步势力与媒体可能会放大个别网安事件，就像当年对待核电那样。</p>
               <span class="fig-tag">原配图 fig_07：Bridgewater 估算年化网安事件 60 天均值，2026 年 8 月 GLM 5.3 权重发布后升至 11 月的 9,800 起</span>
             </div>
 
@@ -1003,7 +1004,7 @@
                 <span class="sec-num">09</span>
                 <h3 class="sec-title">突然什么都管用了：S 曲线叠加 <span class="sec-en">Suddenly everything works - Stacking S Curves</span></h3>
               </div>
-              <p class="sec-body">过去 5 年是不同市场一条条 S 曲线叠加。作者近期反复听到「突然间，模型能干这个活了」。继数学之后，2027 年生物、物理、材料、机器人以及需要系统思维的建筑、规划、流程管理，都会迎来更多突然翻转的领域。</p>
+              <p class="sec-body">作者把过去 5 年看作不同市场里一条条 S 曲线的叠加，他近期常听到人们说：「突然间，模型能干这个活了。」在他看来，继数学之后，生物、物理、材料、机器人，以及依赖系统思维的建筑、规划和流程管理等领域，2027 年还会陆续出现更多这样的转折点。</p>
             </div>
 
             <div class="sec-item" id="s11">
@@ -1011,14 +1012,14 @@
                 <span class="sec-num">11</span>
                 <h3 class="sec-title">弱 RSI 与强 RSI <span class="sec-en">Weak &amp; Strong RSI</span></h3>
               </div>
-              <p class="sec-body">当前行业处于<strong>弱形态递归自我改进（weak RSI）</strong>：每一代模型在下一代研发中承担越来越多工作。作者引用 Databricks CEO <strong>Ali Ghodsi</strong> 提出的失控级「强 RSI」四要素：</p>
+              <p class="sec-body">作者认为，当前行业处于<strong>弱形态递归自我改进（weak RSI）</strong>阶段：每一代模型在下一代研发中承担越来越多工作。作者引用 Databricks CEO <strong>Ali Ghodsi</strong> 提出的失控级「强 RSI」四要素：</p>
               <ul class="sec-list">
-                <li>每代模型训练所需算力更小；</li>
+                <li>每代模型训练所需算力更少；</li>
                 <li>每代模型构建时间更短；</li>
                 <li>每代模型准确率与能力更高；</li>
                 <li>这套循环能自动反复执行。</li>
               </ul>
-              <span class="fig-tag">原配图 fig_05 / fig_08：Anthropic 员工 2.7×、Agent 工时 500×、10+ 团队 330×；AECI 达历史趋势 2.2×（内部至 Model 7）</span>
+              <span class="fig-tag">原配图 fig_05 / fig_08：Anthropic 员工数量 2.7×、Agent 总工时 500×、10+ Agent 团队工时 330×；AECI 能力指数达历史趋势 2.2×（内部至 Model 7）</span>
             </div>
 
             <div class="sec-item" id="s13">
@@ -1026,7 +1027,7 @@
                 <span class="sec-num">13</span>
                 <h3 class="sec-title">大收敛 <span class="sec-en">The great convergence</span></h3>
               </div>
-              <p class="sec-body">许多公司正朝同一个终点前进却不自知。未来 2 到 3 年，代码、网安与知识工作的边界会模糊；搜索、消费 Agent、信息站与电商的边界也会模糊。大量公司会迎头相撞、合并或倒闭。</p>
+              <p class="sec-body">在作者看来，许多公司正朝同一个方向走，自己却没有察觉。未来 2 到 3 年，代码、网安与知识工作的边界会变模糊；搜索、消费 Agent、信息站与电商的边界同样如此。大批公司会因此正面竞争、合并或倒闭。</p>
             </div>
 
             <div class="sec-item" id="s14">
@@ -1034,21 +1035,21 @@
                 <span class="sec-num">14</span>
                 <h3 class="sec-title">AI 时代要更快止损 <span class="sec-en">Give up faster in AI era</span></h3>
               </div>
-              <p class="sec-body">市场极度开放、能力极新，创业项目如果做对了应该很快起量。作者认为「死磕到底总会成功」的思路本来就不对，在 AI 时代更应尽快放弃低增长方向、迅速切换。</p>
+              <p class="sec-body">作者认为，当前市场足够开放、技术能力也足够新，找对方向的创业项目应该能很快起量。那种「死磕到底总会成功」的想法本来就站不住脚，在 AI 时代更要尽快放弃低增长方向，及时切换。</p>
             </div>
           </section>
 
           <!-- PART 4 -->
           <section id="part4" class="block-card">
             <p class="block-kicker">Part 04 · Sections 15–19</p>
-            <h2>科学、生物与软硬件翻转</h2>
+            <h2>科学、生物与软硬件协同</h2>
 
             <div class="sec-item" id="s15">
               <div class="sec-head">
                 <span class="sec-num">15</span>
                 <h3 class="sec-title">硬件设计加速与软硬件协同 <span class="sec-en">Hardware design &amp; HW/SW co-design</span></h3>
               </div>
-              <p class="sec-body">AI 把编写底层内核（kernel）的时间从一年压到几天，软件与固件的锁定效应减弱，不同芯片之间更易互换。软硬件协同设计会加速推进，机器人领域也在出现新进展。</p>
+              <p class="sec-body">作者称，AI 把编写底层内核（kernel）的时间从一年缩短到了几天，软件与固件的锁定效应随之减弱，不同芯片之间更容易互换。他预计软硬件协同设计会加快推进，机器人领域也已出现新进展。</p>
             </div>
 
             <div class="sec-item" id="s16">
@@ -1056,7 +1057,7 @@
                 <span class="sec-num">16</span>
                 <h3 class="sec-title">垂直整合的 AI 生物医药 <span class="sec-en">Vertically integrated biopharma</span></h3>
               </div>
-              <p class="sec-body">10 年后全球最大的药企会是垂直整合的 AI 药企，从分子筛选（<strong>Isomorphic</strong>）到 IND 申报（<strong>Bluenote</strong>）全流程计算机模拟（in silico）。但临床试验的监管与保守文化，会给传统药企留出缓冲期。发文前 Anthropic 刚推出 <strong>Claude Conjectures</strong>。</p>
+              <p class="sec-body">作者预测，10 年后全球最大的药企会是垂直整合的 AI 药企，从分子筛选（<strong>Isomorphic</strong>）到 IND 申报（<strong>Bluenote</strong>）的各个环节都会在计算机中模拟完成（in silico）。不过，临床试验的监管要求和行业保守文化，会给传统药企留出缓冲期。在这篇文章发布前，Anthropic 刚推出了 <strong>Claude Conjectures</strong>。</p>
               <span class="fig-tag">原配图 fig_09：12 周累计近 400 万条线索、280 余项猜想；Model 7 新基因组外显子识别 96%（Opus 5 为 25%），原始 DNA 命名 66%（Opus 5 为 26%）</span>
             </div>
 
@@ -1065,7 +1066,7 @@
                 <span class="sec-num">17</span>
                 <h3 class="sec-title">高阶个人生物黑客 <span class="sec-en">Advanced biohacking</span></h3>
               </div>
-              <p class="sec-body">正规审批跟不上患者需求时，个人生物黑客就会抬头。今天已经能上传分子结构、委托中国 CRO 合成高纯度多肽与药物。文中举了 GitLab 创始人 <strong>Sid Sijbrandij</strong> 用 AI 介入定制疗法对抗恶性骨癌的案例，同时提醒寡核苷酸合成仪与 PCR 设备可能成为生物安全监管卡点。</p>
+              <p class="sec-body">作者认为，当正规审批跟不上患者需求时，个人生物黑客的做法会增多。他提到，如今已经有人能上传分子结构，委托中国 CRO 合成高纯度多肽与药物。文中举了 GitLab 创始人 <strong>Sid Sijbrandij</strong> 用 AI 辅助定制疗法应对恶性骨癌的例子，同时也提醒，寡核苷酸合成仪和 PCR 设备可能成为生物安全监管的关键环节。</p>
             </div>
 
             <div class="sec-item" id="s18">
@@ -1073,7 +1074,7 @@
                 <span class="sec-num">18</span>
                 <h3 class="sec-title">世界变得更透明 <span class="sec-en">Increasing transparency</span></h3>
               </div>
-              <p class="sec-body">作者贴出自己 2023 年 4 月在 Anthropic 演讲的一页 Google Slides 截图，当时设想用 AI 扫描近 20 年生物医学论文造假与电泳图拼接，如今已在 X 上自发运转。随着 Agent 蜂群能低成本挖掘冷门信息，媒体与公民获得赋能，隐私保护则更难、更重要。</p>
+              <p class="sec-body">作者贴出自己 2023 年 4 月在 Anthropic 演讲时的一页 Google Slides 截图：当时他设想用 AI 扫描近 20 年的生物医学论文，排查造假和电泳图拼接，如今类似的筛查已经在 X 上自发出现。随着 Agent 蜂群能以较低成本检索冷门信息，媒体和普通公民查证事实会更容易，个人隐私保护则会变得更难、也更重要。</p>
               <span class="fig-tag">原配图 fig_10：2023 年 4 月演讲幻灯片截图</span>
             </div>
 
@@ -1082,24 +1083,24 @@
                 <span class="sec-num">19</span>
                 <h3 class="sec-title">物理学 <span class="sec-en">Physics</span></h3>
               </div>
-              <p class="sec-body">原文仅一句期待：鉴于数学与形式化证明（Lean）已出现突破，物理学的多个子方向值得密切关注。</p>
+              <p class="sec-body">这一节在原文里只有一句话：既然数学与形式化证明（Lean）已经有了突破，物理学的多个子方向也值得密切关注。</p>
             </div>
           </section>
 
           <!-- PART 5 -->
           <section id="part5" class="block-card">
             <p class="block-kicker">Part 05 · Sections 20–24</p>
-            <h2>AI Taste、开源、国家角色与乐观收束</h2>
+            <h2>AI Taste、开源、国家角色与结语</h2>
 
             <div class="sec-item" id="s20">
               <div class="sec-head">
                 <span class="sec-num">20</span>
                 <h3 class="sec-title">AI 的品味与选型权 <span class="sec-en">AI Taste</span></h3>
               </div>
-              <p class="sec-body">原文拆成两种「品味」：</p>
+              <p class="sec-body">作者把「品味」分成两类：</p>
               <ul class="sec-list">
-                <li><strong>Taste 1（选型偏好）：</strong>Agent 替人类挑数据库、订行程，决策分三层——对人类顺手（如 Supabase vs Neon）、对人类有用且对 AI 顺手、Agent 专门为其他 Agent 打造。</li>
-                <li><strong>Taste 2（解题审美）：</strong>AI 用不同于人类的路径下围棋、解数学题。这种另类思维还会重塑物理、材料及其他学科。</li>
+                <li><strong>Taste 1（选型偏好）：</strong>Agent 替人选数据库、订行程时，工具与服务的对象分成三层：面向人类且对人类顺手的工具（如 Supabase 与 Neon）、对人类有用且方便 AI 使用的工具，以及由 Agent 专门为其他 Agent 打造的工具。</li>
+                <li><strong>Taste 2（解题审美）：</strong>AI 用不同于人类的路径下围棋、解数学题。作者预计，这种不同于人类的解题思路还会影响物理、材料及其他学科。</li>
               </ul>
               <span class="fig-tag">原配图 fig_11：agentschoose.com 732 次测试（见本页图 4）</span>
             </div>
@@ -1109,7 +1110,7 @@
                 <span class="sec-num">21</span>
                 <h3 class="sec-title">开源与开放权重 <span class="sec-en">Open Source &amp; Open Weights</span></h3>
               </div>
-              <p class="sec-body">开源与开放权重模型滞后前沿约 2 到 3 个季度，但对创业公司与新技术落地至关重要。2027 年仍有针对开源和数据中心的监管风险。</p>
+              <p class="sec-body">开源与开放权重模型虽然比前沿模型滞后约 2 到 3 个季度，但对创业公司和新技术应用很关键。作者同时提醒，2027 年仍可能出现针对开源模型和数据中心的监管限制。</p>
               <span class="fig-tag">原配图 fig_12：OpenRouter 每周 Agentic Token 占比，DeepSeek V4 滞后约 5 个月启动（见本页图 5）</span>
             </div>
 
@@ -1118,7 +1119,7 @@
                 <span class="sec-num">22</span>
                 <h3 class="sec-title">各国如何参与 AI <span class="sec-en">Per country AI participation</span></h3>
               </div>
-              <p class="sec-body">各国领导人需要决定本国角色：仅做使用者，还是参与 AI 所需基础设施的生产。例如能源充沛低廉的国家适合建数据中心，具备专业人才的国家可切入数据标注或网络安全。</p>
+              <p class="sec-body">作者提到，各国领导人需要决定本国在 AI 里的角色：只当使用者，还是参与建设相关基础设施。例如，能源充沛且价格较低的国家适合建数据中心，有相应专业人才的国家可以承担数据标注或网络安全工作。</p>
             </div>
 
             <div class="sec-item" id="s23">
@@ -1126,7 +1127,7 @@
                 <span class="sec-num">23</span>
                 <h3 class="sec-title">AI 对冲基金 <span class="sec-en">AI hedgefunds</span></h3>
               </div>
-              <p class="sec-body">原文列了三条要点：已经到来；最先用好的可能是 <strong>Jane Street</strong> 这类现有量化巨头；长期会演变成算力与智力竞赛，规模生出更大规模。</p>
+              <p class="sec-body">原文列了三条判断：AI 对冲基金已经出现；最先把它用好的可能是 <strong>Jane Street</strong> 这类现有量化机构；长期来看，这会变成算力与智力的竞赛，规模越大，越容易形成更大的规模。</p>
             </div>
 
             <div class="sec-item" id="s24">
@@ -1134,7 +1135,7 @@
                 <span class="sec-num">24</span>
                 <h3 class="sec-title">时间错位与乐观结语 <span class="sec-en">Time displacement &amp; optimism</span></h3>
               </div>
-              <p class="sec-body">作者借科幻小说《Lady of Mazes》比喻今天的时间错位：<strong>99% 活在一两年前，1% 活在当下，0.0001% 活在未来</strong>。除网安外，世界大多像在梦游着步入 AI 时代，但以后会逐步追平。作者总体乐观：近期有望治愈许多疾病、深化科学认知，同时要处理好网安等风险，2027 年会是关键一年。</p>
+              <p class="sec-body">作者借科幻小说《Lady of Mazes》形容今天的「时间错位」：<strong>99% 的人活在一两年前，1% 活在当下，0.0001% 活在未来</strong>。他认为，除网络安全领域外，世界大多仍像在梦游般走进 AI 时代，不过以后会慢慢追平。整体上他态度乐观，预计近期有望治愈不少疾病、推进科学认知，同时需要处理好网安等风险，并认为 2027 年会是关键的一年。</p>
             </div>
           </section>
 
@@ -1142,7 +1143,7 @@
           <section id="diff" class="block-card">
             <p class="block-kicker">Verification Notes</p>
             <h2>原文与中文微信二创帖的主要差异</h2>
-            <p class="block-intro">本页只把能直接在 Elad Gil 原文正文与 12 张配图中看到的事实记作「原文有」。微信帖（Vibe编码，2026-12-27）的补充解读与外链数字单独列出，方便对照核查。</p>
+            <p class="block-intro">本页只把能直接在 Elad Gil 原文正文和 12 张配图中找到的内容记作「原文有」。微信二创帖（Vibe编码，2026-12-27）自行补充的解读和外链数字单独列出，方便读者对照。</p>
             <div class="table-wrap">
               <table class="diff-table">
                 <thead>
@@ -1156,7 +1157,7 @@
                   <tr>
                     <td>「三个盲点」评论段</td>
                     <td><span class="status-badge ext">二创帖补充</span></td>
-                    <td>微信帖后半段对 VC 立场、验证税与分配矛盾的批评，是公众号作者观点，不在原文内。</td>
+                    <td>微信帖后半段对 VC 立场、验证税与分配矛盾的批评，是公众号作者观点，不来自 Elad Gil 原文。</td>
                   </tr>
                   <tr>
                     <td>Navier–Stokes 细节</td>
@@ -1166,22 +1167,22 @@
                   <tr>
                     <td>Hugging Face 事件数字</td>
                     <td><span class="status-badge ext">外链数据</span></td>
-                    <td>原文只提 7 月事件与 fig_06 引言（alt 写 700 个 Agent）；微信帖的「1,200 个 Agent、7 万条消息」不在原文正文中（未核查外链）。</td>
+                    <td>原文只提到 7 月事件和 fig_06 配图引言（图片 alt 文本写的是 700 个 Agent）；微信帖给出的「1,200 个 Agent、7 万条消息」不在原文正文里，本页也未核查外链。</td>
                   </tr>
                   <tr>
                     <td>1 亿美元湿实验 / Pew 比例</td>
                     <td><span class="status-badge ext">外链补充</span></td>
-                    <td>原文只把「hated」一词链向 Pew 报告，正文未列 72%、45% 与 1 亿美元资助金额（未核查外链）。</td>
+                    <td>原文只在「hated」一词上挂了 Pew 报告链接，正文没有列出 72%、45% 这两个比例，也没有写 1 亿美元资助金额；本页未核查这些外链数字。</td>
                   </tr>
                   <tr>
                     <td>配图数量</td>
                     <td><span class="status-badge ok">实核修正</span></td>
-                    <td>微信帖写「13 张原始数据图」；X 与 Substack 原文实嵌 <strong>12 张</strong>（fig_08 为双联图，fig_05 单独重复其右图）。</td>
+                    <td>微信帖写「13 张原始数据图」；X 与 Substack 原文实际嵌入 <strong>12 张</strong>配图，其中 fig_08 是双联图，fig_05 单独重复了它的右图。</td>
                   </tr>
                   <tr>
                     <td>微信帖略去的小节</td>
                     <td><span class="status-badge ok">本页补齐</span></td>
-                    <td>第 03 节估值逻辑、第 19 节物理、第 20 节 Taste 2、第 22 节国家参与、第 23 节 AI 对冲基金。</td>
+                    <td>本页补回微信帖略去的内容：第 03 节估值逻辑、第 19 节物理学、第 20 节 Taste 2、第 22 节各国如何参与 AI、第 23 节 AI 对冲基金。</td>
                   </tr>
                 </tbody>
               </table>
@@ -1192,47 +1193,47 @@
           <section id="refs" class="block-card">
             <p class="block-kicker">Primary Links</p>
             <h2>原文及关键外链清单</h2>
-            <p class="block-intro">以下链接均摘自 Elad Gil 原文，点击可回查一手来源。</p>
+            <p class="block-intro">以下链接包含两处原文入口及原文引用的主要外链，点击可回查一手来源。</p>
             <ul class="ref-list">
               <li>
                 <a href="https://x.com/eladgil/status/2133665154470683001" target="_blank" rel="noopener">Elad Gil · X 长文原帖 ↗</a>
                 <span class="ref-note">AI 10X acceleration in 2027（含社区笔记）</span>
               </li>
               <li>
-                <a href="https://blog.eladgil.com/p/ai-10x-in-2027" target="_blank" rel="noopener">Elad Blog · Substack 原文 ↗</a>
+                <a href="https://blog.eladgil.com/p/ai-10x-in-2027" target="_blank" rel="noopener">Elad Gil · Substack 博客原文 ↗</a>
                 <span class="ref-note">AI 10X in 2027（2026-12-17 发布）</span>
               </li>
               <li>
                 <a href="https://www.anthropic.com/news/claude-opus-4-5" target="_blank" rel="noopener">Anthropic · Claude Opus 4.5 ↗</a>
-                <span class="ref-note">原文第 01 节提及的关键发布</span>
+                <span class="ref-note">原文第 01 节提到的发布公告</span>
               </li>
               <li>
                 <a href="https://cdn.openai.com/pdf/7ef17d82-96bf-4dd1-9df2-228f7f377a29/the-state-of-enterprise-ai_2025-report.pdf" target="_blank" rel="noopener">OpenAI · 2025 企业 AI 现状报告 (PDF) ↗</a>
-                <span class="ref-note">图 2 编程 17× 等差距来源</span>
+                <span class="ref-note">图 2 编程 17× 等消息量倍数来源</span>
               </li>
               <li>
                 <a href="https://openai.com/index/navier-stokes-solution/" target="_blank" rel="noopener">OpenAI · Navier–Stokes 攻关 ↗</a>
-                <span class="ref-note">原文第 06 节外链</span>
+                <span class="ref-note">原文第 06 节引用的并行 Agent 案例</span>
               </li>
               <li>
                 <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener">METR · OpenAI–Hugging Face 事件调查 ↗</a>
-                <span class="ref-note">原文第 06 节 Agent 协作原话来源</span>
+                <span class="ref-note">原文第 06 节引用的报告原话来源</span>
               </li>
               <li>
                 <a href="https://www.pewresearch.org/internet/2026/12/09/americans-views-of-ai-turned-more-negative-in-2026/" target="_blank" rel="noopener">Pew Research · 2026 美国 AI 民调 ↗</a>
-                <span class="ref-note">原文第 07 节「hated」外链</span>
+                <span class="ref-note">原文第 07 节「hated」一词挂接的民调</span>
               </li>
               <li>
                 <a href="https://www.anthropic.com/conjectures" target="_blank" rel="noopener">Anthropic · Claude Conjectures ↗</a>
-                <span class="ref-note">原文第 16 节生物猜想配图来源</span>
+                <span class="ref-note">原文第 16 节生物猜想与配图来源</span>
               </li>
               <li>
                 <a href="https://www.agentschoose.com/compare/supabase-vs-neon" target="_blank" rel="noopener">agentschoose.com · Supabase vs Neon ↗</a>
-                <span class="ref-note">图 4 AI 选型偏好测试页面</span>
+                <span class="ref-note">图 4 编码 Agent 选型测试页面</span>
               </li>
               <li>
                 <a href="https://blog.eladgil.com/p/ai-is-making-capital-and-labor-interchangeable" target="_blank" rel="noopener">Elad Gil · 资本与劳动力互换 ↗</a>
-                <span class="ref-note">原文第 04 节配套博文</span>
+                <span class="ref-note">原文第 04 节提到的配套博文</span>
               </li>
             </ul>
           </section>
