@@ -81,6 +81,10 @@ nav:
     label: 知识学习
     path: /knowledge/
     file: knowledge/index.html
+  - id: research
+    label: 研究进展
+    path: /research/
+    file: research/index.html
   - id: tools
     label: 小工具
     path: /tools/
@@ -98,6 +102,12 @@ external_links:
 #   卡片样式遵循 knowledge/index.html 的 column-card / section-card
 # -------------------------------------------------------------
 sections:
+  - id: research
+    path: /research/
+    intro: 研究进展与阶段性成果。
+    file: research/index.html
+    layout: column-grid
+
   - id: knowledge
     path: /knowledge/
     intro: 按主题整理的系列学习专栏,涵盖研究方法、实证分析等内容。每个专栏自成体系,由浅入深。

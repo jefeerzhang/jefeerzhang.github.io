@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人智交互与技能积累：首轮问卷与博士生访谈发现</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --ink: #17202a;
+    --muted: #55606e;
+    --navy: #1f4e5f;
+    --teal: #2d6a62;
+    --terra: #b4533c;
+    --terra-bg: #fbf2ef;
+    --teal-bg: #eef5f3;
+    --navy-bg: #eff4f6;
+    --line: #d8d4ca;
+    --line-soft: #eae6dd;
+    --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
+    --font-sans: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.78;
+    -webkit-font-smoothing: antialiased;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(250, 249, 246, 0.96);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+    padding: 8px 18px;
+  }
+  .topbar-inner {
+    max-width: 1020px; margin: 0 auto;
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  }
+  .return-links { display: flex; gap: 12px; font-size: 13px; }
+  .return-links a { color: var(--navy); }
+  .topbar-brand {
+    font-size: 12.5px; font-weight: 700; color: var(--navy); white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+  .toc-nav {
+    display: flex; gap: 10px; flex-wrap: wrap; flex: 1;
+  }
+  .toc-nav a {
+    font-size: 12.2px; color: var(--muted); text-decoration: none;
+    padding: 2px 7px; border-radius: 4px; transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+  .toc-nav a:hover, .toc-nav a.active {
+    background: var(--navy-bg); color: var(--navy); font-weight: 600;
+  }
+  .page {
+    max-width: 960px; margin: 0 auto;
+    padding: 36px 28px 64px;
+  }
+  .masthead {
+    border-top: 3px solid var(--ink);
+    border-bottom: 1px solid var(--line);
+    padding: 24px 0 22px;
+    margin-bottom: 28px;
+  }
+  .kicker {
+    font-size: 12px; font-weight: 700; color: var(--navy);
+    letter-spacing: 0.08em; margin-bottom: 10px;
+  }
+  h1.title {
+    font-family: var(--font-serif);
+    font-size: 2rem; line-height: 1.32;
+    margin: 0 0 10px; color: var(--ink); font-weight: 700;
+  }
+  .subtitle {
+    font-family: var(--font-serif);
+    font-size: 1.12rem; color: var(--muted);
+    margin: 0 0 18px; font-weight: 400; text-indent: 0;
+  }
+  .meta-strip {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 6px; padding: 12px 14px;
+  }
+  .meta-cell { font-size: 12.5px; line-height: 1.5; }
+  .meta-cell .label { color: var(--muted); font-size: 11px; display: block; margin-bottom: 2px; }
+  .meta-cell strong { color: var(--ink); font-weight: 700; }
+  h2 {
+    font-family: var(--font-serif);
+    font-size: 1.42rem; line-height: 1.38;
+    margin: 44px 0 14px; padding-bottom: 6px;
+    border-bottom: 1.5px solid var(--ink); color: var(--ink);
+    scroll-margin-top: 64px;
+  }
+  h2 .sec-no { color: var(--navy); margin-right: 8px; font-family: var(--font-sans); font-size: 0.98rem; letter-spacing: 0.04em; }
+  h3 {
+    font-family: var(--font-serif);
+    font-size: 1.13rem; line-height: 1.45;
+    margin: 28px 0 10px; color: var(--navy);
+    scroll-margin-top: 64px;
+  }
+  p {
+    margin: 0 0 12px;
+    text-indent: 2em;
+    text-align: justify;
+  }
+  .no-indent, li p, td p, .callout p, .kpi p, figcaption, .lead-card p, .meta-strip p {
+    text-indent: 0;
+  }
+  ul, ol { margin: 6px 0 14px; padding-left: 1.45em; }
+  li { margin-bottom: 5px; }
+  .num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .lead-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--navy);
+    border-radius: 6px;
+    padding: 18px 20px;
+    margin: 18px 0 22px;
+  }
+  .lead-card.boundary {
+    background: var(--navy-bg);
+    border-left-color: var(--navy);
+    font-size: 0.94rem;
+  }
+  .lead-card.caution {
+    background: var(--terra-bg);
+    border-left-color: var(--terra);
+    font-size: 0.94rem;
+  }
+  .lead-card h3 { margin: 0 0 8px; font-size: 1.03rem; color: var(--ink); font-family: var(--font-sans); }
+  .lead-card.caution h3 { color: var(--terra); }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px; margin: 18px 0 22px;
+  }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 6px; padding: 12px 14px;
+  }
+  .kpi .k-val {
+    font-size: 1.42rem; font-weight: 700; color: var(--navy);
+    font-variant-numeric: tabular-nums; line-height: 1.25;
+  }
+  .kpi.warn .k-val { color: var(--terra); }
+  .kpi.teal .k-val { color: var(--teal); }
+  .kpi .k-lbl { font-size: 12px; color: var(--ink); font-weight: 600; margin-top: 3px; }
+  .kpi .k-sub { font-size: 11px; color: var(--muted); line-height: 1.45; margin-top: 3px; }
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 700;
+    padding: 1px 6px; border-radius: 3px; vertical-align: middle; margin: 0 2px;
+    line-height: 1.5; white-space: nowrap;
+  }
+  .tag-ok { background: #e0efec; color: #21524b; }
+  .tag-diff { background: #f5ecd5; color: #7c5812; }
+  .tag-excl { background: #f8e4de; color: #923c26; }
+  .tag-note { background: #e7ecef; color: #3d5160; }
+  .two-col {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px; margin: 14px 0 18px;
+  }
+  .col-box {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 6px; padding: 14px 16px; font-size: 0.94rem;
+  }
+  .col-box h4 { margin: 0 0 6px; font-size: 0.96rem; color: var(--navy); }
+  .col-box.accent-a { border-top: 3px solid var(--teal); }
+  .col-box.accent-b { border-top: 3px solid var(--terra); }
+  figure {
+    margin: 20px 0 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 12px 12px 10px;
+  }
+  figure svg { display: block; width: 100%; height: auto; }
+  figcaption {
+    margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--line-soft);
+    font-size: 12.2px; line-height: 1.55; color: var(--muted);
+  }
+  figcaption strong { color: var(--ink); }
+  .table-wrap {
+    overflow-x: auto; margin: 14px 0 20px;
+    background: var(--surface); border-radius: 4px;
+  }
+  table {
+    width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.52;
+    min-width: 560px;
+  }
+  table.compact { font-size: 12.2px; min-width: 680px; }
+  thead th {
+    border-top: 2px solid var(--ink);
+    border-bottom: 1.2px solid var(--ink);
+    padding: 8px 9px; text-align: left; font-weight: 700; color: var(--ink);
+    background: #f5f3ee; vertical-align: bottom;
+  }
+  thead th.num { text-align: right; }
+  tbody td {
+    border-bottom: 1px solid var(--line-soft);
+    padding: 7px 9px; vertical-align: top; color: var(--ink);
+  }
+  tbody tr:last-child td { border-bottom: 2px solid var(--ink); }
+  tbody tr.hl-row td { background: #f8f3f0; }
+  .table-cap {
+    font-size: 13px; font-weight: 700; color: var(--ink);
+    margin: 18px 0 6px; text-indent: 0;
+  }
+  .table-note {
+    font-size: 11.8px; color: var(--muted); margin: -12px 0 18px;
+    line-height: 1.55; text-indent: 0;
+  }
+  .iv {
+    font-size: 0.88em; color: var(--navy); font-weight: 600; white-space: nowrap;
+  }
+  footer.doc-foot {
+    margin-top: 44px; padding-top: 14px; border-top: 1px solid var(--line);
+    font-size: 12px; color: var(--muted); line-height: 1.6;
+  }
+  @media (max-width: 720px) {
+    .page { padding: 20px 14px 44px; }
+    h1.title { font-size: 1.48rem; }
+    .subtitle { font-size: 1rem; }
+    .meta-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .two-col { grid-template-columns: 1fr; }
+    .topbar { position: static; padding: 7px 12px; }
+    figure { overflow-x: auto; }
+    figure svg { min-width: 720px; }
+    figure::before { content: "图表可左右滑动查看"; display: block; color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+    .toc-nav { gap: 6px; }
+    .toc-nav a { font-size: 11.5px; padding: 2px 4px; }
+    p { text-align: left; }
+  }
+  @page { size: A4 portrait; margin: 12mm 11mm; }
+  @media print {
+    body { background: #fff; font-size: 9.6pt; line-height: 1.54; }
+    .topbar { display: none !important; }
+    .page { max-width: none; padding: 0; }
+    h2 { margin: 22px 0 9px; font-size: 1.24rem; }
+    h3 { margin: 16px 0 7px; font-size: 1.04rem; }
+    p { margin: 0 0 7px; }
+    figure { margin: 12px 0 14px; padding: 8px 8px 7px; }
+    figure, .lead-card, .kpi-grid, .two-col, .col-box, tr {
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    h2, h3, .table-cap { break-after: avoid; page-break-after: avoid; }
+    .table-wrap { overflow: visible; margin: 8px 0 12px; }
+    table { min-width: 0; font-size: 8.2pt; line-height: 1.42; }
+    table.compact { min-width: 0; font-size: 7.4pt; line-height: 1.38; }
+    svg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar" aria-label="页面导航">
+  <div class="topbar-inner">
+    <div class="return-links"><a href="../../">首页</a><a href="../">研究进展</a></div>
+    <span class="topbar-brand">人智交互与技能积累专栏</span>
+    <nav class="toc-nav">
+      <a href="#sec-bg">研究背景与问题</a>
+      <a href="#sec-survey">问卷统计与图表</a>
+      <a href="#sec-interview">访谈匿名发现</a>
+      <a href="#sec-synthesis">综合分析</a>
+      <a href="#sec-items">32 道原题与分布</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="masthead">
+    <div class="kicker">研究进展 · 人智交互与技能积累专栏 · 首篇</div>
+    <h1 class="title">人智交互与技能积累：首轮问卷与博士生访谈发现</h1>
+    <p class="subtitle">基于 22 份匿名问卷与 2 场博士生访谈的探索性描述报告</p>
+    <div class="meta-strip">
+      <div class="meta-cell"><span class="label">匿名问卷</span><strong>有效 22 份</strong>（回收 23 份去重 1 份，32 题无缺失）</div>
+      <div class="meta-cell"><span class="label">匿名访谈</span><strong>博士生 2 场</strong>（受访者甲、乙，各约 25 分钟）</div>
+      <div class="meta-cell"><span class="label">统计口径</span><strong>分开统计，重合未知</strong>（不合并为 24 人，不配对）</div>
+      <div class="meta-cell"><span class="label">适用范围</span><strong>本轮大学生样本</strong>（探索性描述，无因果推断）</div>
+    </div>
+  </section>
+
+  <section id="sec-bg">
+    <h2><span class="sec-no">01</span>研究背景与问题</h2>
+
+    <div class="lead-card">
+      <h3>主要观察概要</h3>
+      <p>首轮 22 份匿名问卷与 2 场博士生匿名访谈共同呈现出一组并存的现象：多数受访者在问卷中自评当前成果高于个人独立水平（20/22），学科概念理解有所提高（19/22），受访者乙也提到自己比过去更会明确目标与规划；与此同时，多数受访者同意人工智能减少了独立阅读或写作时间（19/22），受访者乙也自述动手完成细节的把握有所减弱。同一名受访者对不同技能变化的评价方向并不一致，事前明确目标的同意人数也明显高于事后重新独立完成关键步骤的同意人数。本篇仅报告本轮经管类大学生样本的描述性统计与匿名访谈转述，区分自报评价与客观能力、教师引导与学生陈述，不对总体或因果关系下结论。</p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi warn">
+        <div class="k-val">7 / 22</div>
+        <div class="k-lbl">同人技能评价有升有降</div>
+        <div class="k-sub">31.8%（精确 95% CI 0.139–0.549）；Q24 下降 6 人均有其他项上升</div>
+      </div>
+      <div class="kpi warn">
+        <div class="k-val">9 比 0</div>
+        <div class="k-lbl">Q10 同意而 Q16 未明确同意</div>
+        <div class="k-sub">中立 7、不同意 2；反向 0 人（探索性精确 McNemar <em>p</em> = 0.004）</div>
+      </div>
+      <div class="kpi">
+        <div class="k-val">8 / 18</div>
+        <div class="k-lbl">Q14 同意核验者也同意 Q20</div>
+        <div class="k-sub">44.4%（95% CI 0.215–0.692）；不同意 6、中立 4，未限同次任务</div>
+      </div>
+      <div class="kpi teal">
+        <div class="k-val">1 / 22</div>
+        <div class="k-lbl">Q31 同选额度 B 与 E 或 G</div>
+        <div class="k-sub">额度 B=10、评价或答辩并集=9；受限选提示与选项竞争影响</div>
+      </div>
+    </div>
+
+    <p>生成式人工智能已进入经管类大学生的课程学习与科研训练，文献阅读、问题提炼、论文写作、数据处理与汇报制作等环节都出现了工具参与。在这一背景下，只看产出质量或单项平均分，容易忽略两个基础问题：一是学生借助工具取得的成果感受，与脱离工具后的独立完成把握是否同步；二是不同任务场景下，学生在事前思考、过程核查、拒绝输出与事后修改上的做法存在哪些差异。</p>
+    <p>作为专栏首篇，本篇围绕四个经验性问题整理首轮调查资料：</p>
+    <ol>
+      <li>本轮大学生样本的学历阶段、培养阶段、稳定使用时长、每周使用频率以及主要任务和服务类型如何分布？</li>
+      <li>在事前准备、过程核验、紧迫情境外包、六项技能相对变化和成果把握各题上，受访者的自我评价呈现哪些分布与配对特征？</li>
+      <li>两场博士生访谈中，受访者在实际任务里如何安排分工、判断并拒绝输出、估计复述范围以及描述能力与条件感受？</li>
+      <li>面对学校或课程可能采用的各项措施，受访者的多选与单选倾向如何分布？问卷统计与访谈转述之间呈现哪些呼应、补充或差异？</li>
+    </ol>
+
+    <p class="table-cap">表 1　两类资料分开统计，人员重合未知且不合并为 24 人</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>资料来源</th><th>有效规模与时间</th><th>主要采集内容</th><th>主要偏差与解释边界</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>首轮匿名问卷</strong><br><span style="color:var(--muted);font-size:11.5px;">32 题，去重后统计</span></td>
+            <td>原始回收 23 份，去除 1 份重复提交（保留较新记录），有效样本 <strong>22 份</strong>；Q1–Q32 缺失均为 0。</td>
+            <td>背景与使用情况（Q2–Q8）、使用前能力回忆自评（Q9）、行为与风险自评（Q10–Q20）、六项技能变化自评（Q21–Q26）、成果与独立把握自评（Q27–Q30）、措施偏好（Q31–Q32）。</td>
+            <td>便利样本，规模小且无随机抽样；去重处理无法排除共享网络的不同作答者；无客观成绩与纵向追踪，全部为横截面自报。</td>
+          </tr>
+          <tr>
+            <td><strong>访谈甲</strong><br><span style="color:var(--muted);font-size:11.5px;">整理记录 + 同场自动转写</span></td>
+            <td><strong>1 名</strong>博士研究生；2026-12-24，约 25 分钟；按自动转写相对时间定位。</td>
+            <td>任务覆盖率追问、清晰度与外部限定下的分工、凭过往经验筛选选题、意图分歧反馈、浅显重释、信任变化感受与验收经验。</td>
+            <td>访谈者为指导教师，存在引导性提问与师生关系影响；16:34 以后以教师论述为主，不作学生证言或科学事实；原录音未另行听校。</td>
+          </tr>
+          <tr>
+            <td><strong>访谈乙</strong><br><span style="color:var(--muted);font-size:11.5px;">整理记录 + 同场自动转写</span></td>
+            <td><strong>1 名</strong>博士研究生；2026-12-24，约 25 分钟；按自动转写相对时间定位。</td>
+            <td>任务场景、清晰度切换分工、两类拒绝理由、数据自查、假想分母下的复述粗估、细节把握与规划感受、条件障碍、课程练习建议与依赖感。</td>
+            <td>访谈者为指导教师；假想分母估数非客观测试；略去与研究无关的账户操作细节；自述依赖感与撤去工具后的预计均属主观估计。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">说明：两场访谈每人基于同一场次的 1 份整理记录与 1 份自动转写核对，并非四场独立访谈。正文一律以自然转述引用并标注相对时间（如“甲 05:17”），不含师生姓名、精确选题、账户、网络信息、外部链接或原始发言全文。问卷含 3 名博士生，但匿名问卷与访谈甲、乙的人员重合状态未知，不合并为 24 人，也不作任何身份配对。</p>
+
+    <div class="lead-card boundary">
+      <h3>本篇采用的编码与展示口径</h3>
+      <ul style="margin:4px 0 0;">
+        <li><strong>量尺与均值：</strong>Q9 为使用人工智能前独立完成研究任务的能力回忆自评（单选）；Q10–Q30 按原选项 A–E 依次记 1–5 分（Q21–Q26 为明显下降至明显提高，其余为完全不同意至完全同意），不设反向计分题。</li>
+        <li><strong>保留中立原义：</strong>正文与图注中的“未明确同意”包含中立（C）与不同意（A/B），不将中立者混称为“不同意”。</li>
+        <li><strong>多选题分母：</strong>Q7、Q8、Q31 均为多选题，各选项比例均以 22 名受访者为分母，并单独标出总选择次数；Q31 题干写“可以采用三项措施”，未见“必须选满”或“最多”字样，按实际选择项数报告。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="sec-survey">
+    <h2><span class="sec-no">02</span>22 份问卷统计与可视化图表</h2>
+
+    <h3>2.1 样本以硕士生和课程/选题阶段为主，每周高频使用占比过半（Q2–Q8）</h3>
+    <p>有效样本 22 份全部通过知情同意（Q1 同意 22/22），各题均无缺失。从构成看，硕士生占 15/22（68.2%），本科生 4/22（18.2%），博士生 3/22（13.6%）；培养阶段集中在课程学习（10/22，45.5%）与选题和研究设计（9/22，40.9%），数据分析（2/22）与论文写作（1/22）较少。使用强度方面，稳定使用 1 年以上者占 12/22（54.5%），每周使用 4 天以上者占 19/22（86.4%），每周使用 5 小时以上者占 14/22（63.6%）。</p>
+
+    <figure>
+      <svg viewBox="0 0 880 330" role="img" aria-label="首轮问卷22份有效样本基本构成" style="font-family: 'PingFang SC','Microsoft YaHei',sans-serif;">
+<rect x="0" y="0" width="880" height="330" rx="8" fill="#fbfaf7" stroke="#d8d4ca" stroke-width="1"/>
+<text x="22" y="30" font-size="12.5" font-weight="700" fill="#17202a">Q2 学历阶段</text>
+<text x="428" y="30" text-anchor="end" font-size="11" fill="#55606e">分母 n = 22</text>
+<rect x="22.0" y="39" width="275.8" height="27" rx="3" fill="#1f4e5f"/>
+<text x="160.4" y="57" text-anchor="middle" font-size="11.2" font-weight="700" fill="#ffffff">15</text>
+<rect x="298.8" y="39" width="72.8" height="27" rx="3" fill="#2d6a62"/>
+<text x="335.7" y="57" text-anchor="middle" font-size="11.2" font-weight="700" fill="#ffffff">4</text>
+<rect x="372.6" y="39" width="54.4" height="27" rx="3" fill="#c06247"/>
+<text x="400.3" y="57" text-anchor="middle" font-size="11.2" font-weight="700" fill="#ffffff">3</text>
+<rect x="22.0" y="74.5" width="9" height="9" rx="2" fill="#1f4e5f"/>
+<text x="35.0" y="83" font-size="10.8" fill="#55606e">硕士：15 (68.2%)</text>
+<rect x="157.3" y="74.5" width="9" height="9" rx="2" fill="#2d6a62"/>
+<text x="170.3" y="83" font-size="10.8" fill="#55606e">本科：4 (18.2%)</text>
+<rect x="292.7" y="74.5" width="9" height="9" rx="2" fill="#c06247"/>
+<text x="305.7" y="83" font-size="10.8" fill="#55606e">博士：3 (13.6%)</text>
+<text x="452" y="30" font-size="12.5" font-weight="700" fill="#17202a">Q3 培养阶段</text>
+<text x="858" y="30" text-anchor="end" font-size="11" fill="#55606e">分母 n = 22</text>
+<rect x="452.0" y="39" width="183.5" height="27" rx="3" fill="#1f4e5f"/>
+<text x="544.3" y="57" text-anchor="middle" font-size="11.2" font-weight="700" fill="#ffffff">10</text>
+<rect x="636.5" y="39" width="165.1" height="27" rx="3" fill="#2d6a62"/>
+<text x="719.6" y="57" text-anchor="middle" font-size="11.2" font-weight="700" fill="#ffffff">9</text>
+<rect x="802.6" y="39" width="35.9" height="27" rx="3" fill="#6fa39a"/>
+<text x="821.1" y="57" text-anchor="middle" font-size="11.2" font-weight="700" fill="#ffffff">2</text>
+<rect x="839.5" y="39" width="17.5" height="27" rx="3" fill="#cbd5e1"/>
+<rect x="452.0" y="73.5" width="9" height="9" rx="2" fill="#1f4e5f"/>
+<text x="465.0" y="82" font-size="10.8" fill="#55606e">A 课程学习：10 (45.5%)</text>
+<rect x="656.0" y="73.5" width="9" height="9" rx="2" fill="#2d6a62"/>
+<text x="669.0" y="82" font-size="10.8" fill="#55606e">B 选题设计：9 (40.9%)</text>
+<rect x="452.0" y="91.5" width="9" height="9" rx="2" fill="#6fa39a"/>
+<text x="465.0" y="100" font-size="10.8" fill="#55606e">C 数据分析：2 (9.1%)</text>
+<rect x="656.0" y="91.5" width="9" height="9" rx="2" fill="#cbd5e1"/>
+<text x="669.0" y="100" font-size="10.8" fill="#55606e">D 论文写作：1 (4.5%)</text>
+<text x="22" y="142" font-size="12.5" font-weight="700" fill="#17202a">Q4 稳定使用时长</text>
+<text x="428" y="142" text-anchor="end" font-size="11" fill="#55606e">分母 n = 22</text>
+<rect x="22.0" y="151" width="72.8" height="27" rx="3" fill="#cbd5e1"/>
+<text x="58.9" y="169" text-anchor="middle" font-size="11.2" font-weight="700" fill="#17202a">4</text>
+<rect x="95.8" y="151" width="109.7" height="27" rx="3" fill="#6fa39a"/>
+<text x="151.2" y="169" text-anchor="middle" font-size="11.2" font-weight="700" fill="#ffffff">6</text>
+<rect x="206.5" y="151" width="146.6" height="27" rx="3" fill="#2d6a62"/>
+<text x="280.4" y="169" text-anchor="middle" font-size="11.2" font-weight="700" fill="#ffffff">8</text>
+<rect x="354.2" y="151" width="72.8" height="27" rx="3" fill="#c06247"/>
+<text x="391.1" y="169" text-anchor="middle" font-size="11.2" font-weight="700" fill="#ffffff">4</text>
+<rect x="22.0" y="185.5" width="9" height="9" rx="2" fill="#cbd5e1"/>
+<text x="35.0" y="194" font-size="10.8" fill="#55606e">A 不足6个月：4 (18.2%)</text>
+<rect x="226.0" y="185.5" width="9" height="9" rx="2" fill="#6fa39a"/>
+<text x="239.0" y="194" font-size="10.8" fill="#55606e">B 6–12个月：6 (27.3%)</text>
+<rect x="22.0" y="203.5" width="9" height="9" rx="2" fill="#2d6a62"/>
+<text x="35.0" y="212" font-size="10.8" fill="#55606e">C 1–2年：8 (36.4%)</text>
+<rect x="226.0" y="203.5" width="9" height="9" rx="2" fill="#c06247"/>
+<text x="239.0" y="212" font-size="10.8" fill="#55606e">D 2年以上：4 (18.2%)</text>
+<text x="452" y="142" font-size="12.5" font-weight="700" fill="#17202a">Q5 每周使用天数</text>
+<text x="858" y="142" text-anchor="end" font-size="11" fill="#55606e">分母 n = 22</text>
+<rect x="452.0" y="151" width="54.4" height="27" rx="3" fill="#cbd5e1"/>
+<text x="479.7" y="169" text-anchor="middle" font-size="11.2" font-weight="700" fill="#17202a">3</text>
+<rect x="507.4" y="151" width="146.6" height="27" rx="3" fill="#6fa39a"/>
+<text x="581.2" y="169" text-anchor="middle" font-size="11.2" font-weight="700" fill="#ffffff">8</text>
+<rect x="655.0" y="151" width="202.0" height="27" rx="3" fill="#1f4e5f"/>
+<text x="756.5" y="169" text-anchor="middle" font-size="11.2" font-weight="700" fill="#ffffff">11</text>
+<rect x="452.0" y="186.5" width="9" height="9" rx="2" fill="#cbd5e1"/>
+<text x="465.0" y="195" font-size="10.8" fill="#55606e">B 2–3天：3 (13.6%)</text>
+<rect x="587.3" y="186.5" width="9" height="9" rx="2" fill="#6fa39a"/>
+<text x="600.3" y="195" font-size="10.8" fill="#55606e">C 4–5天：8 (36.4%)</text>
+<rect x="722.7" y="186.5" width="9" height="9" rx="2" fill="#1f4e5f"/>
+<text x="735.7" y="195" font-size="10.8" fill="#55606e">D 6–7天：11 (50.0%)</text>
+<text x="22" y="258" font-size="12.5" font-weight="700" fill="#17202a">Q6 每周使用时长</text>
+<text x="858" y="258" text-anchor="end" font-size="11" fill="#55606e">分母 n = 22</text>
+<rect x="22.0" y="267" width="37.0" height="27" rx="3" fill="#cbd5e1"/>
+<text x="41.0" y="285" text-anchor="middle" font-size="11.2" font-weight="700" fill="#17202a">1</text>
+<rect x="60.0" y="267" width="265.0" height="27" rx="3" fill="#6fa39a"/>
+<text x="193.0" y="285" text-anchor="middle" font-size="11.2" font-weight="700" fill="#ffffff">7</text>
+<rect x="326.0" y="267" width="265.0" height="27" rx="3" fill="#2d6a62"/>
+<text x="459.0" y="285" text-anchor="middle" font-size="11.2" font-weight="700" fill="#ffffff">7</text>
+<rect x="592.0" y="267" width="265.0" height="27" rx="3" fill="#1f4e5f"/>
+<text x="725.0" y="285" text-anchor="middle" font-size="11.2" font-weight="700" fill="#ffffff">7</text>
+<rect x="22.0" y="302.5" width="9" height="9" rx="2" fill="#cbd5e1"/>
+<text x="35.0" y="311" font-size="10.8" fill="#55606e">A 不足2小时：1 (4.5%)</text>
+<rect x="231.0" y="302.5" width="9" height="9" rx="2" fill="#6fa39a"/>
+<text x="244.0" y="311" font-size="10.8" fill="#55606e">B 2–5小时：7 (31.8%)</text>
+<rect x="440.0" y="302.5" width="9" height="9" rx="2" fill="#2d6a62"/>
+<text x="453.0" y="311" font-size="10.8" fill="#55606e">C 5–10小时：7 (31.8%)</text>
+<rect x="649.0" y="302.5" width="9" height="9" rx="2" fill="#1f4e5f"/>
+<text x="662.0" y="311" font-size="10.8" fill="#55606e">D 10小时以上：7 (31.8%)</text>
+</svg>
+      <figcaption><strong>图 1　首轮问卷有效样本构成与使用频率分布（<em>n</em> = 22，Q2–Q6 无缺失）。</strong>Q5 中 A 选项无人选择，图中仅绘制实际出现的 B–D 三档；Q4 四档四舍五入后百分比之和为 100.1%，Q6 为 99.9%，人数合计均为 22。</figcaption>
+    </figure>
+
+    <p>在两道多选题中（均以 22 人为分母），Q7（主要使用任务）总计 122 次选择，平均每人选 5.5 项，选择人数最高的三项依次为文献阅读（21/22，95.5%）、论文写作（19/22，86.4%）和研究问题提炼（18/22，81.8%），其次为语言修改（16/22）、汇报材料制作（16/22）、数据处理或编程（15/22）、理论分析（14/22）与其他（3/22）。Q8（主要使用服务）总计 46 次选择，平均每人选 2.1 项，免费通用工具（15/22，68.2%）与个人付费工具（13/22，59.1%）并居前列，多种工具组合为 12/22（54.5%），学校或团队提供为 6/22（27.3%）。</p>
+
+    <figure>
+      <svg viewBox="0 0 880 286" role="img" aria-label="Q7主要使用任务与Q8主要服务多选人数分布">
+<rect x="0" y="0" width="880" height="286" rx="8" fill="#fbfaf7" stroke="#d8d4ca" stroke-width="1"/>
+<text x="24" y="28" font-size="12.5" font-weight="700" fill="#17202a">A. Q7 主要使用任务（多选，分母 n = 22，共 122 次选择）</text>
+<line x1="444" y1="20" x2="444" y2="254" stroke="#d8d4ca" stroke-width="1"/>
+<text x="466" y="28" font-size="12.5" font-weight="700" fill="#17202a">B. Q8 主要使用服务（多选，分母 n = 22，共 46 次选择）</text>
+<text x="130" y="62" text-anchor="end" font-size="11" fill="#17202a">文献阅读</text>
+<rect x="140" y="48" width="172.0" height="18" rx="3" fill="#eae6dd"/>
+<rect x="140" y="48" width="164.2" height="18" rx="3" fill="#1f4e5f"/>
+<text x="320.0" y="61" font-size="10.4" fill="#55606e">21/22 (95.5%)</text>
+<text x="130" y="88" text-anchor="end" font-size="11" fill="#17202a">论文写作</text>
+<rect x="140" y="74" width="172.0" height="18" rx="3" fill="#eae6dd"/>
+<rect x="140" y="74" width="148.5" height="18" rx="3" fill="#1f4e5f"/>
+<text x="320.0" y="87" font-size="10.4" fill="#55606e">19/22 (86.4%)</text>
+<text x="130" y="114" text-anchor="end" font-size="11" fill="#17202a">研究问题提炼</text>
+<rect x="140" y="100" width="172.0" height="18" rx="3" fill="#eae6dd"/>
+<rect x="140" y="100" width="140.7" height="18" rx="3" fill="#1f4e5f"/>
+<text x="320.0" y="113" font-size="10.4" fill="#55606e">18/22 (81.8%)</text>
+<text x="130" y="140" text-anchor="end" font-size="11" fill="#17202a">语言修改*</text>
+<rect x="140" y="126" width="172.0" height="18" rx="3" fill="#eae6dd"/>
+<rect x="140" y="126" width="125.1" height="18" rx="3" fill="#2d6a62"/>
+<text x="320.0" y="139" font-size="10.4" fill="#55606e">16/22 (72.7%)</text>
+<text x="130" y="166" text-anchor="end" font-size="11" fill="#17202a">汇报材料制作*</text>
+<rect x="140" y="152" width="172.0" height="18" rx="3" fill="#eae6dd"/>
+<rect x="140" y="152" width="125.1" height="18" rx="3" fill="#2d6a62"/>
+<text x="320.0" y="165" font-size="10.4" fill="#55606e">16/22 (72.7%)</text>
+<text x="130" y="192" text-anchor="end" font-size="11" fill="#17202a">数据处理或编程</text>
+<rect x="140" y="178" width="172.0" height="18" rx="3" fill="#eae6dd"/>
+<rect x="140" y="178" width="117.3" height="18" rx="3" fill="#2d6a62"/>
+<text x="320.0" y="191" font-size="10.4" fill="#55606e">15/22 (68.2%)</text>
+<text x="130" y="218" text-anchor="end" font-size="11" fill="#17202a">理论分析</text>
+<rect x="140" y="204" width="172.0" height="18" rx="3" fill="#eae6dd"/>
+<rect x="140" y="204" width="109.5" height="18" rx="3" fill="#2d6a62"/>
+<text x="320.0" y="217" font-size="10.4" fill="#55606e">14/22 (63.6%)</text>
+<text x="130" y="244" text-anchor="end" font-size="11" fill="#17202a">其他</text>
+<rect x="140" y="230" width="172.0" height="18" rx="3" fill="#eae6dd"/>
+<rect x="140" y="230" width="23.5" height="18" rx="3" fill="#cbd5e1"/>
+<text x="320.0" y="243" font-size="10.4" fill="#55606e">3/22 (13.6%)</text>
+<text x="580" y="76" text-anchor="end" font-size="11" fill="#17202a">A 免费通用工具</text>
+<rect x="590" y="60" width="172.0" height="22" rx="3" fill="#eae6dd"/>
+<rect x="590" y="60" width="117.3" height="22" rx="3" fill="#1f4e5f"/>
+<text x="770.0" y="75" font-size="10.4" fill="#55606e">15/22 (68.2%)</text>
+<text x="580" y="118" text-anchor="end" font-size="11" fill="#17202a">B 个人付费工具</text>
+<rect x="590" y="102" width="172.0" height="22" rx="3" fill="#eae6dd"/>
+<rect x="590" y="102" width="101.6" height="22" rx="3" fill="#1f4e5f"/>
+<text x="770.0" y="117" font-size="10.4" fill="#55606e">13/22 (59.1%)</text>
+<text x="580" y="160" text-anchor="end" font-size="11" fill="#17202a">D 多种工具组合</text>
+<rect x="590" y="144" width="172.0" height="22" rx="3" fill="#eae6dd"/>
+<rect x="590" y="144" width="93.8" height="22" rx="3" fill="#2d6a62"/>
+<text x="770.0" y="159" font-size="10.4" fill="#55606e">12/22 (54.5%)</text>
+<text x="580" y="202" text-anchor="end" font-size="11" fill="#17202a">C 学校或团队提供</text>
+<rect x="590" y="186" width="172.0" height="22" rx="3" fill="#eae6dd"/>
+<rect x="590" y="186" width="46.9" height="22" rx="3" fill="#6fa39a"/>
+<text x="770.0" y="201" font-size="10.4" fill="#55606e">6/22 (27.3%)</text>
+<text x="466" y="238" font-size="10.2" fill="#55606e">平均每人选：Q7 为 5.5 项，Q8 为 2.1 项。</text>
+<text x="24" y="272" font-size="10.1" fill="#55606e">*注：按选项简称列示；Q7 中“语言修改”与“汇报材料制作”同为 16 人，现有汇总未单列二者与选项字母 F/G 的一一对应。</text>
+</svg>
+      <figcaption><strong>图 2　Q7 主要使用任务与 Q8 主要使用服务的多选人数分布（<em>n</em> = 22）。</strong>各横条分母均为 22 人，因此多项之和大于 22；按选项简称列示。</figcaption>
+    </figure>
+
+    <h3>2.2 同一名受访者对六项技能变化的评价方向不一（7/22），但共现不足以说明此消彼长</h3>
+    <p>六项技能相对使用前的变化自评（Q21–Q26，<em>n</em> = 22）若仅看单项均值（3.182–3.955），容易给人“各项普遍提高”的印象。按个体内部统计后，至少一项上升且至少一项下降者占 <strong>7/22（31.8%，精确 95% CI 0.139–0.549）</strong>；14/22 仅有上升无下降（其中 9 人六项全升），1/22 仅有下降无上升（仅 Q21 下降，其余 5 项不变），0/22 六项均不变。</p>
+    <p>下降最集中的是 <strong>Q24（独立写作和论证）</strong>：6 人报告下降（A=2、B=4）、6 人不变、10 人上升，均值 3.182 为六项最低。在这 6 人中，6/6 至少有 1 项其他技能报告上升：Q25（资料、数据和答案核验）上升 5/6、Q26（方法迁移）上升 5/6、Q21（学科概念理解）上升 4/6、Q22（问题分解）上升 3/6、Q23（提出研究问题）上升 3/6；其中 3/6 同时报告 Q23 下降。交叉对照 Q21 与 Q24（≥4 对 ≤3）的四格为 [10, 9, 0, 3]，其中 4/22 同时报告学科概念理解上升而独立写作和论证下降。</p>
+    <p>作为全样本基准，在 Q24 不变或上升的其余 16 人中，同样有 <strong>15/16（93.8%）</strong>至少有一项其他技能上升（Q24 不变者 5/6、上升者 10/10，仅 1 人其余五项均未上升）。因此，Q24 下降组的 6/6 只说明两类自评在同人内共现，并非该群体特有的此消彼长；样本中另有 10/22 报告 Q24 上升、9/22 六项全部上升。以上均为回忆变化自评，不等同于真实能力增减。</p>
+
+    <figure>
+      <svg viewBox="0 0 880 374" role="img" aria-label="六项技能变化自评分布及写作论证下降者其余技能配对" style="font-family: 'PingFang SC','Microsoft YaHei',sans-serif;">
+<rect x="0" y="0" width="880" height="374" rx="8" fill="#fbfaf7" stroke="#d8d4ca" stroke-width="1"/>
+<text x="24" y="28" font-size="13" font-weight="700" fill="#17202a">A. 六项技能相对使用前变化自评（n = 22，以“没有变化”为中轴）</text>
+<rect x="24" y="40" width="11" height="11" rx="2" fill="#923c26"/>
+<text x="39" y="50" font-size="10.8" fill="#55606e">明显下降 (A)</text>
+<rect x="122" y="40" width="11" height="11" rx="2" fill="#c06247"/>
+<text x="137" y="50" font-size="10.8" fill="#55606e">略有下降 (B)</text>
+<rect x="220" y="40" width="11" height="11" rx="2" fill="#cbd5e1"/>
+<text x="235" y="50" font-size="10.8" fill="#55606e">没有变化 (C)</text>
+<rect x="318" y="40" width="11" height="11" rx="2" fill="#6fa39a"/>
+<text x="333" y="50" font-size="10.8" fill="#55606e">略有提高 (D)</text>
+<rect x="416" y="40" width="11" height="11" rx="2" fill="#2d6a62"/>
+<text x="431" y="50" font-size="10.8" fill="#55606e">明显提高 (E)</text>
+<text x="166" y="88" text-anchor="end" font-size="11.5" font-weight="700" fill="#923c26">Q24 独立写作和论证</text>
+<rect x="195.2" y="72" width="24.4" height="23" fill="#923c26" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="207.4" y="87.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">2</text>
+<rect x="219.6" y="72" width="48.8" height="23" fill="#c06247" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="244.0" y="87.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">4</text>
+<rect x="268.4" y="72" width="73.2" height="23" fill="#cbd5e1" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="305.0" y="87.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#17202a">6</text>
+<rect x="341.6" y="72" width="97.6" height="23" fill="#6fa39a" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="390.4" y="87.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">8</text>
+<rect x="439.2" y="72" width="24.4" height="23" fill="#2d6a62" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="451.4" y="87.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">2</text>
+<text x="560" y="88" font-size="10.6" fill="#55606e">降6 · 平6 · 升10（均 3.182）</text>
+<text x="166" y="122" text-anchor="end" font-size="11.5" font-weight="500" fill="#17202a">Q23 提出研究问题</text>
+<rect x="244.0" y="106" width="12.2" height="23" fill="#923c26" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="250.1" y="121.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">1</text>
+<rect x="256.2" y="106" width="24.4" height="23" fill="#c06247" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="268.4" y="121.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">2</text>
+<rect x="280.6" y="106" width="48.8" height="23" fill="#cbd5e1" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="305.0" y="121.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#17202a">4</text>
+<rect x="329.4" y="106" width="146.4" height="23" fill="#6fa39a" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="402.6" y="121.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">12</text>
+<rect x="475.8" y="106" width="36.6" height="23" fill="#2d6a62" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="494.1" y="121.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">3</text>
+<text x="560" y="122" font-size="10.6" fill="#55606e">降3 · 平4 · 升15（均 3.636）</text>
+<text x="166" y="156" text-anchor="end" font-size="11.5" font-weight="500" fill="#17202a">Q22 问题分解</text>
+<rect x="256.2" y="140" width="12.2" height="23" fill="#c06247" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="262.3" y="155.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">1</text>
+<rect x="268.4" y="140" width="73.2" height="23" fill="#cbd5e1" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="305.0" y="155.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#17202a">6</text>
+<rect x="341.6" y="140" width="134.2" height="23" fill="#6fa39a" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="408.7" y="155.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">11</text>
+<rect x="475.8" y="140" width="48.8" height="23" fill="#2d6a62" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="500.2" y="155.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">4</text>
+<text x="560" y="156" font-size="10.6" fill="#55606e">降1 · 平6 · 升15（均 3.818）</text>
+<text x="166" y="190" text-anchor="end" font-size="11.5" font-weight="500" fill="#17202a">Q21 学科概念理解</text>
+<rect x="274.5" y="174" width="24.4" height="23" fill="#c06247" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="286.7" y="189.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">2</text>
+<rect x="298.9" y="174" width="12.2" height="23" fill="#cbd5e1" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="305.0" y="189.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#17202a">1</text>
+<rect x="311.1" y="174" width="195.2" height="23" fill="#6fa39a" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="408.7" y="189.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">16</text>
+<rect x="506.3" y="174" width="36.6" height="23" fill="#2d6a62" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="524.6" y="189.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">3</text>
+<text x="560" y="190" font-size="10.6" fill="#55606e">降2 · 平1 · 升19（均 3.909）</text>
+<text x="166" y="224" text-anchor="end" font-size="11.5" font-weight="500" fill="#17202a">Q26 方法迁移到新问题</text>
+<rect x="268.4" y="208" width="12.2" height="23" fill="#c06247" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="274.5" y="223.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">1</text>
+<rect x="280.6" y="208" width="48.8" height="23" fill="#cbd5e1" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="305.0" y="223.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#17202a">4</text>
+<rect x="329.4" y="208" width="158.6" height="23" fill="#6fa39a" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="408.7" y="223.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">13</text>
+<rect x="488.0" y="208" width="48.8" height="23" fill="#2d6a62" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="512.4" y="223.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">4</text>
+<text x="560" y="224" font-size="10.6" fill="#55606e">降1 · 平4 · 升17（均 3.909）</text>
+<text x="166" y="258" text-anchor="end" font-size="11.5" font-weight="500" fill="#17202a">Q25 资料数据答案核验</text>
+<rect x="268.4" y="242" width="12.2" height="23" fill="#923c26" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="274.5" y="257.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">1</text>
+<rect x="280.6" y="242" width="48.8" height="23" fill="#cbd5e1" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="305.0" y="257.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#17202a">4</text>
+<rect x="329.4" y="242" width="134.2" height="23" fill="#6fa39a" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="396.5" y="257.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">11</text>
+<rect x="463.6" y="242" width="73.2" height="23" fill="#2d6a62" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="500.2" y="257.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">6</text>
+<text x="560" y="258" font-size="10.6" fill="#55606e">降1 · 平4 · 升17（均 3.955）</text>
+<line x1="305" y1="64" x2="305" y2="274" stroke="#17202a" stroke-width="1" stroke-dasharray="3 2" opacity="0.55"/>
+<line x1="24" y1="283" x2="856" y2="283" stroke="#d8d4ca" stroke-width="1"/>
+<text x="24" y="304" font-size="12.1" font-weight="700" fill="#17202a">B. Q24 下降 6 人中其他五项分布（6/6 至少一项升；其余 16 人中 15/16 亦至少一项升）</text>
+<text x="24" y="326" font-size="11" font-weight="600" fill="#17202a">Q25 核验</text>
+<text x="172" y="326" text-anchor="end" font-size="10.2" fill="#55606e">升 5/6</text>
+<rect x="24.0" y="333" width="24.7" height="19" fill="#c06247" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="36.3" y="346.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">1</text>
+<rect x="48.7" y="333" width="123.3" height="19" fill="#2d6a62" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="110.3" y="346.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">5</text>
+<text x="24" y="363" font-size="9.5" fill="#55606e">降1 / 平0 / 升5</text>
+<text x="191" y="326" font-size="11" font-weight="600" fill="#17202a">Q26 迁移</text>
+<text x="339" y="326" text-anchor="end" font-size="10.2" fill="#55606e">升 5/6</text>
+<rect x="191.0" y="333" width="24.7" height="19" fill="#cbd5e1" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="203.3" y="346.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#17202a">1</text>
+<rect x="215.7" y="333" width="123.3" height="19" fill="#2d6a62" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="277.3" y="346.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">5</text>
+<text x="191" y="363" font-size="9.5" fill="#55606e">降0 / 平1 / 升5</text>
+<text x="358" y="326" font-size="11" font-weight="600" fill="#17202a">Q21 概念</text>
+<text x="506" y="326" text-anchor="end" font-size="10.2" fill="#55606e">升 4/6</text>
+<rect x="358.0" y="333" width="24.7" height="19" fill="#c06247" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="370.3" y="346.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">1</text>
+<rect x="382.7" y="333" width="24.7" height="19" fill="#cbd5e1" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="395.0" y="346.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#17202a">1</text>
+<rect x="407.3" y="333" width="98.7" height="19" fill="#2d6a62" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="456.7" y="346.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">4</text>
+<text x="358" y="363" font-size="9.5" fill="#55606e">降1 / 平1 / 升4</text>
+<text x="525" y="326" font-size="11" font-weight="600" fill="#17202a">Q22 分解</text>
+<text x="673" y="326" text-anchor="end" font-size="10.2" fill="#55606e">升 3/6</text>
+<rect x="525.0" y="333" width="24.7" height="19" fill="#c06247" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="537.3" y="346.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">1</text>
+<rect x="549.7" y="333" width="49.3" height="19" fill="#cbd5e1" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="574.3" y="346.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#17202a">2</text>
+<rect x="599.0" y="333" width="74.0" height="19" fill="#2d6a62" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="636.0" y="346.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">3</text>
+<text x="525" y="363" font-size="9.5" fill="#55606e">降1 / 平2 / 升3</text>
+<text x="692" y="326" font-size="11" font-weight="600" fill="#17202a">Q23 提问题</text>
+<text x="840" y="326" text-anchor="end" font-size="10.2" fill="#55606e">升 3/6</text>
+<rect x="692.0" y="333" width="74.0" height="19" fill="#c06247" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="729.0" y="346.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">3</text>
+<rect x="766.0" y="333" width="74.0" height="19" fill="#2d6a62" stroke="#fbfaf7" stroke-width="0.8"/>
+<text x="803.0" y="346.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">3</text>
+<text x="692" y="363" font-size="9.5" fill="#55606e">降3 / 平0 / 升3</text>
+</svg>
+      <figcaption><strong>图 3　六项技能变化自评（Q21–Q26）发散分布及 Q24 下降 6 人的其余五项配对（<em>n</em> = 22）。</strong>Panel A 以“没有变化（C）”为中轴展示各题人数与均值；Panel B 展示 Q24 下降 6 人内部其余五项的变化情况，对照基准为其余 16 人中 15/16 同样至少一项上升。</figcaption>
+    </figure>
+
+    <h3>2.3 事前明确目标的同意人数多于事后独立重做（9 比 0），连续秩相关仍不稳定</h3>
+    <p>将事前准备与过程题（Q10–Q13）和事后重新独立完成关键步骤（Q16）逐人配对后，<strong>Q10（提问前先明确目标和限制）同意而 Q16 未明确同意者达 9/22（中立 7、不同意 2），反向组合为 0/22</strong>（配对比例差 0.409，探索性精确 McNemar 双侧 <em>p</em> = 0.004，未校正）。若看 Q11（使用前先独立思考关键步骤）与 Q16 的配对，则减弱为 6/22（中立 5、不同意 1）对反向 1/22（配对比例差 0.227，双侧 <em>p</em> = 0.125）。此外，Q12×Q16 四格为 [10, 10, 0, 2]，Q13×Q16 四格为 [10, 9, 0, 3]，事前或过程同意者中约半数同时同意事后重做。连续秩相关方面，Q10–Q16（<em>ρ</em> = 0.196，Holm <em>p</em> = 0.856）与 Q11–Q16（<em>ρ</em> = 0.343，Holm <em>p</em> = 0.473）在小样本中均不稳定。</p>
+    <p>理解这一差距需留意两点：其一，Q16 有 8/22 选“中立”，并非多数人反对事后把关；其二，实际工作中的人工审校、筛选与改写是否被受访者算作“重新独立完成关键步骤”，原题并未界定。</p>
+
+    <figure>
+      <svg viewBox="0 0 880 306" role="img" aria-label="事前准备与事后独立重做Q16交叉分布" style="font-family: 'PingFang SC','Microsoft YaHei',sans-serif;">
+<rect x="0" y="0" width="880" height="306" rx="8" fill="#fbfaf7" stroke="#d8d4ca" stroke-width="1"/>
+<text x="26" y="28" font-size="12.5" font-weight="700" fill="#17202a">Q10 事前明确目标 × Q16 事后重做</text>
+<text x="26" y="46" font-size="10.5" fill="#55606e">探索性精确 McNemar：9 比 0，双侧 p = 0.004（未校正）</text>
+<text x="211.0" y="72" text-anchor="middle" font-size="10.5" font-weight="600" fill="#55606e">Q16 事后重新独立完成关键步骤</text>
+<text x="133.0" y="90" text-anchor="middle" font-size="10.2" fill="#55606e">不同意(A/B)</text>
+<text x="211.0" y="90" text-anchor="middle" font-size="10.2" fill="#55606e">中立(C)</text>
+<text x="289.0" y="90" text-anchor="middle" font-size="10.2" fill="#55606e">同意(D/E)</text>
+<text x="86" y="123.0" text-anchor="end" font-size="10.2" fill="#55606e">同意(D/E)</text>
+<rect x="96" y="98" width="74" height="42" rx="4" fill="#f8e7e2" stroke="#c06247" stroke-width="1.4"/>
+<text x="133.0" y="125.0" text-anchor="middle" font-size="16" font-weight="700" fill="#923c26">2</text>
+<rect x="174" y="98" width="74" height="42" rx="4" fill="#f3d5cc" stroke="#c06247" stroke-width="1.4"/>
+<text x="211.0" y="125.0" text-anchor="middle" font-size="16" font-weight="700" fill="#923c26">7</text>
+<rect x="252" y="98" width="74" height="42" rx="4" fill="#cde2de" stroke="#2d6a62" stroke-width="0.9"/>
+<text x="289.0" y="125.0" text-anchor="middle" font-size="16" font-weight="700" fill="#2d6a62">10</text>
+<text x="86" y="169.0" text-anchor="end" font-size="10.2" fill="#55606e">中立(C)</text>
+<rect x="96" y="144" width="74" height="42" rx="4" fill="#f2f0ea" stroke="#d8d4ca" stroke-width="0.9"/>
+<text x="133.0" y="171.0" text-anchor="middle" font-size="16" font-weight="700" fill="#55606e">1</text>
+<rect x="174" y="144" width="74" height="42" rx="4" fill="#f2f0ea" stroke="#d8d4ca" stroke-width="0.9"/>
+<text x="211.0" y="171.0" text-anchor="middle" font-size="16" font-weight="700" fill="#55606e">1</text>
+<rect x="252" y="144" width="74" height="42" rx="4" fill="#e3eef2" stroke="#1f4e5f" stroke-width="0.9"/>
+<text x="289.0" y="171.0" text-anchor="middle" font-size="16" font-weight="700" fill="#1f4e5f">0</text>
+<text x="86" y="215.0" text-anchor="end" font-size="10.2" fill="#55606e">不同意(A/B)</text>
+<rect x="96" y="190" width="74" height="42" rx="4" fill="#f2f0ea" stroke="#d8d4ca" stroke-width="0.9"/>
+<text x="133.0" y="217.0" text-anchor="middle" font-size="16" font-weight="700" fill="#55606e">1</text>
+<rect x="174" y="190" width="74" height="42" rx="4" fill="#f2f0ea" stroke="#d8d4ca" stroke-width="0.9"/>
+<text x="211.0" y="217.0" text-anchor="middle" font-size="16" font-weight="700" fill="#55606e">0</text>
+<rect x="252" y="190" width="74" height="42" rx="4" fill="#e3eef2" stroke="#1f4e5f" stroke-width="0.9"/>
+<text x="289.0" y="217.0" text-anchor="middle" font-size="16" font-weight="700" fill="#1f4e5f">0</text>
+<text x="94" y="252" font-size="10.2" fill="#923c26" font-weight="600">前同意而未明确同意重做：9/22（中立7、不同意2）</text>
+<text x="94" y="268" font-size="10.3" fill="#55606e">反向（前未明同意而重做）：0/22</text>
+<text x="352" y="28" font-size="12.5" font-weight="700" fill="#17202a">Q11 事前独立思考 × Q16 事后重做</text>
+<text x="352" y="46" font-size="10.5" fill="#55606e">探索性精确 McNemar：6 比 1，双侧 p = 0.125（未校正）</text>
+<text x="537.0" y="72" text-anchor="middle" font-size="10.5" font-weight="600" fill="#55606e">Q16 事后重新独立完成关键步骤</text>
+<text x="459.0" y="90" text-anchor="middle" font-size="10.2" fill="#55606e">不同意(A/B)</text>
+<text x="537.0" y="90" text-anchor="middle" font-size="10.2" fill="#55606e">中立(C)</text>
+<text x="615.0" y="90" text-anchor="middle" font-size="10.2" fill="#55606e">同意(D/E)</text>
+<text x="412" y="123.0" text-anchor="end" font-size="10.2" fill="#55606e">同意(D/E)</text>
+<rect x="422" y="98" width="74" height="42" rx="4" fill="#f8e7e2" stroke="#c06247" stroke-width="1.4"/>
+<text x="459.0" y="125.0" text-anchor="middle" font-size="16" font-weight="700" fill="#923c26">1</text>
+<rect x="500" y="98" width="74" height="42" rx="4" fill="#f3d5cc" stroke="#c06247" stroke-width="1.4"/>
+<text x="537.0" y="125.0" text-anchor="middle" font-size="16" font-weight="700" fill="#923c26">5</text>
+<rect x="578" y="98" width="74" height="42" rx="4" fill="#cde2de" stroke="#2d6a62" stroke-width="0.9"/>
+<text x="615.0" y="125.0" text-anchor="middle" font-size="16" font-weight="700" fill="#2d6a62">9</text>
+<text x="412" y="169.0" text-anchor="end" font-size="10.2" fill="#55606e">中立(C)</text>
+<rect x="422" y="144" width="74" height="42" rx="4" fill="#f2f0ea" stroke="#d8d4ca" stroke-width="0.9"/>
+<text x="459.0" y="171.0" text-anchor="middle" font-size="16" font-weight="700" fill="#55606e">2</text>
+<rect x="500" y="144" width="74" height="42" rx="4" fill="#f2f0ea" stroke="#d8d4ca" stroke-width="0.9"/>
+<text x="537.0" y="171.0" text-anchor="middle" font-size="16" font-weight="700" fill="#55606e">3</text>
+<rect x="578" y="144" width="74" height="42" rx="4" fill="#e3eef2" stroke="#1f4e5f" stroke-width="0.9"/>
+<text x="615.0" y="171.0" text-anchor="middle" font-size="16" font-weight="700" fill="#1f4e5f">1</text>
+<text x="412" y="215.0" text-anchor="end" font-size="10.2" fill="#55606e">不同意(A/B)</text>
+<rect x="422" y="190" width="74" height="42" rx="4" fill="#f2f0ea" stroke="#d8d4ca" stroke-width="0.9"/>
+<text x="459.0" y="217.0" text-anchor="middle" font-size="16" font-weight="700" fill="#55606e">1</text>
+<rect x="500" y="190" width="74" height="42" rx="4" fill="#f2f0ea" stroke="#d8d4ca" stroke-width="0.9"/>
+<text x="537.0" y="217.0" text-anchor="middle" font-size="16" font-weight="700" fill="#55606e">0</text>
+<rect x="578" y="190" width="74" height="42" rx="4" fill="#e3eef2" stroke="#1f4e5f" stroke-width="0.9"/>
+<text x="615.0" y="217.0" text-anchor="middle" font-size="16" font-weight="700" fill="#1f4e5f">0</text>
+<text x="420" y="252" font-size="10.2" fill="#923c26" font-weight="600">前同意而未明确同意重做：6/22（中立5、不同意1）</text>
+<text x="420" y="268" font-size="10.3" fill="#55606e">反向（前未明同意而重做）：1/22</text>
+<line x1="680" y1="22" x2="680" y2="266" stroke="#d8d4ca" stroke-width="1"/>
+<text x="696" y="28" font-size="12" font-weight="700" fill="#17202a">事前/过程同意者中</text>
+<text x="696" y="45" font-size="12" font-weight="700" fill="#17202a">也同意 Q16 重做的比例</text>
+<text x="696" y="78" font-size="11" fill="#17202a">Q10 明确目标</text>
+<text x="848" y="78" text-anchor="end" font-size="10.8" font-weight="700" fill="#1f4e5f">10/19</text>
+<rect x="696" y="84" width="152" height="15" rx="3" fill="#cbd5e1"/>
+<rect x="696" y="84" width="80.0" height="15" rx="3" fill="#2d6a62"/>
+<text x="696" y="109" font-size="9.6" fill="#55606e">Q16 中立 7 · 不同意 2</text>
+<text x="696" y="124" font-size="11" fill="#17202a">Q11 独立思考</text>
+<text x="848" y="124" text-anchor="end" font-size="10.8" font-weight="700" fill="#1f4e5f">9/15</text>
+<rect x="696" y="130" width="152" height="15" rx="3" fill="#cbd5e1"/>
+<rect x="696" y="130" width="91.2" height="15" rx="3" fill="#2d6a62"/>
+<text x="696" y="155" font-size="9.6" fill="#55606e">Q16 中立 5 · 不同意 1</text>
+<text x="696" y="170" font-size="11" fill="#17202a">Q12 要提示批评</text>
+<text x="848" y="170" text-anchor="end" font-size="10.8" font-weight="700" fill="#1f4e5f">10/20</text>
+<rect x="696" y="176" width="152" height="15" rx="3" fill="#cbd5e1"/>
+<rect x="696" y="176" width="76.0" height="15" rx="3" fill="#2d6a62"/>
+<text x="696" y="201" font-size="9.6" fill="#55606e">Q16 中立 7 · 不同意 3</text>
+<text x="696" y="216" font-size="11" fill="#17202a">Q13 比较差异</text>
+<text x="848" y="216" text-anchor="end" font-size="10.8" font-weight="700" fill="#1f4e5f">10/19</text>
+<rect x="696" y="222" width="152" height="15" rx="3" fill="#cbd5e1"/>
+<rect x="696" y="222" width="80.0" height="15" rx="3" fill="#2d6a62"/>
+<text x="696" y="247" font-size="9.6" fill="#55606e">Q16 中立 7 · 不同意 2</text>
+</svg>
+      <figcaption><strong>图 4　事前准备与过程题（Q10–Q13）同 Q16（事后重新独立完成）的配对分布（<em>n</em> = 22）。</strong>左中两张矩阵标出“前同意而 Q16 未明确同意”的非对称分布，右侧横条以左侧各题同意人数为分母。McNemar 检验仅作探索性参考，未经多重校正。</figcaption>
+    </figure>
+
+    <h3>2.4 同意核查资料与有时采用难解释答案并存（8/18），但各题未限定为同一次任务</h3>
+    <p>在 Q14（用原始文献、数据或其他资料核验回答）表示同意的 18 人中，<strong>8/18（44.4%，精确 95% CI 0.215–0.692）同时同意 Q20（有时采用自己无法充分解释的答案）</strong>，4/18 为中立，6/18 为不同意。Q14 没有明确不同意者（0 人），仅 4 人中立，该 4 人中 Q20 同意 3 人、中立 1 人、不同意 0 人（样本极小，仅列实数，不作组间对比推断）。其余三项同意组内分布相近：Q13 同意 19 人中 Q20 同意 8/19（中立 5、不同意 6）；Q15 同意 14 人中 Q20 同意 7/14（中立 2、不同意 5）；Q17 同意 15 人中 Q20 同意 8/15（中立 3、不同意 4）。同时同意 Q13、Q14 与 Q20 三题者为 6/22。Q14 与 Q25（核验能力变化自评）的秩相关较弱（<em>ρ</em> = 0.238，Holm <em>p</em> = 0.856）。</p>
+    <p>8/18 只反映部分受访者在一般同意量尺上同时承认这两类情况，不能说明核查无效，也不能判断两者是否发生在同一次具体任务中，更不反映实际检错准确率。</p>
+
+    <figure>
+      <svg viewBox="0 0 880 268" role="img" aria-label="核查与解释题各组内部Q20解释不足采纳分布" style="font-family: 'PingFang SC','Microsoft YaHei',sans-serif;">
+<rect x="0" y="0" width="880" height="268" rx="8" fill="#fbfaf7" stroke="#d8d4ca" stroke-width="1"/>
+<text x="24" y="28" font-size="12.8" font-weight="700" fill="#17202a">在各题同意组及 Q14 中立基准组内部，Q20“有时采用无法充分解释的答案”分布（Q14 无不同意者）</text>
+<rect x="24" y="40" width="11" height="11" rx="2" fill="#2d6a62"/>
+<text x="39" y="50" font-size="10.8" fill="#55606e">不同意 Q20 (A/B，反例)</text>
+<rect x="192" y="40" width="11" height="11" rx="2" fill="#cbd5e1"/>
+<text x="207" y="50" font-size="10.8" fill="#55606e">中立 Q20 (C)</text>
+<rect x="360" y="40" width="11" height="11" rx="2" fill="#c06247"/>
+<text x="375" y="50" font-size="10.8" fill="#55606e">同意 Q20 (D/E，同现)</text>
+<text x="258" y="88" text-anchor="end" font-size="11.1" font-weight="500" fill="#17202a">Q13 比较不同 AI 回答差异（同意）（n=19）</text>
+<rect x="270.0" y="72" width="140.2" height="24" fill="#2d6a62" stroke="#fbfaf7" stroke-width="1"/>
+<text x="340.1" y="88" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fff">6 (31.6%)</text>
+<rect x="410.2" y="72" width="116.8" height="24" fill="#cbd5e1" stroke="#fbfaf7" stroke-width="1"/>
+<text x="468.6" y="88" text-anchor="middle" font-size="10.8" font-weight="700" fill="#17202a">5 (26.3%)</text>
+<rect x="527.1" y="72" width="186.9" height="24" fill="#c06247" stroke="#fbfaf7" stroke-width="1"/>
+<text x="620.5" y="88" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fff">8 (42.1%)</text>
+<text x="726" y="88" font-size="10.6" fill="#923c26" font-weight="600">同现 8/19</text>
+<text x="258" y="124" text-anchor="end" font-size="11.1" font-weight="700" fill="#17202a">Q14 用原始文献/数据核验（同意）（n=18）</text>
+<rect x="270.0" y="108" width="148.0" height="24" fill="#2d6a62" stroke="#fbfaf7" stroke-width="1"/>
+<text x="344.0" y="124" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fff">6 (33.3%)</text>
+<rect x="418.0" y="108" width="98.7" height="24" fill="#cbd5e1" stroke="#fbfaf7" stroke-width="1"/>
+<text x="467.3" y="124" text-anchor="middle" font-size="10.8" font-weight="700" fill="#17202a">4 (22.2%)</text>
+<rect x="516.7" y="108" width="197.3" height="24" fill="#c06247" stroke="#fbfaf7" stroke-width="1"/>
+<text x="615.3" y="124" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fff">8 (44.4%)</text>
+<text x="726" y="124" font-size="10.6" fill="#923c26" font-weight="600">同现 8/18</text>
+<text x="258" y="160" text-anchor="end" font-size="11.1" font-weight="700" fill="#55606e">Q14 中立基准（仅实数，不作比较）（n=4）</text>
+<rect x="270.0" y="144" width="111.0" height="24" fill="#cbd5e1" stroke="#fbfaf7" stroke-width="1" opacity="0.82"/>
+<text x="325.5" y="160" text-anchor="middle" font-size="10.8" font-weight="700" fill="#17202a">1</text>
+<rect x="381.0" y="144" width="333.0" height="24" fill="#c06247" stroke="#fbfaf7" stroke-width="1" opacity="0.82"/>
+<text x="547.5" y="160" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fff">3</text>
+<text x="726" y="160" font-size="10.6" fill="#55606e" font-weight="600">同现 3/4</text>
+<text x="258" y="196" text-anchor="end" font-size="11.1" font-weight="500" fill="#17202a">Q15 能解释为何采用答案（同意）（n=14）</text>
+<rect x="270.0" y="180" width="158.6" height="24" fill="#2d6a62" stroke="#fbfaf7" stroke-width="1"/>
+<text x="349.3" y="196" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fff">5 (35.7%)</text>
+<rect x="428.6" y="180" width="63.4" height="24" fill="#cbd5e1" stroke="#fbfaf7" stroke-width="1"/>
+<text x="460.3" y="196" text-anchor="middle" font-size="10.8" font-weight="700" fill="#17202a">2 (14.3%)</text>
+<rect x="492.0" y="180" width="222.0" height="24" fill="#c06247" stroke="#fbfaf7" stroke-width="1"/>
+<text x="603.0" y="196" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fff">7 (50.0%)</text>
+<text x="726" y="196" font-size="10.6" fill="#923c26" font-weight="600">同现 7/14</text>
+<text x="258" y="232" text-anchor="end" font-size="11.1" font-weight="500" fill="#17202a">Q17 记录错误并避免重复（同意）（n=15）</text>
+<rect x="270.0" y="216" width="118.4" height="24" fill="#2d6a62" stroke="#fbfaf7" stroke-width="1"/>
+<text x="329.2" y="232" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fff">4 (26.7%)</text>
+<rect x="388.4" y="216" width="88.8" height="24" fill="#cbd5e1" stroke="#fbfaf7" stroke-width="1"/>
+<text x="432.8" y="232" text-anchor="middle" font-size="10.8" font-weight="700" fill="#17202a">3 (20.0%)</text>
+<rect x="477.2" y="216" width="236.8" height="24" fill="#c06247" stroke="#fbfaf7" stroke-width="1"/>
+<text x="595.6" y="232" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fff">8 (53.3%)</text>
+<text x="726" y="232" font-size="10.6" fill="#923c26" font-weight="600">同现 8/15</text>
+<text x="24" y="252" font-size="10.3" fill="#55606e">注：Q14 不同意者为 0 人，中立仅 4 人（实数 0/1/3，不作组间对比推断）。Q13、Q14、Q20 均同意为 6/22。各题未限定为同一次具体任务。</text>
+</svg>
+      <figcaption><strong>图 5　核查、比较、解释与纠错同意组及 Q14 中立基准组内部对 Q20 的分布。</strong>每行横条均以该行括号内人数为分母；Q14 无不同意者，中立仅 4 人，按描述呈列。</figcaption>
+    </figure>
+
+    <h3>2.5 成果高于独立水平（20/22）与高独立把握（12/22）并存，Q19 限时间紧迫情境</h3>
+    <p>Q18–Q20 与 Q27–Q30 各自指向不同方面，内部一致性较低（Q27–Q29 的 Cronbach <em>α</em> = 0.185；Q18–Q20 的 <em>α</em> = 0.523），因此按单项独立报告，不合并为单一总分。逐题看：Q27（成果通常高于独立水平）同意 20/22（均值 4.136）；Q29（生成文本有时掩盖理解不足）同意 18/22（均值 4.000）；Q28（曾获自己无法独立复现的成果评价）同意 8/22、中立 10/22、不同意 4/22（均值 3.273）；Q30（若暂时不可用仍能完成主要步骤）同意 12/22、中立 7/22、不同意 3/22（均值 3.455）。Q19（同意 17/22）题干明确限定于“在时间紧张时”，不宜泛化为日常高依赖。</p>
+    <p>在 6 组事先指定的探索性 Spearman 检验中，唯一通过 Holm 多重校正的是 <strong>Q20（解释不足采纳）与 Q27（成果高于独立水平）：<em>ρ</em> = 0.627，原始 <em>p</em> = 0.002，Holm <em>p</em> = 0.011（留一范围 0.554–0.718）</strong>。Q19 与 Q30 之间秩相关接近于零（<em>ρ</em> = 0.116，原始 <em>p</em> = 0.606，Holm <em>p</em> = 0.856，留一范围 −0.034 至 0.310）。阈值敏感性对照同样显示，不同判定标准会明显改变同现比例（表 2 与图 6）。</p>
+
+    <p class="table-cap">表 2　Q18–Q20 及 Q27–Q29 与 Q30（无工具完成主要步骤把握）的同现分母、反例与阈值敏感性</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>对照条件（左侧题）</th><th class="num">宽阈值 ≥4 同现 / 分母</th><th class="num">Q30≤2 反例</th><th class="num">严阈值 =5 同现 / 分母</th><th class="num">Q30≤2 反例</th><th>口径提示</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Q27</strong> 成果高于独立水平</td><td class="num">10 / 20</td><td class="num">3</td><td class="num">1 / 5</td><td class="num">1</td><td>10 人高成果且自认有把握，严阈值下仅 1/5。</td></tr>
+          <tr><td><strong>Q29</strong> 文本掩盖理解不足</td><td class="num">12 / 18</td><td class="num">2</td><td class="num">1 / 4</td><td class="num">2</td><td>宽阈值下多数同时自认能完成主要步骤。</td></tr>
+          <tr><td><strong>Q28</strong> 曾获难复现评价</td><td class="num">6 / 8</td><td class="num">0</td><td class="num">1 / 2</td><td class="num">0</td><td>8 名同意者无人选 Q30≤2；10 人对 Q28 中立。</td></tr>
+          <tr><td><strong>Q19</strong> 紧迫时核心交 AI</td><td class="num">10 / 17</td><td class="num">2</td><td class="num">0 / 2</td><td class="num">1</td><td>仅限时间紧迫情境，不宜泛称为日常依赖。</td></tr>
+          <tr><td><strong>Q18</strong> 减少独立读写时间</td><td class="num">11 / 19</td><td class="num">1</td><td class="num">1 / 4</td><td class="num">0</td><td>时间减少与丧失主要步骤把握并非同一题。</td></tr>
+          <tr><td><strong>Q20</strong> 采纳难解释答案</td><td class="num">6 / 11</td><td class="num">2</td><td class="num">1 / 2</td><td class="num">1</td><td>同意者约半数同时认为无工具可做主要步骤。</td></tr>
+          <tr class="hl-row"><td><em>汇总对照：Q18–20 均值 ≥3 / ≥4</em></td><td class="num">11 / 20（≥3）</td><td class="num">—</td><td class="num">6 / 10（≥4）</td><td class="num">—</td><td>内部一致性较低（<em>α</em>=0.523），仅作敏感性对照。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">补充对照：Q18–20 均值与 Q30 的 Pearson <em>r</em> = 0.294、Spearman <em>ρ</em> = 0.250（留一 0.127–0.330）；与六题技能变化均值的 Pearson <em>r</em> = −0.342、Spearman <em>ρ</em> = −0.506（留一 −0.623 至 −0.451）。三题含义不同，汇总均值不替代单项分析。</p>
+
+    <figure>
+      <svg viewBox="0 0 880 326" role="img" aria-label="Q18至Q20与Q27至Q30分布及阈值敏感性对照" style="font-family: 'PingFang SC','Microsoft YaHei',sans-serif;">
+<rect x="0" y="0" width="880" height="326" rx="8" fill="#fbfaf7" stroke="#d8d4ca" stroke-width="1"/>
+<text x="24" y="28" font-size="12.5" font-weight="700" fill="#17202a">A. 各维度原题分布（n = 22，单项独立呈现，不做混义合成）</text>
+<rect x="24" y="39" width="10" height="10" rx="2" fill="#2d6a62"/>
+<text x="38" y="48" font-size="10.4" fill="#55606e">不同意 (A/B)</text>
+<rect x="120" y="39" width="10" height="10" rx="2" fill="#cbd5e1"/>
+<text x="134" y="48" font-size="10.4" fill="#55606e">中立 (C)</text>
+<rect x="216" y="39" width="10" height="10" rx="2" fill="#c06247"/>
+<text x="230" y="48" font-size="10.4" fill="#55606e">同意 (D/E)</text>
+<text x="178" y="80" text-anchor="end" font-size="11.2" font-weight="500" fill="#17202a">Q27 成果高于独立水平</text>
+<rect x="188.0" y="64" width="22.5" height="22" fill="#cbd5e1" stroke="#fbfaf7" stroke-width="0.9"/>
+<text x="199.3" y="79" text-anchor="middle" font-size="10.5" font-weight="700" fill="#17202a">2</text>
+<rect x="210.5" y="64" width="225.5" height="22" fill="#c06247" stroke="#fbfaf7" stroke-width="0.9"/>
+<text x="323.3" y="79" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">20</text>
+<text x="444" y="79" font-size="10.1" fill="#55606e">均 4.136</text>
+<text x="178" y="114" text-anchor="end" font-size="11.2" font-weight="500" fill="#17202a">Q29 文本掩盖理解不足</text>
+<rect x="188.0" y="98" width="45.1" height="22" fill="#cbd5e1" stroke="#fbfaf7" stroke-width="0.9"/>
+<text x="210.5" y="113" text-anchor="middle" font-size="10.5" font-weight="700" fill="#17202a">4</text>
+<rect x="233.1" y="98" width="202.9" height="22" fill="#c06247" stroke="#fbfaf7" stroke-width="0.9"/>
+<text x="334.5" y="113" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">18</text>
+<text x="444" y="113" font-size="10.1" fill="#55606e">均 4.000</text>
+<text x="178" y="148" text-anchor="end" font-size="11.2" font-weight="500" fill="#17202a">Q18 减少独立读写时间</text>
+<rect x="188.0" y="132" width="33.8" height="22" fill="#2d6a62" stroke="#fbfaf7" stroke-width="0.9"/>
+<text x="204.9" y="147" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">3</text>
+<rect x="221.8" y="132" width="214.2" height="22" fill="#c06247" stroke="#fbfaf7" stroke-width="0.9"/>
+<text x="328.9" y="147" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">19</text>
+<text x="444" y="147" font-size="10.1" fill="#55606e">均 3.864</text>
+<text x="178" y="182" text-anchor="end" font-size="11.2" font-weight="700" fill="#17202a">Q19 紧迫时核心交AI</text>
+<rect x="188.0" y="166" width="22.5" height="22" fill="#2d6a62" stroke="#fbfaf7" stroke-width="0.9"/>
+<text x="199.3" y="181" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">2</text>
+<rect x="210.5" y="166" width="33.8" height="22" fill="#cbd5e1" stroke="#fbfaf7" stroke-width="0.9"/>
+<text x="227.5" y="181" text-anchor="middle" font-size="10.5" font-weight="700" fill="#17202a">3</text>
+<rect x="244.4" y="166" width="191.6" height="22" fill="#c06247" stroke="#fbfaf7" stroke-width="0.9"/>
+<text x="340.2" y="181" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">17</text>
+<text x="444" y="181" font-size="10.1" fill="#55606e">均 3.773</text>
+<text x="178" y="216" text-anchor="end" font-size="11.2" font-weight="700" fill="#17202a">Q30 无AI完成主要步骤</text>
+<rect x="188.0" y="200" width="33.8" height="22" fill="#2d6a62" stroke="#fbfaf7" stroke-width="0.9"/>
+<text x="204.9" y="215" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">3</text>
+<rect x="221.8" y="200" width="78.9" height="22" fill="#cbd5e1" stroke="#fbfaf7" stroke-width="0.9"/>
+<text x="261.3" y="215" text-anchor="middle" font-size="10.5" font-weight="700" fill="#17202a">7</text>
+<rect x="300.7" y="200" width="135.3" height="22" fill="#c06247" stroke="#fbfaf7" stroke-width="0.9"/>
+<text x="368.4" y="215" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">12</text>
+<text x="444" y="215" font-size="10.1" fill="#55606e">均 3.455</text>
+<text x="178" y="250" text-anchor="end" font-size="11.2" font-weight="500" fill="#17202a">Q28 曾获难复现评价</text>
+<rect x="188.0" y="234" width="45.1" height="22" fill="#2d6a62" stroke="#fbfaf7" stroke-width="0.9"/>
+<text x="210.5" y="249" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">4</text>
+<rect x="233.1" y="234" width="112.7" height="22" fill="#cbd5e1" stroke="#fbfaf7" stroke-width="0.9"/>
+<text x="289.5" y="249" text-anchor="middle" font-size="10.5" font-weight="700" fill="#17202a">10</text>
+<rect x="345.8" y="234" width="90.2" height="22" fill="#c06247" stroke="#fbfaf7" stroke-width="0.9"/>
+<text x="390.9" y="249" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">8</text>
+<text x="444" y="249" font-size="10.1" fill="#55606e">均 3.273</text>
+<text x="178" y="284" text-anchor="end" font-size="11.2" font-weight="500" fill="#17202a">Q20 采纳难解释答案</text>
+<rect x="188.0" y="268" width="67.6" height="22" fill="#2d6a62" stroke="#fbfaf7" stroke-width="0.9"/>
+<text x="221.8" y="283" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">6</text>
+<rect x="255.6" y="268" width="56.4" height="22" fill="#cbd5e1" stroke="#fbfaf7" stroke-width="0.9"/>
+<text x="283.8" y="283" text-anchor="middle" font-size="10.5" font-weight="700" fill="#17202a">5</text>
+<rect x="312.0" y="268" width="124.0" height="22" fill="#c06247" stroke="#fbfaf7" stroke-width="0.9"/>
+<text x="374.0" y="283" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">11</text>
+<text x="444" y="283" font-size="10.1" fill="#55606e">均 3.227</text>
+<line x1="514" y1="22" x2="514" y2="296" stroke="#d8d4ca" stroke-width="1"/>
+<text x="532" y="28" font-size="12.5" font-weight="700" fill="#17202a">B. 以该题达标者为分母，同现 Q30 达标比例</text>
+<rect x="532" y="39" width="10" height="10" rx="2" fill="#1f4e5f"/>
+<text x="546" y="48" font-size="10.4" fill="#55606e">≥4 宽阈值（D/E）</text>
+<rect x="658" y="39" width="10" height="10" rx="2" fill="#c06247"/>
+<text x="672" y="48" font-size="10.4" fill="#55606e">=5 严阈值（E）</text>
+<text x="566" y="81" text-anchor="end" font-size="11.2" font-weight="600" fill="#17202a">Q27</text>
+<rect x="576" y="68" width="178" height="9" rx="2" fill="#e6e3dc"/>
+<rect x="576" y="68" width="89.0" height="9" rx="2" fill="#1f4e5f"/>
+<rect x="576" y="80" width="178" height="9" rx="2" fill="#e6e3dc"/>
+<rect x="576" y="80" width="35.6" height="9" rx="2" fill="#c06247"/>
+<text x="762" y="76" font-size="9.8" fill="#1f4e5f">10/20 (反例3)</text>
+<text x="762" y="88" font-size="9.8" fill="#923c26">1/5 (反例1)</text>
+<text x="566" y="119" text-anchor="end" font-size="11.2" font-weight="600" fill="#17202a">Q29</text>
+<rect x="576" y="106" width="178" height="9" rx="2" fill="#e6e3dc"/>
+<rect x="576" y="106" width="118.7" height="9" rx="2" fill="#1f4e5f"/>
+<rect x="576" y="118" width="178" height="9" rx="2" fill="#e6e3dc"/>
+<rect x="576" y="118" width="44.5" height="9" rx="2" fill="#c06247"/>
+<text x="762" y="114" font-size="9.8" fill="#1f4e5f">12/18 (反例2)</text>
+<text x="762" y="126" font-size="9.8" fill="#923c26">1/4 (反例2)</text>
+<text x="566" y="157" text-anchor="end" font-size="11.2" font-weight="600" fill="#17202a">Q18</text>
+<rect x="576" y="144" width="178" height="9" rx="2" fill="#e6e3dc"/>
+<rect x="576" y="144" width="103.1" height="9" rx="2" fill="#1f4e5f"/>
+<rect x="576" y="156" width="178" height="9" rx="2" fill="#e6e3dc"/>
+<rect x="576" y="156" width="44.5" height="9" rx="2" fill="#c06247"/>
+<text x="762" y="152" font-size="9.8" fill="#1f4e5f">11/19 (反例1)</text>
+<text x="762" y="164" font-size="9.8" fill="#923c26">1/4 (反例0)</text>
+<text x="566" y="195" text-anchor="end" font-size="11.2" font-weight="600" fill="#17202a">Q19</text>
+<rect x="576" y="182" width="178" height="9" rx="2" fill="#e6e3dc"/>
+<rect x="576" y="182" width="104.7" height="9" rx="2" fill="#1f4e5f"/>
+<rect x="576" y="194" width="178" height="9" rx="2" fill="#e6e3dc"/>
+<rect x="576" y="194" width="0.0" height="9" rx="2" fill="#c06247"/>
+<text x="762" y="190" font-size="9.8" fill="#1f4e5f">10/17 (反例2)</text>
+<text x="762" y="202" font-size="9.8" fill="#923c26">0/2 (反例1)</text>
+<text x="566" y="233" text-anchor="end" font-size="11.2" font-weight="600" fill="#17202a">Q28</text>
+<rect x="576" y="220" width="178" height="9" rx="2" fill="#e6e3dc"/>
+<rect x="576" y="220" width="133.5" height="9" rx="2" fill="#1f4e5f"/>
+<rect x="576" y="232" width="178" height="9" rx="2" fill="#e6e3dc"/>
+<rect x="576" y="232" width="89.0" height="9" rx="2" fill="#c06247"/>
+<text x="762" y="228" font-size="9.8" fill="#1f4e5f">6/8 (反例0)</text>
+<text x="762" y="240" font-size="9.8" fill="#923c26">1/2 (反例0)</text>
+<text x="566" y="271" text-anchor="end" font-size="11.2" font-weight="600" fill="#17202a">Q20</text>
+<rect x="576" y="258" width="178" height="9" rx="2" fill="#e6e3dc"/>
+<rect x="576" y="258" width="97.1" height="9" rx="2" fill="#1f4e5f"/>
+<rect x="576" y="270" width="178" height="9" rx="2" fill="#e6e3dc"/>
+<rect x="576" y="270" width="89.0" height="9" rx="2" fill="#c06247"/>
+<text x="762" y="266" font-size="9.8" fill="#1f4e5f">6/11 (反例2)</text>
+<text x="762" y="278" font-size="9.8" fill="#923c26">1/2 (反例1)</text>
+<text x="24" y="311" font-size="10.4" fill="#55606e">注：反例指左侧条件题达标但 Q30≤2（不同意无 AI 仍能完成主要步骤）的人数。Q19 限“时间紧张时”情境，不可泛称为一般高依赖。</text>
+</svg>
+      <figcaption><strong>图 6　Q18–Q20 与 Q27–Q30 原题分布及 Q30 阈值敏感性对照（<em>n</em> = 22）。</strong>Panel A 按单项完整呈现不同意、中立与同意人数；Panel B 比较在 ≥4 与 =5 两种标准下，左侧条件题达标者中同时在 Q30 达标的比例及 Q30≤2 反例人数。</figcaption>
+    </figure>
+
+    <h3>2.6 两年以上使用组 Q30 均值较低且留一未反转（2.750），但六题综合均值受单个样本影响</h3>
+    <p>按稳定使用时长（Q4）分组后，D 组（2 年以上，仅 <em>n</em> = 4）的 Q30 分布为 B（2 人）、C（1 人）、D（1 人），均值 2.750，数值上低于 A 组（不足 6 个月，均值 3.750）、B 组（6—12 个月，均值 4.000）与 C 组（1—2 年，均值 3.250）。留一敏感性检验显示不同指标稳定性差异明显：</p>
+    <ul>
+      <li><strong>Q30 方向稳定：</strong>D 组减 A、B、C 的点差为 −1.000、−1.250、−0.500；仅逐一剔除 D 组 1 人或全样本 22 人逐一留一，范围分别保持在 −1.417 至 −0.750、−1.667 至 −1.000、−0.917 至 −0.250，均未跨零。</li>
+      <li><strong>Q10/11/16 均值方向未反转：</strong>D 组均值 2.917，减 A、B、C 为 −0.750、−1.028、−1.042；D 组留一范围为 −1.111 至 −0.222、−1.389 至 −0.500、−1.403 至 −0.514，均未跨零。</li>
+      <li><strong>六题技能综合均值跨零翻转：</strong>D 组六题均值 3.833 为四组最高（个体均值范围 3.33–4.83），但逐一剔除 D 组 1 人后，D 减 A（原 +0.292，范围 −0.042 至 +0.458）、D 减 B（原 +0.028，范围 −0.306 至 +0.194）、D 减 C（原 +0.104，范围 −0.229 至 +0.271）全部跨过零点（全样本留一结论一致）。此外，D 组 Q24 中位数为 2.5（均值 2.750），低于其余三组中位数 3.5。</li>
+    </ul>
+    <p>上述横截面分组差异不能解释为“能力随使用时长下降”。原因有三：第一，D 组仅 4 人，单个样本足以改变综合均值排序；第二，Q9（使用前独立完成研究任务能力）属回忆自评，本批仅出现 B. 较低（4 人）与 C. 一般（18 人），无人选 D/E，不是客观基线；第三，各时长组同时混杂培养阶段、任务复杂度及工具版本进步。</p>
+
+    <figure>
+      <svg viewBox="0 0 880 304" role="img" aria-label="Q4两年以上组相对其他组差值的留一敏感性区间图" style="font-family: 'PingFang SC','Microsoft YaHei',sans-serif;">
+<rect x="0" y="0" width="880" height="304" rx="8" fill="#fbfaf7" stroke="#d8d4ca" stroke-width="1"/>
+<text x="24" y="28" font-size="12.8" font-weight="700" fill="#17202a">D 组（2 年以上，n=4）减各对照组均值差及 D 组逐一留一波动范围（跨过 0 线表示方向翻转）</text>
+<line x1="293.4" y1="52" x2="293.4" y2="256" stroke="#d8d4ca" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="293.4" y="272" text-anchor="middle" font-size="10.4" font-weight="400" fill="#55606e">-1.5</text>
+<line x1="389.1" y1="52" x2="389.1" y2="256" stroke="#d8d4ca" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="389.1" y="272" text-anchor="middle" font-size="10.4" font-weight="400" fill="#55606e">-1.0</text>
+<line x1="484.8" y1="52" x2="484.8" y2="256" stroke="#d8d4ca" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="484.8" y="272" text-anchor="middle" font-size="10.4" font-weight="400" fill="#55606e">-0.5</text>
+<line x1="580.5" y1="52" x2="580.5" y2="256" stroke="#17202a" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="580.5" y="272" text-anchor="middle" font-size="10.4" font-weight="700" fill="#17202a">+0.0</text>
+<line x1="676.2" y1="52" x2="676.2" y2="256" stroke="#d8d4ca" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="676.2" y="272" text-anchor="middle" font-size="10.4" font-weight="400" fill="#55606e">+0.5</text>
+<text x="24" y="49" font-size="10.6" font-weight="700" fill="#1f4e5f">Q30 无 AI 完成主要步骤（留一未翻转）</text>
+<text x="24" y="121" font-size="10.6" font-weight="700" fill="#1f4e5f">Q10/11/16 简单均值（留一未翻转）</text>
+<text x="24" y="191" font-size="10.6" font-weight="700" fill="#923c26">六题技能变化综合均值（留一全部跨 0 翻转）</text>
+<text x="224" y="68" text-anchor="end" font-size="10.6" fill="#17202a">D − A：不足6个月 (n=4)</text>
+<line x1="309.4" y1="64" x2="436.9" y2="64" stroke="#2d6a62" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+<circle cx="389.1" cy="64" r="4.8" fill="#2d6a62" stroke="#fff" stroke-width="1"/>
+<text x="738" y="68" font-size="10.1" font-weight="600" fill="#2d6a62">-1.000（未反转）</text>
+<text x="224" y="88" text-anchor="end" font-size="10.6" fill="#17202a">D − B：6—12个月 (n=6)</text>
+<line x1="261.5" y1="84" x2="389.1" y2="84" stroke="#2d6a62" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+<circle cx="341.3" cy="84" r="4.8" fill="#2d6a62" stroke="#fff" stroke-width="1"/>
+<text x="738" y="88" font-size="10.1" font-weight="600" fill="#2d6a62">-1.250（未反转）</text>
+<text x="224" y="108" text-anchor="end" font-size="10.6" fill="#17202a">D − C：1—2年 (n=8)</text>
+<line x1="405.0" y1="104" x2="532.6" y2="104" stroke="#2d6a62" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+<circle cx="484.8" cy="104" r="4.8" fill="#2d6a62" stroke="#fff" stroke-width="1"/>
+<text x="738" y="108" font-size="10.1" font-weight="600" fill="#2d6a62">-0.500（未反转）</text>
+<text x="224" y="138" text-anchor="end" font-size="10.6" fill="#17202a">D − A：不足6个月 (n=4)</text>
+<line x1="367.8" y1="134" x2="537.9" y2="134" stroke="#2d6a62" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+<circle cx="436.9" cy="134" r="4.8" fill="#2d6a62" stroke="#fff" stroke-width="1"/>
+<text x="738" y="138" font-size="10.1" font-weight="600" fill="#2d6a62">-0.750（未反转）</text>
+<text x="224" y="158" text-anchor="end" font-size="10.6" fill="#17202a">D − B：6—12个月 (n=6)</text>
+<line x1="314.7" y1="154" x2="484.8" y2="154" stroke="#2d6a62" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+<circle cx="383.8" cy="154" r="4.8" fill="#2d6a62" stroke="#fff" stroke-width="1"/>
+<text x="738" y="158" font-size="10.1" font-weight="600" fill="#2d6a62">-1.028（未反转）</text>
+<text x="224" y="178" text-anchor="end" font-size="10.6" fill="#17202a">D − C：1—2年 (n=8)</text>
+<line x1="312.0" y1="174" x2="482.1" y2="174" stroke="#2d6a62" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+<circle cx="381.1" cy="174" r="4.8" fill="#2d6a62" stroke="#fff" stroke-width="1"/>
+<text x="738" y="178" font-size="10.1" font-weight="600" fill="#2d6a62">-1.042（未反转）</text>
+<text x="224" y="208" text-anchor="end" font-size="10.6" fill="#17202a">D − A：不足6个月 (n=4)</text>
+<line x1="572.5" y1="204" x2="668.2" y2="204" stroke="#c06247" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+<circle cx="636.3" cy="204" r="4.8" fill="#c06247" stroke="#fff" stroke-width="1"/>
+<text x="738" y="208" font-size="10.1" font-weight="600" fill="#c06247">+0.292（跨 0 翻转）</text>
+<text x="224" y="228" text-anchor="end" font-size="10.6" fill="#17202a">D − B：6—12个月 (n=6)</text>
+<line x1="522.0" y1="224" x2="617.7" y2="224" stroke="#c06247" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+<circle cx="585.8" cy="224" r="4.8" fill="#c06247" stroke="#fff" stroke-width="1"/>
+<text x="738" y="228" font-size="10.1" font-weight="600" fill="#c06247">+0.028（跨 0 翻转）</text>
+<text x="224" y="248" text-anchor="end" font-size="10.6" fill="#17202a">D − C：1—2年 (n=8)</text>
+<line x1="536.6" y1="244" x2="632.3" y2="244" stroke="#c06247" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+<circle cx="600.4" cy="244" r="4.8" fill="#c06247" stroke="#fff" stroke-width="1"/>
+<text x="738" y="248" font-size="10.1" font-weight="600" fill="#c06247">+0.104（跨 0 翻转）</text>
+<text x="24" y="292" font-size="10.2" fill="#55606e">注：圆点为全样本差值，粗线为仅逐一剔除 D 组 1 人后的最小—最大范围；全样本 22 人逐一留一结论一致。横截面对比不代表纵向变化。</text>
+</svg>
+      <figcaption><strong>图 7　Q4 使用时长 D 组（2 年以上，<em>n</em> = 4）相对其余三组均值差的留一敏感性区间。</strong>实心点为全样本点差，水平粗条为逐一剔除 D 组 1 人后的最小至最大范围；跨越零线表示该差值方向依赖单个观测。</figcaption>
+    </figure>
+
+    <p class="table-cap">表 3　按稳定使用时长（Q4）分组的 Q24、六题均值、Q30、Q9 回忆自评与 Q3 培养阶段构成</p>
+    <div class="table-wrap">
+      <table class="compact">
+        <thead>
+          <tr>
+            <th>Q4 分组</th><th class="num"><em>n</em></th><th class="num">Q24 A/B/C/D/E</th><th class="num">Q24 中位</th>
+            <th class="num">六题均值（个人范围）</th><th class="num">Q30 A/B/C/D/E</th><th class="num">Q30 均值</th>
+            <th class="num">Q10/11/16</th><th class="num">Q9 A/B/C/D/E</th><th>Q3 阶段人数</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>A</strong> 不足 6 个月</td><td class="num">4</td><td class="num">1/0/1/1/1</td><td class="num">3.5</td><td class="num">3.542（2.67–4.67）</td><td class="num">0/0/1/3/0</td><td class="num">3.750</td><td class="num">3.667</td><td class="num">0/0/4/0/0</td><td>A:3、D:1</td></tr>
+          <tr><td><strong>B</strong> 6—12 个月</td><td class="num">6</td><td class="num">0/1/2/2/1</td><td class="num">3.5</td><td class="num">3.806（3.33–4.50）</td><td class="num">0/0/1/4/1</td><td class="num">4.000</td><td class="num">3.944</td><td class="num">0/0/6/0/0</td><td>A:4、B:1、C:1</td></tr>
+          <tr><td><strong>C</strong> 1—2 年</td><td class="num">8</td><td class="num">1/1/2/4/0</td><td class="num">3.5</td><td class="num">3.729（3.17–4.17）</td><td class="num">0/1/4/3/0</td><td class="num">3.250</td><td class="num">3.958</td><td class="num">0/3/5/0/0</td><td>A:1、B:6、C:1</td></tr>
+          <tr class="hl-row"><td><strong>D</strong> 2 年以上</td><td class="num">4</td><td class="num">0/2/1/1/0</td><td class="num">2.5</td><td class="num">3.833（3.33–4.83）</td><td class="num">0/2/1/1/0</td><td class="num">2.750</td><td class="num">2.917</td><td class="num">0/1/3/0/0</td><td>A:2、B:2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">说明：Q3 阶段代码为 A=课程学习、B=选题与研究设计、C=数据收集与分析、D=论文写作。Q9 为回忆的使用前能力自评。D 组仅 4 人，组间差值仅作描述参考。</p>
+
+    <h3>2.7 Q31 多选中 A 居首位（18 人）、B 居次（10 人），Q32 单选中 E 居首位（5 人）</h3>
+    <p>Q31 询问“如果学校或课程可以采用三项措施促进真正的技能积累，您会选择哪些?”题干未出现“必须选满三项”或“最多”字样。实际作答中，选 1 项 4 人、选 2 项 5 人、选 3 项 13 人，总计 53 次选择。逐项看，A（基础服务与统一使用条件）18 人居首，B（设置使用额度）10 人居次，E（按解释与迁移评价）7 人，G（辅助草稿加口头说明和现场答辩）6 人。由于 E 与 G 可被同一人同选（同选 4 人），因此不将 7 与 6 直接相加为 13 人。</p>
+    <p>Q32 询问“您认为最可能促进真正技能积累的措施是”（22 人均恰选 1 项，C 项无人选择）。逐人核对显示，Q32 落在本人 Q31 多选集合内的为 <strong>15/22（68.2%，精确 95% CI 0.451–0.861）</strong>，未落入本人 Q31 集合内的为 7/22（D=2、G=2、H=2、F=1）。在 Q32 单选中，E（5 人）高于 A（4 人）、G（4 人）、H（3 人）以及 B、D、F（各 2 人）。因为 Q31 询问可采用哪些、Q32 询问最可能有效，二者差异不自动构成逻辑冲突。</p>
+    <p>在 Q31 内部，同时选择 B（10 人）与 E 或 G（并集 9 人）的有 <strong>1 人</strong>；仅选 B 不选 E/G 为 9 人，仅选 E 或 G 不选 B 为 8 人，三项均未选为 4 人（B 的 10 人中有 9 人同选 A）。题干的“三项措施”提示与选项名额竞争会压低同选人数，因此不能据此认为两类措施互斥。此外，受访者选择倾向不等于规则实际效果。</p>
+
+    <figure>
+      <svg viewBox="0 0 880 370" role="img" aria-label="Q31多选与Q32单选措施偏好配对及B与E/G同选分布" style="font-family: 'PingFang SC','Microsoft YaHei',sans-serif;">
+<rect x="0" y="0" width="880" height="370" rx="8" fill="#fbfaf7" stroke="#d8d4ca" stroke-width="1"/>
+<text x="24" y="28" font-size="12.8" font-weight="700" fill="#17202a">A. 措施偏好逐项配对：Q31 可采用三项（多选，共 53 次）与 Q32 最可能有效（单选，n = 22）</text>
+<rect x="24" y="40" width="11" height="10" rx="2" fill="#1f4e5f"/>
+<text x="39" y="49" font-size="10.4" fill="#55606e">Q31 多选人数（分母 n=22）</text>
+<rect x="202" y="40" width="11" height="10" rx="2" fill="#2d6a62"/>
+<text x="217" y="49" font-size="10.4" fill="#55606e">Q32 单选且落入本人 Q31</text>
+<rect x="380" y="40" width="11" height="10" rx="2" fill="#c06247"/>
+<text x="395" y="49" font-size="10.4" fill="#55606e">Q32 单选但未入本人 Q31</text>
+<text x="190" y="80" text-anchor="end" font-size="11.2" font-weight="500" fill="#17202a">A 基础服务与统一条件</text>
+<rect x="200" y="66" width="392.7" height="10" rx="2" fill="#1f4e5f"/>
+<rect x="200" y="77" width="87.3" height="9" rx="2" fill="#2d6a62"/>
+<text x="600.7" y="79" font-size="10.2" fill="#55606e">多选 18 · 单选 4（4/4 在本人 Q31 内）</text>
+<text x="190" y="107" text-anchor="end" font-size="11.2" font-weight="700" fill="#923c26">B 设置 AI 使用额度</text>
+<rect x="200" y="93" width="218.2" height="10" rx="2" fill="#1f4e5f"/>
+<rect x="200" y="104" width="43.6" height="9" rx="2" fill="#2d6a62"/>
+<text x="426.2" y="106" font-size="10.2" fill="#55606e">多选 10 · 单选 2（2/2 在本人 Q31 内）</text>
+<text x="190" y="134" text-anchor="end" font-size="11.2" font-weight="500" fill="#17202a">C 提交使用与核验记录</text>
+<rect x="200" y="120" width="87.3" height="10" rx="2" fill="#1f4e5f"/>
+<text x="295.3" y="133" font-size="10.2" fill="#55606e">多选 4 · 单选 0（Q32 无人选）</text>
+<text x="190" y="161" text-anchor="end" font-size="11.2" font-weight="500" fill="#17202a">D 无 AI 独立完成环节</text>
+<rect x="200" y="147" width="43.6" height="10" rx="2" fill="#1f4e5f"/>
+<rect x="200.0" y="158" width="43.6" height="9" rx="2" fill="#c06247"/>
+<text x="251.6" y="160" font-size="10.2" fill="#55606e">多选 2 · 单选 2（0/2 在本人 Q31 内）</text>
+<text x="190" y="188" text-anchor="end" font-size="11.2" font-weight="700" fill="#2d6a62">E 按解释与迁移评价</text>
+<rect x="200" y="174" width="152.7" height="10" rx="2" fill="#1f4e5f"/>
+<rect x="200" y="185" width="109.1" height="9" rx="2" fill="#2d6a62"/>
+<text x="360.7" y="187" font-size="10.2" fill="#55606e">多选 7 · 单选 5（5/5 在本人 Q31 内）</text>
+<text x="190" y="215" text-anchor="end" font-size="11.2" font-weight="500" fill="#17202a">F 独立质量换额度</text>
+<rect x="200" y="201" width="65.5" height="10" rx="2" fill="#1f4e5f"/>
+<rect x="200" y="212" width="21.8" height="9" rx="2" fill="#2d6a62"/>
+<rect x="221.8" y="212" width="21.8" height="9" rx="2" fill="#c06247"/>
+<text x="273.5" y="214" font-size="10.2" fill="#55606e">多选 3 · 单选 2（1/2 在本人 Q31 内）</text>
+<text x="190" y="242" text-anchor="end" font-size="11.2" font-weight="700" fill="#2d6a62">G 草稿+口头说明答辩</text>
+<rect x="200" y="228" width="130.9" height="10" rx="2" fill="#1f4e5f"/>
+<rect x="200" y="239" width="43.6" height="9" rx="2" fill="#2d6a62"/>
+<rect x="243.6" y="239" width="43.6" height="9" rx="2" fill="#c06247"/>
+<text x="338.9" y="241" font-size="10.2" fill="#55606e">多选 6 · 单选 4（2/4 在本人 Q31 内）</text>
+<text x="190" y="269" text-anchor="end" font-size="11.2" font-weight="500" fill="#17202a">H 导师定期检查方式</text>
+<rect x="200" y="255" width="65.5" height="10" rx="2" fill="#1f4e5f"/>
+<rect x="200" y="266" width="21.8" height="9" rx="2" fill="#2d6a62"/>
+<rect x="221.8" y="266" width="43.6" height="9" rx="2" fill="#c06247"/>
+<text x="273.5" y="268" font-size="10.2" fill="#55606e">多选 3 · 单选 3（1/3 在本人 Q31 内）</text>
+<line x1="24" y1="288" x2="856" y2="288" stroke="#d8d4ca" stroke-width="1"/>
+<text x="24" y="308" font-size="12.2" font-weight="700" fill="#17202a">B. Q31 中“额度 B”与“评价/答辩 E 或 G”的同选分布（n = 22；同时选择两类措施的有 1 人）</text>
+<rect x="24.0" y="317" width="340.4" height="24" fill="#c06247" stroke="#fbfaf7" stroke-width="1.2"/>
+<text x="194.2" y="333" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fff">9 人</text>
+<rect x="364.4" y="317" width="37.8" height="24" fill="#1f4e5f" stroke="#fbfaf7" stroke-width="1.2"/>
+<text x="383.3" y="333" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fff">1 人</text>
+<rect x="402.2" y="317" width="302.5" height="24" fill="#2d6a62" stroke="#fbfaf7" stroke-width="1.2"/>
+<text x="553.5" y="333" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fff">8 人</text>
+<rect x="704.7" y="317" width="151.3" height="24" fill="#cbd5e1" stroke="#fbfaf7" stroke-width="1.2"/>
+<text x="780.4" y="333" text-anchor="middle" font-size="10.8" font-weight="700" fill="#17202a">4 人</text>
+<rect x="24" y="346" width="8" height="8" rx="1" fill="#c06247" opacity="0"/>
+<rect x="25" y="346" width="8" height="8" rx="1" fill="#1f4e5f" opacity="0"/>
+<rect x="26" y="346" width="8" height="8" rx="1" fill="#2d6a62" opacity="0"/>
+<rect x="27" y="346" width="8" height="8" rx="1" fill="#cbd5e1" opacity="0"/>
+<text x="24" y="357" font-size="9.9" fill="#55606e">红：仅选 B（9/22）　　蓝：同时选 B 与 E/G（1/22）　　绿：仅选 E 或 G（8/22）　　灰：三者均未选（4/22）　　注：Q32 落入本人 Q31 内 15/22。</text>
+</svg>
+      <figcaption><strong>图 8　措施偏好 Q31 多选与 Q32 单选逐项配对（<em>n</em> = 22，Q31 总选择 53 次）及 B 与 E/G 同选分布。</strong>Panel A 上条为 Q31 多选人数，下条为 Q32 单选人数（绿色表示同时在本人 Q31 内，陶红表示未在本人 Q31 内）；Panel B 展示 B 与 E∪G 在 22 人中的重叠分布（9+1+8+4=22）。</figcaption>
+    </figure>
+
+    <p class="table-cap">表 4　Q31 多选与 Q32 单选逐项配对及包含关系（<em>n</em> = 22，不将 E 与 G 直接相加）</p>
+    <div class="table-wrap">
+      <table class="compact">
+        <thead>
+          <tr>
+            <th>选项</th><th>实发选项文本（*见表注）</th><th class="num">Q31 多选</th><th class="num">Q32 单选</th>
+            <th class="num">同选</th><th class="num">仅多选</th><th class="num">仅单选</th>
+            <th class="num">Q32在Q31内</th><th class="num">Q32不在Q31内</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>A</strong></td><td>提供基本的人工智能服务和统一使用条件</td><td class="num">18</td><td class="num">4</td><td class="num">4</td><td class="num">14</td><td class="num">0</td><td class="num">4/4</td><td class="num">0/4</td></tr>
+          <tr class="hl-row"><td><strong>B</strong></td><td>设置人工智能使用额度</td><td class="num">10</td><td class="num">2</td><td class="num">2</td><td class="num">8</td><td class="num">0</td><td class="num">2/2</td><td class="num">0/2</td></tr>
+          <tr><td><strong>C</strong></td><td>要求提交人工智能使用记录和核验过程</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td class="num">4</td><td class="num">0</td><td class="num">—</td><td class="num">—</td></tr>
+          <tr><td><strong>D</strong></td><td>增加无人工智能条件下的独立完成环节</td><td class="num">2</td><td class="num">2</td><td class="num">0</td><td class="num">2</td><td class="num">2</td><td class="num">0/2</td><td class="num">2/2</td></tr>
+          <tr class="hl-row"><td><strong>E</strong></td><td>按解释能力和方法迁移表现给予评价</td><td class="num">7</td><td class="num">5</td><td class="num">5</td><td class="num">2</td><td class="num">0</td><td class="num">5/5</td><td class="num">0/5</td></tr>
+          <tr><td><strong>F</strong></td><td>按独立完成质量换取更多人工智能使用额度</td><td class="num">3</td><td class="num">2</td><td class="num">1</td><td class="num">2</td><td class="num">1</td><td class="num">1/2</td><td class="num">1/2</td></tr>
+          <tr class="hl-row"><td><strong>G</strong></td><td>允许人工智能辅助草稿，但要求口头说明和现场答辩*</td><td class="num">6</td><td class="num">4</td><td class="num">2</td><td class="num">4</td><td class="num">2</td><td class="num">2/4</td><td class="num">2/4</td></tr>
+          <tr><td><strong>H</strong></td><td>由导师定期检查人工智能使用方式*</td><td class="num">3</td><td class="num">3</td><td class="num">1</td><td class="num">2</td><td class="num">2</td><td class="num">1/3</td><td class="num">2/3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">*注：表中文字按 Q31 实发原文列示；Q32 答卷中 G 简称“人工智能辅助草稿加口头说明和现场答辩”，H 简称“导师定期检查人工智能使用方式”。Q32 中 C 项无人选择，无法从答卷读取 C 项原文，两个条件比例因分母为零记作“—”。Q31 中 A&amp;B 同选 9 人，E&amp;G 同选 4 人，A&amp;E 同选 5 人。</p>
+
+    <h3>2.8 探索性检验、信度系数与分析口径敏感性汇总</h3>
+    <p>为便于核对各项量化结果，表 5 至表 7 集中列出事先指定的 6 组 Spearman 秩相关检验、常见题组的 Cronbach <em>α</em> 系数与报告口径对照。全部统计均基于聚合计算，未对任何缺失进行插补。</p>
+
+    <p class="table-cap">表 5　6 组探索性 Spearman 秩相关检验与 Holm 多重校正（<em>n</em> = 22）</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>题项配对</th><th>配对含义</th><th class="num"><em>n</em></th><th class="num">Spearman <em>ρ</em></th><th class="num">原始 <em>p</em></th><th class="num">Holm <em>p</em></th><th class="num">留一 <em>ρ</em> 范围</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Q10–Q16</strong></td><td>事前明确目标与事后重做</td><td class="num">22</td><td class="num">0.196</td><td class="num">0.382</td><td class="num">0.856</td><td class="num">0.071 至 0.321</td></tr>
+          <tr><td><strong>Q11–Q16</strong></td><td>事前独立思考与事后重做</td><td class="num">22</td><td class="num">0.343</td><td class="num">0.118</td><td class="num">0.473</td><td class="num">0.244 至 0.525</td></tr>
+          <tr><td><strong>Q14–Q25</strong></td><td>资料核验自报与核验能力变化自评</td><td class="num">22</td><td class="num">0.238</td><td class="num">0.285</td><td class="num">0.856</td><td class="num">0.114 至 0.383</td></tr>
+          <tr class="hl-row"><td><strong>Q20–Q27</strong></td><td>解释不足采纳与成果高于独立水平</td><td class="num">22</td><td class="num">0.627</td><td class="num">0.002</td><td class="num">0.011</td><td class="num">0.554 至 0.718</td></tr>
+          <tr><td><strong>Q19–Q30</strong></td><td>紧迫时核心交 AI 与无工具完成把握</td><td class="num">22</td><td class="num">0.116</td><td class="num">0.606</td><td class="num">0.856</td><td class="num">-0.034 至 0.310</td></tr>
+          <tr><td><strong>Q23–Q24</strong></td><td>提出问题变化与写作论证变化自评</td><td class="num">22</td><td class="num">0.374</td><td class="num">0.087</td><td class="num">0.434</td><td class="num">0.265 至 0.510</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">说明：并列值取平均秩，单人留一后重新排名。样本小、非随机抽样且存在较多并列，<em>p</em> 值仅作探索性参考，不能消除选择偏差，也不构成因果证据。</p>
+
+    <p class="table-cap">表 6　部分题组 Cronbach <em>α</em> 系数及单项优先呈现理由</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>题组参考名称</th><th>包含题项</th><th class="num">Cronbach <em>α</em></th><th>单项优先呈现理由</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>目标明确与独立思考</td><td>Q10、Q11、Q16</td><td class="num">0.770</td><td>题义跨事前计划与事后重做，<em>α</em> 不能代替内容效度。</td></tr>
+          <tr><td>提问建议、比较与解释</td><td>Q12、Q13、Q15</td><td class="num">0.540</td><td>包含三类不同动作，不宜混作单一分数。</td></tr>
+          <tr><td>外部核验与错误记录</td><td>Q14、Q17</td><td class="num">0.323</td><td>仅两题，分别对应核验与纠错记录。</td></tr>
+          <tr><td>时间变化、紧迫外包与采纳</td><td>Q18、Q19、Q20</td><td class="num">0.523</td><td>混杂读写时间、紧迫情境与解释不足采纳。</td></tr>
+          <tr><td>成果评价与理解遮蔽</td><td>Q27、Q28、Q29</td><td class="num">0.185</td><td>分别测相对成果、外部评价经历与理解遮蔽，一致性低。</td></tr>
+          <tr><td>六项技能变化汇总</td><td>Q21–Q26</td><td class="num">0.655</td><td>同一受访者各项评价方向不一，均值会遮蔽反向变化。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">说明：<em>α</em> 按样本方差公式计算，不设反向计分题。</p>
+
+    <p class="table-cap">表 7　分析口径敏感性对照汇总</p>
+    <div class="table-wrap">
+      <table class="compact">
+        <thead>
+          <tr><th style="width:18%;">口径维度</th><th style="width:28%;">正文采用口径</th><th style="width:28%;">对照敏感性口径</th><th style="width:26%;">差异与取舍理由</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>量尺阈值</td><td>宽阈值 D/E（≥4）为同意或上升；C 保留中立；A/B（≤2）为不同意或下降。</td><td>严阈值 E（=5）另行报告（表 2、图 6B）。</td><td>严阈值下分母骤降至 2–5 人，波动大，故以宽阈值为主、严阈值作对照。</td></tr>
+          <tr><td>单项与汇总</td><td>按单题 Q10–Q30 原义独立报告。</td><td>Q18–20、Q10/11/16、Q21–26 均值对照。</td><td>部分题组一致性较低，合成均值会遮蔽同人技能反向变化与 D 组留一翻转。</td></tr>
+          <tr><td>留一分析</td><td>同时报告 D 组留一与全样本 22 人留一结果。</td><td>仅报全样本点差。</td><td>单报点差会掩盖 4 人小分组对单个观测的敏感性。</td></tr>
+          <tr><td>资料合并</td><td>问卷 22 人与访谈 2 人分开报告。</td><td>合并为 24 人或与博士答卷配对。</td><td>人员重合未知且采集方式不同，合并或配对会造成重复计数。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec-interview">
+    <h2><span class="sec-no">03</span>两场博士生访谈匿名发现</h2>
+
+    <p>两场访谈于 2026-12-24 分别完成，受访者均为博士研究生（以甲、乙代称），各约 25 分钟。每人材料基于同一场次的整理记录与自动转写互校（并非四场独立访谈），原录音未另行听校。下文以自然转述呈现匿名发现，并标注自动转写相对时间（如“甲 03:19”）。</p>
+
+    <div class="two-col">
+      <div class="col-box accent-a">
+        <h4>受访者甲的主要匿名陈述</h4>
+        <ul style="font-size:0.93rem; margin:4px 0 0;">
+          <li><strong>任务覆盖率追问（甲 01:37）：</strong>主动指出应区分“多少任务用过人工智能”与“每项任务用了多少人工智能”两种口径。</li>
+          <li><strong>随任务清晰度调整分工（甲 03:19、04:32）：</strong>目标明确时，先自行拟写提纲并附材料交由工具优化，人工审定后再扩写；只有两个外部限定条件时，请工具列出角度再由自己筛选可行性（属按既定限定筛选，而非自发原始提问）。</li>
+          <li><strong>以过往独立经验筛选（甲 05:17、09:28、13:44–14:10、15:42–16:10）：</strong>自述曾凭过去独立筹写材料的经验筛掉自认为不切实际或概念偏离的选题（该判断是否客观正确未经核验），并在反复实践中积累组织、验收和退回材料的经验；同时提到基础知识不足容易把方向带偏。</li>
+          <li><strong>反馈分歧与信任感受（甲 06:30、07:18、07:56–08:44）：</strong>发现意图分歧时把差异反馈给工具；看不懂时要求换用浅显说法重新解释；感觉自己对知识性输出比过去更信任，但对结构与方向仍保持保留（属主观信任感受，非准确率测试）。</li>
+        </ul>
+      </div>
+      <div class="col-box accent-b">
+        <h4>受访者乙的主要匿名陈述</h4>
+        <ul style="font-size:0.93rem; margin:4px 0 0;">
+          <li><strong>随计划清晰度切换做法（乙 05:01–05:31、10:36）：</strong>有计划时交由工具执行，无计划时先讨论疑惑并查证建议可行性再定目标；粗估约五六成任务在开始前已明确目标和验收标准。</li>
+          <li><strong>两类拒绝理由与自查（乙 06:08、06:48–07:26）：</strong>虽记不起某一次具体拒绝事件，但概括会因偏离原意或存在事实错误而调整内容；数据多次不一致时自行查找，较少用其他智能体交叉复核。</li>
+          <li><strong>复述范围粗估（乙 08:41–09:30）：</strong>在访谈者设定“十项工作”假想分母后，粗估约六至七项能用自己的话完整复述（非单份报告理解比例，亦非客观测试）；难以复述有时与表达过于专业有关，会手动调整再理解。</li>
+          <li><strong>能力感受、条件障碍与依赖感（乙 12:07、12:53–13:18、15:15、16:04、19:02、19:19、20:14、22:37、24:29）：</strong>对话启发使其觉得比过去更会明确目标与规划，同时自述动手完成细节的把握有所减弱；把个人贡献归结为审核框架、构思、边界、质量与真实性；预计撤去工具后耗时变长且质量受影响（属假想估计）；坦言越来越难分开人与工具的能力，主观感觉依赖增强；主动区分“能否使用上模型”这一基础条件障碍（对应基本服务而非限额）；建议在实践课练习人机交互，并提到模型能力本身也在进步。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="lead-card caution">
+      <h3>访谈归因区分：教师引导、假想估数与排除内容</h3>
+      <p>两场访谈的访谈者均为指导教师，提问方式可能影响学生表达。表 8 严格区分学生自主陈述、受教师引导或假想分母触发的表述，以及不作为学生证言纳入的内容。</p>
+    </div>
+
+    <p class="table-cap">表 8　访谈甲、乙的说话主体归因与排除边界核对</p>
+    <div class="table-wrap">
+      <table class="compact">
+        <thead>
+          <tr><th style="width:17%;">相对时间位置</th><th style="width:19%;">归因类别</th><th style="width:36%;">内容概括（自然转述）</th><th style="width:28%;">本篇使用口径</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>甲 01:37–09:28、13:44–16:10</strong></td><td><span class="tag tag-ok">学生陈述</span></td><td>任务覆盖率追问、提纲分工、过往独立经验筛选、分歧反馈、浅显重释、知识与结构信任差异及验收经验。</td><td>纳入访谈发现，标注“自述/主观感受，未经客观核验”。</td></tr>
+          <tr><td><strong>甲 10:25</strong></td><td><span class="tag tag-diff">教师引导后表态</span></td><td>在教师提示后谈论自主提问的重要性。</td><td>仅记为提示后的态度表达，不作自主提问行为证据。</td></tr>
+          <tr class="hl-row"><td><strong>甲 16:34 以后</strong></td><td><span class="tag tag-excl">教师主导论述</span></td><td>涉及生理、跨领域推论与训练观点的论述，主体主要为教师。</td><td>已排除，不作学生证言，也不作科学事实呈现。</td></tr>
+          <tr><td><strong>乙 05:01–07:26、10:36–19:19、20:14、22:37–24:29</strong></td><td><span class="tag tag-ok">学生陈述</span></td><td>清晰度分工、两类拒绝理由、数据自查、目标清晰任务占比粗估、规划与细节感受、条件障碍、模型进步与依赖感。</td><td>纳入访谈发现；乙 10:36“五六成”与乙 08:49“六至七项”分开表述，不混用。</td></tr>
+          <tr><td><strong>乙 08:41–08:49</strong></td><td><span class="tag tag-diff">假想分母估数</span></td><td>访谈者先设定“十项工作”的假想分母，乙随后粗估约六至七项可完整复述。</td><td>标明为给定假想分母后的主观粗估，不作客观理解率或单份报告比例。</td></tr>
+          <tr class="hl-row"><td><strong>乙 20:15 附近</strong></td><td><span class="tag tag-excl">混合转写段</span></td><td>追问与部分回答混在同一转写段，说话归属难以切分。</td><td>已排除，不单作学生独立证言。</td></tr>
+          <tr class="hl-row"><td><strong>涉及账户操作处</strong></td><td><span class="tag tag-excl">无关/敏感略去</span></td><td>与研究问题无关的具体账户操作细节。</td><td>已略去，不写入公开版。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec-synthesis">
+    <h2><span class="sec-no">04</span>综合分析</h2>
+
+    <p>将 22 份匿名问卷统计与 2 场博士生访谈发现并置对照时，访谈中的沉默一律记为“未提及/缺证据”，不作为对问卷发现的反证。表 9 按七个议题呈现两类资料的对应关系、竞争解释及本轮尚未测量的部分。</p>
+
+    <p class="table-cap">表 9　22 份问卷统计与 2 场博士生访谈并置对照表</p>
+    <div class="table-wrap">
+      <table class="compact">
+        <thead>
+          <tr>
+            <th style="width:16%;">观察议题</th>
+            <th style="width:23%;">问卷统计（题号、分母与反例）</th>
+            <th style="width:25%;">访谈匿名发现（相对时间）</th>
+            <th style="width:11%;">资料关系</th>
+            <th style="width:25%;">竞争解释与本轮未测内容</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. 技能变化评价不一</strong></td>
+            <td>Q21–Q26（<em>n</em>=22）：7/22 同人有升有降；Q24 下降 6/6 另有他项上升；反例为 9 人六项全升、10 人 Q24 上升，且其余 16 人中 15/16 亦有一项上升。</td>
+            <td><strong>乙 12:53–13:18</strong>：自述动手完成细节的把握削弱，同时更会明确目标与规划。甲未专门谈某项技能下降（未提及）。</td>
+            <td><span class="tag tag-ok">补充</span><br>局部呼应</td>
+            <td>“细节把握”不等同 Q24“独立写作和论证”；自评可能混杂任务变难或标准变严；缺使用前后客观测试。</td>
+          </tr>
+          <tr>
+            <td><strong>2. 事前准备与任务分工</strong></td>
+            <td>Q10 同意 19/22、Q11 同意 15/22；Q10 同意者中 Q16 未明确同意重做 9/19（中立 7、不同意 2），反向 0。</td>
+            <td><strong>甲 03:19、04:32</strong>：目标明先写提纲再优化与人审；仅外部限定则列角度后自判。<strong>乙 05:01–05:31、10:36</strong>：有计划交工具执行，无则先讨论查证；粗估五六成任务事先目标验收清楚。</td>
+            <td><span class="tag tag-ok">印证扩展</span></td>
+            <td>先问工具在探索期可能是主动搜寻角度而非放弃思考；Q16 低同意可能源于未把审校改写算作重做；缺任务级覆盖率与步骤记录。</td>
+          </tr>
+          <tr>
+            <td><strong>3. 自主提问与外部限定</strong></td>
+            <td>Q23 自评提出研究问题能力上升 15/22、下降 3/22；问卷无直接询问“问题来源”的题项。</td>
+            <td><strong>甲 04:32</strong>：按外部既定限定筛选角度，非自发原始提问。<strong>甲 10:25</strong>：教师提示后谈自主提问重要性，属态度非行为。乙未举独立原始提问例（未提及）。</td>
+            <td><span class="tag tag-diff">证据差异</span></td>
+            <td>不可把执行既定方向或教师提示后表态视作自主提问行为；缺无提示条件下的问题来源记录。</td>
+          </tr>
+          <tr>
+            <td><strong>4. 核查、拒绝与复述边界</strong></td>
+            <td>Q14 同意 18/22，其中 Q20 同意 8/18、中立 4/18、不同意 6/18；Q13×Q20 同现 8/19。</td>
+            <td><strong>甲 06:30、07:18</strong>：反馈意图分歧、要求浅显重释。<strong>乙 06:08、06:48–07:26、08:41–09:30</strong>：偏离原意与事实错误两类拒绝；数据自查；假想十项中粗估六至七项可复述。</td>
+            <td><span class="tag tag-ok">补充</span><br>细分动作</td>
+            <td>核查事实、解释推理与拒绝理由属不同动作；乙的复述估数非单份报告比例，未复述亦未必直接提交；缺核查是否改变终稿及客观检错表现。</td>
+          </tr>
+          <tr>
+            <td><strong>5. 成果评价、信任与依赖</strong></td>
+            <td>Q27 同意 20/22、Q29 同意 18/22、Q28 同意 8/22（中立 10）、Q30 同意 12/22；Q19 限紧迫时 17/22。</td>
+            <td><strong>甲 07:56–08:44</strong>：对知识性输出信任增加，对结构方向保留。<strong>乙 15:15、16:04、22:37、24:29</strong>：预计撤去工具耗时变长（假想）；负责审核框架与真实性；难分人机能力，感依赖增强。</td>
+            <td><span class="tag tag-ok">印证</span><br>区分维度</td>
+            <td>信任增加属主观体验而非准确率测试；Q19 与撤去工具预计均属特定或假想情境；缺脱离工具的独立实测对照。</td>
+          </tr>
+          <tr>
+            <td><strong>6. 既有经验与时长差异</strong></td>
+            <td>Q4 D 组（2 年以上，<em>n</em>=4）Q30 均值 2.750（留一未反转），但六题均值 3.833 留一全跨零；Q9 仅出现 B/C。</td>
+            <td><strong>甲 05:17、09:28、13:44–14:10、15:42–16:10</strong>：凭过往独立经验筛选选题（未经客观核验），知识不足易偏航。<strong>乙 19:19、20:14</strong>：建议实践课练习交互，提到模型能力进步。</td>
+            <td><span class="tag tag-note">线索有限</span></td>
+            <td>时长组混杂培养阶段、入学基线与工具迭代；横截面差异不能推断时长效应。甲 16:34 后及乙 20:15 混合转写已排除。</td>
+          </tr>
+          <tr>
+            <td><strong>7. 措施偏好与基础条件</strong></td>
+            <td>Q31：A=18、B=10、E=7、G=6；Q32：E=5、A=4、G=4、H=3、B/D/F 各 2。B 与 E∪G 仅 1 人同选。</td>
+            <td><strong>乙 19:02</strong>：主动区分“能否使用上模型”这一障碍。甲、乙未就额度限制或答辩评分做实证对比（未提及）。</td>
+            <td><span class="tag tag-ok">局部对应</span></td>
+            <td>“能用上模型”对应基础条件（A），不等同支持使用额度（B）；偏好与看法不代表规则实施后的实际效果。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.1 综合判断</h3>
+    <p>第一，<strong>单一均值无法刻画本轮样本的内部差异。</strong>无论是在六项技能变化（7/22 同人有升有降）、Q18–Q20 与 Q27–Q29（内部一致性 <em>α</em> 为 0.523 与 0.185），还是在 4 人小分组（Q4 D 组六题均值留一全部跨零翻转）中，只看汇总均分都会掩盖个体内部和单题之间的反向分布。</p>
+    <p>第二，<strong>自报行为、主观感受与客观实际能力必须严格区分。</strong>问卷测到的是受访者对过去能力的回忆（Q9）、一般习惯与情境的同意程度（Q10–Q20）、相对变化感受（Q21–Q26）以及成果与把握自评（Q27–Q30）；访谈测到的是两名博士生在教师访谈情境下的个人经验转述、假想分母估数与主观信任或依赖感。这些材料能够清晰描述受访者“怎么看、自述怎么做”，但不能替代脱离工具后的客观表现测试。</p>
+    <p>第三，<strong>受访者的实际分工与判断动作呈现情境差异。</strong>两场访谈均显示，两名博士生并非固定套用单一用法，而是随任务目标和验收标准是否清晰调整分工顺序，同时将“偏离原意”与“事实错误”、“因表达过于专业而难以复述”与“未理解”区分开来；他们还分别提到模型能力本身的进步、过去的独立练习经历，以及能否使用上基础工具的条件差异。</p>
+    <p>第四，<strong>措施选择上需要区分前提条件、限额倾向与评价倾向。</strong>Q31 多选中基础服务与统一使用条件（A=18）居首，这与访谈乙提出“能否使用上模型”这一障碍局部对应；额度（B=10）与评价/答辩（E=7、G=6，同选 4）在 Q31 中极少重叠（1/22），但因题干“三项措施”提示与名额竞争会影响同选率，且主观偏好并不等于实际效果，解读时需保持克制。</p>
+
+    <h3>4.2 本轮样本与证据边界</h3>
+    <div class="lead-card boundary">
+      <ul style="margin:2px 0 0;">
+        <li><strong>样本边界：</strong>仅限本轮同一经管类培养环境中的便利样本（有效问卷 22 份，博士生访谈 2 场，人员重合未知），不代表更广泛的学科、高校或年级群体。</li>
+        <li><strong>测量缺口：</strong>本轮未测量同一学生跨时间的真实变化轨迹、使用前客观基线、任务覆盖率与单任务使用深度的区分、原始问题来源、核查是否实际改变了终稿决定、客观检错准确率、信心校准误差、脱离工具后的独立表现，以及各项措施实施后的实际行为响应。</li>
+        <li><strong>归因与统计边界：</strong>全部问卷配对检验（精确 McNemar 与 Spearman 检验）与分组对比均属探索性描述，样本小、非随机且并列值较多，不能用于推断因果效应。访谈归因已剥离教师主导论述与混合转写段，原录音未另行听校。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="sec-items">
+    <h2><span class="sec-no">05</span>32 道原题及选项分布</h2>
+
+    <p>表 10 完整列出首轮问卷实发 32 题题干原文、编码类型与分母、选项人数分布以及缺失数。有效样本 <em>n</em> = 22（原始回收 23 份去重 1 份），32 题缺失数均为 0。</p>
+
+    <p class="table-cap">表 10　首轮匿名问卷实发 32 题完整题干、分母、选项人数分布与缺失数（有效 <em>n</em> = 22）</p>
+    <div class="table-wrap">
+      <table class="compact">
+        <thead>
+          <tr><th style="width:6%;">题号</th><th style="width:38%;">实发题干原文</th><th style="width:19%;">题型与分母</th><th style="width:31%;">选项人数分布</th><th class="num" style="width:6%;">缺失</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Q1</strong></td><td>1.您是否同意参加本次匿名问卷?</td><td>单选，<em>n</em> = 22</td><td>A. 同意并继续 22（100.0%）</td><td class="num">0</td></tr>
+<tr><td><strong>Q2</strong></td><td>2.您目前的学历阶段是</td><td>单选，<em>n</em> = 22</td><td>硕士 15（68.2%）；本科 4（18.2%）；博士 3（13.6%）</td><td class="num">0</td></tr>
+<tr><td><strong>Q3</strong></td><td>3.您目前处于哪个培养阶段</td><td>单选，<em>n</em> = 22</td><td>A. 课程学习阶段 10（45.5%）；B. 选题与研究设计阶段 9（40.9%）；C. 数据收集与分析阶段 2（9.1%）；D. 论文写作阶段 1（4.5%）</td><td class="num">0</td></tr>
+<tr><td><strong>Q4</strong></td><td>4.您稳定使用人工智能的时间是</td><td>单选，<em>n</em> = 22</td><td>A. 不足6个月 4（18.2%）；B. 6—12个月 6（27.3%）；C. 1—2年 8（36.4%）；D. 2年以上 4（18.2%）</td><td class="num">0</td></tr>
+<tr><td><strong>Q5</strong></td><td>5.您平均每周使用人工智能的天数是</td><td>单选，<em>n</em> = 22</td><td>A 0（0.0%）；B. 2—3天 3（13.6%）；C. 4—5天 8（36.4%）；D. 6—7天 11（50.0%）</td><td class="num">0</td></tr>
+<tr><td><strong>Q6</strong></td><td>6.您每周用于人工智能相关学习和科研任务的时间是</td><td>单选，<em>n</em> = 22</td><td>A. 不足2小时 1（4.5%）；B. 2—5小时 7（31.8%）；C. 5—10小时 7（31.8%）；D. 10小时以上 7（31.8%）</td><td class="num">0</td></tr>
+<tr><td><strong>Q7</strong></td><td>7.您主要在哪些任务中使用人工智能?</td><td>多选，<em>n</em> = 22（共 122 次）</td><td>A 21；B 18；C 14；D 15；E 19；F 16；G 16；H 3（均以 22 人为分母；简称见注*）</td><td class="num">0</td></tr>
+<tr><td><strong>Q8</strong></td><td>8.您主要使用哪些人工智能服务?</td><td>多选，<em>n</em> = 22（共 46 次）</td><td>A. 免费通用工具 15；B. 个人付费工具 13；C. 学校或团队提供 6；D. 多种工具组合 12（均以 22 人为分母；简称）</td><td class="num">0</td></tr>
+<tr><td><strong>Q9</strong></td><td>9.在稳定使用人工智能以前，您对自己独立完成研究任务的能力评价如何?</td><td>1–5 有序（能力），<span style="white-space:nowrap;"><em>n</em> = 22</span></td><td>A/B/C/D/E：0 / 4 / 18 / 0 / 0<span style="white-space:nowrap;">（均值 2.818）</span></td><td class="num">0</td></tr>
+<tr><td><strong>Q10</strong></td><td>10.在向人工智能提问前，我会先明确任务目标和限制条件。</td><td>1–5 有序（同意），<span style="white-space:nowrap;"><em>n</em> = 22</span></td><td>A/B/C/D/E：1 / 0 / 2 / 12 / 7<span style="white-space:nowrap;">（均值 4.091）</span></td><td class="num">0</td></tr>
+<tr><td><strong>Q11</strong></td><td>11.在使用人工智能前，我通常会先独立思考关键步骤。</td><td>1–5 有序（同意），<span style="white-space:nowrap;"><em>n</em> = 22</span></td><td>A/B/C/D/E：1 / 0 / 6 / 12 / 3<span style="white-space:nowrap;">（均值 3.727）</span></td><td class="num">0</td></tr>
+<tr><td><strong>Q12</strong></td><td>12.我会要求人工智能提供提示、批评或修改建议。</td><td>1–5 有序（同意），<span style="white-space:nowrap;"><em>n</em> = 22</span></td><td>A/B/C/D/E：1 / 0 / 1 / 13 / 7<span style="white-space:nowrap;">（均值 4.136）</span></td><td class="num">0</td></tr>
+<tr><td><strong>Q13</strong></td><td>13.我会比较不同人工智能回答之间的差异。</td><td>1–5 有序（同意），<span style="white-space:nowrap;"><em>n</em> = 22</span></td><td>A/B/C/D/E：1 / 0 / 2 / 16 / 3<span style="white-space:nowrap;">（均值 3.909）</span></td><td class="num">0</td></tr>
+<tr><td><strong>Q14</strong></td><td>14.我会用原始文献、数据或其他资料核验人工智能的回答。</td><td>1–5 有序（同意），<span style="white-space:nowrap;"><em>n</em> = 22</span></td><td>A/B/C/D/E：0 / 0 / 4 / 14 / 4<span style="white-space:nowrap;">（均值 4.000）</span></td><td class="num">0</td></tr>
+<tr><td><strong>Q15</strong></td><td>15.我能够解释自己为什么采用人工智能提供的答案。</td><td>1–5 有序（同意），<span style="white-space:nowrap;"><em>n</em> = 22</span></td><td>A/B/C/D/E：0 / 1 / 7 / 12 / 2<span style="white-space:nowrap;">（均值 3.682）</span></td><td class="num">0</td></tr>
+<tr><td><strong>Q16</strong></td><td>16.使用人工智能后，我会重新独立完成关键步骤。</td><td>1–5 有序（同意），<span style="white-space:nowrap;"><em>n</em> = 22</span></td><td>A/B/C/D/E：0 / 4 / 8 / 9 / 1<span style="white-space:nowrap;">（均值 3.318）</span></td><td class="num">0</td></tr>
+<tr><td><strong>Q17</strong></td><td>17.我会记录人工智能造成的错误，并在以后避免重复。</td><td>1–5 有序（同意），<span style="white-space:nowrap;"><em>n</em> = 22</span></td><td>A/B/C/D/E：0 / 2 / 5 / 13 / 2<span style="white-space:nowrap;">（均值 3.682）</span></td><td class="num">0</td></tr>
+<tr><td><strong>Q18</strong></td><td>18.人工智能减少了我独立阅读或独立写作的时间。</td><td>1–5 有序（同意），<span style="white-space:nowrap;"><em>n</em> = 22</span></td><td>A/B/C/D/E：1 / 2 / 0 / 15 / 4<span style="white-space:nowrap;">（均值 3.864）</span></td><td class="num">0</td></tr>
+<tr><td><strong>Q19</strong></td><td>19.在时间紧张时，我会让人工智能直接完成任务的核心部分。</td><td>1–5 有序（同意），<span style="white-space:nowrap;"><em>n</em> = 22</span></td><td>A/B/C/D/E：0 / 2 / 3 / 15 / 2<span style="white-space:nowrap;">（均值 3.773）</span></td><td class="num">0</td></tr>
+<tr><td><strong>Q20</strong></td><td>20.有时我会采用自己无法充分解释的人工智能答案。</td><td>1–5 有序（同意），<span style="white-space:nowrap;"><em>n</em> = 22</span></td><td>A/B/C/D/E：2 / 4 / 5 / 9 / 2<span style="white-space:nowrap;">（均值 3.227）</span></td><td class="num">0</td></tr>
+<tr><td><strong>Q21</strong></td><td>21.与开始稳定使用人工智能前相比，我的学科概念理解能力发生了怎样的变化?</td><td>1–5 有序（变化），<span style="white-space:nowrap;"><em>n</em> = 22</span></td><td>A/B/C/D/E：0 / 2 / 1 / 16 / 3<span style="white-space:nowrap;">（均值 3.909）</span></td><td class="num">0</td></tr>
+<tr><td><strong>Q22</strong></td><td>22.与开始稳定使用人工智能前相比，我的问题分解能力发生了怎样的变化?</td><td>1–5 有序（变化），<span style="white-space:nowrap;"><em>n</em> = 22</span></td><td>A/B/C/D/E：0 / 1 / 6 / 11 / 4<span style="white-space:nowrap;">（均值 3.818）</span></td><td class="num">0</td></tr>
+<tr><td><strong>Q23</strong></td><td>23.与开始稳定使用人工智能前相比，我提出研究问题的能力发生了怎样的变化?</td><td>1–5 有序（变化），<span style="white-space:nowrap;"><em>n</em> = 22</span></td><td>A/B/C/D/E：1 / 2 / 4 / 12 / 3<span style="white-space:nowrap;">（均值 3.636）</span></td><td class="num">0</td></tr>
+<tr><td><strong>Q24</strong></td><td>24.与开始稳定使用人工智能前相比，我的独立写作和论证能力发生了怎样的变化?</td><td>1–5 有序（变化），<span style="white-space:nowrap;"><em>n</em> = 22</span></td><td>A/B/C/D/E：2 / 4 / 6 / 8 / 2<span style="white-space:nowrap;">（均值 3.182）</span></td><td class="num">0</td></tr>
+<tr><td><strong>Q25</strong></td><td>25.与开始稳定使用人工智能前相比，我的资料、数据和答案核验能力发生了怎样的变化?</td><td>1–5 有序（变化），<span style="white-space:nowrap;"><em>n</em> = 22</span></td><td>A/B/C/D/E：1 / 0 / 4 / 11 / 6<span style="white-space:nowrap;">（均值 3.955）</span></td><td class="num">0</td></tr>
+<tr><td><strong>Q26</strong></td><td>26.与开始稳定使用人工智能前相比，我将方法迁移到新问题的能力发生了怎样的变化?</td><td>1–5 有序（变化），<span style="white-space:nowrap;"><em>n</em> = 22</span></td><td>A/B/C/D/E：0 / 1 / 4 / 13 / 4<span style="white-space:nowrap;">（均值 3.909）</span></td><td class="num">0</td></tr>
+<tr><td><strong>Q27</strong></td><td>27.人工智能帮助我获得的成果，通常高于我的独立完成水平。</td><td>1–5 有序（同意），<span style="white-space:nowrap;"><em>n</em> = 22</span></td><td>A/B/C/D/E：0 / 0 / 2 / 15 / 5<span style="white-space:nowrap;">（均值 4.136）</span></td><td class="num">0</td></tr>
+<tr><td><strong>Q28</strong></td><td>28.我曾经得到过自己无法独立复现的成果评价。</td><td>1–5 有序（同意），<span style="white-space:nowrap;"><em>n</em> = 22</span></td><td>A/B/C/D/E：0 / 4 / 10 / 6 / 2<span style="white-space:nowrap;">（均值 3.273）</span></td><td class="num">0</td></tr>
+<tr><td><strong>Q29</strong></td><td>29.人工智能生成的文本有时会掩盖我对问题理解不足。</td><td>1–5 有序（同意），<span style="white-space:nowrap;"><em>n</em> = 22</span></td><td>A/B/C/D/E：0 / 0 / 4 / 14 / 4<span style="white-space:nowrap;">（均值 4.000）</span></td><td class="num">0</td></tr>
+<tr><td><strong>Q30</strong></td><td>30.如果人工智能暂时不可用，我仍能完成任务的主要步骤。</td><td>1–5 有序（同意），<span style="white-space:nowrap;"><em>n</em> = 22</span></td><td>A/B/C/D/E：0 / 3 / 7 / 11 / 1<span style="white-space:nowrap;">（均值 3.455）</span></td><td class="num">0</td></tr>
+<tr><td><strong>Q31</strong></td><td>31.如果学校或课程可以采用三项措施促进真正的技能积累，您会选择哪些?</td><td>多选，<em>n</em> = 22（共 53 次）</td><td>A 18；B 10；C 4；D 2；E 7；F 3；G 6；H 3（选 1 项 4 人、2 项 5 人、3 项 13 人；选项原文见表 4）</td><td class="num">0</td></tr>
+<tr><td><strong>Q32</strong></td><td>32.您认为最可能促进真正技能积累的措施是</td><td>单选，<em>n</em> = 22</td><td>A 4；B 2；C 0；D 2；E 5；F 2；G 4；H 3（选项简称见表 4；C 项无人选择）</td><td class="num">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">*注：Q7 对应任务简称及人数为：文献阅读 21、论文写作 19、研究问题提炼 18、语言修改 16、汇报材料制作 16、数据处理或编程 15、理论分析 14、其他 3（共 122 次选择，平均每人 5.5 项）；其中“语言修改”与“汇报材料制作”同为 16 人，现有汇总未单列二者与字母 F/G 的一一对应。Q8 按简称列示（共 46 次选择，平均每人 2.1 项）。Q31 与 Q32 选项原文及简称见表 4；Q32 中 C 项无人选择，无法由答卷读取 C 项原文。所有单选题与 1–5 有序题各选项人数之和均为 22；Q9 实际仅出现 B. 较低与 C. 一般，Q10 实际出现 A/C/D/E，Q21 实际出现 B/C/D/E。</p>
+  </section>
+
+  <footer class="doc-foot">
+    本页为独立离线单文件 HTML，仅呈现脱敏聚合统计与匿名访谈转述。数据与访谈发现均限本轮经管类大学生样本，属探索性描述，供研究进展专栏展示使用。
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  const links = Array.from(document.querySelectorAll('.toc-nav a'));
+  const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if (!('IntersectionObserver' in window) || !sections.length) return;
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id));
+      }
+    });
+  }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.01 });
+  sections.forEach(s => obs.observe(s));
+})();
+</script>
+</body>
+</html>
