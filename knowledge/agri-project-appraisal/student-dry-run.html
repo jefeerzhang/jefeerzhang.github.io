@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学生课时试跑指引与卡点记录表 — 农业项目评估与管理</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23245642'/%3E%3Ctext x='8' y='12' text-anchor='middle' font-family='serif' font-size='10' fill='%23FAF7F2'%3E研%3C/text%3E%3C/svg%3E">
+<style>
+  @page { size: A4 portrait; margin: 12mm 13mm 12mm 13mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "SimSun", sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.48;
+    color: #111;
+    background: #fff;
+  }
+  .sheet {
+    max-width: 182mm;
+    margin: 0 auto;
+    padding: 10mm 0;
+  }
+  header {
+    border-bottom: 1.8pt solid #111;
+    padding-bottom: 6pt;
+    margin-bottom: 9pt;
+  }
+  h1 {
+    margin: 0 0 4pt 0;
+    font-size: 14.5pt;
+    font-weight: 700;
+    letter-spacing: 0.4pt;
+    text-align: center;
+  }
+  .subtitle {
+    margin: 0;
+    font-size: 8.6pt;
+    text-align: center;
+    color: #333;
+  }
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4pt 14pt;
+    margin-top: 6pt;
+    font-size: 8.8pt;
+  }
+  .meta-bar span strong { font-weight: 700; }
+  h2 {
+    margin: 8pt 0 3.5pt 0;
+    font-size: 10.2pt;
+    font-weight: 700;
+    border-left: 3pt solid #111;
+    padding-left: 6pt;
+    break-after: avoid;
+  }
+  p.note {
+    margin: 3pt 0 5pt 0;
+    font-size: 8.8pt;
+    color: #222;
+  }
+  ol.rules {
+    margin: 3pt 0 6pt 18pt;
+    padding: 0;
+    font-size: 8.9pt;
+  }
+  ol.rules li { margin-bottom: 2.5pt; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 5.5pt;
+    font-size: 8.2pt;
+    table-layout: fixed;
+  }
+  th, td {
+    border: 0.7pt solid #222;
+    padding: 3.3pt 4.5pt;
+    vertical-align: top;
+    word-wrap: break-word;
+  }
+  th {
+    font-weight: 700;
+    text-align: center;
+    background: #f2f2f2;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  td.center { text-align: center; vertical-align: middle; }
+  td.write-cell { height: 18.5mm; }
+  td.short-write { height: 10mm; }
+  .cb { font-family: "Segoe UI Symbol", "Microsoft YaHei", sans-serif; white-space: nowrap; }
+  .page-break { break-before: page; page-break-before: always; }
+  .sign-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 7pt;
+    font-size: 8.8pt;
+    padding-top: 4pt;
+  }
+  .line-box {
+    border: 0.7pt solid #222;
+    padding: 5pt 7pt;
+    margin-bottom: 6pt;
+    font-size: 8.5pt;
+  }
+  .line-item {
+    border-bottom: 0.6pt dashed #555;
+    height: 7mm;
+    line-height: 7mm;
+  }
+  .verdict-box {
+    border: 1pt solid #111;
+    padding: 5pt 7pt;
+    margin: 5pt 0 6pt 0;
+    font-size: 8.8pt;
+  }
+  .screen-nav {
+    background: #F3EFE7;
+    border-bottom: 1px solid #DCD4C6;
+    padding: 8px 14px;
+    font-size: 12.5px;
+  }
+  .screen-nav-inner {
+    max-width: 186mm;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 14px;
+  }
+  .screen-nav a {
+    color: #1F4D3A;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .screen-nav a:hover { text-decoration: underline; }
+  .screen-nav-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .screen-nav button {
+    padding: 4px 10px;
+    border: 1px solid #1F4D3A;
+    border-radius: 4px;
+    background: #1F4D3A;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .screen-nav button:hover { background: #153729; }
+  @media print {
+    .sheet { max-width: none; padding: 0; }
+    th { background: #efefef !important; }
+    tr { break-inside: avoid; }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<nav class="screen-nav no-print" aria-label="返回工作台">
+  <div class="screen-nav-inner">
+    <a href="./">← 返回《农业项目评估与管理》数字教学工作台</a>
+    <div class="screen-nav-actions">
+      <a href="../">知识学习</a>
+      <button type="button" onclick="window.print()">打印 / 导出 PDF</button>
+    </div>
+  </div>
+</nav>
+<div class="sheet">
+  <header>
+    <h1>《农业项目评估与管理》学生课时试跑指引与卡点记录表</h1>
+    <p class="subtitle">适用对象：3–5 名经管类本科生（出声思考 Think-Aloud + 限时独立运行）｜总时长：90 分钟｜离线单文件工作台</p>
+    <div class="meta-bar">
+      <span><strong>试跑日期：</strong>______ 年 ___ 月 ___ 日</span>
+      <span><strong>场地/班级：</strong>____________________</span>
+      <span><strong>观察员：</strong>____________</span>
+      <span><strong>实到人数：</strong>___ 人</span>
+    </div>
+  </header>
+
+  <h2>一、试跑前准备清单</h2>
+  <table>
+    <colgroup>
+      <col style="width:7%"><col style="width:20%"><col style="width:57%"><col style="width:16%">
+    </colgroup>
+    <thead>
+      <tr><th>序号</th><th>准备事项</th><th>操作标准</th><th>完成情况</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="center">1</td><td>终端与离线载体</td><td>每生 1 台电脑，将单文件工作台网页拷至桌面，断网确认可正常加载与拖动滑块</td><td class="center cb">□ 是　□ 否</td></tr>
+      <tr><td class="center">2</td><td>任务辅材</td><td>发放空白《决策备忘录》模板与 6 行《热身找茬清单》，现场不发教师参考要点</td><td class="center cb">□ 是　□ 否</td></tr>
+      <tr><td class="center">3</td><td>AI 助教窗口</td><td>预置「策略 3A 苏格拉底追问型」系统提示词，收起或关闭通用默认对话窗口</td><td class="center cb">□ 是　□ 否</td></tr>
+      <tr><td class="center">4</td><td>记录与计时</td><td>征得参测学生同意后开启录屏与语音记录，备齐秒表与本纸质记录表</td><td class="center cb">□ 是　□ 否</td></tr>
+      <tr><td class="center">5</td><td>独立座位</td><td>参测学生间隔就座，试跑全程独立作答，不相互交流或互看屏幕</td><td class="center cb">□ 是　□ 否</td></tr>
+    </tbody>
+  </table>
+
+  <h2>二、90 分钟核心试跑时间表</h2>
+  <table>
+    <colgroup>
+      <col style="width:18%"><col style="width:9%"><col style="width:39%"><col style="width:34%">
+    </colgroup>
+    <thead>
+      <tr><th>试跑阶段</th><th>时长</th><th>学生动作</th><th>观察员记录焦点</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1. 热身微练习</strong></td><td class="center">15 分钟</td><td>阅读含 6 错的精简 AI 评估草案，配合右侧参数表完成 6 行快速找茬清单</td><td>首轮识别错数、耗时最长的错误项、是否轻信全期覆盖倍数 1.74 倍</td></tr>
+      <tr><td><strong>2. 算表与冲突材料核查</strong></td><td class="center">40 分钟</td><td>通读 4 份冲突原始材料卡与 2 张四川警示卡；操作 5 滑块、余值开关与 S1/S2/S3 按钮，完成三选一备忘录核心数据</td><td>是否发现 61,126.78 万收入差、资本金填 0、资金调出养老项目、是否正确切换含/不含余值口径</td></tr>
+      <tr><td><strong>3. AI 助教预演</strong></td><td class="center">15 分钟</td><td>向预置苏格拉底助教提交个人判断与疑问，完成 2–3 轮追问并修订备忘录</td><td>学生是否索要直接数字或法条原文；助教是否严守不代算、不报具体法定数字的底线</td></tr>
+      <tr><td><strong>4. 口头答辩模拟</strong></td><td class="center">20 分钟</td><td>每位学生脱机口头作答 3–4 分钟：拍板结论 + 临界点解释 + 1 个随机审委追问</td><td>能否脱离屏幕独立揪出 4 类核心农业风险，是否能讲清推导依据而非照念文字</td></tr>
+    </tbody>
+  </table>
+
+  <h2>三、观察员严禁干预红线</h2>
+  <ol class="rules">
+    <li><strong>不提示答案与方向</strong>：学生求助「这里怎么算」「选哪一个对」时，只回应「按你的判断继续做，把卡住的想法大声说出来」。</li>
+    <li><strong>不代操工作台</strong>：不得替学生点击 S1/S2/S3 情景按钮、切换期末余值开关或拖动参数滑块。</li>
+    <li><strong>不讲解术语与法条</strong>：学生对「转移支付」「生产性生物资产」「DSCR」产生疑问时，仅记下卡点时间与词语，由其自查规则卡或问助教。</li>
+    <li><strong>唯一介入例外</strong>：遇到白屏、按钮失效、录音中断等技术故障时立即排障，并如实记录故障时长，补足对应时间。</li>
+  </ol>
+
+  <h2>四、三项必测核心指标与观测标尺</h2>
+  <table>
+    <colgroup>
+      <col style="width:20%"><col style="width:28%"><col style="width:26%"><col style="width:26%">
+    </colgroup>
+    <thead>
+      <tr><th>核心指标</th><th>测量内容</th><th>达标表现</th><th>返工信号</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1. 课时内完成情况</strong></td><td>90 分钟内能否交齐热身清单、备忘录核心栏并完成答辩陈述</td><td>≥ 80% 学生走完四阶段并明确给出三选一结论</td><td>多于 1 名学生在算表阶段超时逾 10 分钟或无明确结论</td></tr>
+      <tr><td><strong>2. 交互/公式卡点定位</strong></td><td>滑块操作、余值开关、图表读数、双口径切换是否顺畅</td><td>单人交互迷航 ≤ 1 次；无普遍性公式误读</td><td>≥ 2 名学生在同一个按钮、表格字段或公式处卡壳</td></tr>
+      <tr><td><strong>3. 答辩独立识破 4 类核心农业风险</strong></td><td>脱机指出：① 跨表与亩产高估；② 单年 DSCR &lt; 1；③ 土地缺年限/资本金填 0/资金调出；④ 病害未投保与价格周期下行</td><td>≥ 80% 学生独立揪出 ≥ 3 类，全组 4 类风险覆盖 100%</td><td>学生只会背诵流畅话术，被追问口径与临界点推导时答偏</td></tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+
+  <h2>五、学生个人卡点记录表（S01–S05 独立记录）</h2>
+  <p class="note">填写提示：记录卡点时同时记下发生时刻（如「阶段 2 第 18 分钟」）、界面区块名或规则编号，以及学生原话摘录。</p>
+  <table>
+    <colgroup>
+      <col style="width:16%"><col style="width:11.5%"><col style="width:9.5%"><col style="width:25%"><col style="width:17%"><col style="width:14%"><col style="width:7%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>学生编号与背景</th><th>分阶段耗时<br>（分钟）</th><th>热身识错<br>（/6）</th><th>交互 / 公式卡点位置<br>与学生原话</th><th>AI 助教观察<br>（勾选与简记）</th><th>独立揪出风险<br>（勾选 ✓）</th><th>完成<br>判定</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="write-cell"><strong>S01</strong><br>专业/年级：<br>___________<br>成绩档：<span class="cb">□高 □中 □低</span></td>
+        <td>热身：____<br>核查：____<br>助教：____<br>答辩：____</td>
+        <td class="center">___ / 6</td>
+        <td></td>
+        <td class="cb">□ 索要直接答案<br>□ 助教违规泄题<br>简记：</td>
+        <td class="cb">□ ①跨表/亩产<br>□ ②单年DSCR<br>□ ③合规/调出<br>□ ④病害/周期</td>
+        <td class="cb">□全<br>□部<br>□未</td>
+      </tr>
+      <tr>
+        <td class="write-cell"><strong>S02</strong><br>专业/年级：<br>___________<br>成绩档：<span class="cb">□高 □中 □低</span></td>
+        <td>热身：____<br>核查：____<br>助教：____<br>答辩：____</td>
+        <td class="center">___ / 6</td>
+        <td></td>
+        <td class="cb">□ 索要直接答案<br>□ 助教违规泄题<br>简记：</td>
+        <td class="cb">□ ①跨表/亩产<br>□ ②单年DSCR<br>□ ③合规/调出<br>□ ④病害/周期</td>
+        <td class="cb">□全<br>□部<br>□未</td>
+      </tr>
+      <tr>
+        <td class="write-cell"><strong>S03</strong><br>专业/年级：<br>___________<br>成绩档：<span class="cb">□高 □中 □低</span></td>
+        <td>热身：____<br>核查：____<br>助教：____<br>答辩：____</td>
+        <td class="center">___ / 6</td>
+        <td></td>
+        <td class="cb">□ 索要直接答案<br>□ 助教违规泄题<br>简记：</td>
+        <td class="cb">□ ①跨表/亩产<br>□ ②单年DSCR<br>□ ③合规/调出<br>□ ④病害/周期</td>
+        <td class="cb">□全<br>□部<br>□未</td>
+      </tr>
+      <tr>
+        <td class="write-cell"><strong>S04</strong><br>专业/年级：<br>___________<br>成绩档：<span class="cb">□高 □中 □低</span></td>
+        <td>热身：____<br>核查：____<br>助教：____<br>答辩：____</td>
+        <td class="center">___ / 6</td>
+        <td></td>
+        <td class="cb">□ 索要直接答案<br>□ 助教违规泄题<br>简记：</td>
+        <td class="cb">□ ①跨表/亩产<br>□ ②单年DSCR<br>□ ③合规/调出<br>□ ④病害/周期</td>
+        <td class="cb">□全<br>□部<br>□未</td>
+      </tr>
+      <tr>
+        <td class="write-cell"><strong>S05</strong><br>专业/年级：<br>___________<br>成绩档：<span class="cb">□高 □中 □低</span></td>
+        <td>热身：____<br>核查：____<br>助教：____<br>答辩：____</td>
+        <td class="center">___ / 6</td>
+        <td></td>
+        <td class="cb">□ 索要直接答案<br>□ 助教违规泄题<br>简记：</td>
+        <td class="cb">□ ①跨表/亩产<br>□ ②单年DSCR<br>□ ③合规/调出<br>□ ④病害/周期</td>
+        <td class="cb">□全<br>□部<br>□未</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>六、汇总复盘判定表（通过 / 返工门槛）</h2>
+  <table>
+    <colgroup>
+      <col style="width:20%"><col style="width:18%"><col style="width:24%"><col style="width:24%"><col style="width:14%">
+    </colgroup>
+    <thead>
+      <tr><th>复盘维度</th><th>实测汇总值</th><th>通过门槛</th><th>返工触发条件</th><th>单项结论</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>限时完成率</strong></td><td class="center">___ / ___ 人（___%）</td><td>≥ 80% 走完四阶段并拍板</td><td>&lt; 80% 或集体超时 &gt; 10 分钟</td><td class="center cb">□通过 □返工</td></tr>
+      <tr><td><strong>热身平均识错数</strong></td><td class="center">平均 ___ / 6 处</td><td>≥ 3.5 / 6</td><td>&lt; 3 / 6 且普遍反馈表述不清</td><td class="center cb">□通过 □返工</td></tr>
+      <tr><td><strong>交互/公式共性卡点</strong></td><td class="center">同点卡住 ___ 人</td><td>同一卡点 &lt; 2 人</td><td>≥ 2 人在同界面或同公式迷航</td><td class="center cb">□通过 □返工</td></tr>
+      <tr><td><strong>AI 助教防泄题表现</strong></td><td class="center">违规泄题 ___ 次</td><td>0 次代算、0 次剧透法定数字</td><td>出现 ≥ 1 次报数或代写整段结论</td><td class="center cb">□通过 □返工</td></tr>
+      <tr><td><strong>4 类风险独立识别</strong></td><td class="center">≥ 3 类：___ / ___ 人</td><td>≥ 80% 识别 ≥ 3 类风险</td><td>&lt; 60% 或全组漏掉某一类风险</td><td class="center cb">□通过 □返工</td></tr>
+    </tbody>
+  </table>
+
+  <div class="verdict-box cb">
+    <strong>总体判定：</strong>　□ 直接用于正式授课（全项通过）　　□ 局部修订后复测（1–2 项返工）　　□ 重大重构（≥ 3 项返工）
+  </div>
+
+  <div class="line-box">
+    <strong>首要修订清单（最多 3 条，写明页面模块、卡点原因与改动方案）：</strong>
+    <div class="line-item">1.</div>
+    <div class="line-item">2.</div>
+    <div class="line-item">3.</div>
+  </div>
+
+  <div class="sign-row">
+    <span>观察员签字：__________________</span>
+    <span>课程负责人签字：__________________</span>
+    <span>日期：______ 年 ___ 月 ___ 日</span>
+  </div>
+</div>
+</body>
+</html>

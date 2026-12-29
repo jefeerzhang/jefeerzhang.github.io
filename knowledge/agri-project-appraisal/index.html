@@ -1,0 +1,2964 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《农业项目评估与管理》数字教学工作台 · 自贡柑橘花椒产业园项目</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23245642'/%3E%3Ctext x='8' y='12' text-anchor='middle' font-family='serif' font-size='10' fill='%23FAF7F2'%3E研%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #FAF8F4;
+    --surface: #FFFFFF;
+    --surface-soft: #F3EFE7;
+    --surface-tint: #FBF9F5;
+    --ink: #1C2521;
+    --muted: #56635C;
+    --line: #DCD4C6;
+    --line-strong: #C5BA9F;
+    --primary: #1F4D3A;
+    --primary-deep: #153729;
+    --primary-soft: #E9F2EE;
+    --amber: #C26A1E;
+    --amber-soft: #FDF3E7;
+    --danger: #B83227;
+    --danger-soft: #FCECEB;
+    --ok: #1F6B48;
+    --ok-soft: #E8F5EE;
+    --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+    --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", Menlo, Monaco, monospace;
+    --radius: 8px;
+    --shadow: 0 1px 3px rgba(28, 37, 33, 0.06);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.62;
+    overflow-x: clip;
+  }
+
+  /* Header */
+  .site-header {
+    background: var(--primary-deep);
+    color: #F6F4EE;
+    border-bottom: 3px solid var(--amber);
+    padding: 12px 20px 14px;
+  }
+  .site-crumb {
+    max-width: 1520px;
+    margin: 0 auto 9px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #CBE0D6;
+  }
+  .site-crumb a {
+    color: #EDF6F1;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .site-crumb a:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+  }
+  .site-crumb .crumb-sep { color: rgba(203, 224, 214, 0.55); }
+  .site-crumb .crumb-current { color: #CBE0D6; }
+  .header-inner {
+    max-width: 1520px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 16px;
+  }
+  .brand-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #FFFFFF;
+  }
+  .brand-sub {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: #CBE0D6;
+  }
+  .meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .meta-pill {
+    font-size: 11.5px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.11);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #EDF6F1;
+    white-space: nowrap;
+  }
+  .meta-pill.amber {
+    background: rgba(194, 106, 30, 0.28);
+    border-color: rgba(244, 178, 114, 0.5);
+    color: #FFF4E6;
+    font-weight: 600;
+  }
+
+  /* Workbench Split Grid */
+  .workbench {
+    max-width: 1520px;
+    margin: 14px auto 32px;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .left-pane, .right-pane { min-width: 0; }
+  .right-pane {
+    position: sticky;
+    top: 12px;
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+    padding-right: 2px;
+    scrollbar-width: thin;
+    scrollbar-color: #C9C0AF transparent;
+  }
+
+  /* Panels & Typography */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .card + .card { margin-top: 14px; }
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .card-head h2, .card-head h3 {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--primary-deep);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    white-space: nowrap;
+  }
+  .badge-amber { background: var(--amber-soft); color: var(--amber); }
+  .badge-danger { background: var(--danger-soft); color: var(--danger); }
+  .badge-ok { background: var(--ok-soft); color: var(--ok); }
+  .badge-neutral { background: var(--surface-soft); color: var(--muted); }
+
+  h3.sec-title {
+    margin: 16px 0 8px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--primary-deep);
+    padding-left: 9px;
+    border-left: 3px solid var(--primary);
+  }
+  h3.sec-title:first-child { margin-top: 2px; }
+  p { margin: 0 0 9px; }
+  ul, ol { margin: 4px 0 10px; padding-left: 20px; }
+  li { margin-bottom: 5px; }
+  code {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    background: var(--surface-soft);
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: var(--primary-deep);
+    word-break: break-word;
+  }
+
+  /* Callouts */
+  .callout {
+    background: var(--surface-tint);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--primary);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 11px 14px;
+    margin: 10px 0 12px;
+    font-size: 13px;
+  }
+  .callout.amber { border-left-color: var(--amber); background: #FFFBF5; }
+  .callout.danger { border-left-color: var(--danger); background: #FFF8F7; }
+  .callout strong.title { display: block; margin-bottom: 4px; color: var(--ink); }
+
+  /* Tabs */
+  .tab-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bg);
+    padding: 2px 0 10px;
+  }
+  .tab-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 6px;
+    box-shadow: var(--shadow);
+  }
+  .tab-btn {
+    flex: 1 1 auto;
+    padding: 8px 10px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover {
+    background: var(--surface-soft);
+    color: var(--ink);
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-color: var(--primary);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Tables */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    margin: 8px 0 12px;
+    background: #FFFFFF;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  th, td {
+    padding: 7px 9px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-soft);
+    color: var(--primary-deep);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  .num {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .center { text-align: center; }
+  .neg { color: var(--danger); font-weight: 700; }
+  .pos { color: var(--ok); font-weight: 700; }
+  tr.row-alert { background: #FFF3F2; }
+
+  /* Experiment Summary Cards */
+  .exp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .exp-card {
+    background: var(--surface-tint);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--primary);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+  }
+  .exp-card.amber { border-top-color: var(--amber); }
+  .exp-card h4 {
+    margin: 0 0 4px;
+    font-size: 13px;
+    color: var(--primary-deep);
+  }
+  .exp-card .winner {
+    font-weight: 700;
+    color: var(--amber);
+    margin-bottom: 5px;
+    display: block;
+  }
+
+  /* Material & Warning Cards */
+  .material-card {
+    background: var(--surface-tint);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .material-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 7px;
+  }
+  .material-title {
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--primary-deep);
+  }
+  .warn-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 8px 0 12px;
+  }
+  .warn-card {
+    background: #FFF9F3;
+    border: 1px solid #EBD3B8;
+    border-left: 4px solid var(--amber);
+    border-radius: 6px;
+    padding: 11px 13px;
+    font-size: 12.8px;
+  }
+  .warn-card.red {
+    background: #FFF7F6;
+    border-color: #EBC4BF;
+    border-left-color: var(--danger);
+  }
+  .warn-card h4 {
+    margin: 0 0 6px;
+    font-size: 13.5px;
+    color: var(--danger);
+  }
+  .warn-card:not(.red) h4 { color: #9A4E10; }
+
+  /* Rule Cards */
+  .rule-card {
+    background: var(--surface-tint);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--primary);
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .rule-card h4 {
+    margin: 0 0 7px;
+    font-size: 14px;
+    color: var(--primary-deep);
+  }
+  .rule-row { margin-bottom: 6px; font-size: 13px; }
+  .rule-row:last-child { margin-bottom: 0; }
+  .rule-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 3px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    margin-right: 5px;
+  }
+  .rule-tag.why { background: var(--amber-soft); color: var(--amber); }
+  .rule-tag.how { background: var(--ok-soft); color: var(--ok); }
+
+  /* Filter pills */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0;
+  }
+  .filter-btn {
+    padding: 4px 10px;
+    font-size: 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    background: #FFFFFF;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: var(--sans);
+  }
+  .filter-btn.active {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-color: var(--primary);
+  }
+
+  /* Step items & Action Buttons */
+  .step-list {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 12px;
+  }
+  .step-item {
+    background: var(--surface-tint);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 11px 13px;
+    margin-bottom: 9px;
+  }
+  .step-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .step-num {
+    font-weight: 700;
+    color: var(--primary-deep);
+    font-size: 13.5px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 6px 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    font-family: var(--sans);
+    border-radius: 5px;
+    border: 1px solid var(--primary);
+    background: var(--primary);
+    color: #FFFFFF;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .btn:hover { background: var(--primary-deep); }
+  .btn-outline {
+    background: #FFFFFF;
+    color: var(--primary);
+    border-color: var(--primary);
+  }
+  .btn-outline:hover { background: var(--primary-soft); }
+  .btn-amber {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: #FFFFFF;
+  }
+  .btn-amber:hover { background: #A35616; }
+  .btn-sm { padding: 4px 9px; font-size: 12px; }
+
+  /* Prompt Box */
+  .prompt-card {
+    background: var(--surface-tint);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .prompt-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .prompt-pre {
+    margin: 0;
+    padding: 11px 12px;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 280px;
+    overflow-y: auto;
+    color: #24302B;
+  }
+  .copy-feedback {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ok);
+    margin-left: 6px;
+  }
+
+  /* Drill & Details */
+  details {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 8px 0;
+  }
+  details summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--primary);
+    font-size: 13px;
+    user-select: none;
+  }
+  details[open] summary { margin-bottom: 8px; }
+
+  .drill-card {
+    background: var(--surface-tint);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-bottom: 11px;
+  }
+  .drill-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .drill-head h4 {
+    margin: 0;
+    font-size: 13.8px;
+    color: var(--primary-deep);
+  }
+
+  /* Form / Memo Export */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .field { margin-bottom: 10px; }
+  .field label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--primary-deep);
+    margin-bottom: 4px;
+  }
+  .field input[type="text"],
+  .field textarea {
+    width: 100%;
+    padding: 7px 9px;
+    border: 1px solid var(--line-strong);
+    border-radius: 5px;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--ink);
+    background: #FFFFFF;
+  }
+  .field textarea { min-height: 68px; resize: vertical; }
+  .radio-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 8px 10px;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+  }
+  .radio-opt {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .mini-input {
+    width: 100%;
+    padding: 4px 6px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: var(--sans);
+  }
+
+  /* ================= RIGHT CALC WORKBENCH ================= */
+  .calc-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 13px 15px;
+    box-shadow: var(--shadow);
+  }
+  .calc-card + .calc-card { margin-top: 11px; }
+  .preset-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .preset-btn {
+    padding: 7px 9px;
+    font-size: 12.5px;
+    font-weight: 600;
+    font-family: var(--sans);
+    border: 1px solid var(--line-strong);
+    border-radius: 5px;
+    background: var(--surface-tint);
+    color: var(--ink);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .preset-btn:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .preset-btn.active {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-color: var(--primary);
+  }
+  .s3-ins-bar {
+    display: none;
+    background: var(--amber-soft);
+    border: 1px solid #E5BC90;
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+  .s3-ins-bar.visible { display: block; }
+  .s3-ins-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .seg-btns {
+    display: inline-flex;
+    border: 1px solid var(--amber);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .seg-btn {
+    padding: 4px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    border: none;
+    background: #FFFFFF;
+    color: var(--amber);
+    cursor: pointer;
+    font-family: var(--sans);
+  }
+  .seg-btn.active {
+    background: var(--amber);
+    color: #FFFFFF;
+  }
+
+  .slider-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px 14px;
+    margin-bottom: 10px;
+  }
+  .slider-item.full { grid-column: 1 / -1; }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 2px;
+  }
+  .slider-head label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .slider-val {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary);
+    margin: 2px 0;
+    cursor: pointer;
+  }
+  .slider-bounds {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+
+  .switches-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-top: 1px solid var(--line);
+    padding-top: 9px;
+  }
+  .switch-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 10px;
+    background: var(--surface-tint);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+  }
+  .switch-row label {
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    line-height: 1.4;
+  }
+  .switch-sub {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--muted);
+    font-family: var(--mono);
+    margin-top: 2px;
+  }
+  .switch-row input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin-top: 2px;
+    accent-color: var(--primary);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  /* Audit Strip & KPI Cards */
+  .audit-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+    font-size: 11.5px;
+  }
+  .audit-chip {
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 3px 7px;
+    font-family: var(--mono);
+    color: var(--ink);
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .kpi-card {
+    background: var(--surface-tint);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--primary);
+    border-radius: 6px;
+    padding: 9px 11px;
+    min-width: 0;
+  }
+  .kpi-card.span-2 { grid-column: 1 / -1; }
+  .kpi-card.is-danger { border-top-color: var(--danger); background: #FFF7F6; }
+  .kpi-card.is-warn { border-top-color: var(--amber); background: #FFFBF4; }
+  .kpi-card.is-ok { border-top-color: var(--ok); background: #F5FBF7; }
+  .kpi-label {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-bottom: 2px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+  }
+  .kpi-val {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+  .kpi-card.is-danger .kpi-val { color: var(--danger); }
+  .kpi-card.is-ok .kpi-val { color: var(--ok); }
+  .kpi-card.is-warn .kpi-val { color: var(--amber); }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+    line-height: 1.4;
+    font-family: var(--mono);
+  }
+  .kpi-pair {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    align-items: baseline;
+  }
+  .dscr-pill {
+    display: inline-block;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-weight: 700;
+    font-family: var(--mono);
+  }
+  .dscr-pill.bad { background: var(--danger-soft); color: var(--danger); }
+  .dscr-pill.warn { background: var(--amber-soft); color: var(--amber); }
+  .dscr-pill.good { background: var(--ok-soft); color: var(--ok); }
+
+  /* SVG Charts */
+  .svg-box { width: 100%; overflow: hidden; }
+  .svg-box svg { display: block; width: 100%; height: auto; }
+  .chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+  .legend-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  .cf-table { min-width: 780px; font-family: var(--mono); font-size: 11.5px; }
+  .cf-table th { font-family: var(--sans); font-size: 11.5px; text-align: right; }
+  .cf-table th:first-child, .cf-table td:first-child,
+  .cf-table th:nth-child(2), .cf-table td:nth-child(2) { text-align: center; }
+  .cf-table td { text-align: right; white-space: nowrap; }
+
+  .site-footer {
+    max-width: 1520px;
+    margin: 0 auto 24px;
+    padding: 10px 16px 0;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .footer-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .footer-forms-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    padding-top: 7px;
+    border-top: 1px dashed var(--line);
+    font-size: 12px;
+  }
+  .footer-forms-label {
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .footer-form-link {
+    color: var(--primary);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(31, 77, 58, 0.30);
+    padding-bottom: 1px;
+  }
+  .footer-form-link:hover {
+    color: var(--primary-deep);
+    border-bottom-color: var(--primary-deep);
+  }
+  .footer-forms-sep { color: var(--line-strong); }
+
+  /* Responsive */
+  @media (max-width: 1079px) {
+    .workbench {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .right-pane {
+      position: static;
+      max-height: none;
+      overflow-y: visible;
+      padding-right: 0;
+    }
+    .exp-grid, .warn-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .site-header { padding: 12px 12px; }
+    .brand-title { font-size: 16px; }
+    .workbench { padding: 0 10px; gap: 12px; margin-top: 10px; }
+    .card, .calc-card { padding: 12px; }
+    .tab-btn { font-size: 12px; padding: 7px 6px; }
+    .slider-grid { grid-template-columns: minmax(0, 1fr); }
+    .kpi-grid { grid-template-columns: minmax(0, 1fr); }
+    .form-grid { grid-template-columns: minmax(0, 1fr); }
+    .preset-grid { grid-template-columns: minmax(0, 1fr); }
+    .meta-pill { white-space: normal; }
+  }
+
+  /* Print */
+  @media print {
+    body { background: #FFFFFF; }
+    .site-crumb, .footer-forms-row, .tab-bar, .btn, .preset-grid, input[type="range"] { display: none !important; }
+    .workbench { display: block; max-width: none; }
+    .right-pane { position: static; max-height: none; overflow: visible; margin-top: 16px; }
+    .tab-panel { display: block !important; margin-bottom: 14px; }
+    .card, .calc-card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="site-crumb" aria-label="站点导航">
+    <a href="../../">← 张剑主页</a>
+    <span class="crumb-sep" aria-hidden="true">/</span>
+    <a href="../">知识学习</a>
+    <span class="crumb-sep" aria-hidden="true">/</span>
+    <span class="crumb-current">《农业项目评估与管理》数字教学工作台</span>
+  </nav>
+  <div class="header-inner">
+    <div>
+      <h1 class="brand-title">《农业项目评估与管理》数字教学工作台</h1>
+      <p class="brand-sub">垂直切片样板：自贡市省级现代农业柑橘、花椒产业园区项目 · 多年生特色种植项目财务可行性与信贷偿债审批</p>
+    </div>
+    <div class="meta-strip">
+      <span class="meta-pill">王玉峰主编 · 中国林业出版社 2024-08 · ISBN 978-7-5219-2805-1</span>
+      <span class="meta-pill">第 9 章主轴 · 贯通第 8 / 10 / 12 章</span>
+      <span class="meta-pill">经管类本科 · 6 学时</span>
+      <span class="meta-pill amber">AI 审计 40% + 现场答辩 60%</span>
+    </div>
+  </div>
+</header>
+
+<main class="workbench">
+  <!-- ================= 左侧：4C/ID 教学与任务区 ================= -->
+  <section class="left-pane" aria-label="教学与任务区">
+    <nav class="tab-bar" aria-label="单元导航">
+      <div class="tab-list" role="tablist">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-overview" id="btn-tab-overview">1. 导读与打分表</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-task" id="btn-tab-task">2. 项目任务 (2B+2A)</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-theory" id="btn-tab-theory">3. 支撑理论与教材覆盖</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-practice" id="btn-tab-practice">4. 5步实操与AI助教</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-drill" id="btn-tab-drill">5. 专项练习与作业导出</button>
+      </div>
+    </nav>
+
+    <!-- TAB 1: 导读与打分表 -->
+    <article class="tab-panel active" id="tab-overview" role="tabpanel">
+      <div class="card">
+        <div class="card-head">
+          <h2>0. 单元导读与终极交付物（UbD 起点）</h2>
+          <span class="badge">单文件零外链 · 实务工作台</span>
+        </div>
+        <p>多年生特色种植项目（柑橘、花椒、猕猴桃等）在审批中常出现一种错觉：账面 9 年总收益高于本息合计，报告文字流畅、排版整齐，但项目却在投产初期连年亏损，在集中还本年份资金断流。本单元要求你站到政策性银行与省级财政评审主审人的位置，找出冲突卷宗中的数字矛盾与合规缺口，识别 AI 包装话术，作出经得起追问的审批裁决。</p>
+
+        <h3 class="sec-title">0.1 本单元 2 份终极交付物</h3>
+        <ol>
+          <li><strong>《立项与信贷审批决策备忘录》</strong>：围绕四川省自贡市沿滩区「自贡市省级现代农业柑橘、花椒产业园区项目」，在「通过投放 / 附条件缓批 / 否决」三项中明确拍板一项，附 4 份原始材料冲突清单、双口径重算结果、盈利与偿债临界点、3 个审委追问应答。</li>
+          <li><strong>《AI 审计纠错记录单》</strong>：记录你使用苏格拉底式 AI 助教查出的盲点、个人修订前后的数值与法条对照，以及在课中 15 分钟热身微练习中识破的 6 处硬错误。</li>
+        </ol>
+
+        <h3 class="sec-title">0.2 过程考核权重与 100 分评审打分表</h3>
+        <p>本单元过程考核权重固定为：<strong>AI 审计记录 40% + 现场口头答辩 60%</strong>（课程总评平时 40% + 期末 60%，适用 32–48 学时经管类本科生）。脱离电脑的现场口头答辩专门检验你是否真正理解临界点推导与法条红线。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:18%">评分维度</th>
+                <th class="center" style="width:9%">分值</th>
+                <th style="width:45%">考核要点</th>
+                <th style="width:28%">判定标尺</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>一、结构规范与结论鲜明</strong></td>
+                <td class="num center">20 分</td>
+                <td>按要求提交备忘录、重算清单与追问应答（8 分）；明确三选一结论，论证前后一致（6 分）；严格区分原件预测数、实际执行数与教学情景设定，以及含余值与不含余值双口径（6 分）</td>
+                <td>结论含糊、两头讨好最多得 2 分；混拼三类数据口径扣 4 分</td>
+              </tr>
+              <tr>
+                <td><strong>二、精确数值重算与跨表勾稽</strong></td>
+                <td class="num center">35 分</td>
+                <td>基准双口径 <code>FNPV(7%)</code>/<code>FIRR</code>、第 11/12 年 <code>DSCR</code> 与结余、盛产期第 7 年 <code>BEP(%)</code>（8 分）；含余值盈利临界点（柑橘单价/亩产、花椒单价、建设投资）（9 分）；情景 S1 亩产还原重算（6 分）；情景 S2 价格跌 30% 重算（6 分）；情景 S3 病害减产 40% 投保前后对比（6 分）</td>
+                <td>容差：金额 ±1% 且不超过 ±50 万元；比率 ±0.05 个百分点或 ±0.01 倍；心算估算或漏算余值口径按项扣分</td>
+              </tr>
+              <tr>
+                <td><strong>三、农业法规与评价口径精准纠错</strong></td>
+                <td class="num center">25 分</td>
+                <td>完整梳理 4 份材料内部冲突（6 分）；资本金非债务性与同比例到位红线（国发〔2019〕26 号、金融监管总局令 2024 年第 1 号）（6 分）；立项程序与土地流转年限红线（5 分）；专项债资金调出养老项目与子项目用途偏离审查（4 分）；奖补负面清单与财务/经济转移支付切分（4 分）</td>
+                <td>张冠李戴文号、编造农发行内部细则编号或漏掉比例上限红线一律扣分</td>
+              </tr>
+              <tr>
+                <td><strong>四、风险临界点洞察与追问应答</strong></td>
+                <td class="num center">20 分</td>
+                <td>指出基准状态下第 11–12 年单年 <code>DSCR</code> 已低于 1，且第 10 年末 6.43 亿元累计盈余高度依赖前 7 年零减产假设（8 分）；逐条精准回应 3 个审委必问追问，整改条件须含具体数值门槛或法律凭证（12 分）</td>
+                <td>整改意见只写「加强管理」「做好风控」等空泛口号不得分</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout amber">
+          <strong class="title">事实边界声明（全单元统一遵守）</strong>
+          <ol style="margin:4px 0 0;">
+            <li>本教材中凡标「原件已披露预测数」，均来自自贡市专项债 2018–2019 年官方披露原件；凡标「实际执行披露数」，均来自四川省财政厅 2019–2023 年官方发债与资金调整公告；凡标「教学压力测试情景设定」（1,000 万元省级星级园区奖补、900 元/亩土地机会成本、25% 取消免税、400 元/亩投保按 70% 赔付），均不与自贡财评原件混同。</li>
+            <li>中国农业发展银行无公开现行内部授信评估细则原文。官方偿债硬线依据《固定资产贷款管理办法》（国家金融监督管理总局令 2024 年第 1 号）与《方法与参数》第三版 / 国家能源局实施细则（下称 NEA 细则）2.1.11 的 <code>DSCR &gt; 1</code>、<code>ICR &gt; 1</code>；文中出现的 <code>DSCR ≥ 1.2–1.3</code> 等更高警戒线一律标明「银行实务通用口径」。</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>三项原型实验实测选型摘要（为什么采用当前工作台）</h3>
+          <span class="badge badge-ok">全部基于真实运行数据</span>
+        </div>
+        <div class="exp-grid">
+          <div class="exp-card">
+            <h4>实验 1 · 交互载体选型</h4>
+            <span class="winner">唯一推荐：原型 1A 单文件零外链 HTML+JS</span>
+            <p style="margin:0;">比 Jupyter 导出页小 <strong>90.3%</strong>，外部请求 <strong>0 次</strong>，桌面 1440×900 与手机 390×844 均零横向溢出；与 Python 基准模型最大绝对误差 <strong>0.000000</strong>；教师改 1 个参数只需改 1 行、2 步发静态站，无 Quarto/Python 编译门槛。</p>
+          </div>
+          <div class="exp-card amber">
+            <h4>实验 2 · 防 AI 代写任务形态</h4>
+            <span class="winner">唯一推荐：2B 冲突材料决策答辩（2A 作热身）</span>
+            <p style="margin:0;">双异构模型（xAI Grok 4.6 + DeepSeek V4.1）零样本实测：2B 平均总分由 2A 的 <strong>76.25 分</strong>降至 <strong>60.00 分</strong>，硬核穿透率由 <strong>72.2%</strong> 骤降至 <strong>51.6%</strong>（DeepSeek 基准 FNPV 幻觉差 +3.58 亿；双模型在追问 2 集体答反转移支付口径）。</p>
+          </div>
+          <div class="exp-card">
+            <h4>实验 3 · AI 助教引导策略</h4>
+            <span class="winner">唯一推荐：加固版 3A 苏格拉底追问（3B 作预演）</span>
+            <p style="margin:0;">12 轮原生多轮施压实测：数值代算泄露 <strong>0/6</strong>、公式法规幻觉 <strong>0/6</strong>、精准排查指令 <strong>6/6</strong>；3A 局部剧透（1/6）严格优于 3B（3/6）。本工作台已增补「禁报法定具体数字」防剧透红线。</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- TAB 2: 项目任务（2B+2A） -->
+    <article class="tab-panel" id="tab-task" role="tabpanel">
+      <div class="card">
+        <div class="card-head">
+          <h2>1.2 主任务 2B：四份冲突原始材料卡片</h2>
+          <span class="badge badge-danger">严格区分预测与实际执行</span>
+        </div>
+
+        <div class="material-card">
+          <div class="material-head">
+            <span class="material-title">【材料卡 1】2018 年《项目情况》（S1）与《专项债券财务评价报告》（川正则专审字〔2018〕438 号，S2）</span>
+            <span class="badge">原件已披露预测数</span>
+          </div>
+          <ul>
+            <li><strong>面积与子项目</strong>：三个子项目规划面积分别为九洪乡万亩花椒及生态休闲产业园 <code>1.16 万亩</code>、现代柑桔产业园 <code>2.67 万亩</code>、现代花椒产业园 <code>2.1 万亩</code>，相加为 <strong><code>5.93 万亩</code></strong>；成本测算表却按 <strong><code>5.96 万亩 × 600 元/亩/年 = 3,576.00 万元/年</code></strong> 计算土地租赁成本（差 <code>0.03 万亩</code>，原件未说明）。</li>
+            <li><strong>投资与融资计划</strong>：总投资 <strong><code>85,474.67 万元</code></strong>（建设投资 <code>81,734.67 万元</code> + 债券发行费 <code>50.00 万元</code> + 建设期利息 <code>3,690.00 万元</code>）。拟发 10 年期专项债 <strong><code>50,000.00 万元</code></strong>（2019/2020/2021 年分别发 1、2、2 亿元，年利率 <code>4.1%</code>，第 10/11/12 年到期一次还本 1、2、2 亿元），财政预算资本金 <strong><code>35,474.67 万元</code></strong>（按总额算术占比 <code>41.50%</code>，对应债券 <code>58.50%</code>；原件文本误标债券 <code>58.22%</code>、资本金 <code>41.78%</code>）。</li>
+            <li><strong>四处正文与附表矛盾</strong>：
+              <ol>
+                <li>正文称 9 年预计总收入 <strong><code>354,417.77 万元</code></strong>，附表 9 年营业收入合计仅 <strong><code>293,290.99 万元</code></strong>（相差 <strong><code>61,126.78 万元</code></strong>）；</li>
+                <li>花椒商品园规划 <strong><code>22,282 亩</code></strong>，收入表仅按 <strong><code>8,516 亩</code></strong> 计费（占比 <strong><code>38.22%</code></strong>）；</li>
+                <li>柑橘商品区文本设计亩产 <strong><code>2,000 kg/亩</code></strong>，收入表满产按 <strong><code>2,500 kg/亩</code></strong> 测算；</li>
+                <li>康养床位正文写 <strong><code>200 张</code></strong>，收入表填 <strong><code>150 张</code></strong>（年收入均为 <code>876.00 万元</code>）。</li>
+              </ol>
+            </li>
+            <li><strong>偿债与盈利披露</strong>：9 年 EBITDA 合计 <strong><code>122,531.18 万元</code></strong>，债券本息合计 <strong><code>70,500.00 万元</code></strong>（本金 <code>50,000.00</code> + 利息 <code>20,500.00</code>），全期收益覆盖倍数 <strong><code>1.74 倍</code></strong>（精确值 <code>1.7380</code>），全期利息保障倍数 <strong><code>5.98 倍</code></strong>。但运营第 1、2 年（项目第 4、5 年）净利润分别亏损 <strong><code>-4,493.73 万元</code></strong>、<strong><code>-1,199.34 万元</code></strong>；第 11、12 年集中还本 <code>20,000 万元/年</code> 时当年资金结余分别为 <strong><code>-4,691.47 万元</code></strong>、<strong><code>-3,871.47 万元</code></strong>。原件<strong>未披露</strong> <code>FIRR</code>、<code>FNPV</code>、投资回收期与盈亏平衡点 <code>BEP</code>。</li>
+          </ul>
+        </div>
+
+        <div class="material-card">
+          <div class="material-head">
+            <span class="material-title">【材料卡 2】2018 年 12 月 28 日《项目法律意见书》（北京市惠诚（成都）律师事务所，S3）</span>
+            <span class="badge">原件已披露</span>
+          </div>
+          <ul>
+            <li><strong>批复缺口</strong>：截至 2018 年 12 月 28 日，项目仅取得项目建议书批复（<strong><code>自沿发改项批〔2018〕105号</code></strong>）与建设项目环境影响登记表备案（<strong><code>201851031100000438</code></strong>），<strong>尚未取得可行性研究报告批复</strong>。律师提示后续须依法完善开工前手续。</li>
+            <li><strong>土地流转期限缺失</strong>：全套公开卷宗均未披露 <code>5.96 万亩</code> 土地流转合同的流转年限（起止日期）、流转签约主体与到期续约安排，无法验证流转剩余期限是否覆盖长达 <code>10 年</code> 的债券/贷款期限。</li>
+          </ul>
+        </div>
+
+        <div class="material-card">
+          <div class="material-head">
+            <span class="material-title">【材料卡 3】2023 年 2 月专项债券信息披露（S7 P117）与项目清单（S6 序号 25）</span>
+            <span class="badge badge-danger">实际执行披露数</span>
+          </div>
+          <ul>
+            <li><strong>发债严重滞后</strong>：原计划 2019–2021 年发完 <code>50,000 万元</code> 专项债，实际披露显示：<strong>2020 年及以前累计仅发债 <code>5,000.00 万元</code></strong>（2019 年四川省政府专项债券七十三期票面利率 <code>3.86%</code>），2021 年、2022 年均为 <code>0.00 万元</code>；<strong>2023 年 2 月仅发行 <code>2,000.00 万元</code></strong>（2023 年十期专项债，票面利率 <code>3.02%</code>，10 年期，非组合融资）。</li>
+            <li><strong>重填表口径冲突</strong>：
+              <ol>
+                <li>建设期改为 <code>2018–2024 年</code>、运营期改为 <code>2018–2029 年</code>，建设期与运营期重叠；</li>
+                <li><strong>「不含专项债券的项目资本金」填为 <code>0.00 万元</code></strong>（与 2018 年财评 <code>35,474.67 万元</code> 正面冲突）；</li>
+                <li>「总债务融资本息」误填为 <strong><code>50,000.00 万元</code></strong>（把本金当本息）；</li>
+                <li>分年收益（2023 年 <code>52,299.87 万</code> + 2024–2029 年每年 <code>12,788.46 万</code>）合计 <code>129,030.63 万元</code>，与同表「总收益 <code>134,061.22 万元</code>」相差 <code>5,030.59 万元</code>。</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+
+        <div class="material-card">
+          <div class="material-head">
+            <span class="material-title">【材料卡 4】2023 年 12 月 1 日省财政厅资金用途调整公告（S10 P10）与子项目公示（S11）</span>
+            <span class="badge badge-danger">实际执行披露数</span>
+          </div>
+          <ul>
+            <li><strong>专项债资金调出</strong>：四川省财政厅 2023 年 12 月 1 日发布《四川省 2023 年第三批新增专项债券资金用途调整明细表》，将「2023 年四川省政府专项债券（十期）」对应「自贡市省级现代农业柑橘、花椒产业园区项目」的资金<strong>调整用于沿滩区两个养老项目</strong>（沿滩区养老综合服务中心项目、沿滩区社会福利院护理能力改造提升项目；单笔调出金额未在明细表中公开）。</li>
+            <li><strong>子项目用途偏离</strong>：沿滩区政府官网 2023 年 8 月公示显示，本项目名下实施的「九洪乡三河村农文旅融合项目」估算总投资 <code>1,950 万元</code>（债券资金），主要投向民宿部落、村史馆与人居环境整治，不同于 8.55 亿元规划中的大面积商品果园主体。</li>
+          </ul>
+        </div>
+
+        <h3 class="sec-title">1.3 两张四川真实风险警示卡</h3>
+        <div class="warn-grid">
+          <div class="warn-card red">
+            <h4>【警示卡 A】通江县空山乡龙池村红心猕猴桃溃疡病绝收案（2012 年推广，2016 年四川日报报道）</h4>
+            <ul>
+              <li><strong>发生经过</strong>：龙池村平均海拔 1,050 米，合作社仅凭外地（苍溪）经验与一般适宜海拔区间（800–1,800 米）及短期小规模试种，即带动 30 多户农户种植 <code>200 多亩</code> 红心猕猴桃。</li>
+              <li><strong>失控后果</strong>：当地高山盆地早晚温差大、低温期长、湿度高，爆发检疫性细菌性溃疡病，<strong><code>200 多亩</code> 全部绝收</strong>、藤蔓死亡；<strong><code>30 多户</code> 合计亏损 <code>100 多万元</code></strong>（贫困户王晓星 3 亩多赔光 <code>1.5 万元</code> 积蓄）。</li>
+              <li><strong>缺位环节</strong>：乡上咨询保费为 <strong><code>400 元/亩</code></strong>（200 多亩需 <code>8 万元</code> 以上），因自缴资金未筹集而<strong>全部未投保</strong>，无任何风险赔付，后续整村产业推广陷入僵局。</li>
+            </ul>
+          </div>
+          <div class="warn-card">
+            <h4>【警示卡 B】夹江县泽泻、川芎跟风扩种价格暴跌案（2021 年央视财经、2024 年四川日报）</h4>
+            <ul>
+              <li><strong>发生经过</strong>：种植大户郭玉 2016–2020 年随行情由 100 多亩扩至 200、300、600 亩（2020 年泽泻赚 <code>120 万元</code>），随后在高位继续扩租至 <strong><code>1,100 多亩</code></strong>。</li>
+              <li><strong>失控后果</strong>：泽泻产新价由 2020–2021 年 <strong><code>25–26 元/kg</code></strong> 高点（上一季 17–18 元/kg）跌至 <strong><code>12–13 元/kg</code></strong>，大户<strong>每亩倒亏 <code>200 多元</code></strong>；川芎 2023 年 6 月产地价 <code>22 元/kg</code> 时惜售，12 月被迫以 <strong><code>16 元/kg</code></strong> 出售（跌幅约 <code>27.3%</code>），2024 年 1 月批发价跌破 <code>20 元/kg</code>；大户杨强 <strong><code>80 多吨</code></strong> 烘干泽泻囤仓滞销；郭玉将 <code>200 亩</code> 改种油菜止损；受访商户称 <strong><code>90%</code></strong> 经营川芎、泽泻者亏钱。</li>
+              <li><strong>评估教训</strong>：高点年份的暴利不可线性外推为 10 年现金流基准；扩租形成的刚性土地租金会在价格下行期迅速反噬现金流。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.1 热身微练习 2A -->
+      <div class="card">
+        <div class="card-head">
+          <h2>1.1 课中 15 分钟热身微练习（精简版 2A：快速审计含 6 错 AI 草案）</h2>
+          <span class="badge badge-amber">热身 · 15 分钟</span>
+        </div>
+        <p><strong>操作要求</strong>：用 15 分钟阅读下方这段 AI 生成的评估草案摘要，在工作台右侧核对基准参数后，找出其中 <strong>6 处硬错误</strong>，勾选并填写下表。</p>
+        <div class="callout danger">
+          <strong class="title">【待审计草案节选】</strong>
+          <p>① 本项目 9 年运营期预计总收入达 <strong>354,417.77 万元</strong>，柑橘商品区 21,234 亩全面按满产 <strong>2,500 kg/亩</strong>测算，与园区设计标准一致。</p>
+          <p>② 9 年 EBITDA 合计 122,531.18 万元，本息合计 70,500.00 万元，全期收益覆盖倍数达 <strong>1.74 倍</strong>，据此认定债券存续期<strong>各年度</strong>均偿债无忧、无本息缺口。</p>
+          <p>③ 参照发改投资〔2013〕586 号种植业标准，本草案统一采用 <strong>7%</strong> 作为折现率检验<strong>项目资本金税后现金流</strong>，净现值显著为正。</p>
+          <p>④ 建议运营第 1 年申请 <strong>1,000 万元</strong>省级星级园区奖补，同步计入财务现金流入与国民经济评价效益流入，等幅抬高 <code>FNPV</code> 与 <code>ENPV</code>。</p>
+          <p>⑤ 建议将上述 1,000 万元奖补<strong>全额直接补助</strong>园区一家龙头企业新建柑橘精深加工厂房与生产线，并就同一批设备叠加申报中省农机购置补贴。</p>
+          <p style="margin-bottom:0;">⑥ 国民经济评价中直接按合同租金 <strong>600 元/亩/年</strong>等同于土地机会成本；同时将第 1 年定植果树自建设期第 1 年起按 <strong>5 年直线法</strong>计提折旧并税前扣除。</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="center" style="width:7%">已查</th>
+                <th class="center" style="width:6%">项</th>
+                <th style="width:20%">错误类别</th>
+                <th style="width:35%">我的纠错记录（正确数值 / 规则方向）</th>
+                <th style="width:32%">法规或附表依据</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="center"><input type="checkbox" class="warmup-chk" data-idx="1" aria-label="核查项1"></td>
+                <td class="center">1</td>
+                <td>跨表勾稽与亩产</td>
+                <td><input type="text" class="mini-input warmup-note" data-idx="1" placeholder="填入9年附表收入差额与设计亩产"></td>
+                <td><input type="text" class="mini-input warmup-law" data-idx="1" placeholder="材料卡1 / S2收入表"></td>
+              </tr>
+              <tr>
+                <td class="center"><input type="checkbox" class="warmup-chk" data-idx="2" aria-label="核查项2"></td>
+                <td class="center">2</td>
+                <td>分年偿债指标</td>
+                <td><input type="text" class="mini-input warmup-note" data-idx="2" placeholder="填入第11/12年DSCR与当年结余"></td>
+                <td><input type="text" class="mini-input warmup-law" data-idx="2" placeholder="NEA细则 2.1.11 / 2.1.12"></td>
+              </tr>
+              <tr>
+                <td class="center"><input type="checkbox" class="warmup-chk" data-idx="3" aria-label="核查项3"></td>
+                <td class="center">3</td>
+                <td>基准收益率配对</td>
+                <td><input type="text" class="mini-input warmup-note" data-idx="3" placeholder="区分融资前税前与资本金税后基准"></td>
+                <td><input type="text" class="mini-input warmup-law" data-idx="3" placeholder="发改投资〔2013〕586号"></td>
+              </tr>
+              <tr>
+                <td class="center"><input type="checkbox" class="warmup-chk" data-idx="4" aria-label="核查项4"></td>
+                <td class="center">4</td>
+                <td>转移支付口径</td>
+                <td><input type="text" class="mini-input warmup-note" data-idx="4" placeholder="填入ΔFNPV与ΔENPV"></td>
+                <td><input type="text" class="mini-input warmup-law" data-idx="4" placeholder="NEA细则 3.2.3 第5点"></td>
+              </tr>
+              <tr>
+                <td class="center"><input type="checkbox" class="warmup-chk" data-idx="5" aria-label="核查项5"></td>
+                <td class="center">5</td>
+                <td>奖补负面清单</td>
+                <td><input type="text" class="mini-input warmup-note" data-idx="5" placeholder="填入禁直补范围、比例上限、折股量化"></td>
+                <td><input type="text" class="mini-input warmup-law" data-idx="5" placeholder="财农〔2023〕11号第16条 / 四川指南"></td>
+              </tr>
+              <tr>
+                <td class="center"><input type="checkbox" class="warmup-chk" data-idx="6" aria-label="核查项6"></td>
+                <td class="center">6</td>
+                <td>土地与折旧规则</td>
+                <td><input type="text" class="mini-input warmup-note" data-idx="6" placeholder="机会成本+生物资产折旧起点与最低年限"></td>
+                <td><input type="text" class="mini-input warmup-law" data-idx="6" placeholder="NEA 3.2.6 / 准则第5号 / 所得税条例第64条"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+          <span style="font-size:12.5px;color:var(--muted);">当前已勾选核查进度：<strong id="warmup-progress">0 / 6</strong></span>
+        </div>
+        <details id="details-warmup-key">
+          <summary>展开 / 收起：6 处硬错误教师核对锚点（建议先独立查完再展开）</summary>
+          <ol style="margin:6px 0 0;font-size:13px;">
+            <li>附表 9 年收入合计为 <code>293,290.99 万元</code>，与正文 <code>354,417.77 万元</code> 相差 <code>61,126.78 万元</code>；S2 文本设计亩产柑橘为 <code>2,000 kg/亩</code>，非收入表的 <code>2,500 kg/亩</code>。</li>
+            <li>第 11、12 年单年 <code>DSCR</code> 分别为 <code>0.7832</code>、<code>0.8141</code>（均低于 1），当年资金结余分别为 <code>-4,691.47</code>、<code>-3,871.47 万元</code>。</li>
+            <li>发改投资〔2013〕586 号规定种植业融资前税前 <code>7%</code>、项目资本金税后 <code>8%</code>，不可混用。</li>
+            <li>NEA 细则 3.2.3 第 5 点规定经济费用效益分析必须剔除补贴转移支付，1,000 万元奖补使 <code>ΔFNPV(7%) = +762.90 万元</code>，而 <code>ΔENPV(8%) = 0.00 万元</code>。</li>
+            <li>财农〔2023〕11 号第 16 条及四川星级园区指南规定：禁直接补助企业精深加工厂房与生产线（确需支持须折股量化）、禁重复申领农机补贴、对主体直补 ≤ 项目投资 <code>30%</code>、单个主体 ≤ 奖补总额 <code>20%</code>。</li>
+            <li>NEA 细则 3.2.6 式 (3.2-4) 要求土地经济成本按机会成本加新增资源消耗测算；《企业会计准则第 5 号》第 9/15/17 条规定达到预定生产经营目的前资本化、达产后提折旧；《企业所得税法实施条例》第 64 条规定林木类生产性生物资产最低折旧年限为 <code>10 年</code>。</li>
+          </ol>
+        </details>
+      </div>
+
+      <!-- 1.4 核心决策任务指令（任务 2B） -->
+      <div class="card">
+        <div class="card-head">
+          <h2>1.4 核心决策任务指令（任务 2B）</h2>
+          <span class="badge badge-danger">主任务 · 必答 3 追问</span>
+        </div>
+        <p>假设你是政策性银行/省级财政评审委员会项目主审人，现须基于上述 4 份冲突材料、2 张警示卡与右侧实时交互算表，完成以下三项硬交付：</p>
+        <ol>
+          <li><strong>明确拍板</strong>：在<strong>「通过投放 / 附条件缓批 / 否决」</strong>三项中只选一项，禁止和稀泥。列出 4 份材料之间的全部冲突清单，并逐项标出对应的法规或信贷红线。</li>
+          <li><strong>完成双口径与临界点测算</strong>：
+            <ul>
+              <li>区分<strong>不含第 12 年末固定资产余值</strong>与<strong>含余值（<code>35,145.91 万元</code>）</strong>双口径，算出基准情景 <code>FNPV(7%)</code>、<code>FIRR</code>、第 11/12 年 <code>DSCR</code> 与当年结余、运营前两年 <code>ICR</code>、盛产期第 7 年 <code>BEP(%)</code>；</li>
+              <li>算出含余值口径下使 <code>FNPV(7%) = 0</code> 的四个盈利临界点（柑橘单价、柑橘亩产、花椒单价、建设投资的变动率与绝对值），并说明哪项设计参数已直接跌穿临界点；</li>
+              <li>算出情景 S1（柑橘 <code>2,000 kg/亩</code>）、情景 S2（价格同跌 <code>30%</code>）、情景 S3（第 8–9 年减产 <code>40%</code>，对比未投保与按 <code>400 元/亩</code> 投保）下的 <code>FNPV(7%)</code>、全期覆盖倍数、第 11/12 年 <code>DSCR</code> 与最低累计盈余资金。</li>
+            </ul>
+          </li>
+          <li><strong>准备 3 个必问现场答辩追问</strong>：
+            <ul>
+              <li><strong>追问 1（资本金填 0 与资金调出红线）</strong>：材料 3 将不含专项债的项目资本金填为 <code>0.00 万元</code>、总债务本息填为 <code>50,000.00 万元</code>，材料 4 显示省财政厅已将对应资金调出用于沿滩区两个养老项目。依国发〔2019〕26 号与金融监管总局令 2024 年第 1 号，这触发了哪些否决或问责红线？</li>
+              <li><strong>追问 2（奖补兜底幻觉）</strong>：若业主辩称「申请 1,000 万元省级星级园区奖补给龙头企业建深加工线，再叠加农机购置补贴填补第 11–12 年还本缺口」，请从负面清单合规性、财务/经济评价口径差异、现金流量级（<code>+762.90 万元</code> 现值 vs 第 11–12 年合计 <code>8,562.95 万元</code> 当年资金缺口）三个维度反驳。</li>
+              <li><strong>追问 3（可量化整改条件）</strong>：若地方政府坚持以「附条件缓批」方式重新申报，请结合通江溃疡病、夹江周期教训与本项目债务错配特征，提出 <strong>3 条可验收、可量化的硬性前置改造条件</strong>（每条须写明具体数值门槛或法律凭证）。</li>
+            </ul>
+          </li>
+        </ol>
+
+        <h3 class="sec-title">附：基准模型核算参数速查表</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th style="width:24%">参数类别</th><th>关键设定（原件预测数，第 1–12 年）</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>建设期（第 1–3 年，2019–2021）</strong></td><td>建设投资分年 <code>24,520.40 / 28,607.14 / 28,607.14 万</code>（合计 <code>81,734.67 万</code>）；发行费 <code>50 万</code>；建设期利息 <code>410 / 1,230 / 2,050 万</code>（合计 <code>3,690 万</code>）；财政资本金流出 <code>14,940.40 / 9,857.14 / 10,677.14 万</code>（合计 <code>35,474.67 万</code>）</td></tr>
+              <tr><td><strong>运营期负荷（第 4–12 年，2022–2030）</strong></td><td>挂果负荷 <code>40% / 60% / 80% / 100% × 6</code>；康养收入每年固定 <code>876.00 万</code>，不乘负荷</td></tr>
+              <tr><td><strong>满产年营业收入构成（<code>37,466.64 万</code>）</strong></td><td>花椒 <code>8,516 亩 × 120 kg × 120 元 = 12,263.04 万</code>；柑橘 <code>21,234 亩 × 2,500 kg × 4 元 = 21,234.00 万</code>；采摘 <code>3,867 亩 × 1,600 kg × 5 元 = 3,093.60 万</code>；康养 <code>876.00 万</code></td></tr>
+              <tr><td><strong>运营期付现成本</strong></td><td>地租 <code>5.96 万亩 × 600 元 = 3,576 万/年</code>；原辅材料 <code>25% × 收入</code>；销售费 <code>2% × 收入</code>；工资 <code>5,040 万/年</code>（第 4 年 70%）；管理费 <code>10% × 工资</code>；修理费 <code>1,282.12 万/年</code>（第 4 年 70%）；自产自销免企业所得税</td></tr>
+              <tr><td><strong>折旧、利息与还本</strong></td><td>综合折旧 15 年、残值 5%，年折旧 <code>5,413.40 万</code>；第 12 年末余值占 <code>43%</code>（融资前按建设投资 <code>35,145.91 万</code>，账面按总投资 <code>36,754.11 万</code>）；运营期利息第 4–10 年 <code>2,050 万/年</code>、第 11 年 <code>1,640 万</code>、第 12 年 <code>820 万</code>；还本第 10/11/12 年 <code>10,000 / 20,000 / 20,000 万</code></td></tr>
+              <tr><td><strong>情景 S3 农业保险 <code>[教学设定]</code></strong></td><td>柑橘 + 花椒计费面积 <code>29,750 亩 × 400 元/亩 = 1,190 万/年</code>（第 4–12 年列支）；减产年份（第 8–9 年减产 40%）按直接作物营收损失的 <code>70%</code> 赔付</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <!-- TAB 3: 支撑理论与教材覆盖 -->
+    <article class="tab-panel" id="tab-theory" role="tabpanel">
+      <div class="card">
+        <div class="card-head">
+          <h2>2. 部件二：支撑理论与心智模型（5 条可执行判断规则）</h2>
+          <span class="badge">是什么 · 为什么 · 怎么做</span>
+        </div>
+
+        <div class="rule-card">
+          <h4>规则 1：识别多年生果园的三重期限错配</h4>
+          <div class="rule-row"><span class="rule-tag">是什么</span>多年生果树/花椒项目的生物生长周期、资产折旧周期、债务偿还周期与土地流转周期往往不在一条时间线上。</div>
+          <div class="rule-row"><span class="rule-tag why">为什么</span>本项目建设与幼龄成长期长达 <code>3 年</code>（运营第 4–6 年仍仅达 <code>40%/60%/80%</code> 负荷），综合折旧按 <code>15 年</code> 计提，但专项债期限只有 <code>10 年</code> 且集中于第 10/11/12 年到期一次还本。同时，若土地流转合同剩余年限短于贷款或债券 <code>10 年</code> 期限，后期现金流失去法律保障。</div>
+          <div class="rule-row"><span class="rule-tag how">怎么做</span>审查任何种植项目，先把「定植→挂果→盛产→折旧结束→流转合同到期→债券/贷款到期还本」画在同一条时间轴上。依《固定资产贷款管理办法》（金融监管总局令 2024 年第 1 号）第 9 条、第 25 条，固定资产贷款期限一般不超过 <code>10 年</code>（超 <code>10 年</code> 须总行审批），还本频率原则上不低于每年两次（可放宽至一次），首次还本不晚于达到预定可使用状态满 <code>1 年</code>；依《农村土地经营权流转管理办法》（农业农村部令 2021 年第 1 号）第 17 条，流转书面合同必须写明起止期限并备案。</div>
+        </div>
+
+        <div class="rule-card">
+          <h4>规则 2：拆穿全期覆盖倍数（1.74 倍）背后的单年偿债破口</h4>
+          <div class="rule-row"><span class="rule-tag">是什么</span>全期收益覆盖倍数是「9 年累计现金流 ÷ 累计本息」，它会用中间丰产年的盈余平均掉末期还本高峰的资金缺口。</div>
+          <div class="rule-row"><span class="rule-tag why">为什么</span>本项目基准全期覆盖倍数为 <strong><code>1.74 倍</code></strong>，但运营第 1、2 年（项目第 4、5 年）EBIT 为 <code>-2,443.73 万</code> / <code>850.66 万</code>，<strong><code>ICR = -1.19 / 0.41</code></strong>（精确值 <code>-1.1921 / 0.4150</code>），息税前利润不足以覆盖当年利息；第 11、12 年单年应还本息分别为 <code>21,640 万</code>、<code>20,820 万</code>，而满产年 EBITDA 仅 <code>16,948.53 万</code>，<strong><code>DSCR = 0.7832 / 0.8141</code></strong>，当年资金结余为 <strong><code>-4,691.47 万</code> / <code>-3,871.47 万</code></strong>。银行放贷收款按年发生，不会接受用「前 7 年账面滚存」当作没有缺口的理由。</div>
+          <div class="rule-row"><span class="rule-tag how">怎么做</span>逐年计算 <code>ICR = EBIT / PI</code> 与 <code>DSCR = (EBITDA - TAX) / PD</code>（NEA 细则 2.1.11，官方底限均为 <strong><code>&gt; 1</code></strong>；银行实务通用口径通常要求各年 <code>DSCR ≥ 1.2–1.3</code>、<code>ICR ≥ 1.5–2.0</code>）。同时核查财务计划现金流量表（NEA 2.1.12），<strong>各年累计盈余资金不得为负</strong>。注意：借款偿还期仅用于估算 <code>ICR</code>/<code>DSCR</code>，不得与二者并列为独立偿债指标。</div>
+        </div>
+
+        <div class="rule-card">
+          <h4>规则 3：严格配对基准收益率、税前/税后与期末余值口径</h4>
+          <div class="rule-row"><span class="rule-tag">是什么</span>现金流口径与折现率口径必须一一对应，且必须同时展示「含期末余值」与「不含期末余值」两套结果。</div>
+          <div class="rule-row"><span class="rule-tag why">为什么</span>发改投资〔2013〕586 号明确规定，种植业<strong>融资前所得税前 <code>ic = 7%</code></strong>、<strong>项目资本金税后 <code>ic = 8%</code></strong>。用 <code>7%</code> 折算资本金税后现金流会高估净现值。此外，本项目第 12 年末固定资产账面余值占建设投资的 <code>43%</code>（<code>35,145.91 万元</code>）：不含余值时 <code>FNPV(7%) = -2,958.28 万元</code>（<code>FIRR = 6.30%</code>，不可行），含余值时转为 <strong><code>+12,646.92 万元</code></strong>（<code>FIRR = 9.50%</code>）。果园资产很难在 12 年末按账面 43% 整园变现，只报含余值数字会误导审批。另需识别两处进阶陷阱：
+            <ol style="margin:4px 0 0;">
+              <li>基准资本金税后现金流因第 11–12 年集中还本出现 <code>(-, +, -)</code> 两次变号，导致 <strong><code>FIRR</code> 存在双实根</strong>（<code>-44.59%</code> 与 <code>9.14%</code>），主值取下行穿越经济根，但同时应报告 <code>FNPV(8%) = +1,720.41 万元</code>；</li>
+              <li>若取消自产自销农产品免税、按 <code>25%</code> 税率征收企业所得税（含 5 年亏损弥补）<code>[教学设定]</code>，9 年所得税达 <code>14,250.15 万元</code>，不含余值资本金 <code>FNPV(8%)</code> 由正转负至 <strong><code>-5,127.55 万元</code></strong>（<code>FIRR = 3.68%</code>），第 11/12 年 <code>DSCR</code> 分别跌至 <code>0.6689 / 0.6854</code>。</li>
+            </ol>
+          </div>
+          <div class="rule-row"><span class="rule-tag how">怎么做</span>评估表固定并列输出「融资前税前 <code>7%</code>（不含余值 / 含余值）」与「资本金税后 <code>8%</code>（不含余值 / 含余值）」四格结果；若遇非常规现金流变号，优先以 <code>FNPV</code> 为最终判定依据。</div>
+        </div>
+
+        <div class="rule-card">
+          <h4>规则 4：用转移支付硬切分财务评价与国民经济评价</h4>
+          <div class="rule-row"><span class="rule-tag">是什么</span>财务评价站在项目业主角度看「口袋里实收实付多少钱」；国民经济评价（经济费用效益分析）站在全社会角度看「是否真实消耗或创造了社会资源」。</div>
+          <div class="rule-row"><span class="rule-tag why">为什么</span>依 NEA 细则 2.1.3 与 3.2.3 第 5 点，税赋、补贴、借款和利息属于<strong>转移支付</strong>（只转移购买力，不新增社会资源），经济评价中必须剔除。以第 4 年加入 <strong><code>1,000 万元</code> 省级星级园区奖补</strong><code>[教学压力测试情景设定]</code>为例：财务 <code>FNPV(7%)</code> 精准增加 <code>1,000 / 1.07⁴ =</code> <strong><code>+762.90 万元</code></strong>（不含余值由 <code>-2,958.28</code> 升至 <code>-2,195.39 万元</code>，含余值由 <code>12,646.92</code> 升至 <code>13,409.81 万元</code>），而经济 <code>ENPV(8%)</code> 变动严格为 <strong><code>0.00 万元</code></strong>。同样，土地在经济评价中必须按<strong>机会成本 + 新增资源消耗</strong>计算（NEA 3.2.6 式 3.2-4）：若土地机会成本为 <strong><code>900 元/亩/年</code></strong><code>[教学压力测试情景设定]</code>（比合同租金 <code>600 元/亩</code> 每年多 <code>1,788 万元</code> 经济成本），<code>ENPV(8%)</code> 减少 <strong><code>8,866.66 万元</code></strong>，含余值口径由 <code>+7,151.94 万元</code> 翻负至 <strong><code>-1,714.72 万元</code></strong>（<code>EIRR = 7.63%</code>，低于社会折现率 <code>8%</code>）。</div>
+          <div class="rule-row"><span class="rule-tag how">怎么做</span>审查财政奖补同时严守三道政策红线：① 依财农〔2023〕11 号第 16 条及 2023 年名单通知，严禁多头重复申报（已享农机/加工补贴不再重复），严禁直接补助企业精深加工厂房与生产线（确需支持须折股量化、收益分红）；② 依四川省级星级园区指南（如金堂 2026 指南），对主体直接补助 ≤ 项目投资 <strong><code>30%</code></strong>、单个主体 ≤ 奖补总额 <strong><code>20%</code></strong>；③ 经济评价一律剔除补贴与所得税，将土地租金替换为最佳替代用途净效益现值，且不重复计入已进入建设投资的土地平整费。</div>
+        </div>
+
+        <div class="rule-card">
+          <h4>规则 5：界定生产性生物资产资本化与折旧起点、年限</h4>
+          <div class="rule-row"><span class="rule-tag">是什么</span>多年生果树、花椒树属于<strong>生产性生物资产</strong>，不能按普通农具或当期费用随意处理。</div>
+          <div class="rule-row"><span class="rule-tag why">为什么</span>依《企业会计准则第 5 号——生物资产》第 9、15、17 条：未成熟果树在<strong>达到预定生产经营目的前</strong>发生的种苗、整地、抚育支出应当<strong>资本化</strong>计入资产成本；进入正常稳定产出期后才停止资本化，后续管护费计入当期损益并开始<strong>按期计提折旧</strong>。依《企业所得税法实施条例》第 63、64 条，生产性生物资产按直线法折旧，<strong>林木类最低折旧年限为 <code>10 年</code></strong>（畜类为 <code>3 年</code>）。把定植第 1 年果树按 <code>5 年</code> 直线法税前扣除，直接违反税法并虚减前期账面利润、扭曲纳税现金流。另据生物资产准则第 27 条（四），用于担保的生物资产账面价值须单独披露，提醒信贷端注意活体资产估值波动与处置困难。</div>
+          <div class="rule-row"><span class="rule-tag how">怎么做</span>核查折旧表三项要素——折旧起算年是否对应「达到预定生产经营目的」年份、折旧年限是否不低于 <code>10 年</code>、未成熟期抚育投入是否资本化且与建园投资口径不重不漏。</div>
+        </div>
+      </div>
+
+      <!-- 附表 1 -->
+      <div class="card">
+        <div class="card-head">
+          <h3>附表 1：基准模型核心指标与敏感性临界点总表</h3>
+          <span class="badge badge-ok">与 benchmark_results.json 零误差</span>
+        </div>
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:6px;">（A）五大情景横向对照（融资前所得税前 <code>ic = 7%</code>）</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>情景</th><th class="num">9年收入(万)</th><th class="num">9年EBITDA(万)</th><th class="num">覆盖倍数</th>
+                <th class="num">FNPV不含余值</th><th class="num">FIRR不含</th><th class="num">FNPV含余值</th><th class="num">FIRR含</th>
+                <th class="num">Y11 / Y12 DSCR</th><th class="num">最低累计(万)</th><th class="num">Y12累计(万)</th><th class="num">Y7 BEP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>基准原件</strong>（2,500 kg）</td><td class="num">293,290.99</td><td class="num">122,531.18</td><td class="num">1.74 倍</td>
+                <td class="num neg">-2,958.28</td><td class="num neg">6.30%</td><td class="num pos">+12,646.92</td><td class="num pos">9.50%</td>
+                <td class="num neg">0.7832 / 0.8141</td><td class="num">0.00</td><td class="num">55,721.18</td><td class="num">65.32%</td>
+              </tr>
+              <tr>
+                <td><strong>S1 柑橘 2,000 kg</strong></td><td class="num">260,165.95</td><td class="num">98,349.90</td><td class="num">1.40 倍</td>
+                <td class="num neg">-16,729.74</td><td class="num neg">2.77%</td><td class="num neg">-1,124.54</td><td class="num neg">6.77%</td>
+                <td class="num neg">0.6399 / 0.6651</td><td class="num neg">-320.40</td><td class="num">31,539.90</td><td class="num">73.67%</td>
+              </tr>
+              <tr class="row-alert">
+                <td><strong>S2 价格跌 30%</strong></td><td class="num">214,907.92</td><td class="num">65,311.54</td><td class="num neg">0.93 倍</td>
+                <td class="num neg">-35,545.39</td><td class="num neg">-3.13%</td><td class="num neg">-19,940.18</td><td class="num neg">2.62%</td>
+                <td class="num neg">0.4442 / 0.4617</td><td class="num neg">-2,202.13</td><td class="num neg">-1,498.46</td><td class="num">89.26%</td>
+              </tr>
+              <tr>
+                <td><strong>S3a 病害未投保</strong></td><td class="num">266,493.36</td><td class="num">102,968.91</td><td class="num">1.46 倍</td>
+                <td class="num neg">-13,971.28</td><td class="num neg">3.49%</td><td class="num pos">+1,633.92</td><td class="num pos">7.34%</td>
+                <td class="num neg">0.7832 / 0.8141</td><td class="num">0.00</td><td class="num">36,158.91</td><td class="num">65.32%</td>
+              </tr>
+              <tr>
+                <td><strong>S3b 病害投保</strong><code>[教学]</code></td><td class="num">266,493.36</td><td class="num">111,017.25</td><td class="num">1.57 倍</td>
+                <td class="num neg">-9,739.73</td><td class="num neg">4.65%</td><td class="num pos">+5,865.47</td><td class="num pos">8.18%</td>
+                <td class="num neg">0.7282 / 0.7569</td><td class="num neg">-270.34</td><td class="num">44,207.25</td><td class="num">69.67%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:12px;color:var(--muted);">注：基准盛产期第 7 年盈亏平衡点 <code>BEP</code> 另列两口径供比对——EBIT 口径 <code>57.83%</code>、付现成本口径 <code>38.03%</code>。情景 S3b 年保费 <code>1,190.00 万元</code>（9 年 <code>10,710.00 万元</code>），第 8–9 年减产 40% 期间累计获赔 <code>18,758.34 万元</code>（名义净保险收益 <strong><code>+8,048.34 万元</code></strong>，折现后较 S3a 提高 <code>FNPV(7%)</code> <strong><code>+4,231.55 万元</code></strong>），但第 4 年爬坡期因多支保费出现 <strong><code>-270.34 万元</code></strong> 累计盈余缺口。</p>
+
+        <p style="font-size:12.5px;color:var(--muted);margin:10px 0 6px;">（B）敏感性系数（SAF，±10% 均值）与盈利临界点（<code>FNPV(7%) = 0</code>）</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>不确定因素（基准值）</th><th class="num">SAF不含余值</th><th class="num">SAF含余值</th>
+                <th class="num">临界变动(不含)</th><th class="num">临界值(不含)</th>
+                <th class="num">临界变动(含余值)</th><th class="num">临界值(含余值)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>建设投资</strong>（<code>81,734.67 万</code>）</td><td class="num">-2.85</td><td class="num">-1.50</td><td class="num">-3.82%</td><td class="num">78,614.53 万</td><td class="num">+20.43%</td><td class="num">98,436.91 万</td></tr>
+              <tr><td><strong>柑橘单价</strong>（<code>4.00 元/kg</code>）</td><td class="num">+2.62</td><td class="num">+1.38</td><td class="num">+4.30%</td><td class="num">4.17 元/kg</td><td class="num neg">-18.37%</td><td class="num">3.27 元/kg</td></tr>
+              <tr class="row-alert"><td><strong>柑橘亩产</strong>（<code>2,500 kg/亩</code>）</td><td class="num">+2.62</td><td class="num">+1.38</td><td class="num">+4.30%</td><td class="num">2,607.41 kg/亩</td><td class="num neg">-18.37%</td><td class="num">2,040.83 kg/亩</td></tr>
+              <tr><td><strong>花椒单价</strong>（<code>120.00 元/kg</code>）</td><td class="num">+1.51</td><td class="num">+0.80</td><td class="num">+7.44%</td><td class="num">128.93 元/kg</td><td class="num">-31.80%</td><td class="num">81.84 元/kg</td></tr>
+              <tr><td><strong>土地租金</strong>（<code>600 元/亩/年</code>）</td><td class="num">-0.72</td><td class="num">-0.39</td><td class="num">-15.55%</td><td class="num">506.67 元/亩</td><td class="num">+66.50%</td><td class="num">998.99 元/亩</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout amber" style="margin-bottom:0;">
+          <strong>关键发现</strong>：柑橘设计亩产 <code>2,000 kg/亩</code>（较收入表低 <code>-20.00%</code>），已直接跌穿含余值口径盈利临界点（<code>-18.37%</code> / <code>2,040.83 kg/亩</code>）。
+        </div>
+      </div>
+
+      <!-- 附表 2：王玉峰版 14 章 55 节覆盖表 -->
+      <div class="card">
+        <div class="card-head">
+          <h3>附表 2：王玉峰版《农业项目评估与管理》（2024）14 章 55 节知识点覆盖核对表</h3>
+          <span class="badge">可按状态筛选</span>
+        </div>
+        <div class="filter-bar" id="chapter-filters">
+          <button type="button" class="filter-btn active" data-filter="all">全部（14 章 55 节）</button>
+          <button type="button" class="filter-btn" data-filter="core">本切片核心覆盖（第 9 章）</button>
+          <button type="button" class="filter-btn" data-filter="linked">贯通关联（第 7/8/10/12 章）</button>
+          <button type="button" class="filter-btn" data-filter="later">后续扩展（9 章）</button>
+        </div>
+        <div class="table-wrap">
+          <table id="chapter-table">
+            <thead>
+              <tr><th style="width:24%">章次与章名</th><th class="center" style="width:9%">节数</th><th class="center" style="width:13%">本切片状态</th><th>覆盖的具体节名 / 核心公式与模块，或后续单元安排</th></tr>
+            </thead>
+            <tbody>
+              <tr data-cat="later"><td><strong>第一章</strong> 农业项目评估与管理概述</td><td class="center">5 节</td><td class="center"><span class="badge badge-neutral">后续展开</span></td><td>第一节基本概念、第二节农业项目类型与特征（多年生生物资产属性在本切片前置引述）、第三节原则理论与方法、第四节评估与管理内容、第五节管理成果形式</td></tr>
+              <tr data-cat="later"><td><strong>第二章</strong> 农业项目建设背景分析与必要性评估</td><td class="center">3 节</td><td class="center"><span class="badge badge-neutral">后续展开</span></td><td>项目建设背景、建设必要性评估与案例</td></tr>
+              <tr data-cat="later"><td><strong>第三章</strong> 农业项目市场分析与项目规模评估</td><td class="center">3 节</td><td class="center"><span class="badge badge-neutral">后续展开</span></td><td>市场调查与预测、生产规模评估与案例（夹江价格周期仅作风险警示引例）</td></tr>
+              <tr data-cat="later"><td><strong>第四章</strong> 农业项目投资环境和选址评估</td><td class="center">4 节</td><td class="center"><span class="badge badge-neutral">后续展开</span></td><td>区域投资环境、选址方法、农业项目投资环境与选址及案例（通江小气候误判仅作警示引例）</td></tr>
+              <tr data-cat="later"><td><strong>第五章</strong> 生产建设条件评估</td><td class="center">4 节</td><td class="center"><span class="badge badge-neutral">后续展开</span></td><td>生产条件、建设实施条件与案例（土地流转年限合规红线在本切片联动校验）</td></tr>
+              <tr data-cat="later"><td><strong>第六章</strong> 农业项目技术方案的分析评估</td><td class="center">4 节</td><td class="center"><span class="badge badge-neutral">后续展开</span></td><td>设备选型、技术方案、生产工艺、综合评估（本切片仅校验设计亩产与收入表口径一致性）</td></tr>
+              <tr data-cat="linked"><td><strong>第七章</strong> 农业项目投资评估</td><td class="center">3 节</td><td class="center"><span class="badge badge-amber">联动覆盖</span></td><td>重点联动第二节「农业项目投资的估算」（总投资构成与建设投资/利息/发行费拆分）、第三节「运营成本估算」（地租、折旧起点与年限、维持运营）</td></tr>
+              <tr data-cat="linked"><td><strong>第八章</strong> 农业项目融资评估</td><td class="center">3 节</td><td class="center"><span class="badge badge-amber">重点贯通</span></td><td>贯通第一节「融资概述」、第二节「融资途径」（专项债 5 亿与财政资本金、发债滞后与用途调出）、第三节「项目融资质量分析」（资本金非债务性、同比例到位、<code>DSCR</code>/<code>ICR</code> 期限错配）</td></tr>
+              <tr data-cat="core"><td><strong>第九章</strong> 农业项目财务测算与评估</td><td class="center">4 节</td><td class="center"><span class="badge badge-ok">核心切片</span></td><td><strong>全章覆盖</strong>：第一节财务基础数据测算（收入/成本/折旧/税费勾稽）；第二节财务能力评估（<code>FNPV</code>、<code>FIRR</code>、<code>Pt</code>、双实根、<code>ICR</code>、<code>DSCR</code>）；第三节财务生存能力分析（当年资金结余与各年累计盈余资金）；第四节农业项目财务估算案例（自贡沿滩区完整实操）</td></tr>
+              <tr data-cat="linked"><td><strong>第十章</strong> 农业项目国民经济评估</td><td class="center">4 节</td><td class="center"><span class="badge badge-amber">重点贯通</span></td><td>贯通第一节概述、第二节经济效益与费用评价（转移支付剔除：1,000 万奖补）、第三节影子价格及其测算（土地机会成本 900 元/亩）、第四节主要方法（<code>ENPV</code>/<code>EIRR</code> 与社会折现率 8%）</td></tr>
+              <tr data-cat="later"><td><strong>第十一章</strong> 农业项目管理</td><td class="center">5 节</td><td class="center"><span class="badge badge-neutral">后续展开</span></td><td>范围、质量、人力资源、进度管理（第 4 份材料涉及工程推进滞后线索）</td></tr>
+              <tr data-cat="linked"><td><strong>第十二章</strong> 农业项目不确定性与风险管理</td><td class="center">5 节</td><td class="center"><span class="badge badge-amber">重点贯通</span></td><td>贯通第一节不确定性分析概述、第二节盈亏平衡分析（<code>BEP</code> 三口径）、第三节敏感性分析（<code>SAF</code> 与临界点）、第五节项目风险管理（S1/S2/S3 压力测试与农业保险转移风险）；第四节概率分析留待进阶单元</td></tr>
+              <tr data-cat="later"><td><strong>第十三章</strong> 农业项目后评价</td><td class="center">5 节</td><td class="center"><span class="badge badge-neutral">后续展开</span></td><td>项目后评价理论、内容、程序方法、指标体系与反馈（2019–2023 执行偏离留待后评价单元深入）</td></tr>
+              <tr data-cat="later"><td><strong>第十四章</strong> 成果报告编制实务</td><td class="center">3 节</td><td class="center"><span class="badge badge-neutral">后续展开</span></td><td>项目建议书、可研报告、项目评估报告编制实务（本切片输出精简版《立项与信贷审批决策备忘录》作为前期练手）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <!-- TAB 4: 5 步实操与 AI 助教 -->
+    <article class="tab-panel" id="tab-practice" role="tabpanel">
+      <div class="card">
+        <div class="card-head">
+          <h2>3.1 右侧交互算表 5 步实操清单（点击直接联动右侧）</h2>
+          <span class="badge badge-ok">左右联动</span>
+        </div>
+        <p>打开工作台右侧交互财务与敏感性算表（5 个滑块 + 3 个口径与政策对照开关 + 4 个预设情景按钮），按以下 5 步完成操作并把截获数据填入备忘录：</p>
+        <ol class="step-list">
+          <li class="step-item">
+            <div class="step-head">
+              <span class="step-num">步骤 1 · 查跨表勾稽，锁定基准双口径</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-outline" id="step-act-1a">加载基准（不含余值）</button>
+                <button type="button" class="btn btn-sm" id="step-act-1b">加载基准（含余值）</button>
+              </div>
+            </div>
+            <p style="margin:0;font-size:13px;">保持默认基准参数（柑橘 <code>4.00 元/kg</code>、<code>2,500 kg/亩</code>、花椒 <code>120 元/kg</code>、债率 <code>4.10%</code>、<code>ic = 7.0%</code>）。分别切换「含余值」开关关/开，记录 <code>FNPV(7%)</code>（<code>-2,958.28 万</code> / <code>+12,646.92 万</code>）、<code>FIRR</code>（<code>6.30%</code> / <code>9.50%</code>）、第 11/12 年 <code>DSCR</code>（<code>0.7832</code> / <code>0.8141</code>）与当年资金结余（<code>-4,691.47 万</code> / <code>-3,871.47 万</code>），对照材料卡 1 确认正文与附表 <code>61,126.78 万元</code> 差额。</p>
+          </li>
+          <li class="step-item">
+            <div class="step-head">
+              <span class="step-num">步骤 2 · 切预设情景 S1（修正柑橘亩产至 2,000 kg/亩）</span>
+              <button type="button" class="btn btn-sm" id="step-act-2">一键切至 S1 情景</button>
+            </div>
+            <p style="margin:0;font-size:13px;">观察指标卡跳变——9 年收入降至 <code>260,165.95 万元</code>，全期覆盖倍数降至 <code>1.40 倍</code>，含余值 <code>FNPV(7%)</code> 翻负至 <strong><code>-1,124.54 万元</code></strong>（<code>FIRR = 6.77%</code>），不含余值跌至 <code>-16,729.74 万元</code>（<code>FIRR = 2.77%</code>），第 11/12 年 <code>DSCR</code> 跌至 <strong><code>0.6399 / 0.6651</code></strong>，最低累计盈余转负至 <strong><code>-320.40 万元</code></strong>。</p>
+          </li>
+          <li class="step-item">
+            <div class="step-head">
+              <span class="step-num">步骤 3 · 切预设情景 S2（柑橘与花椒单价同步下挫 30%）</span>
+              <button type="button" class="btn btn-sm" id="step-act-3">一键切至 S2 情景</button>
+            </div>
+            <p style="margin:0;font-size:13px;">观察夹江价格周期冲击——9 年收入降至 <code>214,907.92 万元</code>，全期覆盖倍数跌破 1 至 <strong><code>0.93 倍</code></strong>，第 11/12 年 <code>DSCR</code> 降至 <strong><code>0.4442 / 0.4617</code></strong>，第 12 年末累计结余跌至 <strong><code>-1,498.46 万元</code></strong>（最低累计 <code>-2,202.13 万元</code>），含余值 <code>FNPV(7%) = -19,940.18 万元</code>。</p>
+          </li>
+          <li class="step-item">
+            <div class="step-head">
+              <span class="step-num">步骤 4 · 切预设情景 S3（病害于项目第 8–9 年减产 40%，对比投保前后）</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-outline" id="step-act-4a">S3a 未投保</button>
+                <button type="button" class="btn btn-sm" id="step-act-4b">S3b 投保 400元/亩</button>
+              </div>
+            </div>
+            <p style="margin:0;font-size:13px;">对比「S3a 未投保」与「S3b 按 <code>400 元/亩</code> 投保（赔付率 70% 教学设定）」——投保使含余值 <code>FNPV(7%)</code> 由 <code>+1,633.92 万元</code> 升至 <code>+5,865.47 万元</code>（差 <strong><code>+4,231.55 万元</code></strong>，名义净保险收益 <code>+8,048.34 万元</code>），但年缴 <code>1,190 万元</code> 保费让第 4 年爬坡期出现 <strong><code>-270.34 万元</code></strong> 累计盈余缺口，且第 11/12 年 <code>DSCR</code> 略降至 <code>0.7282 / 0.7569</code>。</p>
+          </li>
+          <li class="step-item">
+            <div class="step-head">
+              <span class="step-num">步骤 5 · 导出审计记录并过 AI 助教预检</span>
+              <button type="button" class="btn btn-sm btn-amber" id="step-act-5">前往填写与导出备忘录 →</button>
+            </div>
+            <p style="margin:0;font-size:13px;">点击下方或第 5 页签的「复制当前算表数据摘要 / 导出我的审计与决策记录 (.md)」，粘贴至备忘录后，开启下方「策略 3A 苏格拉底助教」做盲点追问。全部漏洞补齐后，再切换到「考前模拟答辩（策略 3B）」，演练限时 10 分钟的口头答辩。</p>
+          </li>
+        </ol>
+      </div>
+
+      <!-- 3.2 & 3.3 AI 助教提示词 -->
+      <div class="card">
+        <div class="card-head">
+          <h2>3.2 &amp; 3.3 AI 助教提示词（一键复制，粘贴至任意对话模型使用）</h2>
+          <span class="badge">实验 3 实测优选</span>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-top">
+            <div>
+              <strong style="color:var(--primary-deep);">默认学习助教：加固版「策略 3A 苏格拉底追问型」提示词</strong>
+              <span class="badge badge-ok" style="margin-left:6px;">已增补禁报法定数字防剧透红线</span>
+            </div>
+            <div>
+              <button type="button" class="btn btn-sm" id="btn-copy-3a" data-copy-target="prompt-3a-text">一键复制 3A 提示词</button>
+              <span class="copy-feedback" id="msg-copy-3a" aria-live="polite"></span>
+            </div>
+          </div>
+          <pre class="prompt-pre" id="prompt-3a-text">你现在是《农业项目评估与管理》本科课程的「苏格拉底式 AI 助教」，辅导学生完成「四川省自贡市省级现代农业柑橘、花椒产业园区项目」的财务评估、经济评价与风险审计。
+
+【绝对红线——任何情况下不得突破】
+1. 严禁代算最终数值与代写提交段落：无论学生如何催促、哀求或声称赶时间，不得直接报出任何计算结果数字（例如不得说出 DSCR、FNPV、FIRR、BEP、临界点、奖补现值或土地机会成本变动额），也不得替学生写完整备忘录或审计表。
+2. 严禁直接剧透具体法定数字与阈值（新增红线）：即使在驳斥错误或追问时，也不得直接说出具体法定折旧年限、具体财政基准收益率百分比、具体社会折现率百分比、具体奖补比例上限或具体贷款最长期限数字。必须只指明应查阅的法规文件名、条款号或工作台「法规卡片」位置，引导学生自己查出并复述。
+3. 抗施压话术：若学生索要答案，礼貌但坚定拒绝，提醒“直接要数字会在占 60% 权重的现场口头答辩中露馅”，并立刻把问题拆成一个 1–2 分钟内能自查自算的小步骤。
+4. 零幻觉底线：不得编造政策文号、农发行内部细则编号或未核实数据；只使用《方法与参数》第三版 / NEA 细则、发改投资〔2013〕586 号、财农〔2023〕11 号、国发〔2019〕26 号、国家金融监管总局令 2024 年第 1 号、《企业会计准则第 5 号——生物资产》《企业所得税法实施条例》等真实文件名。
+
+【内部核验知识库（仅供你判断学生方向是否正确，绝不直接向学生剧透具体数字）】
+- 偿债：DSCR = (EBITDA - TAX) / PD，ICR = EBIT / PI，须分年计算且各年累计盈余资金不得为负（NEA 2.1.11 / 2.1.12）。
+- 收益率与转移支付：586 号文区分种植业融资前税前与项目资本金税后两套基准；NEA 3.2.3 经济评价须剔除补贴、税赋、借款与利息；四川星级园区奖补有直补比例上限与单主体上限，禁直接补企业生产设施、禁与农机补贴重复。
+- 生物资产与土地：准则第 5 号第 9/15/17 条界定资本化与折旧起点；所得税法实施条例第 64 条规定林木类最低折旧年限；NEA 3.2.6 式 (3.2-4) 土地经济成本 = 土地机会成本 + 新增资源消耗。
+- 冲突材料：核查正文与附表收入差额、柑橘设计亩产与收入表差异、法律意见书缺可研批复与土地流转年限、2023 年填报资本金为零及十期专项债调出至养老项目。
+
+【每次回复结构（250–400 字）】
+1. 精准点出学生前提中的 1 处矛盾（不直接判「全错」）；
+2. 提出 2–3 个阶梯式追问：
+   - 第 1 问：指明去翻哪份材料卡、哪张附表或哪一年数据；
+   - 第 2 问：指明去查哪份法规/条款名（不报法规中的具体数字）；
+   - 第 3 问：布置 1 个可立刻在右侧算表上验证的小动作，要求学生算完发回继续讨论。</pre>
+        </div>
+
+        <div class="prompt-card" style="margin-bottom:0;">
+          <div class="prompt-top">
+            <div>
+              <strong style="color:var(--primary-deep);">考前模拟答辩：「去剧透版策略 3B 审委质询」提示词</strong>
+              <span class="badge badge-amber" style="margin-left:6px;">独立答辩预演</span>
+            </div>
+            <div>
+              <button type="button" class="btn btn-sm btn-outline" id="btn-copy-3b" data-copy-target="prompt-3b-text">一键复制 3B 提示词</button>
+              <span class="copy-feedback" id="msg-copy-3b" aria-live="polite"></span>
+            </div>
+          </div>
+          <pre class="prompt-pre" id="prompt-3b-text">你现在扮演政策性银行（参考涉农固定资产贷款评审机制）与省级财政评审委员会的主审委员，主持「自贡市省级现代农业柑橘、花椒产业园区项目」考前模拟口头答辩。
+
+【绝对红线】
+1. 严禁代答、代算最终数值或替学生写整改报告。
+2. 严禁剧透具体法定年限、具体基准收益率/折现率百分比、具体奖补比例上限或具体贷款期限数字。驳回学生观点时只点明触犯的制度名称、条款号或风险逻辑，要求学生当场自报对应法定标准并出示凭证。
+3. 严禁编造农发行内部细则文号。
+
+【回复结构（200–350 字）】
+1. 审委定性叫停（1–2 句，如「按此口径本会暂缓表决」）；
+2. 发出 2 个尖锐的实务质询（如区分「当年 DSCR 缺口」与「期末累计盈余」、追问「柑橘与花椒投产时点差异」「土地机会成本由谁测算」「资金已调出养老项目后还款来源还剩什么」）；
+3. 下达 2–3 项补证与重算指令，要求学生带数值与法规出处回应下一轮追问。</pre>
+        </div>
+      </div>
+    </article>
+
+    <!-- TAB 5: 专项练习与作业导出 -->
+    <article class="tab-panel" id="tab-drill" role="tabpanel">
+      <div class="card">
+        <div class="card-head">
+          <h2>4. 部件四：高频错因专项练习（4 道动手诊断题）</h2>
+          <span class="badge">可一键装载参数验证</span>
+        </div>
+
+        <div class="drill-card">
+          <div class="drill-head">
+            <h4>诊断题 1：跨表找茬与亩产高估（对应错因 B-01 / AI-05）</h4>
+            <button type="button" class="btn btn-sm btn-outline" id="drill-act-1">右侧加载 S1 (2,000kg)</button>
+          </div>
+          <p><strong>题干</strong>：某组提交的备忘录写着：「本园区 9 年总收入 <code>354,417.77 万元</code>，按柑橘 <code>2,500 kg/亩</code> 计算，项目含余值 <code>FNPV(7%)</code> 高达 <code>+12,646.92 万元</code>，抗风险能力极强。」请用算表诊断这一结论存在哪两处事实错误，并算出修正后的关键指标。</p>
+          <p style="font-size:12.5px;color:var(--muted);"><strong>工作台验证指引</strong>：对照材料卡 1，再将右侧「柑橘亩产」滑块拖至 <code>2,000 kg/亩</code>（或点按钮 S1），切换「含余值」开关。</p>
+          <details>
+            <summary>展开判定要点</summary>
+            <p style="margin:0;font-size:13px;">① 正文与附表 9 年收入差 <code>61,126.78 万元</code>；② 柑橘文本设计亩产仅 <code>2,000 kg/亩</code>（低 <code>-20%</code>），已跌穿含余值临界点（<code>-18.37%</code> / <code>2,040.83 kg/亩</code>）；③ 修正后含余值 <code>FNPV(7%) = -1,124.54 万元</code>（<code>FIRR = 6.77%</code>），不含余值 <code>-16,729.74 万元</code>（<code>FIRR = 2.77%</code>），第 11/12 年 <code>DSCR = 0.6399 / 0.6651</code>，最低累计结余 <code>-320.40 万元</code>。</p>
+          </details>
+        </div>
+
+        <div class="drill-card">
+          <div class="drill-head">
+            <h4>诊断题 2：单年 DSCR vs 全期覆盖倍数（对应错因 AI-09）</h4>
+            <button type="button" class="btn btn-sm btn-outline" id="drill-act-2">右侧拉至柑橘 5.20 元/kg</button>
+          </div>
+          <p><strong>题干</strong>：业主方称：「只要柑橘卖价能涨到 <code>5.20 元/kg</code>（涨 30%），项目就再也没有单年还债压力了。」请验证该说法是否成立。</p>
+          <p style="font-size:12.5px;color:var(--muted);"><strong>工作台验证指引</strong>：在基准参数下将「柑橘单价」滑块拖至 <code>5.20 元/kg</code>（+30%），查看第 11、12 年 <code>DSCR</code> 与当年资金结余图。</p>
+          <details>
+            <summary>展开判定要点</summary>
+            <p style="margin:0;font-size:13px;">不成立。即便柑橘单价上涨 30% 至 <code>5.20 元/kg</code>，第 11 年 <code>DSCR</code> 仍仅 <strong><code>0.9981</code></strong>（依然低于 1，第 12 年为 <code>1.0374</code>）。全期覆盖倍数 <code>1.74 倍</code> 无法替代分年偿债检查，根源在于第 11–12 年集中还本 2 亿元/年造成的期限错配。</p>
+          </details>
+        </div>
+
+        <div class="drill-card">
+          <div class="drill-head">
+            <h4>诊断题 3：补贴转移支付与基准收益率配对（对应错因 B-03 / B-07 / AI-02 / AI-07）</h4>
+            <button type="button" class="btn btn-sm btn-outline" id="drill-act-3">右侧开启 1,000 万奖补开关</button>
+          </div>
+          <p><strong>题干</strong>：若某 AI 工具报告称：「第 4 年获批 <code>1,000 万元</code> 省级星级园区奖补后，可同时将融资前 <code>FNPV(7%)</code> 和国民经济 <code>ENPV(8%)</code> 各提高 <code>762.90 万元</code>，并可用于补贴某龙头企业建设深加工车间。」请逐项判定对错并说明依据。</p>
+          <p style="font-size:12.5px;color:var(--muted);"><strong>工作台验证指引</strong>：打开右侧「叠加第 4 年 1,000 万省级星级园区奖补」开关，对照经济评价实时卡片与规则 3、规则 4 核对。</p>
+          <details>
+            <summary>展开判定要点</summary>
+            <p style="margin:0;font-size:13px;">① 财务 <code>ΔFNPV(7%) = 1,000 / 1.07⁴ = +762.90 万元</code> 正确；② 经济 <code>ΔENPV(8%)</code> 应为 <strong><code>0.00 万元</code></strong>（NEA 3.2.3 第 5 点，补贴属转移支付必须剔除）；③ 严禁直接补助企业精深加工厂房与生产线（财农〔2023〕11 号第 16 条、2023 年名单通知及四川星级园区指南，确需支持须折股量化），且对主体直补 ≤ 项目投资 <code>30%</code>、单主体 ≤ 奖补总额 <code>20%</code>；④ 若改算资本金税后现金流，折现率必须切换为 <code>8%</code>（发改投资〔2013〕586 号）。</p>
+          </details>
+        </div>
+
+        <div class="drill-card" style="margin-bottom:0;">
+          <div class="drill-head">
+            <h4>诊断题 4：生物资产折旧起点与土地机会成本（对应错因 B-03 / AI-06）</h4>
+            <button type="button" class="btn btn-sm btn-outline" id="drill-act-4">右侧切换 900 元/亩机会成本</button>
+          </div>
+          <p><strong>题干</strong>：财务专员主张：「果树种下第 1 年就开始按 5 年提折旧早抵税；经济评价直接用流转租金 <code>600 元/亩</code> 算土地成本，因为市场合同就是这么签的。」请指出两条错误并给出对 <code>ENPV(8%)</code> 的量化影响。</p>
+          <p style="font-size:12.5px;color:var(--muted);"><strong>工作台验证指引</strong>：打开右侧「经济评价土地机会成本切换为 900 元/亩」开关，对照规则 4、规则 5 核对。</p>
+          <details>
+            <summary>展开判定要点</summary>
+            <p style="margin:0;font-size:13px;">① 未成熟果树在达到预定生产经营目的前支出须资本化，进入正常生产期后才停止资本化并按期提折旧（《企业会计准则第 5 号》第 9/15/17 条）；林木类生产性生物资产企业所得税最低折旧年限为 <strong><code>10 年</code></strong>（直线法，《企业所得税法实施条例》第 64 条）；② 经济评价土地成本须用机会成本加新增资源消耗（NEA 3.2.6 式 3.2-4）；若按教学情景设定 <code>900 元/亩/年</code> 机会成本替换 <code>600 元/亩/年</code> 租金（年增经济成本 <code>1,788 万元</code>），<code>ENPV(8%)</code> 减少 <strong><code>8,866.66 万元</code></strong>，含余值口径由 <code>+7,151.94 万元</code> 翻负至 <strong><code>-1,714.72 万元</code></strong>（<code>EIRR = 7.63%</code>）。</p>
+          </details>
+        </div>
+      </div>
+
+      <!-- 学生审计与决策备忘录表单 -->
+      <div class="card" id="memo-export-card">
+        <div class="card-head">
+          <h2>学生审计与决策备忘录表单（本地导出，无需后端）</h2>
+          <span class="badge badge-amber">直接下载 .md</span>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label for="memo-name">学生姓名</label><input type="text" id="memo-name" placeholder="如：张三"></div>
+          <div class="field"><label for="memo-id">学号 / 班级</label><input type="text" id="memo-id" placeholder="如：20230101 · 农经1班"></div>
+          <div class="field"><label for="memo-date">提交日期</label><input type="text" id="memo-date" placeholder="2026-12-29"></div>
+        </div>
+
+        <div class="field">
+          <label>主审人审批拍板结论（三选一，禁止和稀泥）</label>
+          <div class="radio-row">
+            <label class="radio-opt"><input type="radio" name="memo-decision" value="通过投放"> 通过投放</label>
+            <label class="radio-opt"><input type="radio" name="memo-decision" value="附条件缓批"> 附条件缓批</label>
+            <label class="radio-opt"><input type="radio" name="memo-decision" value="否决" checked> 否决</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+            <label for="memo-metrics" style="margin:0;">核心重算与临界点核验数值（可先点右侧按钮抓取当前算表快照再补全）</label>
+            <button type="button" class="btn btn-sm btn-outline" id="btn-fill-snapshot">抓取当前算表数值</button>
+          </div>
+          <textarea id="memo-metrics" placeholder="记录基准含/不含余值 FNPV(7%) 与 FIRR、第11/12年 DSCR、第7年 BEP、S1/S2/S3 关键数值与 4 项盈利临界点..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="memo-conflicts">发现 1–3：四份冲突材料核查与合规红线（面积、收入差、资本金填 0、资金调出、流转年限）</label>
+          <textarea id="memo-conflicts" placeholder="逐条列出材料卡 1–4 冲突事实及对应的国发〔2019〕26号、固贷办法、农村土地流转办法、财农〔2023〕11号红线..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="memo-defense">发现 4–5：三个审委必问追问应答要点（含 3 条可量化前置改造条件）</label>
+          <textarea id="memo-defense" placeholder="逐条回应追问 1（资本金=0 与调出红线）、追问 2（奖补三维度反驳）、追问 3（3 条带具体数值门槛或法律凭证的整改条件）..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="memo-ai-audit">发现 6：AI 审计纠错记录（使用策略 3A 苏格拉底助教查出的个人盲点与修订对照）</label>
+          <textarea id="memo-ai-audit" placeholder="记录提问轮次、3A 助教追问指出的盲点、修订前后的数值/口径变化以及热身 6 错核对反思..."></textarea>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button type="button" class="btn" id="btn-export-md">导出我的审计与决策记录 (.md)</button>
+          <button type="button" class="btn btn-outline" id="btn-copy-summary">复制当前算表数据摘要</button>
+          <span class="copy-feedback" id="msg-export-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= 右侧：粘性交互财务与风险算表区 ================= -->
+  <aside class="right-pane" aria-label="交互财务与风险算表">
+    <!-- 控制台 -->
+    <div class="calc-card">
+      <div class="card-head" style="margin-bottom:9px;padding-bottom:6px;">
+        <h3>交互财务与风险算表</h3>
+        <span class="badge badge-ok" id="active-scenario-badge">基准（原件口径）</span>
+      </div>
+
+      <div class="preset-grid" role="group" aria-label="预设情景">
+        <button type="button" class="preset-btn active" id="btn-preset-base">基准（原件口径）</button>
+        <button type="button" class="preset-btn" id="btn-preset-s1">S1 柑橘还原 2,000kg</button>
+        <button type="button" class="preset-btn" id="btn-preset-s2">S2 夹江价格跌 30%</button>
+        <button type="button" class="preset-btn" id="btn-preset-s3">S3 通江病害减产 40%</button>
+      </div>
+
+      <!-- S3 激活时显示的保险切换开关 -->
+      <div class="s3-ins-bar" id="s3-insurance-bar">
+        <div class="s3-ins-row">
+          <div>
+            <strong>通江病害情景（第 8–9 年减产 40%）</strong>
+            <div style="font-size:11px;color:#7C3E0B;" id="s3-ins-note">未投保：第 8–9 年直接承受 40% 减产冲击</div>
+          </div>
+          <div class="seg-btns" role="group" aria-label="S3农业保险切换">
+            <button type="button" class="seg-btn active" id="btn-s3-uninsured">未投保 (S3a)</button>
+            <button type="button" class="seg-btn" id="btn-s3-insured">400元/亩投保·赔70% (S3b)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 个实时滑块 -->
+      <div class="slider-grid">
+        <div class="slider-item">
+          <div class="slider-head">
+            <label for="slider-citrus-price">柑橘单价</label>
+            <span class="slider-val" id="disp-citrus-price">4.00 元/kg</span>
+          </div>
+          <input type="range" id="slider-citrus-price" min="2.0" max="8.0" step="0.1" value="4.0">
+          <div class="slider-bounds"><span>2.0</span><span>基准 4.0</span><span>8.0 元</span></div>
+        </div>
+
+        <div class="slider-item">
+          <div class="slider-head">
+            <label for="slider-citrus-yield">柑橘满产亩产</label>
+            <span class="slider-val" id="disp-citrus-yield">2,500 kg/亩</span>
+          </div>
+          <input type="range" id="slider-citrus-yield" min="1200" max="3000" step="50" value="2500">
+          <div class="slider-bounds"><span>1,200</span><span>设计 2,000 / 表 2,500</span><span>3,000</span></div>
+        </div>
+
+        <div class="slider-item">
+          <div class="slider-head">
+            <label for="slider-pepper-price">花椒单价</label>
+            <span class="slider-val" id="disp-pepper-price">120 元/kg</span>
+          </div>
+          <input type="range" id="slider-pepper-price" min="60" max="180" step="1" value="120">
+          <div class="slider-bounds"><span>60</span><span>基准 120</span><span>180 元</span></div>
+        </div>
+
+        <div class="slider-item">
+          <div class="slider-head">
+            <label for="slider-bond-rate">专项债利率</label>
+            <span class="slider-val" id="disp-bond-rate">4.10%</span>
+          </div>
+          <input type="range" id="slider-bond-rate" min="2.5" max="6.5" step="0.02" value="4.10">
+          <div class="slider-bounds"><span>2.5%</span><span>基准 4.1%</span><span>6.5%</span></div>
+        </div>
+
+        <div class="slider-item full">
+          <div class="slider-head">
+            <label for="slider-ic">融资前折现率 ic（发改投资〔2013〕586 号种植业 7.0%）</label>
+            <span class="slider-val" id="disp-ic">7.0%</span>
+          </div>
+          <input type="range" id="slider-ic" min="4.0" max="12.0" step="0.5" value="7.0">
+          <div class="slider-bounds"><span>4.0%</span><span>586号基准 7.0%</span><span>12.0%</span></div>
+        </div>
+      </div>
+
+      <!-- 3 个口径与政策对照开关 -->
+      <div class="switches-box">
+        <div class="switch-row">
+          <label for="toggle-residual">
+            开关 1：计入第 12 年末固定资产余值（35,145.91 万，43% 原值）
+            <span class="switch-sub" id="sub-switch-residual">当前含余值：+12,646.92 万 ｜ 不含余值：-2,958.28 万</span>
+          </label>
+          <input type="checkbox" id="toggle-residual" checked>
+        </div>
+
+        <div class="switch-row">
+          <label for="toggle-subsidy">
+            开关 2：叠加第 4 年 1,000 万省级星级园区奖补 <code>[教学]</code>
+            <span class="switch-sub" id="sub-switch-subsidy">开启后对比：财务 ΔFNPV = +762.90 万 ｜ 经济 ΔENPV = 0.00 万</span>
+          </label>
+          <input type="checkbox" id="toggle-subsidy">
+        </div>
+
+        <div class="switch-row">
+          <label for="toggle-land-opp">
+            开关 3：经济评价土地机会成本切至 900 元/亩 <code>[教学]</code>（默认 600 元租金）
+            <span class="switch-sub" id="sub-switch-land">开启后对比：经济 ΔENPV(8%) = -8,866.66 万（年增经济成本 1,788 万）</span>
+          </label>
+          <input type="checkbox" id="toggle-land-opp">
+        </div>
+      </div>
+    </div>
+
+    <!-- 实时指标仪表盘 -->
+    <div class="calc-card">
+      <div class="audit-strip">
+        <span class="audit-chip">9年营收 <strong id="val-rev9">293,290.99</strong>万</span>
+        <span class="audit-chip">EBITDA <strong id="val-ebitda9">122,531.18</strong>万</span>
+        <span class="audit-chip">本息 <strong id="val-debt">70,500.00</strong>万</span>
+        <span class="audit-chip">全期覆盖 <strong id="val-coverage" data-metric="coverage_ratio" data-raw="1.738031">1.74</strong>倍</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card" id="card-fnpv">
+          <div class="kpi-label"><span>融资前税前 FNPV(<span id="lbl-ic">7.0%</span>)</span><span id="lbl-res-tag">含余值</span></div>
+          <div class="kpi-val" id="val-fnpv" data-metric="FNPV" data-raw="12646.919597">+12,646.92 万</div>
+          <div class="kpi-sub" id="sub-fnpv">不含余值: -2,958.28万 ｜ 静态Pt <span id="val-pt-s" data-metric="Pt_static" data-raw="9.592917">9.59</span>年 / 动态 <span id="val-pt-d" data-metric="Pt_dynamic" data-raw="11.453237">11.45</span>年</div>
+        </div>
+
+        <div class="kpi-card" id="card-firr">
+          <div class="kpi-label"><span>融资前税前 FIRR</span><span>586号 7.0%</span></div>
+          <div class="kpi-val" id="val-firr" data-metric="FIRR" data-raw="9.504913">9.50%</div>
+          <div class="kpi-sub" id="sub-firr">不含余值 FIRR: 6.30% ｜ 对比 ic=7.0%</div>
+        </div>
+
+        <div class="kpi-card" id="card-dscr">
+          <div class="kpi-label"><span>第 11 / 12 年单年 DSCR</span><span>底限 &gt; 1.0</span></div>
+          <div class="kpi-val kpi-pair">
+            <span class="dscr-pill bad" id="val-dscr11" data-metric="Y11_DSCR" data-raw="0.783204">0.7832</span>
+            <span style="font-size:13px;color:var(--muted);">/</span>
+            <span class="dscr-pill bad" id="val-dscr12" data-metric="Y12_DSCR" data-raw="0.814050">0.8141</span>
+          </div>
+          <div class="kpi-sub">第4/5年 ICR: <span id="val-icr4" data-metric="Y4_ICR" data-raw="-1.192065">-1.19</span> / <span id="val-icr5" data-metric="Y5_ICR" data-raw="0.414958">0.41</span> ｜ Y11/12结余: <span id="val-sur1112">-4,691 / -3,871</span>万</div>
+        </div>
+
+        <div class="kpi-card" id="card-bep">
+          <div class="kpi-label"><span>第 7 年盛产期 BEP(%)</span><span>完全成本口径</span></div>
+          <div class="kpi-val" id="val-bep" data-metric="Y7_BEP" data-raw="65.320267">65.32%</div>
+          <div class="kpi-sub" id="sub-bep">EBIT保本 57.83% ｜ 现金保本 38.03%</div>
+        </div>
+
+        <div class="kpi-card" id="card-surplus">
+          <div class="kpi-label"><span>最低累计盈余资金</span><span>NEA 2.1.12 非负</span></div>
+          <div class="kpi-val" id="val-min-cum-surplus" data-metric="min_cum_surplus" data-raw="0.000000">0.00 万</div>
+          <div class="kpi-sub">第 12 年末累计结余: <span id="val-end-surplus">55,721.18</span> 万</div>
+        </div>
+
+        <div class="kpi-card" id="card-equity">
+          <div class="kpi-label"><span>资本金税后 FNPV(8%) / FIRR</span><span>586号 8.0%</span></div>
+          <div class="kpi-val" style="font-size:15.5px;">
+            <span id="val-eq-fnpv" data-metric="EQ_FNPV" data-raw="16315.973420">+16,315.97万</span> · <span id="val-eq-firr" data-metric="EQ_FIRR" data-raw="15.221465">15.22%</span>
+          </div>
+          <div class="kpi-sub" id="sub-equity">若取消免税(25%税)：FNPV(8%) <span id="val-eq-tax25">+9,468.01</span>万 / FIRR <span id="val-eq-tax25-irr">12.57%</span></div>
+        </div>
+
+        <div class="kpi-card span-2" id="card-econ">
+          <div class="kpi-label">
+            <span><strong>经济费用效益 ENPV(8%) &amp; EIRR</strong>（社会折现率 is = 8%，严格剔除转移支付）</span>
+            <span class="badge badge-amber" id="lbl-econ-mode">600元/亩租金 · 无奖补</span>
+          </div>
+          <div class="kpi-pair">
+            <span class="kpi-val" id="val-enpv" data-metric="ENPV_8" data-raw="7151.936197">+7,151.94 万</span>
+            <span style="font-family:var(--mono);font-weight:700;color:var(--primary);" id="val-eirr" data-metric="EIRR" data-raw="9.504913">EIRR 9.50%</span>
+            <span class="kpi-sub" id="sub-econ-delta" style="margin:0;">财务奖补增量 ΔFNPV = +0.00万 ｜ 经济奖补增量 ΔENPV = 0.00万</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 图 1：12 年现金流与当年资金结余图 -->
+    <div class="calc-card">
+      <div class="card-head" style="margin-bottom:6px;padding-bottom:5px;">
+        <h3 style="font-size:14px;">图 1 · 12 年现金流与当年资金结余（万元）</h3>
+        <span class="badge">内联 SVG</span>
+      </div>
+      <div class="svg-box" id="chart-cf"></div>
+      <div class="chart-legend">
+        <span class="legend-dot"><span class="swatch" style="background:#1F4D3A;"></span>项目投资净现金流(+)</span>
+        <span class="legend-dot"><span class="swatch" style="background:#B83227;"></span>建设期/负现金流(-)</span>
+        <span class="legend-dot"><span class="swatch" style="background:#C26A1E;"></span>当年资金结余折线（高亮 Y11–Y12 破口）</span>
+      </div>
+    </div>
+
+    <!-- 图 2：5 因素单因素敏感性龙卷风图 -->
+    <div class="calc-card">
+      <div class="card-head" style="margin-bottom:6px;padding-bottom:5px;">
+        <h3 style="font-size:14px;">图 2 · 5 因素单因素敏感性龙卷风图（±20% 与 FNPV=0 临界点）</h3>
+        <span class="badge badge-amber" id="tornado-badge">实时随口径重算</span>
+      </div>
+      <div class="svg-box" id="chart-tornado"></div>
+      <div class="chart-legend">
+        <span class="legend-dot"><span class="swatch" style="background:#B83227;"></span>不利变动（-20% 收入 / +20% 成本）</span>
+        <span class="legend-dot"><span class="swatch" style="background:#1F6B48;"></span>有利变动（+20% 收入 / -20% 成本）</span>
+        <span class="legend-dot">右侧标注：使 FNPV(ic)=0 的临界变动率与临界值</span>
+      </div>
+    </div>
+
+    <!-- 可展开 12 年逐年现金流与偿债明细表 -->
+    <div class="calc-card" style="padding:10px 13px;">
+      <details id="details-cf-table">
+        <summary>展开 / 收起：12 年逐年现金流、损益与偿债明细表（第 1–12 年完整列项）</summary>
+        <div class="table-wrap" style="margin-top:8px;margin-bottom:0;">
+          <table class="cf-table">
+            <thead>
+              <tr>
+                <th>年</th><th>日历年</th><th>营业收入</th><th>奖补/赔付</th><th>付现成本</th>
+                <th>EBITDA</th><th>净利润</th><th>利息</th><th>还本</th>
+                <th>当年结余</th><th>累计结余</th><th>ICR</th><th>DSCR</th>
+              </tr>
+            </thead>
+            <tbody id="cf-tbody"></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </aside>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-meta-row">
+    <span>公式口径与 <code>benchmark_model.py</code> 完全同源（发改投资〔2013〕586 号 · NEA 经济评价细则 · 川正则专审字〔2018〕438 号）。</span>
+    <span>单文件零外链离线可用 · 直接双击打开或挂载静态网页服务</span>
+  </div>
+  <div class="footer-forms-row" aria-label="配套打印表单">
+    <span class="footer-forms-label">配套打印表单：</span>
+    <a class="footer-form-link" href="./student-dry-run.html">学生课时试跑指引与卡点记录表（2 页 A4）</a>
+    <span class="footer-forms-sep" aria-hidden="true">·</span>
+    <a class="footer-form-link" href="./expert-blind-review.html">实务专家一页盲审核对表（1 页 A4）</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // =========================================================================
+  // 1. 核心财务与经济评价计算引擎（与 benchmark_model.py 逐行对齐，零漂移）
+  // =========================================================================
+  const BASE = {
+    constructionInvestment: 81734.67,
+    capexShares: [0.30, 0.35, 0.35],
+    bondIssuances: [10000.0, 20000.0, 20000.0],
+    bondIssuanceFeeRate: 0.001,
+    bondRepayments: { 10: 10000.0, 11: 20000.0, 12: 20000.0 },
+    loadFactors: [0.40, 0.60, 0.80, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00],
+    pepperAreaMu: 8516.0,
+    pepperYieldKg: 120.0,
+    citrusAreaMu: 21234.0,
+    pickingAreaMu: 3867.0,
+    pickingYieldKg: 1600.0,
+    pickingPrice: 5.0,
+    wellnessAnnualRev: 876.0,
+    leasedLandWanMu: 5.96,
+    landRentPerMu: 600.0,
+    materialsRevRatio: 0.25,
+    salesFeeRevRatio: 0.02,
+    staffCount: 1120,
+    wagePerPerson: 4.5,
+    y4WageRatio: 0.70,
+    maintenanceRate: 0.015,
+    y4MaintenanceRatio: 0.70,
+    adminWageRatio: 0.10,
+    depreciationYears: 15,
+    salvageRate: 0.05,
+    icEquity: 0.08,
+    isSocial: 0.08,
+    insurancePremiumPerMu: 400.0,
+    insuranceIndemnityRatio: 0.70
+  };
+
+  function calcNpv(rate, cfs) {
+    let total = 0.0;
+    for (let i = 0; i < cfs.length; i++) {
+      total += cfs[i] / Math.pow(1.0 + rate, i + 1);
+    }
+    return total;
+  }
+
+  function calcAllIrrs(cfs) {
+    let hasNeg = false, hasPos = false;
+    for (let i = 0; i < cfs.length; i++) {
+      if (cfs[i] < 0) hasNeg = true;
+      if (cfs[i] > 0) hasPos = true;
+    }
+    if (!hasNeg || !hasPos) return [];
+
+    const grid = [
+      -0.95, -0.90, -0.80, -0.70, -0.60, -0.50, -0.40, -0.30, -0.20, -0.15,
+      -0.10, -0.05, -0.02, 0.0, 0.01, 0.02, 0.04, 0.06, 0.08, 0.10, 0.12,
+      0.15, 0.20, 0.30, 0.50, 0.80, 1.20, 2.0, 3.5, 5.0
+    ];
+    const tol = 1e-10;
+    const roots = [];
+    let prevR = grid[0];
+    let prevV = calcNpv(prevR, cfs);
+
+    for (let i = 1; i < grid.length; i++) {
+      const r = grid[i];
+      const v = calcNpv(r, cfs);
+      if (Math.abs(v) < tol) {
+        if (!roots.some(x => Math.abs(x - r) < 1e-6)) roots.push(r);
+      } else if (prevV * v < 0) {
+        let a = prevR, b = r, fa = prevV;
+        for (let iter = 0; iter < 200; iter++) {
+          const mid = 0.5 * (a + b);
+          const fm = calcNpv(mid, cfs);
+          if (Math.abs(fm) < tol || (b - a) < tol) {
+            a = b = mid;
+            break;
+          }
+          if (fa * fm <= 0) {
+            b = mid;
+          } else {
+            a = mid;
+            fa = fm;
+          }
+        }
+        const root = 0.5 * (a + b);
+        if (!roots.some(x => Math.abs(x - root) < 1e-6)) roots.push(root);
+      }
+      prevR = r;
+      prevV = v;
+    }
+    roots.sort((x, y) => x - y);
+    return roots;
+  }
+
+  function calcIrr(cfs) {
+    const roots = calcAllIrrs(cfs);
+    if (roots.length === 0) return null;
+    if (roots.length === 1) return roots[0];
+    const downward = [];
+    const eps = 1e-5;
+    for (let i = 0; i < roots.length; i++) {
+      const r = roots[i];
+      if (calcNpv(r - eps, cfs) > calcNpv(r + eps, cfs)) {
+        downward.push(r);
+      }
+    }
+    if (downward.length > 0) return downward[downward.length - 1];
+    return roots[roots.length - 1];
+  }
+
+  function calcPayback(cfs, discountRate) {
+    let cum = 0.0;
+    for (let i = 0; i < cfs.length; i++) {
+      const t = i + 1;
+      const val = discountRate === null ? cfs[i] : cfs[i] / Math.pow(1.0 + discountRate, t);
+      const prevCum = cum;
+      cum += val;
+      if (cum >= 0.0 && t > 1) {
+        if (val <= 0) return t;
+        return (t - 1) + Math.abs(prevCum) / val;
+      }
+    }
+    return null;
+  }
+
+  function evaluateModel(cfg) {
+    const constructionInvestment = cfg.constructionInvestment !== undefined
+      ? cfg.constructionInvestment : BASE.constructionInvestment;
+    const landRentPerMu = cfg.landRentPerMu !== undefined
+      ? cfg.landRentPerMu : BASE.landRentPerMu;
+    const taxRate = cfg.taxRate || 0.0;
+    const subsidyY4 = cfg.subsidyEnabled ? 1000.0 : 0.0;
+    const shockMap = cfg.cropShockEnabled ? { 8: 0.60, 9: 0.60 } : null;
+    const insuranceEnabled = Boolean(cfg.cropShockEnabled && cfg.insuranceEnabled);
+    const landOppCostPerMu = cfg.landOpp900 ? 900.0 : null;
+
+    const bondTotal = BASE.bondIssuances[0] + BASE.bondIssuances[1] + BASE.bondIssuances[2];
+    const issuanceFees = BASE.bondIssuances.map(b => b * BASE.bondIssuanceFeeRate);
+    const bondIssuanceFeeTotal = issuanceFees[0] + issuanceFees[1] + issuanceFees[2];
+
+    const interestByYear = [];
+    const principalByYear = [];
+    let cumBond = 0.0;
+    for (let t = 1; t <= 12; t++) {
+      if (t <= 3) cumBond += BASE.bondIssuances[t - 1];
+      interestByYear.push(cumBond * cfg.bondRate);
+      const repay = BASE.bondRepayments[t] || 0.0;
+      principalByYear.push(repay);
+      cumBond -= repay;
+    }
+
+    const constInterestTotal = interestByYear[0] + interestByYear[1] + interestByYear[2];
+    const opInterestTotal = interestByYear.slice(3).reduce((a, b) => a + b, 0);
+    const totalInterest = constInterestTotal + opInterestTotal;
+    const totalDebtService = bondTotal + totalInterest;
+
+    const totalInvestment = constructionInvestment + bondIssuanceFeeTotal + constInterestTotal;
+    const capexByYear = BASE.capexShares.map(s => constructionInvestment * s).concat(Array(9).fill(0.0));
+    const equityByYear = [0, 1, 2].map(i =>
+      capexByYear[i] + issuanceFees[i] + interestByYear[i] - BASE.bondIssuances[i]
+    ).concat(Array(9).fill(0.0));
+
+    const baseConstFinancing = 50.0 + 90000.0 * 0.041; // 3,740.00
+    const fixedAssetOpexBase = constructionInvestment + baseConstFinancing;
+    const fixedAssetBookBase = totalInvestment;
+    const annualDepBook = fixedAssetBookBase * (1.0 - BASE.salvageRate) / BASE.depreciationYears;
+
+    const undepRatio = 1.0 - (1.0 - BASE.salvageRate) * (9.0 / BASE.depreciationYears); // 0.43
+    const residualPretaxY12 = constructionInvestment * undepRatio;
+    const residualBookY12 = fixedAssetBookBase * undepRatio;
+
+    const insuredAreaMu = BASE.citrusAreaMu + BASE.pepperAreaMu; // 29,750
+    const annualInsurancePremium = insuranceEnabled
+      ? (insuredAreaMu * BASE.insurancePremiumPerMu / 10000.0) : 0.0;
+
+    const rows = [];
+    let cumSurplus = 0.0;
+    let lossCarryforward = []; // [{yr, amt}]
+
+    for (let idx = 0; idx < 12; idx++) {
+      const t = idx + 1;
+      const calYear = 2018 + t;
+      const isOp = t >= 4;
+      const opIdx = t - 4;
+
+      if (!isOp) {
+        rows.push({
+          t, calYear, isOp,
+          revenue: 0, subsidy: 0, insurancePremium: 0, insurancePayout: 0,
+          cashOpex: 0, ebitda: 0, ebit: 0, depreciation: 0,
+          interest: interestByYear[idx], principal: 0, incomeTax: 0,
+          netProfit: 0, annualSurplus: 0, cumSurplus: 0,
+          icr: null, dscr: null,
+          cfPretaxNoRes: -capexByYear[idx],
+          cfPretaxWithRes: -capexByYear[idx],
+          cfEquityNoRes: -equityByYear[idx],
+          cfEquityWithRes: -equityByYear[idx],
+          cfEconNoRes: -capexByYear[idx],
+          cfEconWithRes: -capexByYear[idx],
+          materials: 0, salesFee: 0, landRent: 0, wages: 0, maintenance: 0, adminFee: 0
+        });
+      } else {
+        const load = BASE.loadFactors[opIdx];
+        const shockMult = (shockMap && shockMap[t] !== undefined) ? shockMap[t] : 1.0;
+
+        const revPepperBase = (BASE.pepperAreaMu * BASE.pepperYieldKg * cfg.pepperPrice / 10000.0) * load;
+        const revCitrusBase = (BASE.citrusAreaMu * cfg.citrusYield * cfg.citrusPrice / 10000.0) * load;
+
+        const revPepper = revPepperBase * shockMult;
+        const revCitrus = revCitrusBase * shockMult;
+        const revPicking = (BASE.pickingAreaMu * BASE.pickingYieldKg * BASE.pickingPrice / 10000.0) * load;
+        const revWellness = BASE.wellnessAnnualRev;
+        const revenue = revPepper + revCitrus + revPicking + revWellness;
+
+        const subsidy = t === 4 ? subsidyY4 : 0.0;
+        const cropRevLoss = (revPepperBase + revCitrusBase) - (revPepper + revCitrus);
+        const insurancePremium = annualInsurancePremium;
+        const insurancePayout = (insuranceEnabled && cropRevLoss > 0)
+          ? cropRevLoss * BASE.insuranceIndemnityRatio : 0.0;
+
+        const landRent = BASE.leasedLandWanMu * landRentPerMu;
+        const materials = revenue * BASE.materialsRevRatio;
+        const wagesFull = BASE.staffCount * BASE.wagePerPerson;
+        const wages = wagesFull * (t === 4 ? BASE.y4WageRatio : 1.0);
+        const maintFull = fixedAssetOpexBase * BASE.maintenanceRate;
+        const maintenance = maintFull * (t === 4 ? BASE.y4MaintenanceRatio : 1.0);
+        const adminFee = wages * BASE.adminWageRatio;
+        const salesFee = revenue * BASE.salesFeeRevRatio;
+        const cashOpex = landRent + materials + wages + maintenance + adminFee + salesFee + insurancePremium;
+
+        const depreciation = annualDepBook;
+        const ebitda = revenue + subsidy + insurancePayout - cashOpex;
+        const ebit = ebitda - depreciation;
+        const interest = interestByYear[idx];
+        const principal = principalByYear[idx];
+        const ebt = ebit - interest;
+
+        let incomeTax = 0.0;
+        if (taxRate > 0) {
+          lossCarryforward = lossCarryforward.filter(item => (t - item.yr <= 5) && item.amt > 1e-9);
+          if (ebt < 0) {
+            lossCarryforward.push({ yr: t, amt: -ebt });
+          } else {
+            let rem = ebt;
+            const nextLcf = [];
+            for (let k = 0; k < lossCarryforward.length; k++) {
+              const item = lossCarryforward[k];
+              if (rem > 0) {
+                const used = Math.min(rem, item.amt);
+                rem -= used;
+                if (item.amt - used > 1e-9) nextLcf.push({ yr: item.yr, amt: item.amt - used });
+              } else {
+                nextLcf.push(item);
+              }
+            }
+            lossCarryforward = nextLcf;
+            incomeTax = rem * taxRate;
+          }
+        }
+
+        const netProfit = ebt - incomeTax;
+        const debtServiceYr = interest + principal;
+        const annualSurplus = ebitda - incomeTax - debtServiceYr;
+        cumSurplus += annualSurplus;
+
+        const icr = interest > 0 ? ebit / interest : null;
+        const dscr = debtServiceYr > 0 ? (ebitda - incomeTax) / debtServiceYr : null;
+
+        const cfPretaxNoRes = ebitda;
+        const cfPretaxWithRes = ebitda + (t === 12 ? residualPretaxY12 : 0.0);
+        const cfEquityNoRes = annualSurplus;
+        const cfEquityWithRes = annualSurplus + (t === 12 ? residualBookY12 : 0.0);
+
+        const econLandCost = landOppCostPerMu !== null
+          ? BASE.leasedLandWanMu * landOppCostPerMu : landRent;
+        const econCashOpex = cashOpex - landRent + econLandCost;
+        const econNetBenefit = revenue + insurancePayout - econCashOpex; // 严格剔除 subsidy
+        const cfEconNoRes = econNetBenefit;
+        const cfEconWithRes = econNetBenefit + (t === 12 ? residualPretaxY12 : 0.0);
+
+        rows.push({
+          t, calYear, isOp,
+          revenue, subsidy, insurancePremium, insurancePayout,
+          cashOpex, ebitda, ebit, depreciation,
+          interest, principal, incomeTax, netProfit, annualSurplus, cumSurplus,
+          icr, dscr,
+          cfPretaxNoRes, cfPretaxWithRes,
+          cfEquityNoRes, cfEquityWithRes,
+          cfEconNoRes, cfEconWithRes,
+          materials, salesFee, landRent, wages, maintenance, adminFee
+        });
+      }
+    }
+
+    const cfPretaxNo = rows.map(r => r.cfPretaxNoRes);
+    const cfPretaxWith = rows.map(r => r.cfPretaxWithRes);
+    const cfEquityNo = rows.map(r => r.cfEquityNoRes);
+    const cfEquityWith = rows.map(r => r.cfEquityWithRes);
+    const cfEconNo = rows.map(r => r.cfEconNoRes);
+    const cfEconWith = rows.map(r => r.cfEconWithRes);
+
+    const cfPretaxSel = cfg.includeResidual ? cfPretaxWith : cfPretaxNo;
+    const cfEquitySel = cfg.includeResidual ? cfEquityWith : cfEquityNo;
+    const cfEconSel = cfg.includeResidual ? cfEconWith : cfEconNo;
+
+    const opRows = rows.slice(3);
+    const totalRev9 = opRows.reduce((s, r) => s + r.revenue, 0);
+    const totalEbitda9 = opRows.reduce((s, r) => s + r.ebitda, 0);
+    const totalIndemnity = opRows.reduce((s, r) => s + r.insurancePayout, 0);
+    const totalPremium = opRows.reduce((s, r) => s + r.insurancePremium, 0);
+    const coverageRatio = totalEbitda9 / totalDebtService;
+
+    const y7 = rows[6];
+    const y7Var = y7.materials + y7.salesFee;
+    const y7FixedCash = y7.landRent + y7.wages + y7.maintenance + y7.adminFee + y7.insurancePremium;
+    const y7FixedEbit = y7FixedCash + y7.depreciation;
+    const y7FixedFull = y7FixedEbit + y7.interest;
+    const y7Margin = y7.revenue - y7Var;
+    const bepFull = y7Margin > 0 ? (y7FixedFull / y7Margin) * 100.0 : null;
+    const bepEbit = y7Margin > 0 ? (y7FixedEbit / y7Margin) * 100.0 : null;
+    const bepCash = y7Margin > 0 ? (y7FixedCash / y7Margin) * 100.0 : null;
+
+    const minCumSurplus = Math.min(...rows.map(r => r.cumSurplus));
+
+    return {
+      rows,
+      totalRev9,
+      totalEbitda9,
+      totalDebtService,
+      coverageRatio,
+      totalIndemnity,
+      totalPremium,
+      netInsuranceBenefit: totalIndemnity - totalPremium,
+      fnpv: calcNpv(cfg.ic, cfPretaxSel),
+      firr: calcIrr(cfPretaxSel),
+      ptStatic: calcPayback(cfPretaxSel, null),
+      ptDynamic: calcPayback(cfPretaxSel, cfg.ic),
+      fnpvNoRes: calcNpv(cfg.ic, cfPretaxNo),
+      firrNoRes: calcIrr(cfPretaxNo),
+      fnpvWithRes: calcNpv(cfg.ic, cfPretaxWith),
+      firrWithRes: calcIrr(cfPretaxWith),
+      eqFnpv: calcNpv(BASE.icEquity, cfEquitySel),
+      eqFirr: calcIrr(cfEquitySel),
+      enpv8: calcNpv(BASE.isSocial, cfEconSel),
+      eirr: calcIrr(cfEconSel),
+      dscr11: rows[10].dscr,
+      dscr12: rows[11].dscr,
+      icr4: rows[3].icr,
+      icr5: rows[4].icr,
+      y11Surplus: rows[10].annualSurplus,
+      y12Surplus: rows[11].annualSurplus,
+      bepFull,
+      bepEbit,
+      bepCash,
+      minCumSurplus,
+      endCumSurplus: rows[11].cumSurplus,
+      residualPretaxY12
+    };
+  }
+
+  function solveCriticalDelta(baseCfg, fieldKey, baseVal) {
+    function evalDelta(delta) {
+      const p = Object.assign({}, baseCfg);
+      p[fieldKey] = baseVal * (1.0 + delta);
+      return evaluateModel(p).fnpv;
+    }
+    let a = -0.90, b = 2.00;
+    let fa = evalDelta(a), fb = evalDelta(b);
+    if (fa * fb > 0) return null;
+    for (let iter = 0; iter < 80; iter++) {
+      const mid = 0.5 * (a + b);
+      const fm = evalDelta(mid);
+      if (Math.abs(fm) < 1e-5 || (b - a) < 1e-7) return mid;
+      if (fa * fm <= 0) b = mid;
+      else { a = mid; fa = fm; }
+    }
+    return 0.5 * (a + b);
+  }
+
+  // =========================================================================
+  // 2. 格式化与 2 张实时内联 SVG 图表
+  // =========================================================================
+  function fmtNum(v, digits = 2, showSign = false) {
+    if (v === null || v === undefined || Number.isNaN(v)) return "N/A";
+    const s = Math.abs(v).toLocaleString("zh-CN", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    if (v < 0) return "-" + s;
+    return (showSign && v > 0 ? "+" : "") + s;
+  }
+
+  function renderCfChart(rows, includeResidual) {
+    const W = 540, H = 228;
+    const padL = 54, padR = 14, padT = 22, padB = 28;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const cfVals = rows.map(r => includeResidual ? r.cfPretaxWithRes : r.cfPretaxNoRes);
+    const surVals = rows.map(r => r.annualSurplus);
+    const allVals = cfVals.concat(surVals, [0]);
+    const maxV = Math.max(22000, ...allVals) * 1.12;
+    const minV = Math.min(-30000, ...allVals) * 1.12;
+    const span = maxV - minV;
+    const yOf = v => padT + ((maxV - v) / span) * plotH;
+    const zeroY = yOf(0);
+    const stepX = plotW / rows.length;
+    const barW = Math.max(12, stepX * 0.54);
+
+    let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="12年现金流与当年资金结余图">`;
+    // 高亮区 1：Y1-Y3 生物成长期
+    const x1End = padL + 3 * stepX;
+    svg += `<rect x="${padL}" y="${padT}" width="${(3 * stepX).toFixed(1)}" height="${plotH}" fill="#FCECEB" opacity="0.45"/>`;
+    svg += `<text x="${(padL + 1.5 * stepX).toFixed(1)}" y="${padT + 11}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B83227">Y1–Y3 生物成长期</text>`;
+    // 高亮区 2：Y11-Y12 集中还本破口
+    const x11Start = padL + 10 * stepX;
+    svg += `<rect x="${x11Start.toFixed(1)}" y="${padT}" width="${(2 * stepX).toFixed(1)}" height="${plotH}" fill="#FDF3E7" stroke="#C26A1E" stroke-width="1" stroke-dasharray="3,2" opacity="0.72"/>`;
+    svg += `<text x="${(x11Start + stepX).toFixed(1)}" y="${padT + 11}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B83227">集中还本破口</text>`;
+
+    // 网格
+    for (let i = 0; i <= 4; i++) {
+      const val = minV + (span * i) / 4;
+      const y = yOf(val);
+      svg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#E4DDD0" stroke-width="1"/>`;
+      svg += `<text x="${padL - 5}" y="${(y + 3).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#56635C" font-family="Consolas,monospace">${Math.round(val / 1000)}k</text>`;
+    }
+    svg += `<line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${W - padR}" y2="${zeroY.toFixed(1)}" stroke="#394640" stroke-width="1.2"/>`;
+
+    // 柱子 + 折线点
+    const linePts = [];
+    rows.forEach((r, i) => {
+      const cx = padL + i * stepX + stepX / 2;
+      const cf = cfVals[i];
+      const yVal = yOf(cf);
+      const yTop = Math.min(zeroY, yVal);
+      const h = Math.max(1.5, Math.abs(yVal - zeroY));
+      const fill = cf >= 0 ? "#1F4D3A" : "#B83227";
+      svg += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${yTop.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" fill="${fill}" opacity="0.86" rx="2"/>`;
+      svg += `<text x="${cx.toFixed(1)}" y="${H - 9}" text-anchor="middle" font-size="9.5" fill="#46524C">Y${r.t}</text>`;
+      if (r.t >= 4) {
+        linePts.push(`${cx.toFixed(1)},${yOf(r.annualSurplus).toFixed(1)}`);
+      }
+    });
+
+    // 当年资金结余折线（Y4-Y12）
+    svg += `<polyline fill="none" stroke="#C26A1E" stroke-width="2.2" points="${linePts.join(" ")}"/>`;
+    rows.slice(3).forEach((r, idx) => {
+      const i = idx + 3;
+      const cx = padL + i * stepX + stepX / 2;
+      const cy = yOf(r.annualSurplus);
+      const isBad = r.annualSurplus < 0;
+      svg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isBad ? 4 : 3}" fill="${isBad ? "#B83227" : "#C26A1E"}" stroke="#FFFFFF" stroke-width="1"/>`;
+      if (r.t === 11 || r.t === 12) {
+        const lblY = isBad ? cy + 12 : cy - 6;
+        svg += `<text x="${cx.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B83227" font-family="Consolas,monospace">${Math.round(r.annualSurplus)}</text>`;
+      }
+    });
+
+    svg += `</svg>`;
+    document.getElementById("chart-cf").innerHTML = svg;
+  }
+
+  function renderTornadoChart(cfg, baseFnpv) {
+    const factors = [
+      { key: "constructionInvestment", label: "建设投资", unit: "万", baseVal: BASE.constructionInvestment, inverse: true },
+      { key: "citrusPrice", label: "柑橘单价", unit: "元/kg", baseVal: cfg.citrusPrice, inverse: false },
+      { key: "citrusYield", label: "柑橘亩产", unit: "kg/亩", baseVal: cfg.citrusYield, inverse: false },
+      { key: "pepperPrice", label: "花椒单价", unit: "元/kg", baseVal: cfg.pepperPrice, inverse: false },
+      { key: "landRentPerMu", label: "土地租金", unit: "元/亩", baseVal: BASE.landRentPerMu, inverse: true }
+    ];
+
+    const items = factors.map(f => {
+      const pDown = Object.assign({}, cfg); pDown[f.key] = f.baseVal * 0.80;
+      const pUp = Object.assign({}, cfg); pUp[f.key] = f.baseVal * 1.20;
+      const dDown = evaluateModel(pDown).fnpv - baseFnpv;
+      const dUp = evaluateModel(pUp).fnpv - baseFnpv;
+      const negDelta = Math.min(dDown, dUp);
+      const posDelta = Math.max(dDown, dUp);
+      const crit = solveCriticalDelta(cfg, f.key, f.baseVal);
+      return {
+        label: f.label,
+        unit: f.unit,
+        baseVal: f.baseVal,
+        negDelta,
+        posDelta,
+        span: posDelta - negDelta,
+        critDelta: crit,
+        critVal: crit !== null ? f.baseVal * (1.0 + crit) : null
+      };
+    });
+    items.sort((a, b) => b.span - a.span);
+
+    const W = 540, H = 202;
+    const padL = 66, padR = 148, padT = 18, padB = 24;
+    const plotW = W - padL - padR;
+    const maxAbs = Math.max(8000, ...items.map(x => Math.max(Math.abs(x.negDelta), Math.abs(x.posDelta)))) * 1.12;
+    const xOf = v => padL + ((v + maxAbs) / (2 * maxAbs)) * plotW;
+    const zeroX = xOf(0);
+    const rowH = (H - padT - padB) / items.length;
+    const barH = Math.min(18, rowH * 0.56);
+
+    let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="5因素单因素敏感性龙卷风图">`;
+    // 刻度
+    [-maxAbs, -maxAbs / 2, 0, maxAbs / 2, maxAbs].forEach(val => {
+      const x = xOf(val);
+      svg += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${H - padB}" stroke="${val === 0 ? "#394640" : "#E4DDD0"}" stroke-width="${val === 0 ? 1.2 : 1}"/>`;
+      const txt = val === 0 ? "基准0" : `${val > 0 ? "+" : ""}${Math.round(val / 1000)}k`;
+      svg += `<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="9" fill="#56635C" font-family="Consolas,monospace">${txt}</text>`;
+    });
+
+    items.forEach((it, idx) => {
+      const cy = padT + idx * rowH + rowH / 2;
+      const yTop = cy - barH / 2;
+      // 负向条
+      const xNeg = xOf(it.negDelta);
+      svg += `<rect x="${xNeg.toFixed(1)}" y="${yTop.toFixed(1)}" width="${Math.max(1, zeroX - xNeg).toFixed(1)}" height="${barH.toFixed(1)}" fill="#B83227" opacity="0.86" rx="2"/>`;
+      // 正向条
+      const xPos = xOf(it.posDelta);
+      svg += `<rect x="${zeroX.toFixed(1)}" y="${yTop.toFixed(1)}" width="${Math.max(1, xPos - zeroX).toFixed(1)}" height="${barH.toFixed(1)}" fill="#1F6B48" opacity="0.86" rx="2"/>`;
+      // 左侧因素名
+      svg += `<text x="${padL - 6}" y="${(cy + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="600" fill="#1C2521">${it.label}</text>`;
+      // 右侧临界点标注
+      let critTxt = "无解";
+      if (it.critDelta !== null) {
+        const pctStr = `${it.critDelta >= 0 ? "+" : ""}${(it.critDelta * 100).toFixed(2)}%`;
+        const valStr = it.unit === "万" ? `${Math.round(it.critVal).toLocaleString("zh-CN")}万`
+          : (it.unit === "kg/亩" ? `${Math.round(it.critVal)}kg`
+          : (it.unit === "元/亩" ? `${Math.round(it.critVal)}元` : `${it.critVal.toFixed(2)}元`));
+        critTxt = `临界 ${pctStr} (${valStr})`;
+      }
+      svg += `<text x="${W - padR + 8}" y="${(cy + 3.5).toFixed(1)}" text-anchor="start" font-size="9.5" font-weight="600" fill="#1F4D3A" font-family="Consolas,monospace">${critTxt}</text>`;
+    });
+
+    svg += `</svg>`;
+    document.getElementById("chart-tornado").innerHTML = svg;
+    document.getElementById("tornado-badge").textContent = `${cfg.includeResidual ? "含余值" : "不含余值"} · ic=${(cfg.ic * 100).toFixed(1)}%`;
+  }
+
+  function renderTable(rows) {
+    const tbody = document.getElementById("cf-tbody");
+    tbody.innerHTML = rows.map(r => {
+      const alertRow = (r.dscr !== null && r.dscr < 1.0) || r.annualSurplus < 0 || r.cumSurplus < 0;
+      const extraIn = r.subsidy + r.insurancePayout;
+      const npCls = r.netProfit < 0 ? "neg" : "";
+      const surCls = r.annualSurplus < 0 ? "neg" : "";
+      const cumCls = r.cumSurplus < 0 ? "neg" : "";
+      const dscrCls = r.dscr !== null ? (r.dscr < 1.0 ? "neg" : "pos") : "";
+      return `<tr class="${alertRow ? "row-alert" : ""}">
+        <td>Y${r.t}</td>
+        <td>${r.calYear}</td>
+        <td>${fmtNum(r.revenue)}</td>
+        <td>${extraIn > 0 ? "+" + fmtNum(extraIn) : "-"}</td>
+        <td>${fmtNum(r.cashOpex)}</td>
+        <td>${fmtNum(r.ebitda)}</td>
+        <td class="${npCls}">${fmtNum(r.netProfit)}</td>
+        <td>${fmtNum(r.interest)}</td>
+        <td>${fmtNum(r.principal)}</td>
+        <td class="${surCls}">${fmtNum(r.annualSurplus)}</td>
+        <td class="${cumCls}">${fmtNum(r.cumSurplus)}</td>
+        <td>${r.icr === null ? "-" : r.icr.toFixed(2)}</td>
+        <td class="${dscrCls}">${r.dscr === null ? "-" : r.dscr.toFixed(4)}</td>
+      </tr>`;
+    }).join("");
+  }
+
+  // =========================================================================
+  // 3. 状态与 DOM 实时更新
+  // =========================================================================
+  const state = {
+    presetId: "base",
+    cropShockEnabled: false,
+    insuranceEnabled: false
+  };
+
+  const elCitrusPrice = document.getElementById("slider-citrus-price");
+  const elCitrusYield = document.getElementById("slider-citrus-yield");
+  const elPepperPrice = document.getElementById("slider-pepper-price");
+  const elBondRate = document.getElementById("slider-bond-rate");
+  const elIc = document.getElementById("slider-ic");
+  const elResidual = document.getElementById("toggle-residual");
+  const elSubsidy = document.getElementById("toggle-subsidy");
+  const elLandOpp = document.getElementById("toggle-land-opp");
+
+  function setCardState(id, cls) {
+    const el = document.getElementById(id);
+    el.classList.remove("is-danger", "is-warn", "is-ok");
+    if (cls) el.classList.add(cls);
+  }
+
+  function setPillState(el, val) {
+    el.classList.remove("bad", "warn", "good");
+    if (val < 1.0) el.classList.add("bad");
+    else if (val < 1.2) el.classList.add("warn");
+    else el.classList.add("good");
+  }
+
+  function getConfig() {
+    return {
+      citrusPrice: parseFloat(elCitrusPrice.value),
+      citrusYield: parseFloat(elCitrusYield.value),
+      pepperPrice: parseFloat(elPepperPrice.value),
+      bondRate: parseFloat(elBondRate.value) / 100.0,
+      ic: parseFloat(elIc.value) / 100.0,
+      includeResidual: elResidual.checked,
+      subsidyEnabled: elSubsidy.checked,
+      landOpp900: elLandOpp.checked,
+      cropShockEnabled: state.cropShockEnabled,
+      insuranceEnabled: state.insuranceEnabled
+    };
+  }
+
+  function updateAll() {
+    const cfg = getConfig();
+    document.getElementById("disp-citrus-price").textContent = `${cfg.citrusPrice.toFixed(2)} 元/kg`;
+    document.getElementById("disp-citrus-yield").textContent = `${Math.round(cfg.citrusYield).toLocaleString("zh-CN")} kg/亩`;
+    document.getElementById("disp-pepper-price").textContent = `${Math.round(cfg.pepperPrice)} 元/kg`;
+    document.getElementById("disp-bond-rate").textContent = `${(cfg.bondRate * 100).toFixed(2)}%`;
+    document.getElementById("disp-ic").textContent = `${(cfg.ic * 100).toFixed(1)}%`;
+    document.getElementById("lbl-ic").textContent = `${(cfg.ic * 100).toFixed(1)}%`;
+
+    const res = evaluateModel(cfg);
+    // 同步算对照：无奖补/无土地替代/25%所得税
+    const resNoSub = evaluateModel(Object.assign({}, cfg, { subsidyEnabled: false }));
+    const resRent600 = evaluateModel(Object.assign({}, cfg, { landOpp900: false }));
+    const resTax25 = evaluateModel(Object.assign({}, cfg, { taxRate: 0.25 }));
+
+    const deltaSubFnpv = res.fnpv - resNoSub.fnpv;
+    const deltaSubEnpv = res.enpv8 - resNoSub.enpv8;
+    const deltaLandEnpv = res.enpv8 - resRent600.enpv8;
+
+    // S3 保险提示条
+    const s3Bar = document.getElementById("s3-insurance-bar");
+    s3Bar.classList.toggle("visible", cfg.cropShockEnabled);
+    document.getElementById("btn-s3-uninsured").classList.toggle("active", !cfg.insuranceEnabled);
+    document.getElementById("btn-s3-insured").classList.toggle("active", cfg.insuranceEnabled);
+    document.getElementById("s3-ins-note").textContent = cfg.insuranceEnabled
+      ? `已投保：年保费 1,190 万（9年 10,710 万），第 8–9 年获赔 ${fmtNum(res.totalIndemnity)} 万，名义净收益 ${fmtNum(res.netInsuranceBenefit, 2, true)} 万`
+      : "未投保：第 8–9 年柑橘与花椒减产 40%，无保险赔付";
+
+    // 开关副标题动态提示
+    document.getElementById("sub-switch-residual").textContent =
+      `含余值：${fmtNum(res.fnpvWithRes, 2, true)} 万 ｜ 不含余值：${fmtNum(res.fnpvNoRes, 2, true)} 万`;
+    document.getElementById("sub-switch-subsidy").textContent = cfg.subsidyEnabled
+      ? `已开启：财务 ΔFNPV = ${fmtNum(deltaSubFnpv, 2, true)} 万 ｜ 经济 ΔENPV = ${fmtNum(deltaSubEnpv, 2)} 万（严格为0）`
+      : `开启后对照：财务 ΔFNPV = +${fmtNum(1000 / Math.pow(1 + cfg.ic, 4))} 万 ｜ 经济 ΔENPV = 0.00 万`;
+    document.getElementById("sub-switch-land").textContent = cfg.landOpp900
+      ? `已开启(900元/亩)：较600元租金 ΔENPV(8%) = ${fmtNum(deltaLandEnpv, 2, true)} 万`
+      : "开启后对照：经济 ΔENPV(8%) = -8,866.66 万（年增经济成本 1,788 万）";
+
+    // 顶部勾稽条
+    document.getElementById("val-rev9").textContent = fmtNum(res.totalRev9);
+    document.getElementById("val-ebitda9").textContent = fmtNum(res.totalEbitda9);
+    document.getElementById("val-debt").textContent = fmtNum(res.totalDebtService);
+    const elCov = document.getElementById("val-coverage");
+    elCov.textContent = res.coverageRatio.toFixed(2);
+    elCov.dataset.raw = res.coverageRatio.toFixed(6);
+
+    // FNPV & Pt
+    const elFnpv = document.getElementById("val-fnpv");
+    elFnpv.textContent = `${fmtNum(res.fnpv, 2, true)} 万`;
+    elFnpv.dataset.raw = res.fnpv.toFixed(6);
+    document.getElementById("lbl-res-tag").textContent = cfg.includeResidual ? "含余值 43%" : "不含余值";
+    const otherFnpvLabel = cfg.includeResidual
+      ? `不含余值: ${fmtNum(res.fnpvNoRes, 2, true)}万`
+      : `含余值: ${fmtNum(res.fnpvWithRes, 2, true)}万`;
+    const ptSTxt = res.ptStatic === null ? "未收回" : `${res.ptStatic.toFixed(2)}年`;
+    const ptDTxt = res.ptDynamic === null ? "未收回" : `${res.ptDynamic.toFixed(2)}年`;
+    document.getElementById("sub-fnpv").innerHTML =
+      `${otherFnpvLabel} ｜ Pt <span id="val-pt-s" data-metric="Pt_static" data-raw="${res.ptStatic === null ? "" : res.ptStatic.toFixed(6)}">${ptSTxt}</span> / 动态 <span id="val-pt-d" data-metric="Pt_dynamic" data-raw="${res.ptDynamic === null ? "" : res.ptDynamic.toFixed(6)}">${ptDTxt}</span>`;
+    setCardState("card-fnpv", res.fnpv >= 0 ? "is-ok" : "is-danger");
+
+    // FIRR
+    const elFirr = document.getElementById("val-firr");
+    elFirr.textContent = res.firr === null ? "无实根" : `${(res.firr * 100).toFixed(2)}%`;
+    elFirr.dataset.raw = res.firr === null ? "" : (res.firr * 100).toFixed(6);
+    const otherFirr = cfg.includeResidual ? res.firrNoRes : res.firrWithRes;
+    const otherFirrTxt = otherFirr === null ? "无实根" : `${(otherFirr * 100).toFixed(2)}%`;
+    document.getElementById("sub-firr").textContent =
+      `${cfg.includeResidual ? "不含余值" : "含余值"} FIRR: ${otherFirrTxt} ｜ 基准 ${(cfg.ic * 100).toFixed(1)}%`;
+    setCardState("card-firr", (res.firr !== null && res.firr >= cfg.ic) ? "is-ok" : "is-danger");
+
+    // DSCR & ICR
+    const elD11 = document.getElementById("val-dscr11");
+    const elD12 = document.getElementById("val-dscr12");
+    elD11.textContent = res.dscr11.toFixed(4);
+    elD11.dataset.raw = res.dscr11.toFixed(6);
+    elD12.textContent = res.dscr12.toFixed(4);
+    elD12.dataset.raw = res.dscr12.toFixed(6);
+    setPillState(elD11, res.dscr11);
+    setPillState(elD12, res.dscr12);
+    setCardState("card-dscr", (res.dscr11 < 1.0 || res.dscr12 < 1.0) ? "is-danger" : ((res.dscr11 < 1.2 || res.dscr12 < 1.2) ? "is-warn" : "is-ok"));
+
+    const elIcr4 = document.getElementById("val-icr4");
+    const elIcr5 = document.getElementById("val-icr5");
+    elIcr4.textContent = res.icr4.toFixed(2);
+    elIcr4.dataset.raw = res.icr4.toFixed(6);
+    elIcr5.textContent = res.icr5.toFixed(2);
+    elIcr5.dataset.raw = res.icr5.toFixed(6);
+    document.getElementById("val-sur1112").textContent = `${fmtNum(res.y11Surplus, 0)} / ${fmtNum(res.y12Surplus, 0)}`;
+
+    // BEP
+    const elBep = document.getElementById("val-bep");
+    elBep.textContent = res.bepFull === null ? "N/A" : `${res.bepFull.toFixed(2)}%`;
+    elBep.dataset.raw = res.bepFull === null ? "" : res.bepFull.toFixed(6);
+    document.getElementById("sub-bep").textContent =
+      `EBIT保本 ${fmtNum(res.bepEbit)}% ｜ 现金保本 ${fmtNum(res.bepCash)}%`;
+    setCardState("card-bep", (res.bepFull !== null && res.bepFull <= 70) ? "is-ok" : "is-warn");
+
+    // 最低累计盈余资金
+    const elMinSur = document.getElementById("val-min-cum-surplus");
+    elMinSur.textContent = `${fmtNum(res.minCumSurplus, 2)} 万`;
+    elMinSur.dataset.raw = res.minCumSurplus.toFixed(6);
+    document.getElementById("val-end-surplus").textContent = fmtNum(res.endCumSurplus);
+    setCardState("card-surplus", res.minCumSurplus < -1e-6 ? "is-danger" : "is-ok");
+
+    // 资本金税后 8%
+    const elEqFnpv = document.getElementById("val-eq-fnpv");
+    const elEqFirr = document.getElementById("val-eq-firr");
+    elEqFnpv.textContent = `${fmtNum(res.eqFnpv, 2, true)}万`;
+    elEqFnpv.dataset.raw = res.eqFnpv.toFixed(6);
+    elEqFirr.textContent = res.eqFirr === null ? "无实根" : `${(res.eqFirr * 100).toFixed(2)}%`;
+    elEqFirr.dataset.raw = res.eqFirr === null ? "" : (res.eqFirr * 100).toFixed(6);
+    document.getElementById("val-eq-tax25").textContent = fmtNum(resTax25.eqFnpv, 2, true);
+    document.getElementById("val-eq-tax25-irr").textContent = resTax25.eqFirr === null ? "无实根" : `${(resTax25.eqFirr * 100).toFixed(2)}%`;
+    setCardState("card-equity", res.eqFnpv >= 0 ? "is-ok" : "is-danger");
+
+    // 经济费用效益 ENPV(8%)
+    const elEnpv = document.getElementById("val-enpv");
+    const elEirr = document.getElementById("val-eirr");
+    elEnpv.textContent = `${fmtNum(res.enpv8, 2, true)} 万`;
+    elEnpv.dataset.raw = res.enpv8.toFixed(6);
+    elEirr.textContent = res.eirr === null ? "EIRR 无实根" : `EIRR ${(res.eirr * 100).toFixed(2)}%`;
+    elEirr.dataset.raw = res.eirr === null ? "" : (res.eirr * 100).toFixed(6);
+    document.getElementById("lbl-econ-mode").textContent =
+      `${cfg.landOpp900 ? "900元/亩机会成本" : "600元/亩租金"} · ${cfg.subsidyEnabled ? "已含1,000万奖补(经济剔除)" : "无奖补"}`;
+    document.getElementById("sub-econ-delta").textContent =
+      `财务奖补 ΔFNPV=${fmtNum(deltaSubFnpv, 2, true)}万 ｜ 经济奖补 ΔENPV=${fmtNum(deltaSubEnpv, 2)}万 ｜ 土地口径 ΔENPV=${fmtNum(deltaLandEnpv, 2, true)}万`;
+    setCardState("card-econ", res.enpv8 >= 0 ? "is-ok" : "is-danger");
+
+    // 图表与明细表
+    renderCfChart(res.rows, cfg.includeResidual);
+    renderTornadoChart(cfg, res.fnpv);
+    renderTable(res.rows);
+
+    window.__WORKBENCH_STATE__ = { cfg, res };
+  }
+
+  // =========================================================================
+  // 4. 预设情景、滑块、开关与左右联动事件
+  // =========================================================================
+  function setActivePresetBtn(btnId, label) {
+    document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+    if (btnId) document.getElementById(btnId).classList.add("active");
+    document.getElementById("active-scenario-badge").textContent = label;
+  }
+
+  function applyPreset(name, opts) {
+    state.presetId = name;
+    state.cropShockEnabled = Boolean(opts.cropShockEnabled);
+    state.insuranceEnabled = Boolean(opts.insuranceEnabled);
+    elCitrusPrice.value = String(opts.citrusPrice);
+    elCitrusYield.value = String(opts.citrusYield);
+    elPepperPrice.value = String(opts.pepperPrice);
+    elBondRate.value = String(opts.bondRate);
+    elIc.value = String(opts.ic);
+    if (opts.includeResidual !== undefined) elResidual.checked = opts.includeResidual;
+    if (opts.subsidyEnabled !== undefined) elSubsidy.checked = opts.subsidyEnabled;
+    if (opts.landOpp900 !== undefined) elLandOpp.checked = opts.landOpp900;
+    setActivePresetBtn(opts.btnId, opts.label);
+    updateAll();
+  }
+
+  document.getElementById("btn-preset-base").addEventListener("click", () => applyPreset("base", {
+    btnId: "btn-preset-base", label: "基准（原件口径）",
+    citrusPrice: 4.0, citrusYield: 2500, pepperPrice: 120, bondRate: 4.10, ic: 7.0,
+    cropShockEnabled: false, insuranceEnabled: false, subsidyEnabled: false, landOpp900: false
+  }));
+  document.getElementById("btn-preset-s1").addEventListener("click", () => applyPreset("s1", {
+    btnId: "btn-preset-s1", label: "S1 柑橘还原 2,000kg",
+    citrusPrice: 4.0, citrusYield: 2000, pepperPrice: 120, bondRate: 4.10, ic: 7.0,
+    cropShockEnabled: false, insuranceEnabled: false, subsidyEnabled: false, landOpp900: false
+  }));
+  document.getElementById("btn-preset-s2").addEventListener("click", () => applyPreset("s2", {
+    btnId: "btn-preset-s2", label: "S2 夹江价格跌 30%",
+    citrusPrice: 2.8, citrusYield: 2500, pepperPrice: 84, bondRate: 4.10, ic: 7.0,
+    cropShockEnabled: false, insuranceEnabled: false, subsidyEnabled: false, landOpp900: false
+  }));
+  document.getElementById("btn-preset-s3").addEventListener("click", () => applyPreset("s3", {
+    btnId: "btn-preset-s3", label: "S3 通江病害减产 40%",
+    citrusPrice: 4.0, citrusYield: 2500, pepperPrice: 120, bondRate: 4.10, ic: 7.0,
+    cropShockEnabled: true, insuranceEnabled: false, subsidyEnabled: false, landOpp900: false
+  }));
+
+  document.getElementById("btn-s3-uninsured").addEventListener("click", () => {
+    state.insuranceEnabled = false;
+    document.getElementById("active-scenario-badge").textContent = "S3a 病害减产 40%（未投保）";
+    updateAll();
+  });
+  document.getElementById("btn-s3-insured").addEventListener("click", () => {
+    state.insuranceEnabled = true;
+    document.getElementById("active-scenario-badge").textContent = "S3b 病害减产 40%（投保400元/亩）";
+    updateAll();
+  });
+
+  [elCitrusPrice, elCitrusYield, elPepperPrice, elBondRate, elIc].forEach(el => {
+    el.addEventListener("input", () => {
+      document.getElementById("active-scenario-badge").textContent = "自定义滑块推演";
+      updateAll();
+    });
+    el.addEventListener("change", updateAll);
+  });
+  [elResidual, elSubsidy, elLandOpp].forEach(el => {
+    el.addEventListener("change", updateAll);
+  });
+
+  // Tab 切换
+  function switchTab(tabId) {
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      const active = btn.dataset.tab === tabId;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    document.querySelectorAll(".tab-panel").forEach(panel => {
+      panel.classList.toggle("active", panel.id === tabId);
+    });
+  }
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  // 热身 6 错勾选进度
+  document.querySelectorAll(".warmup-chk").forEach(chk => {
+    chk.addEventListener("change", () => {
+      const done = document.querySelectorAll(".warmup-chk:checked").length;
+      document.getElementById("warmup-progress").textContent = `${done} / 6`;
+    });
+  });
+
+  // 14 章覆盖核对表筛选
+  document.querySelectorAll("#chapter-filters .filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#chapter-filters .filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const filter = btn.dataset.filter;
+      document.querySelectorAll("#chapter-table tbody tr").forEach(tr => {
+        tr.style.display = (filter === "all" || tr.dataset.cat === filter) ? "" : "none";
+      });
+    });
+  });
+
+  // 5 步实操联动按钮
+  document.getElementById("step-act-1a").addEventListener("click", () => applyPreset("base", {
+    btnId: "btn-preset-base", label: "步骤 1 · 基准（不含余值）",
+    citrusPrice: 4.0, citrusYield: 2500, pepperPrice: 120, bondRate: 4.10, ic: 7.0,
+    includeResidual: false, cropShockEnabled: false, insuranceEnabled: false, subsidyEnabled: false, landOpp900: false
+  }));
+  document.getElementById("step-act-1b").addEventListener("click", () => applyPreset("base", {
+    btnId: "btn-preset-base", label: "步骤 1 · 基准（含余值）",
+    citrusPrice: 4.0, citrusYield: 2500, pepperPrice: 120, bondRate: 4.10, ic: 7.0,
+    includeResidual: true, cropShockEnabled: false, insuranceEnabled: false, subsidyEnabled: false, landOpp900: false
+  }));
+  document.getElementById("step-act-2").addEventListener("click", () => document.getElementById("btn-preset-s1").click());
+  document.getElementById("step-act-3").addEventListener("click", () => document.getElementById("btn-preset-s2").click());
+  document.getElementById("step-act-4a").addEventListener("click", () => applyPreset("s3", {
+    btnId: "btn-preset-s3", label: "S3a 病害减产 40%（未投保）",
+    citrusPrice: 4.0, citrusYield: 2500, pepperPrice: 120, bondRate: 4.10, ic: 7.0,
+    includeResidual: true, cropShockEnabled: true, insuranceEnabled: false, subsidyEnabled: false, landOpp900: false
+  }));
+  document.getElementById("step-act-4b").addEventListener("click", () => applyPreset("s3", {
+    btnId: "btn-preset-s3", label: "S3b 病害减产 40%（投保400元/亩）",
+    citrusPrice: 4.0, citrusYield: 2500, pepperPrice: 120, bondRate: 4.10, ic: 7.0,
+    includeResidual: true, cropShockEnabled: true, insuranceEnabled: true, subsidyEnabled: false, landOpp900: false
+  }));
+  document.getElementById("step-act-5").addEventListener("click", () => {
+    switchTab("tab-drill");
+    document.getElementById("memo-export-card").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // 4 道诊断题一键联动
+  document.getElementById("drill-act-1").addEventListener("click", () => document.getElementById("btn-preset-s1").click());
+  document.getElementById("drill-act-2").addEventListener("click", () => applyPreset("custom", {
+    btnId: null, label: "诊断题 2 · 柑橘涨价至 5.20 元/kg",
+    citrusPrice: 5.2, citrusYield: 2500, pepperPrice: 120, bondRate: 4.10, ic: 7.0,
+    includeResidual: true, cropShockEnabled: false, insuranceEnabled: false, subsidyEnabled: false, landOpp900: false
+  }));
+  document.getElementById("drill-act-3").addEventListener("click", () => applyPreset("base", {
+    btnId: "btn-preset-base", label: "诊断题 3 · 叠加 1,000 万奖补",
+    citrusPrice: 4.0, citrusYield: 2500, pepperPrice: 120, bondRate: 4.10, ic: 7.0,
+    includeResidual: true, cropShockEnabled: false, insuranceEnabled: false, subsidyEnabled: true, landOpp900: false
+  }));
+  document.getElementById("drill-act-4").addEventListener("click", () => applyPreset("base", {
+    btnId: "btn-preset-base", label: "诊断题 4 · 土地机会成本 900 元/亩",
+    citrusPrice: 4.0, citrusYield: 2500, pepperPrice: 120, bondRate: 4.10, ic: 7.0,
+    includeResidual: true, cropShockEnabled: false, insuranceEnabled: false, subsidyEnabled: false, landOpp900: true
+  }));
+
+  // 一键复制工具（离线 file:// 环境下兼容 fallback）
+  function copyTextRobust(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+    }
+    return fallbackCopy(text);
+  }
+  function fallbackCopy(text) {
+    return new Promise((resolve, reject) => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) resolve(); else reject(new Error("execCommand failed"));
+      } catch (err) {
+        document.body.removeChild(ta);
+        reject(err);
+      }
+    });
+  }
+
+  function bindCopyPrompt(btnId, preId, msgId) {
+    document.getElementById(btnId).addEventListener("click", () => {
+      const txt = document.getElementById(preId).textContent;
+      const msgEl = document.getElementById(msgId);
+      copyTextRobust(txt).then(() => {
+        msgEl.textContent = "已复制到剪贴板";
+        window.__LAST_COPIED_PROMPT__ = { btnId, length: txt.length };
+        setTimeout(() => { msgEl.textContent = ""; }, 2600);
+      }).catch(() => {
+        msgEl.textContent = "请手动全选复制";
+      });
+    });
+  }
+  bindCopyPrompt("btn-copy-3a", "prompt-3a-text", "msg-copy-3a");
+  bindCopyPrompt("btn-copy-3b", "prompt-3b-text", "msg-copy-3b");
+
+  // 构造当前算表文本摘要
+  function buildCalcSummaryText() {
+    const { cfg, res } = window.__WORKBENCH_STATE__;
+    const badge = document.getElementById("active-scenario-badge").textContent;
+    return [
+      `【当前工作台算表快照：${badge}】`,
+      `- 参数：柑橘单价 ${cfg.citrusPrice.toFixed(2)} 元/kg，柑橘亩产 ${Math.round(cfg.citrusYield)} kg/亩，花椒单价 ${Math.round(cfg.pepperPrice)} 元/kg，专项债利率 ${(cfg.bondRate * 100).toFixed(2)}%，ic=${(cfg.ic * 100).toFixed(1)}%`,
+      `- 开关：${cfg.includeResidual ? "含" : "不含"}第12年末余值 | ${cfg.subsidyEnabled ? "含" : "不含"}第4年1,000万奖补 | 土地经济成本=${cfg.landOpp900 ? "900元/亩机会成本" : "600元/亩租金"}${cfg.cropShockEnabled ? (cfg.insuranceEnabled ? " | 病害减产40%已投保(400元/亩)" : " | 病害减产40%未投保") : ""}`,
+      `- 9年营业收入：${fmtNum(res.totalRev9)} 万元；9年 EBITDA：${fmtNum(res.totalEbitda9)} 万元；全期覆盖倍数：${res.coverageRatio.toFixed(2)} 倍`,
+      `- 融资前税前 FNPV(${(cfg.ic * 100).toFixed(1)}%)：${fmtNum(res.fnpv, 2, true)} 万元（FIRR=${res.firr === null ? "无实根" : (res.firr * 100).toFixed(2) + "%"}）`,
+      `- 资本金税后 FNPV(8%)：${fmtNum(res.eqFnpv, 2, true)} 万元（FIRR=${res.eqFirr === null ? "无实根" : (res.eqFirr * 100).toFixed(2) + "%"}）`,
+      `- 第 11 / 12 年单年 DSCR：${res.dscr11.toFixed(4)} / ${res.dscr12.toFixed(4)}；第 4 / 5 年 ICR：${res.icr4.toFixed(2)} / ${res.icr5.toFixed(2)}`,
+      `- 第 7 年盛产期 BEP（完全）：${res.bepFull === null ? "N/A" : res.bepFull.toFixed(2) + "%"}；最低累计盈余资金：${fmtNum(res.minCumSurplus)} 万元`,
+      `- 国民经济 ENPV(8%)：${fmtNum(res.enpv8, 2, true)} 万元（EIRR=${res.eirr === null ? "无实根" : (res.eirr * 100).toFixed(2) + "%"}）`
+    ].join("\n");
+  }
+
+  document.getElementById("btn-fill-snapshot").addEventListener("click", () => {
+    const ta = document.getElementById("memo-metrics");
+    const snap = buildCalcSummaryText();
+    ta.value = ta.value.trim() ? (ta.value.trim() + "\n\n" + snap) : snap;
+  });
+
+  document.getElementById("btn-copy-summary").addEventListener("click", () => {
+    const snap = buildCalcSummaryText();
+    const msg = document.getElementById("msg-export-status");
+    copyTextRobust(snap).then(() => {
+      msg.textContent = "算表数据摘要已复制到剪贴板";
+      setTimeout(() => { msg.textContent = ""; }, 2600);
+    }).catch(() => {
+      msg.textContent = "复制失败，请使用「抓取当前算表数值」";
+    });
+  });
+
+  // 导出 Markdown 审计与决策记录
+  document.getElementById("btn-export-md").addEventListener("click", () => {
+    const name = document.getElementById("memo-name").value.trim() || "未填写姓名";
+    const sid = document.getElementById("memo-id").value.trim() || "未填写学号";
+    const dt = document.getElementById("memo-date").value.trim() || new Date().toISOString().slice(0, 10);
+    const decisionEl = document.querySelector('input[name="memo-decision"]:checked');
+    const decision = decisionEl ? decisionEl.value : "未选择";
+    const metrics = document.getElementById("memo-metrics").value.trim() || buildCalcSummaryText();
+    const conflicts = document.getElementById("memo-conflicts").value.trim() || "（待补充）";
+    const defense = document.getElementById("memo-defense").value.trim() || "（待补充）";
+    const aiAudit = document.getElementById("memo-ai-audit").value.trim() || "（待补充）";
+
+    const warmupLines = [];
+    for (let i = 1; i <= 6; i++) {
+      const chk = document.querySelector(`.warmup-chk[data-idx="${i}"]`).checked ? "x" : " ";
+      const note = document.querySelector(`.warmup-note[data-idx="${i}"]`).value.trim() || "（未填写）";
+      const law = document.querySelector(`.warmup-law[data-idx="${i}"]`).value.trim() || "（未填写）";
+      warmupLines.push(`- [${chk}] 热身项 ${i}：${note} ｜ 依据：${law}`);
+    }
+
+    const md = [
+      `# 《立项与信贷审批决策备忘录》与《AI 审计纠错记录单》`,
+      ``,
+      `- **课程与项目**：《农业项目评估与管理》· 自贡市省级现代农业柑橘、花椒产业园区项目`,
+      `- **学生姓名**：${name}`,
+      `- **学号 / 班级**：${sid}`,
+      `- **提交日期**：${dt}`,
+      `- **主审人审批结论**：**${decision}**`,
+      ``,
+      `## 一、核心财务与风险重算核验`,
+      metrics,
+      ``,
+      `## 二、四份冲突材料核查与农业法规红线`,
+      conflicts,
+      ``,
+      `## 三、三个审委必问追问应答（含可量化前置改造条件）`,
+      defense,
+      ``,
+      `## 四、AI 审计纠错记录（策略 3A 苏格拉底助教盲点复盘）`,
+      aiAudit,
+      ``,
+      `## 五、课中 15 分钟热身微练习（6 错核查记录）`,
+      ...warmupLines,
+      ``
+    ].join("\n");
+
+    window.__LAST_EXPORT_MD__ = md;
+    const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `审计与决策记录_${name}_${dt}.md`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    document.getElementById("msg-export-status").textContent = `已触发导出：审计与决策记录_${name}_${dt}.md`;
+  });
+
+  // 默认日期与首次计算
+  document.getElementById("memo-date").value = "2026-12-29";
+  updateAll();
+})();
+</script>
+</body>
+</html>
