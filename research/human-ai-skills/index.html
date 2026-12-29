@@ -91,6 +91,7 @@
   .meta-cell { font-size: 12.5px; line-height: 1.5; }
   .meta-cell .label { color: var(--muted); font-size: 11px; display: block; margin-bottom: 2px; }
   .meta-cell strong { color: var(--ink); font-weight: 700; }
+  section[id] { scroll-margin-top: 64px; }
   h2 {
     font-family: var(--font-serif);
     font-size: 1.42rem; line-height: 1.38;
@@ -233,7 +234,8 @@
     figure { overflow-x: auto; }
     figure svg { min-width: 720px; }
     figure::before { content: "图表可左右滑动查看"; display: block; color: var(--muted); font-size: 12px; margin-bottom: 6px; }
-    .toc-nav { gap: 6px; }
+    .toc-nav { flex: 0 0 100%; gap: 6px; }
+    section[id] { scroll-margin-top: 16px; }
     .toc-nav a { font-size: 11.5px; padding: 2px 4px; }
     p { text-align: left; }
   }
